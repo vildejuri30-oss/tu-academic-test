@@ -335,7 +335,7 @@ Added controlled contrasts from EKI's exception guidance:
 
 The regression test also checks the contrasting `üks` and `paar` patterns explicitly. Ambiguous forms remain excluded: `pool ~ poole`, temporary-result alternations, and reported commands where EKI accepts both nominative and genitive. The third-person pronoun variants `tema ~ ta` are not tested as a single-answer choice.
 
-Level pools now expose 2, 8 and 28 contexts (6, 24 and 84 generated items per level). These are overlapping cumulative pools, not 114 distinct contexts. All examples are curated from EKI's published descriptions; this is not a general-purpose Estonian object-case parser or native-speaker review of every distractor.
+Level pools now expose 2, 8 and 27 contexts (6, 24 and 81 generated items per level). These are overlapping cumulative pools, not 111 distinct items. All examples are curated from EKI's published descriptions; this is not a general-purpose Estonian object-case parser or native-speaker review of every distractor.
 
 Sources: EKI, [Erandlikke sihitise kasutusi](https://teatmik.eki.ee/teatmik/erandlikke-sihitise-kasutusi/) (pronouns, numerals, quantity nouns, naming, direct commands); [Täissihitise kääne](https://teatmik.eki.ee/teatmik/taissihitise-kaane/) (full-object case conditions); [Tegusõna ja sihitise seos](https://teatmik.eki.ee/teatmik/tegusona-ja-sihitise-seos/) (weak partitive verbs).
 
