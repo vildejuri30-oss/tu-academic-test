@@ -32,6 +32,7 @@ Review and statistics
 - Statistics are calculated from confirmed attempts in the active 35-family pool; legacy language-generator attempts are excluded from current accuracy.
 
 Validation boundaries
+- Exhaustive structural scan: 253,064 candidate items across all 35 families and three levels passed four-option uniqueness and single-key checks.
 - Structural and arithmetic regression checks do not replace expert review of reasoning validity, task wording, semantic uniqueness, SVG rendering, or real-device acceptance.
 - The app is a preparation tool, not an official TÜ question bank or an official exam simulation.
 
