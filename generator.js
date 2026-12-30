@@ -141,11 +141,11 @@ function candidates(type,level){
  } else if(type==='composite-counting'){
   const rectSvg=(w,h,rot)=>'<svg viewBox="0 0 160 120"><g transform="rotate('+rot+' 80 60)"><rect x="20" y="15" width="'+(w*12)+'" height="'+(h*12)+'" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:w-1},(_,i)=>'<path d="M'+(32+i*12)+' 15 V'+(15+h*12)+'" stroke="#1264d8"/>').join('')+Array.from({length:h-1},(_,i)=>'<path d="M20 '+(27+i*12)+' H'+(20+w*12)+'" stroke="#1264d8"/>').join('')+'</g></svg>';
   const triSvg=(n,rot)=>{const P0=[140,10],P1=[140-n*8,10+n*12],P2=[140+n*8,10+n*12],mix=(a,b,t)=>[a[0]*(1-t)+b[0]*t,a[1]*(1-t)+b[1]*t],lines=[];for(let i=1;i<n;i++){const t=i/n;let A=mix(P0,P2,t),B=mix(P1,P2,t);lines.push('M'+A.join(' ')+' L'+B.join(' '));A=mix(P0,P1,t);B=mix(P2,P1,t);lines.push('M'+A.join(' ')+' L'+B.join(' '));A=mix(P1,P0,t);B=mix(P2,P0,t);lines.push('M'+A.join(' ')+' L'+B.join(' '));}return '<svg viewBox="0 0 280 220"><g transform="rotate('+rot+' 140 100)"><path d="M'+P0.join(' ')+' L'+P1.join(' ')+' L'+P2.join(' ')+' Z" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/><path d="'+lines.join(' ')+'" fill="none" stroke="#1264d8"/></g></svg>';};
-  for(let w=2;w<=8;w++)for(let h=2;h<=8;h++)for(const rot of [0,180])for(let phr=0;phr<3;phr++){
+  for(let w=2;w<=(level===1?6:level===2?8:10);w++)for(let h=2;h<=(level===1?6:level===2?8:10);h++)for(const rot of [0,180])for(let phr=0;phr<3;phr++){
    const answer=w*(w+1)*h*(h+1)/4,question=['Mitu ristkülikut on ruudustikus kokku?','Loenda kõik võimalikud ristkülikud, mille küljed järgivad ruudustiku jooni.','Kui palju erineva suurusega ristkülikuid saab joonisel moodustada?'][phr];
    out.push({type,level,params:{type,level,kind:'rectangles',w,h,rot,phr},question:question+'<div class="shape-row">'+rectSvg(w,h,rot)+'</div>',answer,choices:[answer-1,answer+1,answer+2],explanation:'Ristkülikute arv saadakse kõigi vertikaalsete ja horisontaalsete piirjoonte paaride valikust: w(w+1)h(h+1)/4.'});
   }
-  for(let n=2;n<=15;n++)for(const rot of [0,90,180,270])for(let phr=0;phr<3;phr++){
+  for(let n=level===1?2:level===2?2:5;n<=(level===1?6:level===2?10:15);n++)for(const rot of [0,90,180,270])for(let phr=0;phr<3;phr++){
    const answer=Math.floor(n*(n+2)*(2*n+1)/8),question=['Mitu kolmnurka on jaotatud suure kolmnurga sees?','Loenda kõik väikesed ja suuremad kolmnurgad joonisel.','Kui palju kolmnurki saab joonisel moodustada?'][phr];
    out.push({type,level,params:{type,level,kind:'triangles',n,rot,phr},question:question+'<div class="shape-row">'+triSvg(n,rot)+'</div>',answer,choices:[answer-1,answer+1,answer+2],explanation:'Loenda kõik suurused ja mõlemad suunad. Väikeste kolmnurkade kõrval kuuluvad arvesse ka mitmest väikesest osast koosnevad kolmnurgad.'});
   }
@@ -153,7 +153,7 @@ function candidates(type,level){
   const asks=['Milline tahk asub märgitud tahu vastas?','Leia tahk, mis jääb märgitud tahu vastasküljele.','Milline number paikneb kuubis märgitud tahuga vastastikku?'];
   for(let ni=0;ni<CUBE_NETS.length;ni++){
    const cells=CUBE_NETS[ni],orient=foldCubeNet(cells);
-   for(let shift=0;shift<6;shift++)for(let target=0;target<6;target++)for(let ask=0;ask<3;ask++){
+   for(let shift=0;shift<(level===1?1:level===2?3:6);shift++)for(let target=0;target<6;target++)for(let ask=0;ask<3;ask++){
     const labels=cells.map((_,i)=>String((i+shift)%6+1)),normal=orient[target].n,opposite=orient.findIndex(o=>eq(o.n,neg(normal))),answer=labels[opposite],wrong=labels.filter((v,i)=>i!==opposite).slice(0,3);
     out.push({type,level,params:{type,level,net:ni,shift,target,ask,cells,labels},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,choices:wrong,explanation:'Kuubi kokkupanekul kohtuvad kuus ruutu kuue eri tahuna. Vastastahkude normaalvektorid on vastassuunalised.'});
    }
@@ -189,7 +189,7 @@ function candidates(type,level){
    if(level===1){
     const seq=[0,1,2,3].map(i=>(start+i*step*90)%360),answer=String((start+4*step)%4*90);
     const distract=['0','90','180','270'].filter(x=>x!==answer);
-    out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Kujund pöördub igas sammus sama nurga võrra. Jätka sama pöördenurka.'});
+    out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0,1,inner)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Kujund pöördub igas sammus sama nurga võrra. Jätka sama pöördenurka.'});
    }else if(level===2){
     const seq=[0,1,2,3].map(i=>(start+i*step)%4),answer='fill:'+((start+4*step)%4);
     const distract=['fill:0','fill:1','fill:2','fill:3'].filter(x=>x!==answer);
@@ -204,7 +204,7 @@ function candidates(type,level){
    }
   }
  } else if(type==='paper-fold'){
-  const folds=['vertical','horizontal','vertical-horizontal','horizontal-vertical'];
+  const folds=level===1?['vertical','horizontal']:level===2?['vertical','horizontal','vertical-horizontal']:['vertical','horizontal','vertical-horizontal','horizontal-vertical'];
   const asks=['Milline kujutis tekib pärast paberi täielikku lahtivoltimist?','Vali õige lahtivolditud paber.','Kuidas paiknevad lõiked pärast mõlema voldi avamist?'];
   const encode=(cut,points)=>cut+'|'+points.map(p=>p.join(',')).sort().join(';');
   const paper=(cut,points)=>'<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':cut==='edge'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(x-5)+' '+(y+5)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' Z" fill="#d33"/>').join('')+'</svg>';
@@ -232,10 +232,10 @@ function candidates(type,level){
  } else if(type==='underdetermined'){
   const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
   const asks=['Kas järgmine kujund on antud info põhjal üheselt määratud?','Kas mustri järgmine element on kindlasti teada?','Kas esitatud järjestusest piisab ühe kindla jätku leidmiseks?'];
-  for(const kind of shapes)for(let visible=1;visible<=2;visible++)for(let rule=0;rule<4;rule++)for(let variant=0;variant<2;variant++)for(let start=0;start<4;start++)for(let ask=0;ask<3;ask++){
+  for(const kind of shapes)for(let visible=1;visible<=2;visible++)for(let rule=0;rule<4;rule++)for(let start=0;start<4;start++)for(let ask=0;ask<3;ask++){
    const angle=(i)=>rule===0?start*90:rule===1?(start+i*90)%360:rule===2?(start+i*180)%360:(start+(i%2)*90)%360;
    const seq=Array.from({length:visible},(_,i)=>card(kind,angle(i))).join('');
-   out.push({type,level,params:{type,level,kind,visible,rule,variant,start,ask},question:asks[ask]+'<div class="shape-row">'+seq+'<b>?</b></div><p class="muted">Võimalikud jätkureeglid ei ole piiratud ühega.</p>',answer:'undetermined',choices:['undetermined','0','90','180'],explanation:'Ühe või kahe nähtava elemendi põhjal sobib rohkem kui üks jätkureegel. Seetõttu ei saa järgmist elementi üheselt määrata.'});
+   out.push({type,level,params:{type,level,kind,visible,rule,start,ask},question:asks[ask]+'<div class="shape-row">'+seq+'<b>?</b></div><p class="muted">Võimalikud jätkureeglid ei ole piiratud ühega.</p>',answer:'undetermined',choices:['undetermined','0','90','180'],explanation:'Ühe või kahe nähtava elemendi põhjal sobib rohkem kui üks jätkureegel. Seetõttu ei saa järgmist elementi üheselt määrata.'});
   }
 
 
