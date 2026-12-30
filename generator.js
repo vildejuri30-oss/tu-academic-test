@@ -4,7 +4,7 @@
  */
 (() => {
 'use strict';
-const TYPES=['sequence','rotation','reflection','counting','odd-one-out','composite-counting','cube-net','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'];
+const TYPES=['sequence','rotation','reflection','counting','odd-one-out','composite-counting','cube-net','cube-net-validity','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'];
 const LEVELS=[1,2,3], LETTERS=['A','B','C','D'];
 const rand=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rand(a.length)];
@@ -158,6 +158,14 @@ function candidates(type,level){
     out.push({type,level,params:{type,level,net:ni,shift,target,ask,cells,labels},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,choices:wrong,explanation:'Kuubi kokkupanekul kohtuvad kuus ruutu kuue eri tahuna. Vastastahkude normaalvektorid on vastassuunalised.'});
    }
   }
+ } else if(type==='cube-net-validity'){
+  const asks=['Millist kuubivarianti ei saa antud lahtivõttest kokku panna?','Vali kuubijoonis, mis ei saa selle lahtivõtte põhjal tekkida.','Milline kolme nähtava tahu kombinatsioon on võimatu?'];
+  const triples=arr=>{const out=[];for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++)for(let k=j+1;k<arr.length;k++)out.push([arr[i],arr[j],arr[k]]);return out;};
+  for(let ni=0;ni<CUBE_NETS.length;ni++){const cells=CUBE_NETS[ni],orient=foldCubeNet(cells);for(let shift=0;shift<(level===1?1:level===2?3:6);shift++){
+   const labels=cells.map((_,i)=>String((i+shift)%6+1)),opposites=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(eq(orient[i].n,neg(orient[j].n)))opposites.push([labels[i],labels[j]]);
+   const all=triples(labels),invalid=all.filter(t=>opposites.some(pair=>pair.every(v=>t.includes(v)))),valid=all.filter(t=>!invalid.includes(t));
+   for(const triple of invalid)for(let ask=0;ask<3;ask++){const answer=triple.join('/'),wrong=valid.slice(0,3).map(t=>t.join('/'));out.push({type,level,params:{type,level,net:ni,shift,invalid:triple,ask},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,0)+'</div><p class="muted">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>',answer,choices:wrong,explanation:'Kuubi vastastahud ei saa ühes kuubinurgas kõrvuti asuda. Selles variandis on vähemalt üks vastastahkude paar samal nähtaval nurgal.'});}
+  }}
  } else if(type==='matrix'){
   const rules=['shape','rotation','fill','size'];
   const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
@@ -263,6 +271,7 @@ function optionSvg(raw,value){
   if(p.feature==='fill')return featureSvg(p.kind,0,Number(v.split(':')[1]));
   const [angle,fill,inner]=v.split(':').map(Number);return featureSvg(p.kind,angle,fill,1,inner);
  }
+ if(raw.type==='cube-net-validity'){const [a,b,c]=String(value).split('/');return '<svg viewBox="0 0 100 90" role="img" aria-label="kuubi tahud"><polygon points="50,5 88,26 50,47 12,26" fill="#dbeaff" stroke="#1264d8" stroke-width="2"/><polygon points="12,26 50,47 50,85 12,64" fill="#a9ccf5" stroke="#1264d8" stroke-width="2"/><polygon points="50,47 88,26 88,64 50,85" fill="#78a9e8" stroke="#1264d8" stroke-width="2"/><g font-size="12" font-weight="700" fill="#17243a" text-anchor="middle"><text x="50" y="29">'+a+'</text><text x="31" y="61">'+b+'</text><text x="69" y="61">'+c+'</text></g></svg>';}
  if(raw.type==='matrix'){
   const kind=raw.params.kind,rule=raw.params.rule,base=raw.params.base;
   if(rule==='shape')return svg(String(value));
