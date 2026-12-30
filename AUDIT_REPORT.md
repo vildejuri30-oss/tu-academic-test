@@ -374,3 +374,20 @@ Added eight advanced object-case contexts grounded in EKI's guidance on adjectiv
 The regression suite checks exact phrase forms and full sentence templates, plus all three level-pool counts. The new contexts are L3-only. The level-3 pool now contains 45 contexts / 135 candidates; L1 and L2 remain 6 and 24. This is a curated set, not a complete noun-phrase inflector: the adjective-agreement source explicitly documents exceptions (e.g. indeclinable adjectives and non-agreeing past participles), which are not generalized by this generator.
 
 Sources: EKI, [Omadussõnalise täiendi ühildumine](https://teatmik.eki.ee/teatmik/omadussonalise-taiendi-uhildumine/); [Täissihitise kääne](https://teatmik.eki.ee/teatmik/taissihitise-kaane/); [Erandlikke sihitise kasutusi](https://teatmik.eki.ee/teatmik/erandlikke-sihitise-kasutusi/); [Osasihitis ja täissihitis](https://teatmik.eki.ee/teatmik/osasihitise-ja-taissihitise/).
+
+
+## Verb government (rektsioon) — v0.4.22
+
+Added a separate `rektsioon` generator family with 16 curated EKI-based contexts. Coverage includes:
+
+- case government: `huvituma millest` (elative), `tuginema millele` (allative), `põhinema millel` (adessive);
+- postpositional government: `lootma sinu peale`;
+- lexical contrasts: `teavitama sind` vs `teatama sulle`; `mõistma sind` vs `saama sinust aru`; `juhendama õpilasi` vs `andma õpilastele nõu`;
+- meaning-dependent verb patterns: `esinema ettekandega` vs `esinema eraisikuna`;
+- event-type government: `osalema projektis` vs `osalema võistlusel`; `registreeruma programmi` vs `registreeruma kursusele`.
+
+The family has 4, 10 and 16 contexts at L1–L3, yielding 12, 30 and 48 candidate prompts. The pools are cumulative. The new family is exposed in the Estonian language selector and automatically participates in mixed mode through `TULanguageGenerator.TYPES`.
+
+Important exclusions: EKI documents accepted alternations such as `alustama tundi ~ tunniga`, `arvestama ettepanekuid ~ ettepanekutega`, `klõpsama nuppu ~ nupul ~ nupule`, and `kokku leppima vormi ja sisu ~ vormis ja sisus`. These are not treated as wrong-answer pairs. Similar place-case variation and style-sensitive alternatives are excluded from single-answer tests. The examples are a curated subset, not an exhaustive rektsioon dictionary or native-speaker review.
+
+Source: EKI, [Rektsioon](https://teatmik.eki.ee/teatmik/rektsioon/).
