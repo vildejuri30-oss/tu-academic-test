@@ -128,8 +128,17 @@ function runLanguageNumeralBoundary(){
  }
  assert(TULanguageGenerator.numberToWords(0)==='','Zero must be outside this generator scope.');
  assert(TULanguageGenerator.numberToWords(2000)==='','Values above 1,999 must be rejected.');
- for(const raw of TULanguageGenerator.candidates('numerals',3)){
-  assert(new Set([String(raw.answer),...raw.choices.map(String)]).size===4,'Duplicate numeral choices for '+raw.params.n);
+ for(const level of [1,2,3]){
+  for(const raw of TULanguageGenerator.candidates('numerals',level)){
+   assert(new Set([String(raw.answer),...raw.choices.map(String)]).size===4,'Duplicate numeral choices for '+raw.params.n);
+   if(raw.params.direction==='to-words'){
+    for(const word of [raw.answer,...raw.choices]){
+     assert(word&&wordValue(String(word))>=1&&wordValue(String(word))<=1999,'Invalid numeral-word option for '+raw.params.n+': '+word);
+    }
+   }else{
+    for(const value of [raw.answer,...raw.choices])assert(Number.isInteger(Number(value))&&Number(value)>=1&&Number(value)<=1999,'Invalid numeric option for '+raw.params.n+': '+value);
+   }
+  }
  }
  return 'All 1,999 supported numerals round-trip through an independent parser; candidate options are unique.';
 }
