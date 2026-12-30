@@ -269,3 +269,12 @@ All **1,425 level-3 case-form candidates** were checked: each has three distinct
 A complete scan of all numeral candidates exposed a boundary defect not covered by the earlier level-3-only uniqueness check. For the value 1, the reverse-direction task had only two distinct valid numeric distractors after duplicate filtering; the generic fallback fabricated the third option as `1sse`. The language generator's generic fallback was removed: if a language candidate cannot provide three distinct distractors, generation now fails explicitly instead of inventing a string. Numeral distractors are selected from nearby integers within the supported 1–1,999 range.
 
 Regression coverage now checks every numeral candidate at all three levels and both directions. All **1,464 numeral candidates** passed; every word-form option parses to an integer from 1 through 1,999, every numeric option is an integer in that range, and all four options are distinct. A separate scan found **0 malformed numeral candidates**. The full cross-generator regression suite passed **10/10**. The change does not expand the numeral curriculum into ordinals or inflected numeral phrases.
+
+
+## Location-case sentence semantics — v0.4.15
+
+A review against EKI's lexical guidance identified a misleading inessive prompt: `Ma peitun ___` was grouped with inessive contexts, although the destination sense of `peituma` is illustrated with a `kuhu` complement (for example, `Päike peitus pilve taha`). The generator now uses `Ma elan ___` as the fifth inessive context instead. The redundant elative phrase `Ma liigun välja ___` was replaced with `Ma väljun ___`, preserving a clear source/location complement pattern. The regression test now explicitly guards against reintroducing `Ma peitun` in the inessive set and checks every phrase against the controlled template list.
+
+All **1,425 level-3 case-form candidates** were regenerated and checked; all five inessive and five elative contexts match the approved lists. The complete cross-generator suite passed **10/10**. The EKI entry notes that `peituma` has distinct senses: a destination sense (`kuhu`) and a state/content sense (`milles`); the change removes the ambiguity from this particular exercise rather than claiming that every use of `peituma` excludes inessive complements.
+
+Source: EKI, `Rektsioon` (11 September 2024) and EKI Basic Vocabulary Dictionary, `peituma`. See links in the release notes.
