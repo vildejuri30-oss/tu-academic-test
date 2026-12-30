@@ -60,6 +60,12 @@ function candidates(type,level){
   for(let a of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let b of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);if(!Number.isInteger(v))continue;push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
  } else if(type==='work'){
   for(let a of [2,3,4,5,6,8,10,12,15,20])for(let b of [2,3,4,5,6,8,10,12,15,20])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=frac(a+b,a*b);push({a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[frac(1,a),frac(1,b),frac(a*b,a+b)],'Ühise töö korral liidetakse ühe tunni tööosad: 1/a + 1/b.');}
+ } else if(type==='mixture'){
+  for(let va=1;va<=8;va++)for(let vb=1;vb<=8;vb++)for(let ca=5;ca<=50;ca+=5)for(let cb=ca+5;cb<=60;cb+=5)for(let phr=0;phr<3;phr++){
+   const answer=(va*ca+vb*cb)/(va+vb);if(!Number.isInteger(answer))continue;
+   const question=['Segatakse '+va+' l '+ca+'% lahust ja '+vb+' l '+cb+'% lahust. Leia saadud segu kontsentratsioon.','Kaks lahust kontsentratsioonidega '+ca+'% ja '+cb+'% segatakse vahekorras '+va+':'+vb+'. Kui suur on segu kontsentratsioon?','Segu valmistatakse '+va+' liitrist '+ca+'% lahusest ja '+vb+' liitrist '+cb+'% lahusest. Arvuta lõplik protsent.'][phr];
+   push({va,vb,ca,cb,phr},question,answer,[Math.round((ca+cb)/2),ca,cb],'Segu sisaldusaine kogus liidetakse: (maht₁ × kontsentratsioon₁ + maht₂ × kontsentratsioon₂) / kogumaht.');
+  }
  } else if(type==='numeric-sequence'){
   const phrase=Q.sequence;
   for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
@@ -86,6 +92,18 @@ function candidates(type,level){
    const arr=Array.from({length:5},(_,i)=>(i+1)**3-start),next=216-start;
    push({kind:'cubes-minus',start,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+8,next-8,arr[4]+61],'Liikmed põhinevad järjestikustel kuupidel, millest lahutatakse sama arv.');
   }
+ } else if(type==='numeric-odd'){
+  const phrases=['Milline arv ei sobi arvjada reegliga?','Leia arv, mis rikub jada seaduspära.','Üks arv on jadasse ekslikult lisatud. Milline?'];
+  for(const kind of ['arithmetic','geometric','growing-difference'])for(let start=2;start<=20;start++)for(let step=2;step<=8;step++)for(let oddIndex=0;oddIndex<5;oddIndex++)for(let phr=0;phr<3;phr++){
+   let arr=[];
+   if(kind==='arithmetic')arr=Array.from({length:5},(_,i)=>start+i*step);
+   if(kind==='geometric'){const ratio=step%2?2:3;arr=Array.from({length:5},(_,i)=>start*ratio**i);}
+   if(kind==='growing-difference'){let v=start,d=step;arr=[v];for(let i=0;i<4;i++){v+=d;arr.push(v);d+=step;}}
+   const original=arr[oddIndex],delta=kind==='geometric'?1:step*2;let outlier=original+delta;while(arr.includes(outlier))outlier++;
+   const shown=[...arr];shown[oddIndex]=outlier;
+   const choices=arr.filter(v=>v!==original).slice(0,3);
+   push({kind,start,step,oddIndex,original,outlier,phr},phrases[phr]+' Jada: '+shown.join(', ')+'.',outlier,choices,'Leia jada reegel ülejäänud liikmete põhjal. Üks arv ei järgi sama reeglit.');
+  }
 
  }
  return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];
@@ -105,6 +123,6 @@ function generate(data,{type,level=1}={}){
  return {...raw,hash:h,id:'tu-'+h+'-'+journal.length,options:options.map((value,i)=>({value,label:value})),correctPosition:pos,skill:type};
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
-const TYPES=['percent','reverse-percent','percent-change','sequential-percent','ratio','scale','motion','average-speed','work','numeric-sequence'];
+const TYPES=['percent','reverse-percent','percent-change','sequential-percent','ratio','scale','motion','average-speed','work','mixture','numeric-sequence','numeric-odd'];
 window.TUCurriculumGenerator={TYPES,candidates,capacity,generate,hash};
 })();
