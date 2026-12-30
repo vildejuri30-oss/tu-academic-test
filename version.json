@@ -1,6 +1,6 @@
 {
-  "version": "0.3.3",
+  "version": "0.4.0",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "M03 generator expansion: procedural parameter spaces, correct diamond SVG, matching source/answer geometry, expanded reflection/counting/odd-one-out templates. Manual updater retained."
+  "notes": "M03 v0.4.0 adds procedural 3x3 matrices, transformation analogies, feature sequences, paper folding, symmetry and underdetermined items. No static question bank; manual update retained."
 }
