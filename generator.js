@@ -195,5 +195,5 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  return {...item,id,hash:h,correctPosition:pos,options,issuedAt};
 }
 function capacity(type,level){const list=candidates(type,level);return {type,level,raw:list.length,unique:new Set(list.map(x=>hash(canonical(x.params)))).size};}
-window.M03Generator={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates};
+window.M03Generator={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates,makeItem};
 })();
