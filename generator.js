@@ -242,7 +242,7 @@ function candidates(type,level){
 
 
  }
- return out;
+ return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].map(String).sort()]),x])).values()];
 }
 function makeItem(raw){
  let choices=raw.choices.map(String);
