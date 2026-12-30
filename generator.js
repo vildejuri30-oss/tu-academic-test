@@ -313,7 +313,7 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  const others=shuffle(item.options.filter(o=>o.value!==item.answer));
  const options=[...others];options.splice(pos,0,correct);state.counts[pos]=(state.counts[pos]||0)+1;
  const id='m03-'+h+'-'+(journal.length+1),issuedAt=new Date().toISOString();
- journal.push({hash:h,type:raw.type,level:raw.level,id,issuedAt});
+ journal.push({hash:h,paramHash,semanticHash,type:raw.type,level:raw.level,params:raw.params,id,issuedAt});
  return {...item,id,hash:h,correctPosition:pos,options,issuedAt};
 }
 function capacity(type,level){const list=candidates(type,level);return {type,level,raw:list.length,unique:new Set(list.map(x=>hash(canonical(x.params)))).size};}
