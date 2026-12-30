@@ -189,7 +189,7 @@ function candidates(type,level){
    {rule:'rotation',values:[0,1,2,3]},
    {rule:'fill',values:[0,1,2,3]}
   ];
-  for(const spec of opSets)for(const kind of (level===1?['tri','square','pent']:level===2?['tri','square','pent','hex']:['tri','square','pent','hex','arrow','diamond']))for(const a0 of spec.values)for(const b0 of spec.values)for(const c0 of spec.values)for(const d0 of spec.values)for(let ask=0;ask<3;ask++){
+  for(const spec of opSets)for(const kind of (spec.rule==='rotation'?['arrow']:(level===1?['tri','square','pent']:level===2?['tri','square','pent','hex']:['tri','square','pent','hex','arrow','diamond'])))for(const a0 of spec.values)for(const b0 of spec.values)for(const c0 of spec.values)for(const d0 of spec.values)for(let ask=0;ask<3;ask++){
    const rule=spec.rule, ab=apply(rule,a0,b0), cd=apply(rule,c0,d0), ac=apply(rule,a0,c0), bd=apply(rule,b0,d0), answer=apply(rule,ac,bd);
    if((rule==='union'||rule==='remove')&&!( (a0&b0)||(c0&d0)||(a0&c0)||(b0&d0) ))continue;
    const vals=[a0,b0,ab,c0,d0,cd,ac,bd];
