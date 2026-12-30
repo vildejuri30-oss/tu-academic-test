@@ -10,7 +10,7 @@ Architecture
 
 M03 generator families
 Existing: shape sequences, rotation, reflection, element counting, odd-one-out.
-Added: 3×3 matrices, transformation analogies, feature sequences, paper folding, symmetry, underdetermined patterns.
+Added: 3×3 matrices, transformation analogies, feature sequences, paper folding, symmetry, underdetermined patterns.\n\nWave 1 curriculum generator is integrated from curriculum-generator.js: percentages, reverse percentages, percent changes, sequential percentages, ratios, scale, motion (meeting / catch-up / river), average speed, joint work, numeric sequences. See TEMPLATE_CATALOG.md for parameter counts and three Estonian example phrasings per template.
 
 Quality checks
 - Each family/level is enumerated from parameter templates and hashed.
@@ -20,7 +20,7 @@ Quality checks
 - Matrix/analogy rule-prediction selection is stored separately as conceptError metadata.
 
 Limitations / next work
-- Matrix and analogy visual logic is a first procedural implementation and requires expert content review before exam-grade use.
+- Matrix and analogy visual logic is a first procedural implementation and requires expert content review before exam-grade use.\n- Wave 1 arithmetic templates pass structural option validation, but need a separate mathematical-content audit and level calibration before exam-grade use.
 - Paper-fold answer diagrams use a constrained fold/cut parameter model; broaden geometric simulation before claiming full spatial-folding coverage.
 - Feature-sequence templates emphasize rotation and feature-state combinations; independent multi-feature progression needs further refinement.
 - Symmetry counts for compound figures need formal geometric validation.
