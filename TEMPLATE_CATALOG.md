@@ -130,7 +130,8 @@
 **17. Логические высказывания**
 - Kõik imetajad on loomad. Kõik koerad on imetajad. Milline järeldus peab kindlasti paika?
 - Kõik A-d on B-d. Ükski B ei ole C. Milline järeldus tuleneb sellest?
-- Mõned õpilased on sportlased. Kõik sportlased on terved. Milline järeldus on vältimatu?\n- Väide: kõik õpilased on sportlased. Milline lause eitab seda väidet?
+- Mõned õpilased on sportlased. Kõik sportlased on terved. Milline järeldus on vältimatu?
+- Väide: kõik õpilased on sportlased. Milline lause eitab seda väidet?
 
 **18. Соответствия**
 - Nelja inimese elukohad on erinevad. Vihjed: Mari elab Narva. Jaan elab Tartu. Kati elab Tallinn. Kes elab linnas Pärnu?
