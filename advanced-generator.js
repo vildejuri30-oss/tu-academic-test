@@ -152,14 +152,15 @@ function candidates(type,level=1){
  const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
 }
 function generate(data,{type,level=1}={}){
- const all=candidates(type,level),journal=data.advancedGeneratorJournal||(data.advancedGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
+ const actualLevel=level===0?1+Math.floor(Math.random()*3):level;
+ const all=candidates(type,actualLevel),journal=data.advancedGeneratorJournal||(data.advancedGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
  const available=shuffle(all.filter(x=>{let h=HASH_CACHE.get(x);if(!h){h=hash(JSON.stringify(x.params));HASH_CACHE.set(x,h);}return !used.has(h);}));
  if(!available.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
  const raw=available[0],h=hash(JSON.stringify(raw.params)),values=shuffle([raw.answer,...raw.choices]);
  const state=data.advancedPositionState||(data.advancedPositionState={bag:[],counts:[0,0,0,0]});
  if(!state.bag.length)state.bag=shuffle([0,1,2,3]);
  const pos=state.bag.pop(),answer=String(raw.answer),options=values.filter(x=>String(x)!==answer);options.splice(pos,0,answer);
- state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,type,level,issuedAt:new Date().toISOString()});
+ state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,type,level:raw.level,issuedAt:new Date().toISOString()});
  return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
