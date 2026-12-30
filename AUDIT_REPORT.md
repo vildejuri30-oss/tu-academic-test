@@ -238,3 +238,10 @@ Two additional defects were found and corrected:
 Validation after the fixes: 654 level-3 numeral candidates contained no malformed `undefined` distractors; boundary forms 100, 101, 110, 125, 999, 1,000, 1,001 and 1,010 were checked. Semantic checks covered 15,120 graph-assertion candidates (exactly one matching true statement), 864 matching candidates (exactly one solution), and 720 syllogism candidates. Twenty randomized advanced items preserved the four-option/correct-position contract.
 
 The fixes affect future generated tasks only; the local learner data key and schema are unchanged.
+
+
+## Estonian case-context review — v0.4.10
+
+The case-form generator previously combined a broad noun list with generic sentence fragments, producing several grammatically possible but semantically awkward combinations (for example, an object's or person's noun inserted into contexts such as a lid, door, or price). The sentence templates were narrowed to reusable, broadly compatible contexts for nominative, genitive, partitive, inessive and elative forms. The morphology paradigms and supported case scope were not expanded.
+
+Regression validation checked all **1,425 level-3 case-form candidates**: nominative 375, genitive 375, partitive 375, inessive 150 and elative 150. Every generated sentence matched one of the controlled templates; each candidate retained one answer and three distinct distractors. The diagnostic script passed syntax validation. This is a controlled-template and structural check, not a native-speaker review of every lexical combination or a real-device UI test.
