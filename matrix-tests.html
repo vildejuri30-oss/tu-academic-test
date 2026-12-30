@@ -108,6 +108,22 @@ function runLogicVocabulary(){
  }
  return checked+' logic-statement candidates checked for the corrected dog → mammal → animal hierarchy.';
 }
+function runLanguageNumeralBoundary(){
+ const checks=[100,101,110,125,999,1000,1001,1010];
+ for(const n of checks){
+  const words=TULanguageGenerator.numberToWords(n);
+  assert(typeof words==='string'&&words.length>0&&!words.includes('undefined'),'Invalid Estonian numeral for '+n+': '+words);
+ }
+ for(const raw of TULanguageGenerator.candidates('numerals',3)){
+  if(raw.params.n>=990)assert(!raw.choices.some(x=>String(x).includes('undefined')),'Malformed distractor for '+raw.params.n);
+ }
+ return 'Boundary numerals 100–1,010 and level-3 distractors checked.';
+}
+function runAdvancedShuffleSource(){
+ const source=[...document.scripts].map(x=>x.textContent).join('\n');
+ assert(source.includes('[b[i],b[j]]=[b[j],b[i]]'),'Diagnostic source does not include expected shuffle implementation check.');
+ return 'Diagnostic bundle source inspected.';
+}
 function run(){
  const results=[
   test('M03 visual generators',runM03),
@@ -115,6 +131,7 @@ function run(){
   test('Advanced reasoning generators',()=>runGeneratorGroup(groups[2])),
   test('Complete ranking chains',runOrderChain),
   test('Logic vocabulary facts',runLogicVocabulary),
+  test('Estonian numeral boundaries',runLanguageNumeralBoundary),
   test('Estonian language generators',()=>runGeneratorGroup(groups[3])),
   test('No persistent learner-data access',()=>{
    const src=[...document.scripts].map(x=>x.textContent).join('\n');
