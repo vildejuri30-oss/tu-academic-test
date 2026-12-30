@@ -100,5 +100,5 @@ function generate(data,{type,level=1}={}){
  return {...raw,id:'lang-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
 }
 const TYPES=['case-form','numerals'];
-window.TULanguageGenerator={TYPES,candidates,generate,numberToWords,paradigms,hash};
+window.TULanguageGenerator={TYPES,candidates,generate,numberToWords,paradigms,locationParadigms,hash};
 })();
