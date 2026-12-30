@@ -1,4 +1,4 @@
-TÜ Academic Test — PWA v0.4.28
+TÜ Academic Test — PWA v0.4.29
 
 Current active test scope
 - 35 parametric academic test families:
