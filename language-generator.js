@@ -1,0 +1,84 @@
+/* TÜ Academic Test — Estonian language generator
+ * Morphological paradigms and algorithmic numeral composition; no sentence bank.
+ */
+(() => {
+'use strict';
+const rand=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rand(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const paradigms=[
+ {nom:'raamat',gen:'raamatu',part:'raamatut'},
+ {nom:'õpilane',gen:'õpilase',part:'õpilast'},
+ {nom:'inimene',gen:'inimese',part:'inimest'},
+ {nom:'laps',gen:'lapse',part:'last'},
+ {nom:'laud',gen:'laua',part:'lauda'},
+ {nom:'aken',gen:'akna',part:'akent'},
+ {nom:'pood',gen:'poe',part:'poodi'},
+ {nom:'sõber',gen:'sõbra',part:'sõpra'},
+ {nom:'õpik',gen:'õpiku',part:'õpikut'},
+ {nom:'kingitus',gen:'kingituse',part:'kingitust'},
+ {nom:'töö',gen:'töö',part:'tööd'},
+ {nom:'kiri',gen:'kirja',part:'kirja'},
+ {nom:'koer',gen:'koera',part:'koera'},
+ {nom:'auto',gen:'auto',part:'autot'},
+ {nom:'tänav',gen:'tänava',part:'tänavat'}
+];
+const numberToWords=n=>{
+ const ones=['','üks','kaks','kolm','neli','viis','kuus','seitse','kaheksa','üheksa'];
+ const teens=['kümme','üksteist','kaksteist','kolmteist','neliteist','viisteist','kuusteist','seitseteist','kaheksateist','üheksateist'];
+ const tens=['','','kakskümmend','kolmkümmend','nelikümmend','viiskümmend','kuuskümmend','seitsekümmend','kaheksakümmend','üheksakümmend'];
+ const hundreds=['','sada','kakssada','kolmsada','nelisada','viissada','kuussada','seitsesada','kaheksasada','üheksasada'];
+ if(n===1000)return 'tuhat';
+ const parts=[];if(n>=100){parts.push(hundreds[Math.floor(n/100)]);n%=100;}
+ if(n>=10&&n<20)parts.push(teens[n-10]);else{if(n>=20){parts.push(tens[Math.floor(n/10)]);n%=10;}if(n>0)parts.push(ones[n]);}
+ return parts.join(' ');
+};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');};
+const make=(type,level,params,question,answer,wrong,explanation)=>{
+ const a=String(answer),w=[...new Set(wrong.map(String).filter(x=>x!==a))];
+ for(let i=1;w.length<3&&i<20;i++){const v=String(Number(a)+i);if(v!==a&&!w.includes(v))w.push(v);}
+ if(w.length<3)throw Error('DISTRACTOR_SHORTAGE:'+type);
+ return {type,level,params,question,answer:a,choices:w.slice(0,3),explanation};
+};
+function candidates(type,level=1){
+ const out=[],push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
+ if(type==='case-form'){
+  const cases=level===1?['nom','gen']:['nom','gen','part'];
+  const phrases={
+   nom:['___ on laual.','___ asub siin.','___ on uus.','___ seisab kõrval.','___ paistab hästi.','___ on suur.','___ jõudis kohale.'],
+   gen:['___ kaas on punane.','___ nimi on kirjas.','___ hind on kõrge.','___ uks on lahti.','___ värv on hele.','___ kuju on huvitav.','___ algus on oluline.'],
+   part:['Ma loen ___.','Ma näen ___.','Ma ostan ___.','Ma ootan ___.','Ma vajan ___.','Ma otsin ___.','Ma kuulan ___.']
+  };
+  const prompts=['Vali lausesse grammatiliselt õige vorm.','Täienda lauset sobiva käändevormiga.','Milline vorm sobib antud lause konteksti?'];
+  for(let ni=0;ni<paradigms.length;ni++)for(const kase of cases)for(let pi=0;pi<(level===3?7:5);pi++)for(let phr=0;phr<3;phr++){
+   const noun=paradigms[ni],answer=noun[kase],sentence=phrases[kase][pi].replace('___','_____');
+   const wrong=[noun.nom,noun.gen,noun.part, noun.gen+'t'].filter(x=>x!==answer);
+   push({noun:ni,kase,context:pi,phr},prompts[phr]+'<p>'+sentence+'</p> ('+noun.nom+')',answer,wrong,'Lause roll määrab käände: alus on tavaliselt nimetavas, nimisõna täiend omastavas ning sihitis sageli osastavas käändes.');
+  }
+ }else if(type==='numerals'){
+  const nums=[];for(let n=1;n<=99;n++)nums.push(n);nums.push(100,101,110,125,200,250,300,500,999,1000);
+  const prompts=['Kirjuta arv sõnadega: {n}.','Milline on arvu {n} sõnaline kuju?','Esita arv {n} eesti keeles sõnadega.'];
+  const reverse=['Millist arvu tähistab „{w}”?','Kirjuta sõnadega esitatud arv numbritena: „{w}”.','Leia arv, mis vastab väljendile „{w}”.'];
+  for(const n of nums)for(let phr=0;phr<3;phr++){
+   const words=numberToWords(n),wrong=[numberToWords(n+1),numberToWords(Math.max(1,n-1)),numberToWords(n+10)];
+   push({n,direction:'to-words',phr},prompts[phr].replace('{n}',n),words,wrong,'Moodusta arv osade kaupa: sajad, kümned ja ühelised. Kirjuta osad eesti keeles tavapärases järjekorras.');
+   const nearby=[n+1,Math.max(1,n-1),n+10];
+   push({n,direction:'to-number',phr},reverse[phr].replace('{w}',words),n,nearby,'Tõlgenda sõnalist arvu samade kohaväärtuste kaupa: tuhanded, sajad, kümned ja ühelised.');
+  }
+ }
+ return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];
+}
+function generate(data,{type,level=1}={}){
+ const all=candidates(type,level),journal=data.languageGeneratorJournal||(data.languageGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
+ const available=shuffle(all.filter(x=>!used.has(hash(JSON.stringify(x.params)))));
+ if(!available.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
+ const raw=available[0],h=hash(JSON.stringify(raw.params)),values=shuffle([raw.answer,...raw.choices]);
+ const state=data.languagePositionState||(data.languagePositionState={bag:[],counts:[0,0,0,0]});
+ if(!state.bag.length)state.bag=shuffle([0,1,2,3]);
+ const pos=state.bag.pop(),answer=String(raw.answer),options=values.filter(x=>String(x)!==answer);options.splice(pos,0,answer);
+ state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,type,level,issuedAt:new Date().toISOString()});
+ return {...raw,id:'lang-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
+}
+const TYPES=['case-form','numerals'];
+window.TULanguageGenerator={TYPES,candidates,generate,numberToWords,paradigms,hash};
+})();
