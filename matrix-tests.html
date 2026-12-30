@@ -124,6 +124,16 @@ function runAdvancedShuffleSource(){
  assert(source.includes('[b[i],b[j]]=[b[j],b[i]]'),'Diagnostic source does not include expected shuffle implementation check.');
  return 'Diagnostic bundle source inspected.';
 }
+function runAdvancedRandomization(){
+ const positions=[];
+ for(let i=0;i<32;i++){
+  const item=TUAdvancedGenerator.generate({advancedGeneratorJournal:[]},{type:'order',level:1});
+  assert(item.options.length===4,'Advanced generator must return four options.');
+  assert(item.options[item.correctPosition].value===item.answer,'Advanced answer position mismatch.');
+  positions.push(item.correctPosition);
+ }
+ return positions.length+' randomized advanced items checked for valid answer placement.';
+}
 function run(){
  const results=[
   test('M03 visual generators',runM03),
@@ -132,6 +142,7 @@ function run(){
   test('Complete ranking chains',runOrderChain),
   test('Logic vocabulary facts',runLogicVocabulary),
   test('Estonian numeral boundaries',runLanguageNumeralBoundary),
+  test('Advanced option placement',runAdvancedRandomization),
   test('Estonian language generators',()=>runGeneratorGroup(groups[3])),
   test('No persistent learner-data access',()=>{
    const src=[...document.scripts].map(x=>x.textContent).join('\n');
