@@ -49,7 +49,14 @@ function candidates(type,level){
  } else if(type==='scale'){
   for(let s of [1000,2000,2500,5000,10000,20000,25000,50000])for(let d of [1,2,3,4,5,6,8,10])for(let phr=0;phr<3;phr++){const v=d*s/100;push({s,d,phr},Q.scale[phr].replaceAll('{s}',s).replaceAll('{d}',d),fmt(v),[fmt(d*s/10),fmt(d*s/1000),fmt(d*s/100*10)],'Mõõtkava 1:s tähendab, et 1 cm joonisel vastab s cm tegelikkuses; teisenda sentimeetrid meetriteks.');}
  } else if(type==='motion'){
-  for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [30,40,50,60,80,100,120,150])for(let phr=0;phr<2;phr++){const v=d-(a+b)*t;if(v<0)continue;push({a,b,t,d,phr},Q.motion[phr].replaceAll('{a}',a).replaceAll('{b}',b).replaceAll('{t}',t).replaceAll('{d}',d),v,[d-Math.abs(a-b)*t,d-(a+b),d-(a+b)*t/2],'Vastassuunas liikudes liidetakse kiirused; läbitud teepikkus on kiiruste summa korda aeg.');}
+  for(const mode of ['meeting','catch-up','river-down','river-up'])for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [30,40,50,60,80,100,120,150]){
+   let answer,question;
+   if(mode==='meeting'){answer=d-(a+b)*t;if(answer<0)continue;question='Kaks liikujat lähenevad teineteisele. Algvahemaa on '+d+' km, kiirused '+a+' ja '+b+' km/h. Kui kaugel nad on '+t+' tunni pärast?';}
+   if(mode==='catch-up'){if(a<=b)continue;answer=(a-b)*t;question='Kiirem liikur sõidab kiirusega '+a+' km/h ja aeglasem '+b+' km/h. Kui palju vahemaast ta '+t+' tunniga vähendab? Algvahemaa on '+d+' km.';}
+   if(mode==='river-down'){answer=(a+b)*t;question='Paadi kiirus seisvas vees on '+a+' km/h ja voolu kiirus '+b+' km/h. Kui pika tee läbib paat '+t+' tunniga allavoolu?';}
+   if(mode==='river-up'){if(a<=b)continue;answer=(a-b)*t;question='Paadi kiirus seisvas vees on '+a+' km/h ja voolu kiirus '+b+' km/h. Kui pika tee läbib paat '+t+' tunniga vastuvoolu?';}
+   push({mode,a,b,t,d},question,fmt(answer),[fmt(answer+1),fmt(answer-1),fmt(answer+Math.max(2,b))],'Kohtumisel liida kiirused; jälitamisel lahuta kiirused; jõe pärivoolu korral liida voolu kiirus ja vastuvoolu korral lahuta see paadi kiirusest.');
+  }
  } else if(type==='average-speed'){
   for(let a of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let b of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);if(!Number.isInteger(v))continue;push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
  } else if(type==='work'){
@@ -77,9 +84,13 @@ function generate(data,{type,level=1}={}){
  const avail=shuffle(all.filter(x=>!used.has(hash(JSON.stringify(x.params)))));
  if(!avail.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
  const raw=avail[0],hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');};
- const h=hash(JSON.stringify(raw.params)),answer=String(raw.answer),options=shuffle([answer,...raw.choices.map(String).filter(x=>x!==answer).slice(0,3)]);
+ const h=hash(JSON.stringify(raw.params)),answer=String(raw.answer),all=shuffle([answer,...raw.choices.map(String).filter(x=>x!==answer).slice(0,3)]);
+ const state=data.curriculumPositionState||(data.curriculumPositionState={bag:[],counts:[0,0,0,0]});
+ if(!state.bag.length)state.bag=shuffle([0,1,2,3]);
+ const pos=state.bag.pop(),options=[...all.filter(x=>x!==answer)];options.splice(pos,0,answer);
+ state.counts[pos]=(state.counts[pos]||0)+1;
  journal.push({hash:h,type,level,issuedAt:new Date().toISOString()});
- return {...raw,hash:h,id:'tu-'+h+'-'+journal.length,options:options.map((value,i)=>({value,label:value})),skill:type};
+ return {...raw,hash:h,id:'tu-'+h+'-'+journal.length,options:options.map((value,i)=>({value,label:value})),correctPosition:pos,skill:type};
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
 const TYPES=['percent','reverse-percent','percent-change','sequential-percent','ratio','scale','motion','average-speed','work','numeric-sequence'];
