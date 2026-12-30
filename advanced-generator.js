@@ -87,6 +87,23 @@ function candidates(type,level=1){
    const q=['Eeldused: '+forms.prem+' Milline järeldus peab kindlasti paika?','Väidete põhjal: '+forms.prem+' Vali loogiliselt vältimatu järeldus.','Milline väide tuleneb tingimata järgmistest eeldustest? '+forms.prem][phr];
    push({sets:s,variant,phr},q,forms.answer,forms.wrong,forms.exp);
   }
+ }else if(type==='matching'){
+  const people=['Mari','Jaan','Kati','Peeter'],cities=['Narva','Tartu','Tallinn','Pärnu'],perms=permutations(cities);
+  const combinations=(items,k,start=0,prefix=[],out=[])=>{if(prefix.length===k){out.push([...prefix]);return out;}for(let i=start;i<=items.length-(k-prefix.length);i++)combinations(items,k,i+1,[...prefix,items[i]],out);return out;};
+  for(const assignment of perms){
+   const facts=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
+   let clues=null;
+   for(const size of [3,4]){for(const subset of combinations(facts,size)){const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));if(solutions.length===1){clues=subset;break;}}if(clues)break;}
+   if(!clues)continue;
+   const clueText=clues.map(f=>f.person+(f.is?' elab ':' ei ela ')+f.city+'.');
+   for(let target=0;target<4;target++)for(let phr=0;phr<3;phr++){
+    const answer=people[assignment.indexOf(cities[target])],wrong=people.filter(p=>p!==answer);
+    const question=['Nelja inimese elukohad on erinevad. Vihjed: '+clueText.join(' ')+' Kes elab linnas '+cities[target]+'?','Iga inimene elab eri linnas. Antud vihjete põhjal: '+clueText.join(' ')+' Leia, kes elab linnas '+cities[target]+'.','Loe tingimusi: '+clueText.join(' ')+' Millise inimese elukoht on '+cities[target]+'?'][phr];
+    const solverCount=perms.filter(p=>clues.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city)).length;
+    if(solverCount!==1)continue;
+    push({assignment,clues,target,phr,solutionCount:solverCount},question,answer,wrong,'Lahenda vihjed ükshaaval ja arvesta, et igal inimesel on erinev linn. Sisemine kontrollija kinnitas, et tingimustele vastab täpselt üks jaotus.');
+   }
+  }
  }else if(type==='order'){
   const people=['Mari','Jaan','Kati','Peeter'],perms=permutations(people);
   const ranks=['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','kõige noorem'];
@@ -112,6 +129,6 @@ function generate(data,{type,level=1}={}){
  return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
-const TYPES=['divisibility','probability','grid-area','data-graph','graph-assertion','logic-statements','order'];
+const TYPES=['divisibility','probability','grid-area','data-graph','graph-assertion','logic-statements','matching','order'];
 window.TUAdvancedGenerator={TYPES,candidates,generate,hash};
 })();
