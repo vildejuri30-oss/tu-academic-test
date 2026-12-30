@@ -184,31 +184,44 @@ function runEstonianCaseContexts(){
 
 function runEstonianObjectCases(){
  const expected={
-  'porridge-open':{answer:'putru',sentence:'Poiss sõi ____.'},
-  'porridge-result':{answer:'pudru',sentence:'Poiss sõi ____ ära.'},
-  'porridge-negative':{answer:'putru',sentence:'Poiss ei söönud ____ ära.'},
-  'bread-imperative':{answer:'leib',sentence:'Osta homseks ____!'},
-  'partitive-verb':{answer:'koosolekut',sentence:'Ta alustas ____.'}
+  'porridge-open':'putru','porridge-result':'pudru','porridge-negative':'putru',
+  'bread-imperative':'leib','partitive-verb':'koosolekut',
+  'plural-full-object':'lapsed','impersonal-full-object':'ettepanek',
+  'da-infinitive-object':'kutsikas','da-infinitive-main-verb':'kutsika',
+  'negative-not-but':'rahakoti'
+ };
+ const sentence={
+  'porridge-open':'Poiss sõi ____.',
+  'porridge-result':'Poiss sõi ____ ära.',
+  'porridge-negative':'Poiss ei söönud ____ ära.',
+  'bread-imperative':'Osta homseks ____!',
+  'partitive-verb':'Ta alustas ____.',
+  'plural-full-object':'Ema saatis ____ kooli.',
+  'impersonal-full-object':'Koosolekul tehti ____.',
+  'da-infinitive-object':'Pere tegi otsuse ____ võtta.',
+  'da-infinitive-main-verb':'Pere otsustas ____ võtta.',
+  'negative-not-but':'Ta ei leidnud mitte võtit, vaid ____.'
  };
  let total=0;
  for(const level of [1,2,3]){
   const rows=TULanguageGenerator.candidates('object-case',level);
-  assert(rows.length===(level===1?6:level===2?12:15),'Unexpected object-case pool size at L'+level+': '+rows.length);
+  const expectedCount=[0,6,15,30][level];
+  assert(rows.length===expectedCount,'Unexpected object-case pool size at L'+level+': '+rows.length);
   for(const item of rows){
-   const spec=expected[item.params.context];
-   assert(spec,'Unknown object context '+item.params.context);
-   assert(item.answer===spec.answer,'Wrong answer for '+item.params.context+': '+item.answer);
-   assert(item.question.includes(spec.sentence.replace('____','_____')),'Unexpected sentence for '+item.params.context);
-   assert(new Set([item.answer,...item.choices]).size===4,'Duplicate object-case options');
-   assert(item.choices.includes('pudruga')||item.choices.includes('leivaga')||item.choices.includes('koosolekuga'),'Missing inflected non-object distractor');
+   const id=item.params.context;
+   assert(expected[id]!==undefined,'Unknown object context '+id);
+   assert(item.answer===expected[id],'Wrong answer for '+id+': '+item.answer);
+   assert(item.question.includes(sentence[id].replace('____','_____')),'Unexpected sentence for '+id);
+   assert(new Set([item.answer,...item.choices]).size===4,'Duplicate object-case options for '+id);
    total++;
   }
  }
- const negative=TULanguageGenerator.candidates('object-case',3).filter(x=>x.params.context==='porridge-negative');
- assert(negative.every(x=>x.answer==='putru'),'Negation must select partitive.');
- const partitiveVerb=TULanguageGenerator.candidates('object-case',3).filter(x=>x.params.context==='partitive-verb');
- assert(partitiveVerb.every(x=>x.answer==='koosolekut'),'Alustama must retain partitive object.');
- return total+' controlled object-case candidates checked; EKI contrasts, negation, imperative and partitive verb verified.';
+ const at3=TULanguageGenerator.candidates('object-case',3);
+ for(const id of ['porridge-negative','partitive-verb'])assert(at3.filter(x=>x.params.context===id).every(x=>x.answer===expected[id]),'Partitive exception failed: '+id);
+ for(const id of ['plural-full-object','impersonal-full-object','da-infinitive-object'])assert(at3.filter(x=>x.params.context===id).every(x=>x.answer===expected[id]),'Nominative full-object condition failed: '+id);
+ assert(at3.filter(x=>x.params.context==='da-infinitive-main-verb').every(x=>x.answer==='kutsika'),'Main verb infinitive contrast must use genitive.');
+ assert(at3.filter(x=>x.params.context==='negative-not-but').every(x=>x.answer==='rahakoti'),'Mitte .. vaid full-object exception failed.');
+ return total+' controlled object-case candidates checked; plural, impersonal, da-infinitive and mitte..vaid contrasts included.';
 }
 
 function run(){
