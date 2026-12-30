@@ -114,7 +114,8 @@ function candidates(type,level){
 }
 function capacity(type,level){const a=candidates(type,level),s=new Set(a.map(x=>JSON.stringify(x.params)));return {type,level,total:a.length,unique:s.size};}
 function generate(data,{type,level=1}={}){
- const all=candidates(type,level),journal=data.curriculumGeneratorJournal||(data.curriculumGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
+ const actualLevel=level===0?1+Math.floor(Math.random()*3):level;
+ const all=candidates(type,actualLevel),journal=data.curriculumGeneratorJournal||(data.curriculumGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
  const avail=shuffle(all.filter(x=>!used.has(hash(JSON.stringify(x.params)))));
  if(!avail.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
  const raw=avail[0];
@@ -123,7 +124,7 @@ function generate(data,{type,level=1}={}){
  if(!state.bag.length)state.bag=shuffle([0,1,2,3]);
  const pos=state.bag.pop(),options=[...allOptions.filter(x=>x!==answer)];options.splice(pos,0,answer);
  state.counts[pos]=(state.counts[pos]||0)+1;
- journal.push({hash:h,type,level,issuedAt:new Date().toISOString()});
+ journal.push({hash:h,type,level:raw.level,issuedAt:new Date().toISOString()});
  return {...raw,hash:h,id:'tu-'+h+'-'+journal.length,options:options.map((value,i)=>({value,label:value})),correctPosition:pos,skill:type};
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
