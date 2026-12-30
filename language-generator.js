@@ -62,7 +62,7 @@ function candidates(type,level=1){
   const phrases={
    nom:['___ on laual.','___ asub siin.','___ on uus.','___ seisab kõrval.','___ paistab hästi.','___ on suur.','___ jõudis kohale.'],
    gen:['___ kaas on punane.','___ nimi on kirjas.','___ hind on kõrge.','___ uks on lahti.','___ värv on hele.','___ kuju on huvitav.','___ algus on oluline.'],
-   part:['Ma näen ___.','Ma vajan ___.','Ma otsin ___.','Ma mäletan ___.','Ma tunnen ___.','Ma leian ___.','Ma kasutan ___.']
+   part:['Ma näen ___.','Ma vajan ___.','Ma otsin ___.','Ma mäletan ___.','Ma tunnen ___.','Ma leian ___.','Ma kasutan ___.'],\n   iness:['Ma viibin ___.','Me kohtume ___.','See toimub ___.','Ma olen ___.','Me räägime ___.'],\n   elat:['Ma tulen ___.','Ma lahkun ___.','Ma väljun ___.','See pärineb ___.','Ta saabus ___.']
   };
   const prompts=['Vali lausesse grammatiliselt õige vorm.','Täienda lauset sobiva käändevormiga.','Milline vorm sobib antud lause konteksti?'];
   for(let ni=0;ni<paradigms.length;ni++)for(const kase of cases)for(let pi=0;pi<(level===3?7:5);pi++)for(let phr=0;phr<3;phr++){
