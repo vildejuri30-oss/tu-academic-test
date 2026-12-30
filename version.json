@@ -1,6 +1,6 @@
 {
-  "version": "0.4.28",
+  "version": "0.4.29",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.28: Replaced hardcoded lesson-completion claims with the approved six-module, 24-week program structure. Full 96-lesson calendar and personal lesson-progress synchronization remain unintegrated. Active generator pool remains 35 families."
+  "notes": "v0.4.29: Active review queue counts and queue badges now exclude archived language-generator records. Current active pool remains 35 families; learner data schema unchanged."
 }
