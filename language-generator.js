@@ -56,7 +56,7 @@ function candidates(type,level=1){
    push({noun:ni,kase,context:pi,phr},prompts[phr]+'<p>'+sentence+'</p> ('+noun.nom+')',answer,wrong,'Lause roll määrab käände: alus on tavaliselt nimetavas, nimisõna täiend omastavas ning sihitis sageli osastavas käändes.');
   }
  }else if(type==='numerals'){
-  const nums=[];for(let n=1;n<=99;n++)nums.push(n);nums.push(100,101,110,125,200,250,300,500,999,1000);
+  const nums=[];const limit=level===1?30:99;for(let n=1;n<=limit;n++)nums.push(n);if(level===1)nums.push(40,50,100);else if(level===2)nums.push(100,200,500);else nums.push(100,101,110,125,200,250,300,500,999,1000);
   const prompts=['Kirjuta arv sõnadega: {n}.','Milline on arvu {n} sõnaline kuju?','Esita arv {n} eesti keeles sõnadega.'];
   const reverse=['Millist arvu tähistab „{w}”?','Kirjuta sõnadega esitatud arv numbritena: „{w}”.','Leia arv, mis vastab väljendile „{w}”.'];
   for(const n of nums)for(let phr=0;phr<3;phr++){
