@@ -184,7 +184,7 @@ function candidates(type,level){
   };
   const cellHtml=(rule,v,kind)=>'<div class="matrix-cell shape-card">'+drawCell(rule,v,kind)+'</div>';
   const opSets=[
-   {rule:'union',values:[1,2,3,4,5,6,8,9,10,12]},
+   {rule:'union',values:[1,2,3,4,5,8]},
    {rule:'remove',values:[1,2,4,8,3,5,6,9,10,12,7,11,13,14,15]},
    {rule:'rotation',values:[0,1,2,3]},
    {rule:'fill',values:[0,1,2,3]}
