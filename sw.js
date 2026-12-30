@@ -1,6 +1,6 @@
 const VERSION='0.4.0';
 const CACHE_NAME='tu-academic-test-shell-'+VERSION;
-const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./version.json','./generator.js'];
+const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./version.json','./generator.js','./curriculum-generator.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(FILES);})()));
 // A newly installed worker remains waiting until the learner presses the update button.
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
