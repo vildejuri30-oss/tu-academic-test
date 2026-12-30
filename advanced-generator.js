@@ -69,19 +69,34 @@ function candidates(type,level=1){
    push({vals,phr},q+'<div class="shape-row">'+svgBars(vals,labels)+'</div>',correct,wrong,'Võrdle väidet graafiku täpsete väärtustega. Kontrolli perioodi ja väärtust eraldi.');
   }
  }else if(type==='logic-statements'){
-  const sets=[['imetajad','koerad','loomad'],['ruudud','ristkülikud','nelinurgad'],['õunad','puuviljad','toiduained'],['õpilased','inimesed','elusolendid']];
+  const sets=[
+   ['imetajad','koerad','loomad'],['ruudud','ristkülikud','nelinurgad'],['õunad','puuviljad','toiduained'],['õpilased','inimesed','elusolendid'],
+   ['kassid','koduloomad','loomad'],['varblased','linnud','loomad'],['kolmnurgad','hulknurgad','kujundid'],['ruudud','nelinurgad','hulknurgad'],
+   ['roosid','lilled','taimed'],['bussid','sõidukid','transpordivahendid'],['viiulid','keelpillid','muusikariistad'],['haiglad','asutused','organisatsioonid'],
+   ['haigrud','linnud','selgroogsed'],['porrulaugud','köögiviljad','taimed'],['romaanid','raamatud','teosed'],['jalgrattad','sõidukid','transpordivahendid'],
+   ['õed','tervishoiutöötajad','töötajad'],['eurod','rahaühikud','mõõtühikud'],['kuubid','ruumilised kujundid','geomeetrilised objektid'],['vaalad','imetajad','loomad']
+  ];
   for(let s=0;s<sets.length;s++)for(let variant=0;variant<4;variant++)for(let phr=0;phr<3;phr++){
-   const [a,b,c]=sets[s],q=['Kõik '+a+' on '+b+'. Kõik '+b+' on '+c+'. Milline järeldus peab kindlasti paika?','Eeldused: kõik '+a+' kuuluvad hulka '+b+' ning kõik '+b+' kuuluvad hulka '+c+'. Vali vajalik järeldus.','Kui iga '+a+' on '+b+' ja iga '+b+' on '+c+', siis mida saab kindlalt järeldada?'][phr];
-   const answer='Kõik '+a+' on '+c+'.',wrong=['Kõik '+c+' on '+a+'.','Mõned '+c+' ei ole '+b+'.','Ükski '+a+' ei ole '+c+'.'];
-   push({sets:s,variant,phr},q,answer,wrong,'Kui A kuulub alati hulka B ja B alati hulka C, siis A kuulub alati ka hulka C. Pöördjäreldus ei kehti.');
+   const [a,b,c]=sets[s];
+   const forms=[
+    {prem:'Kõik '+a+' on '+b+'. Kõik '+b+' on '+c+'.',answer:'Kõik '+a+' on '+c+'.',wrong:['Kõik '+c+' on '+a+'.','Mõned '+c+' ei ole '+b+'.','Ükski '+a+' ei ole '+c+'.'],exp:'Universaalse kuuluvuse transitiivsus: kui A kuulub B-sse ja B C-sse, siis A kuulub C-sse.'},
+    {prem:'Kõik '+a+' on '+b+'. Ükski '+b+' ei ole '+c+'.',answer:'Ükski '+a+' ei ole '+c+'.',wrong:['Kõik '+a+' on '+c+'.','Mõned '+a+' on '+c+'.','Kõik '+c+' on '+b+'.'],exp:'Kui A kuulub B-sse ja B-l pole ühisosa C-ga, siis A-l pole ühisosa C-ga.'},
+    {prem:'Mõned '+a+' on '+b+'. Kõik '+b+' on '+c+'.',answer:'Mõned '+a+' on '+c+'.',wrong:['Kõik '+a+' on '+c+'.','Ükski '+a+' ei ole '+c+'.','Kõik '+c+' on '+a+'.'],exp:'Kui vähemalt üks A on B ja kõik B-d on C, siis vähemalt üks A on ka C.'},
+    {prem:'Ükski '+a+' ei ole '+b+'. Kõik '+c+' on '+a+'.',answer:'Ükski '+c+' ei ole '+b+'.',wrong:['Kõik '+c+' on '+b+'.','Mõned '+c+' on '+b+'.','Kõik '+b+' on '+a+'.'],exp:'Kui C kuulub A-sse ja A-l pole ühisosa B-ga, siis ka C-l pole ühisosa B-ga.'}
+   ][variant];
+   const q=['Eeldused: '+forms.prem+' Milline järeldus peab kindlasti paika?','Väidete põhjal: '+forms.prem+' Vali loogiliselt vältimatu järeldus.','Milline väide tuleneb tingimata järgmistest eeldustest? '+forms.prem][phr];
+   push({sets:s,variant,phr},q,forms.answer,forms.wrong,forms.exp);
   }
  }else if(type==='order'){
-  const people=['Mari','Jaan','Kati','Peeter'];
-  const perms=permutations(people);
-  for(const order of perms)for(let phr=0;phr<3;phr++){
+  const people=['Mari','Jaan','Kati','Peeter'],perms=permutations(people);
+  const ranks=['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','kõige noorem'];
+  for(const order of perms)for(let rank=0;rank<4;rank++)for(let phr=0;phr<3;phr++){
    const relations=[order[0]+' on vanem kui '+order[1]+'.',order[1]+' on vanem kui '+order[2]+'.',order[2]+' on vanem kui '+order[3]+'.'];
-   const answer=order[0],wrong=order.slice(1);
-   push({order,phr},['Vanuse järgi: '+relations.join(' ')+' Kes on kõige vanem?','On teada, et '+relations.join(' ')+' Kes on vanim?','Võrdle vanuseid: '+relations.join(' ')+' Milline inimene on kõige vanem?'][phr],answer,wrong,'Kasuta järjestuse transitiivsust: kui A on vanem kui B ja B vanem kui C, siis A on vanem kui C.');
+   const answer=order[rank],wrong=people.filter(p=>p!==answer);
+   const question=['Vanuse järgi: '+relations.join(' ')+' Kes on '+ranks[rank]+'?','On teada, et '+relations.join(' ')+' Milline inimene on '+ranks[rank]+'?','Võrdle vanuseid: '+relations.join(' ')+' Leia, kes on '+ranks[rank]+'.'][phr];
+   push({order,rank,phr},question,answer,wrong,'Kasuta järjestuse transitiivsust. Ahela põhjal saad järjestada kõik neli inimest.');
+  }
+
   }
  }
  return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];
