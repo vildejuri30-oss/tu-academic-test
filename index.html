@@ -85,7 +85,7 @@ function renderHomeSummary(){const d=getData(),all=Array.isArray(d.attempts)?d.a
 function renderReview(){
  const d=getData(),all=Array.isArray(d.attempts)?d.attempts:[],active=activeGeneratorTypeSet();
  const errors=all.filter(a=>!a.correct||a.conceptError).sort((a,b)=>String(a.answeredAt).localeCompare(String(b.answeredAt)));
- const pending=Object.values(d.generatorErrors||{}).reduce((n,e)=>n+((e&&Array.isArray(e.pending))?e.pending.length:0),0);
+ const pending=Object.values(d.generatorErrors||{}).reduce((n,e)=>n+((e&&Array.isArray(e.pending))?e.pending.length:0),0)+Object.values(d.generatorConceptErrors||{}).reduce((n,e)=>n+((e&&Array.isArray(e.pending))?e.pending.length:0),0);
  const concepts=errors.filter(a=>a.conceptError).length;
  document.getElementById('reviewErrorCount').textContent=errors.length;
  document.getElementById('reviewPendingCount').textContent=pending;
