@@ -67,8 +67,8 @@ function candidates(type,level=1){
    elat:['Ma tulen ___.','Ma lahkun ___.','Ma väljun ___.','See pärineb ___.','Ta saabus ___.']
   };
   const prompts=['Vali lausesse grammatiliselt õige vorm.','Täienda lauset sobiva käändevormiga.','Milline vorm sobib antud lause konteksti?'];
-  for(let ni=0;ni<paradigms.length;ni++)for(const kase of cases)for(let pi=0;pi<(level===3?7:5);pi++)for(let phr=0;phr<3;phr++){
-   const noun=paradigms[ni],answer=noun[kase],sentence=phrases[kase][pi].replace('___','_____');
+  for(let ni=0;ni<nouns.length;ni++)for(const kase of cases)for(let pi=0;pi<5;pi++)for(let phr=0;phr<3;phr++){
+   const noun=nouns[ni];if(!noun[kase])continue;const answer=noun[kase],sentence=phrases[kase][pi].replace('___','_____');
    const wrong=[noun.nom,noun.gen,noun.part,noun.iness,noun.elat,noun.gen+'t'].filter(x=>x&&x!==answer);
    push({noun:ni,kase,context:pi,phr},prompts[phr]+'<p>'+sentence+'</p> ('+noun.nom+')',answer,wrong,'Lause roll määrab käände: alus on tavaliselt nimetavas, nimisõna täiend omastavas ning sihitis sageli osastavas käändes.');
   }
