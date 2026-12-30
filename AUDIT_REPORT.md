@@ -226,3 +226,15 @@ A factual taxonomy error was found in the logic-statement premise vocabulary: th
 
 
 The advanced arithmetic cross-check covered **86,316 candidate answers**: divisibility 6,966; probability 828; coin/dice probability 825; grid area 18,648; and data-graph arithmetic 59,049. All independently recalculated values matched. This excludes semantic families (graph assertions, syllogisms, matching, and ordering), which are tested with family-specific logic instead.
+
+
+## Further semantic audit — shuffle and Estonian numerals
+
+Two additional defects were found and corrected:
+
+1. In `advanced-generator.js`, the Fisher–Yates shuffle copied the input array but swapped elements in the original array, then returned the untouched copy. This silently disabled randomization for advanced candidate selection and option ordering. The swaps now correctly operate on the copied array. The correct-position contract remains intact.
+2. The Estonian number-word composer handled exactly 1,000 as a special case but generated malformed distractors for values above 1,000 (for example, 1,001 and 1,010). It now composes supported values through 1,999 using the thousands prefix `tuhat`.
+
+Validation after the fixes: 654 level-3 numeral candidates contained no malformed `undefined` distractors; boundary forms 100, 101, 110, 125, 999, 1,000, 1,001 and 1,010 were checked. Semantic checks covered 15,120 graph-assertion candidates (exactly one matching true statement), 864 matching candidates (exactly one solution), and 720 syllogism candidates. Twenty randomized advanced items preserved the four-option/correct-position contract.
+
+The fixes affect future generated tasks only; the local learner data key and schema are unchanged.
