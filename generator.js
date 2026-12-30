@@ -187,9 +187,11 @@ function candidates(type,level){
   const shapes=level===1?['tri','square','diamond','pent','hex']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
   for(const kind of shapes)for(let start=0;start<4;start++)for(let step=1;step<=3;step++)for(let ask=0;ask<3;ask++){
    if(level===1){
-    const seq=[0,1,2,3].map(i=>(start+i*step*90)%360),answer=String((start+4*step)%4*90);
-    const distract=['0','90','180','270'].filter(x=>x!==answer);
-    out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0,1,inner)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Kujund pöördub igas sammus sama nurga võrra. Jätka sama pöördenurka.'});
+    for(let inner=0;inner<3;inner++){
+     const seq=[0,1,2,3].map(i=>(start+i*step*90)%360),answer=String((start+4*step)%4*90);
+     const distract=['0','90','180','270'].filter(x=>x!==answer);
+     out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0,1,inner)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Kujund pöördub igas sammus sama nurga võrra. Sisemine märk ei muutu; jätka sama pöördenurka.'});
+    }
    }else if(level===2){
     const seq=[0,1,2,3].map(i=>(start+i*step)%4),answer='fill:'+((start+4*step)%4);
     const distract=['fill:0','fill:1','fill:2','fill:3'].filter(x=>x!==answer);
