@@ -68,10 +68,10 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,kind,start,angle,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,start)+'<span class="arrow-sep">→</span><span class="shape-card question-mark">?</span></div><p class="muted">Pööra kujundit '+angle+'° päripäeva.</p>',answer:String(expected),choices:distractors(expected,[0,45,90,135,180,225,270,315],'rotation').map(Number),explanation:'Päripäevane pööramine liidab algasendile '+angle+'°. Kujundi kuju jääb samaks; muutub ainult selle orientatsioon.'});
   }
  } else if(type==='reflection'){
-  const shapes=level===1?['l','arrow','tri','diamond']:level===2?['l','arrow','asym','diamond','pent','tri']:SHAPES;
-  for(const kind of shapes)for(const axis of ['vertical','horizontal'])for(const orientation of [0,90,180,270])for(let ask=0;ask<asks.length;ask++)for(let presentation=0;presentation<2;presentation++){
+  const shapes=level===1?['l','arrow','tri','diamond','pent']:level===2?['l','arrow','asym','diamond','pent','tri']:SHAPES;
+  for(const kind of shapes)for(const axis of ['vertical','horizontal'])for(const orientation of [0,90,180,270])for(let ask=0;ask<asks.length;ask++){
    const correct=axis==='vertical'?'vertical-mirror':'horizontal-mirror';
-   out.push({type,level,params:{type,level,kind,axis,orientation,ask,presentation},question:asks[ask]+' Telg: '+(axis==='vertical'?'vertikaalne':'horisontaalne')+'.<div class="shape-row">'+card(kind,orientation)+'<span class="arrow-sep">│</span><span class="shape-card question-mark">?</span></div>',answer:correct,choices:['same','vertical-mirror','horizontal-mirror','rotation-180'].filter(x=>x!==correct),explanation:'Peegeldamisel paiknevad punktid telje suhtes võrdsel kaugusel teisel pool telge. Peegeldus ei ole pööramine.'});
+   out.push({type,level,params:{type,level,kind,axis,orientation,ask},question:asks[ask]+' Telg: '+(axis==='vertical'?'vertikaalne':'horisontaalne')+'.<div class="shape-row">'+card(kind,orientation)+'<span class="arrow-sep">│</span><span class="shape-card question-mark">?</span></div>',answer:correct,choices:['same','vertical-mirror','horizontal-mirror','rotation-180'].filter(x=>x!==correct),explanation:'Peegeldamisel paiknevad punktid telje suhtes võrdsel kaugusel teisel pool telge. Peegeldus ei ole pööramine.'});
   }
  } else if(type==='counting'){
   // Parameterized polygon cards, compound cards and line-intersection diagrams.
@@ -79,7 +79,7 @@ function candidates(type,level){
   if(level===1){
    for(const kind of shapeKinds)for(let ask=0;ask<2;ask++)for(let variant=0;variant<12;variant++){
     const n=polygonSides[kind];
-    out.push({type,level,params:{type,level,kind,ask,variant},question:asks[ask]+'<div class="shape-row">'+card(kind)+'</div>',answer:n,choices:distractors(n,[n-2,n-1,n+1,n+2,n+3],'counting').map(Number),explanation:'Hulknurga külgede ja tippude arv on võrdne. Loenda iga külg või tipp üks kord.'});
+    out.push({type,level,params:{type,level,kind,ask,variant},question:asks[ask]+'<div class="shape-row">'+card(kind,variant*30)+'</div>',answer:n,choices:distractors(n,[n-2,n-1,n+1,n+2,n+3],'counting').map(Number),explanation:'Hulknurga külgede ja tippude arv on võrdne. Loenda iga külg või tipp üks kord.'});
    }
   } else if(level===2){
    for(let a=0;a<shapeKinds.length;a++)for(let b=0;b<shapeKinds.length;b++)for(let relation=0;relation<3;relation++)for(let ask=0;ask<2;ask++){
