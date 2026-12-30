@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1264d8"><meta name="description" content="TÜ Academic Test — персональная система подготовки">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>TÜ Academic Test v0.2</title>
+<style>
+:root{--blue:#1264d8;--blue2:#eaf3ff;--ink:#17243a;--muted:#66758b;--line:#dce6f2;--bg:#f4f8fd;--white:#fff;--green:#16834a;--greenbg:#eaf8f0;--shadow:0 8px 26px rgba(27,65,112,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button{font:inherit;cursor:pointer}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#ffffffed;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px);padding:0 max(16px,calc((100vw - 1060px)/2))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}.logo{height:36px;width:36px;border-radius:11px;background:var(--blue);color:white;display:grid;place-items:center}.muted{color:var(--muted)}.version{font-size:12px;border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:var(--muted)}
+.app{max-width:1060px;margin:auto;padding:22px 16px 100px}.view{display:none}.view.active{display:block}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--blue);font-weight:800}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:7px 0 8px;letter-spacing:-.8px}h2{font-size:20px;margin:0 0 12px}p{margin:0;color:var(--muted)}
+.hero,.card{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.hero{background:linear-gradient(120deg,#fff,#edf5ff);display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.ring{height:112px;width:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--blue) 0deg,#dceafa 0);font-weight:800;font-size:23px;position:relative}.ring:before{content:"";position:absolute;inset:9px;background:white;border-radius:50%}.ring span{position:relative}
+.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:white;font-weight:750}.btn.secondary{background:white;border:1px solid var(--line);color:var(--blue)}.btn:disabled{opacity:.5;cursor:default}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;text-align:left;color:var(--ink)}.tile b{display:block}.tile small{color:var(--muted)}.ico{display:grid;place-items:center;background:var(--blue2);color:var(--blue);height:38px;width:38px;border-radius:12px;margin-bottom:9px;font-size:19px}
+.section{margin:25px 0 12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.tag{font-size:12px;padding:5px 9px;border-radius:20px;background:var(--greenbg);color:var(--green);font-weight:750}.tag.current{background:var(--blue2);color:var(--blue)}
+.notice{margin-top:15px;padding:13px 15px;border-radius:13px;background:#fff8e6;border:1px solid #f4e3b5;color:#795b13;font-size:13px}
+.update{display:none;margin:12px 0 0;padding:13px 15px;background:#eaf3ff;border:1px solid #b9d5fa;border-radius:14px;align-items:center;justify-content:space-between;gap:12px}.update.show{display:flex}.update p{font-size:13px;color:#23466f}
+.empty{text-align:center;padding:28px 20px;border:1px dashed #b9cce2;border-radius:17px;background:#fbfdff;margin-top:18px}.empty .symbol{font-size:32px;margin-bottom:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{padding:13px;border:1px solid var(--line);border-radius:13px;background:#f8fbff}.stat b{font-size:21px;display:block}.stat small{color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#ffffffed;border-top:1px solid var(--line);backdrop-filter:blur(14px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(8px,5vw,45px)}nav button{border:0;background:none;color:var(--muted);font-size:11px;font-weight:700;display:grid;justify-items:center;gap:3px;min-width:55px}nav button span{font-size:19px}nav button.active{color:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}
+@media(max-width:600px){header{padding:0 13px}.app{padding:17px 13px 95px}.hero{grid-template-columns:1fr;padding:18px}.ring{width:85px;height:85px;font-size:19px}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:12px}.card{padding:16px}.update{align-items:flex-start;flex-direction:column}.stats{gap:7px}.stat{padding:9px}.stat b{font-size:18px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">TÜ</div><div>TÜ Academic Test <span class="muted">v0.2</span></div></div><div class="version" id="netState">Проверка…</div></header>
+<div class="app">
+<div class="update" id="updateNotice"><div><b>Доступно обновление</b><p>Новая версия готова. Учебные данные сохраняются отдельно.</p></div><button class="btn" id="applyUpdate">Обновить</button></div>
+<main>
+<section class="view active" id="home"><div class="hero"><div><div class="eyebrow">Персональная подготовка</div><h1>Твоя подготовка к TÜ Academic Test</h1><p>Теория, практика, контрольные задания и анализ результатов по утверждённой программе.</p><div class="actions"><button class="btn" onclick="show('program')">Открыть программу</button><button class="btn secondary" onclick="show('tests')">Перейти к тестам</button></div></div><div class="ring"><span>—</span></div></div>
+<div class="notice"><b>Защита прогресса.</b> Учебные данные хранятся отдельно от файлов приложения. Обновление интерфейса не должно сбрасывать результаты.</div>
+<div class="section"><h2>Рабочее пространство</h2><div class="grid">
+<button class="tile" onclick="show('program')"><div class="ico">▦</div><b>Программа</b><small>24 недели · 96 уроков</small></button>
+<button class="tile" onclick="show('tests')"><div class="ico">☑</div><b>Тесты</b><small>Диагностика и контроль</small></button>
+<button class="tile" onclick="show('review')"><div class="ico">↻</div><b>Закрепление</b><small>Работа над ошибками</small></button>
+<button class="tile" onclick="show('stats')"><div class="ico">▥</div><b>Статистика</b><small>Результаты и история</small></button>
+</div></div>
+<div class="section"><h2>Контрольные точки</h2><div class="card">
+<div class="row"><div><b>M01</b><br><small class="muted">Модуль закрыт</small></div><span class="tag">Завершён</span></div>
+<div class="row"><div><b>M02 · Andmete tõlgendamine</b><br><small class="muted">Модуль закрыт по подтверждению</small></div><span class="tag">Завершён</span></div>
+<div class="row"><div><b>M03 · Tasapinnalised seaduspärasused</b><br><small class="muted">Диагностика L1: 3/3 · проверка понимания ожидает</small></div><span class="tag current">В работе</span></div>
+</div></div></section>
+<section class="view" id="program"><div class="eyebrow">Учебный план</div><h1>Программа подготовки</h1><p>Утверждённая структура: 24 недели и 96 уроков. Текущая версия PWA не меняет содержание программы.</p><div class="card" style="margin-top:17px"><div class="row"><b>M01</b><span class="tag">Закрыт</span></div><div class="row"><b>M02 · Andmete tõlgendamine</b><span class="tag">Закрыт</span></div><div class="row"><div><b>M03 · Tasapinnalised seaduspärasused</b><br><small class="muted">L1 диагностика 3/3</small></div><span class="tag current">В работе</span></div><div class="notice">Полный перечень уроков будет подключён из утверждённого учебного плана. Неизвестные данные не заполняются предположениями.</div></div></section>
+<section class="view" id="tests"><div class="eyebrow">Тестовая система</div><h1>Тестирование</h1><div class="empty"><div class="symbol">☑</div><h2>Банк заданий не подключён</h2><p>Тестовый движок подключим к реальным вопросам и ключам. Демонстрационные вопросы не попадут в историю обучения.</p></div></section>
+<section class="view" id="review"><div class="eyebrow">Закрепление</div><h1>Работа над ошибками</h1><p>Для каждого типа ошибки действует отдельный критерий устойчивости 2/2.</p><div class="empty"><div class="symbol">↻</div><h2>История будет подключена</h2><p>Не создаём фиктивные ошибки и не изменяем результаты предыдущих попыток.</p></div></section>
+<section class="view" id="stats"><div class="eyebrow">Аналитика</div><h1>Результаты и статистика</h1><div class="stats"><div class="stat"><b>24</b><small>недели</small></div><div class="stat"><b>96</b><small>уроков</small></div><div class="stat"><b>2</b><small>закрытых модуля</small></div></div><div class="card" style="margin-top:15px"><h2>Резервная копия</h2><p>Экспортируй локальные данные приложения перед крупным обновлением или переносом на другое устройство.</p><div class="actions"><button class="btn" id="exportData">Экспортировать данные</button><label class="btn secondary" for="importFile">Импортировать копию</label><input id="importFile" type="file" accept="application/json" hidden></div><p id="backupStatus" style="font-size:12px;margin-top:10px"></p></div></section>
+<section class="view" id="settings"><div class="eyebrow">Система</div><h1>Версия и обновления</h1><div class="card"><div class="row"><span>Установленная версия</span><b id="versionLabel">0.2.0</b></div><div class="row"><span>Проверка обновлений</span><b>При запуске</b></div><div class="row"><span>Режим работы</span><b id="modeLabel">Онлайн</b></div><div class="actions"><button class="btn" id="checkUpdate">Проверить обновления</button><button class="btn secondary" id="exportSettings">Скачать резервную копию</button></div><p id="updateStatus" style="font-size:13px;margin-top:12px"></p></div><div class="notice">Для получения обновлений приложение должно быть размещено на HTTPS-хостинге. Пока архив работает локально, удалённая проверка версий недоступна.</div></section>
+</main><footer>TÜ Academic Test v1.0 · PWA foundation v0.2.0</footer></div>
+<nav><button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Главная</button><button data-page="program" onclick="show('program')"><span>▦</span>Модули</button><button data-page="tests" onclick="show('tests')"><span>☑</span>Тесты</button><button data-page="stats" onclick="show('stats')"><span>▥</span>Статистика</button><button data-page="settings" onclick="show('settings')"><span>⚙</span>Система</button></nav>
+<script>
+const APP_VERSION='0.2.0', DATA_KEY='tu-academic-test-data-v1';
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));scrollTo({top:0,behavior:'smooth'});}
+function getData(){try{return JSON.parse(localStorage.getItem(DATA_KEY))||{schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}catch{return {schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}}
+function downloadBackup(){const payload={app:'TU Academic Test',schema:1,exportedAt:new Date().toISOString(),data:getData()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tu-academic-test-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('backupStatus').textContent='Резервная копия подготовлена.'}
+document.getElementById('exportData').onclick=downloadBackup;document.getElementById('exportSettings').onclick=downloadBackup;
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.app!=='TU Academic Test'||!obj.data||obj.schema!==1)throw Error('Формат копии не распознан');if(!confirm('Импорт заменит локальные данные этой установки. Продолжить?'))return;localStorage.setItem(DATA_KEY,JSON.stringify(obj.data));document.getElementById('backupStatus').textContent='Копия импортирована.'}catch(err){document.getElementById('backupStatus').textContent='Ошибка импорта: '+err.message}};
+const net=()=>{const online=navigator.onLine;document.getElementById('netState').textContent=online?'На связи':'Офлайн';document.getElementById('modeLabel').textContent=online?'Онлайн':'Офлайн'};addEventListener('online',net);addEventListener('offline',net);net();
+let waitingWorker=null;
+function offerUpdate(worker){waitingWorker=worker;document.getElementById('updateNotice').classList.add('show');document.getElementById('updateStatus').textContent='Новая версия загружена и готова к установке.'}
+document.getElementById('applyUpdate').onclick=()=>{if(waitingWorker)waitingWorker.postMessage({type:'SKIP_WAITING'});};
+if('serviceWorker'in navigator&&location.protocol!=='file:'){
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+    if(reg.waiting)offerUpdate(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offerUpdate(w);});});
+    document.getElementById('checkUpdate').onclick=async()=>{const s=document.getElementById('updateStatus');if(!navigator.onLine){s.textContent='Для проверки обновлений нужно подключение к интернету.';return;}s.textContent='Проверяем…';try{await reg.update();if(!reg.waiting&&!waitingWorker)s.textContent='Установлена последняя доступная версия.';}catch{s.textContent='Не удалось проверить обновления. Попробуй позже.'}};
+    navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
+    reg.update().catch(()=>{});
+  }).catch(()=>{document.getElementById('updateStatus').textContent='Service Worker недоступен в этом режиме запуска.'});
+}else{document.getElementById('updateStatus').textContent='Открой приложение через HTTPS или localhost для работы обновлений.'}
+</script></body></html>

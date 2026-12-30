@@ -1,0 +1,6 @@
+{
+  "version": "0.2.0",
+  "build": "2026-12-30",
+  "minimumDataSchema": 1,
+  "notes": "PWA foundation with update prompt and backup/restore"
+}
