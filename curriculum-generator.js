@@ -1,0 +1,77 @@
+/* TÜ Academic Test — curriculum generator wave 1
+ * Parametric templates only. No stored question bank.
+ * Domains: percentages, ratios, motion, work, numeric sequences.
+ */
+(() => {
+'use strict';
+const rand=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rand(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const frac=(n,d=1)=>{const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):n+'/'+d;};
+const fmt=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(2)));
+const Q={
+ percent:['Kui suur on {p}% arvust {n}?','Leia {p}% suurusest {n}.','Arvuta {n} põhjal {p} protsenti.'],
+ reverse:['{p}% arvust on {v}. Leia algarv.','Milline arv on tervik, kui {p}% sellest võrdub {v}-ga?','Leia arv, mille {p}% on {v}.'],
+ change:['Hind oli {n} eurot ja muutus {p}%. Leia uus hind.','Arv suurenes {p}%. Milline on uus väärtus, kui algväärtus oli {n}?','Leia väärtus pärast {p}% muutust, kui algväärtus on {n}.'],
+ sequential:['Hinda {n} eurot suurendatakse {p}% ja seejärel vähendatakse {q}%. Leia lõpphind.','Algväärtusele {n} rakendatakse järjest muutusi +{p}% ja −{q}%. Mis on tulemus?','Leia lõppväärtus pärast kaht järjestikust protsendimuutust: +{p}% ja −{q}%.'],
+ ratio:['Jaga {n} suurune summa suhtes {a}:{b}. Kui suur on esimene osa?','Summa {n} jagatakse osadeks suhtes {a}:{b}. Leia esimene osa.','Leia esimene osa, kui kogus {n} jaotatakse suhtes {a}:{b}.'],
+ scale:['Kaardil on vahemaa {d} cm. Mõõtkava on 1:{s}. Leia tegelik vahemaa meetrites.','Joonise mõõtkava on 1:{s}; joonisel mõõdeti {d} cm. Kui pikk on tegelik vahemaa meetrites?','Kui pikk on tegelikkuses {d} cm pikkune lõik mõõtkaval 1:{s}?'],
+ motion:['Kaks liikujat alustavad samal ajal teineteisele vastu. Nende kiirused on {a} ja {b} km/h. Kui kaugel nad on {t} tunni pärast, kui algvahemaa on {d} km?','Algvahemaa on {d} km. Kiirused on {a} ja {b} km/h. Leia vahemaa pärast {t} tundi.','Leia kahe vastassuunas teineteisele liikuva objekti kohtumiseni kuluv aeg, kui vahemaa on {d} km ja kiirused {a} ning {b} km/h.'],
+ average:['Sõiduk läbis esimese võrdse pikkusega poole teest kiirusega {a} km/h ja teise poole kiirusega {b} km/h. Leia keskmine kiirus.','Kahe võrdse teelõigu kiirused olid {a} ja {b} km/h. Leia kogu teekonna keskmine kiirus.','Leia keskmine kiirus kogu teel, kui võrdse pikkusega osad läbiti kiirustega {a} ja {b} km/h.'],
+ work:['Töötaja A teeb töö {a} tunniga ja B {b} tunniga. Kui suure osa tööst teevad nad ühe tunniga koos?','A lõpetab töö {a} tunniga, B {b} tunniga. Leia nende ühine tunnitöö.','Millise osa tööst teevad A ja B ühe tunniga, kui kogu töö eraldi kestaks vastavalt {a} ja {b} tundi?'],
+ sequence:['Leia arvjada järgmine liige: {seq}, …','Milline arv jätkab jada {seq}, …?','Täienda arvjada: {seq}, …']
+};
+const make=(type,level,params,question,answer,wrong,explanation)=>({type,level,params,question,answer:String(answer),choices:[...new Set(wrong.map(String).filter(x=>x!==String(answer)))].slice(0,3),explanation});
+function candidates(type,level){
+ const out=[]; const push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
+ if(type==='percent'){
+  const ns=[80,100,120,150,160,200,240,250,300,400,500,600,800,900,1200,1500];
+  const ps=[5,10,12.5,20,25,30,40,50,60,75];
+  for(let n of ns)for(let p of ps)for(let phr=0;phr<3;phr++){const ans=n*p/100;push({n,p,phr},Q.percent[phr].replace('{n}',n).replace('{p}',p),fmt(ans),[fmt(n*(p+5)/100),fmt(n*(100-p)/100),fmt(n+p)],'Protsendi leidmiseks korruta arv protsendimääraga ja jaga sajaga.');}
+ } else if(type==='reverse-percent'){
+  for(let base of [80,100,120,160,200,240,300,400,500,600,800,1000])for(let p of [10,20,25,40,50,75])for(let phr=0;phr<3;phr++){const v=base*p/100;push({base,p,phr},Q.reverse[phr].replaceAll('{p}',p).replaceAll('{v}',fmt(v)),base,[fmt(v*100/(p+10)),fmt(v*100/(100-p)),fmt(v*100/p* (p/100))],'Jagatud osa tuleb jagada protsendimääraga kümnendmurruna.');}
+ } else if(type==='percent-change'){
+  for(let n of [40,50,60,80,100,120,150,200,240,300,400,500])for(let p of [5,10,15,20,25,30,40,50])for(let sign of [1,-1])for(let phr=0;phr<3;phr++){const v=n*(1+sign*p/100);push({n,p,sign,phr},Q.change[phr].replace('{n}',n).replace('{p}',(sign>0?'+':'−')+p),fmt(v),[fmt(n*(1-sign*p/100)),fmt(n+sign*p),fmt(n*(1+sign*(p/100)*2))],'Protsendimuutus arvutatakse algväärtusest, mitte protsendipunktide liitmisega.');}
+ } else if(type==='sequential-percent'){
+  for(let n of [80,100,120,160,200,240,300,400,500,600])for(let p of [10,20,25,50])for(let q of [10,20,25,50])for(let phr=0;phr<3;phr++){const v=n*(1+p/100)*(1-q/100);push({n,p,q,phr},Q.sequential[phr].replaceAll('{n}',n).replaceAll('{p}',p).replaceAll('{q}',q),fmt(v),[fmt(n),fmt(n*(1+(p-q)/100)),fmt(n*(1+p/100+q/100))],'Järjestikused muutused arvutatakse alati eelnevalt saadud väärtusest.');}
+ } else if(type==='ratio'){
+  for(let n of [60,72,80,90,100,120,144,150,180,200,240,300])for(let a of [1,2,3,4,5,6])for(let b of [1,2,3,4,5,6])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=n*a/(a+b);if(!Number.isInteger(v))continue;push({n,a,b,phr},Q.ratio[phr].replaceAll('{n}',n).replaceAll('{a}',a).replaceAll('{b}',b),v,[n*b/(a+b),n/(a+b),n*a/b],'Jaga kogus suhte osade summaga ja korruta esimese suhtearvuga.');}
+ } else if(type==='scale'){
+  for(let s of [1000,2000,2500,5000,10000,20000,25000,50000])for(let d of [1,2,3,4,5,6,8,10])for(let phr=0;phr<3;phr++){const v=d*s/100;push({s,d,phr},Q.scale[phr].replaceAll('{s}',s).replaceAll('{d}',d),fmt(v),[fmt(d*s/10),fmt(d*s/1000),fmt(d*s/100*10)],'Mõõtkava 1:s tähendab, et 1 cm joonisel vastab s cm tegelikkuses; teisenda sentimeetrid meetriteks.');}
+ } else if(type==='motion'){
+  for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [30,40,50,60,80,100,120,150])for(let phr=0;phr<2;phr++){const v=d-(a+b)*t;if(v<0)continue;push({a,b,t,d,phr},Q.motion[phr].replaceAll('{a}',a).replaceAll('{b}',b).replaceAll('{t}',t).replaceAll('{d}',d),v,[d-Math.abs(a-b)*t,d-(a+b),d-(a+b)*t/2],'Vastassuunas liikudes liidetakse kiirused; läbitud teepikkus on kiiruste summa korda aeg.');}
+ } else if(type==='average-speed'){
+  for(let a of [20,30,40,50,60,80,90,100,120])for(let b of [30,40,50,60,80,90,100,120,150])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);if(!Number.isInteger(v))continue;push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
+ } else if(type==='work'){
+  for(let a of [2,3,4,5,6,8,10,12,15,20])for(let b of [2,3,4,5,6,8,10,12,15,20])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=frac(a+b,a*b);push({a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[frac(1,a),frac(1,b),frac(a*b,a+b)],'Ühise töö korral liidetakse ühe tunni tööosad: 1/a + 1/b.');}
+ } else if(type==='numeric-sequence'){
+  const kinds=['arithmetic','geometric','alternating','growing-difference','squares-plus','cubes-minus'];
+  for(const kind of kinds)for(let start=1;start<=12;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+   let arr=[],next;
+   if(kind==='arithmetic'){arr=Array.from({length:5},(_,i)=>start+i*step);next=start+5*step;}
+   if(kind==='geometric'){const r=variant%2?2:3;arr=Array.from({length:5},(_,i)=>start*r**i);next=start*r**5;}
+   if(kind==='alternating'){arr=Array.from({length:5},(_,i)=>start+(i%2===0?i*step:i*step+step));next=start+5*step;}
+   if(kind==='growing-difference'){let x=start,d=step;arr=[x];for(let i=0;i<4;i++){x+=d;arr.push(x);d+=step;}next=x+d;}
+   if(kind==='squares-plus'){arr=Array.from({length:5},(_,i)=>(i+1)**2+start);next=36+start;}
+   if(kind==='cubes-minus'){arr=Array.from({length:5},(_,i)=>(i+1)**3-start);next=216-start;}
+   const q=Q.sequence[variant].replace('{seq}',arr.join(', '));
+   const wrong=[next+step,next-step,arr[4]+step];
+   push({kind,start,step,variant,arr},q,next,wrong,'Leia esmalt muutuste reegel: püsiv vahe, kordaja või kasvav vahe. Kontrolli reeglit mitme liikme abil.');
+  }
+ }
+ return out;
+}
+function capacity(type,level){const a=candidates(type,level),s=new Set(a.map(x=>JSON.stringify(x.params)));return {type,level,total:a.length,unique:s.size};}
+function generate(data,{type,level=1}={}){
+ const all=candidates(type,level),journal=data.curriculumGeneratorJournal||(data.curriculumGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
+ const avail=shuffle(all.filter(x=>!used.has(hash(JSON.stringify(x.params)))));
+ if(!avail.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
+ const raw=avail[0],hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');};
+ const h=hash(JSON.stringify(raw.params)),answer=String(raw.answer),options=shuffle([answer,...raw.choices.map(String).filter(x=>x!==answer).slice(0,3)]);
+ journal.push({hash:h,type,level,issuedAt:new Date().toISOString()});
+ return {...raw,hash:h,id:'tu-'+h+'-'+journal.length,options:options.map((value,i)=>({value,label:value})),skill:type};
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
+const TYPES=['percent','reverse-percent','percent-change','sequential-percent','ratio','scale','motion','average-speed','work','numeric-sequence'];
+window.TUCurriculumGenerator={TYPES,candidates,capacity,generate,hash};
+})();
