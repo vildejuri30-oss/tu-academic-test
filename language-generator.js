@@ -161,7 +161,23 @@ function candidates(type,level=1){
    {id:'answer-allative',sentence:'Ta vastab ____.',answer:'küsimusele',wrong:["küsimuses","küsimusest","küsimusega"],explanation:'Vastama nõuab alaleütlevat: vastab millele? küsimusele.'},
    {id:'prepare-translative',sentence:'Ta valmistub ____.',answer:'eksamiks',wrong:["eksamil","eksamist","eksamile"],explanation:'Valmistuma kasutab saavkäänet: valmistub milleks? eksamiks.'},
    {id:'satisfied-comitative',sentence:'Ta on ____ rahul.',answer:'tulemusega',wrong:["tulemusele","tulemusest","tulemuses"],explanation:'Rahul olema nõuab kaasaütlevat: millega rahul? tulemusega.'},
-   {id:'interested-adjective-elative',sentence:'Ta on ____.',answer:'kunstist huvitatud',wrong:["kunstile huvitatud","kunstiga huvitatud","kunstis huvitatud"],explanation:'Omadussõna huvitatud laiend on seestütlevas: kunstist huvitatud.'}
+   {id:'interested-adjective-elative',sentence:'Ta on ____.',answer:'kunstist huvitatud',wrong:["kunstile huvitatud","kunstiga huvitatud","kunstis huvitatud"],explanation:'Omadussõna huvitatud laiend on seestütlevas: kunstist huvitatud.'},
+   {id:'inf-hakkama-ma',sentence:'Ta hakkas ____.',answer:'vastama',wrong:["vastata","vastanud","vastamisega"],explanation:'Hakkama nõuab ma-infinitiivi: hakkas vastama.'},
+   {id:'inf-puutma-da',sentence:'Ta püüdis ____.',answer:'vastata',wrong:["vastama","vastanud","vastamisega"],explanation:'Püüdma nõuab da-infinitiivi: püüdis vastata.'},
+   {id:'inf-voima-da',sentence:'Ta võib ____.',answer:'õppida',wrong:["õppima","õppinud","õppimisega"],explanation:'Võima kasutab da-infinitiivi: võib õppida.'},
+   {id:'inf-jaama-ma',sentence:'Ta jäi ____.',answer:'ootama',wrong:["oodata","oodanud","ootamisega"],explanation:'Jääma tegevuse jätkumise tähenduses nõuab ma-infinitiivi: jäi ootama.'},
+   {id:'inf-minema-ma',sentence:'Ta läks ____.',answer:'õppima',wrong:["õppida","õppinud","õppimisega"],explanation:'Minema + tegevuse eesmärk kasutab ma-infinitiivi: läks õppima.'},
+   {id:'inf-soovima-da',sentence:'Ta soovib ____.',answer:'õppida',wrong:["õppima","õppinud","õppimisega"],explanation:'Soovima kasutab da-infinitiivi: soovib õppida.'},
+   {id:'inf-otsustama-da',sentence:'Ta otsustas ____.',answer:'lahkuda',wrong:["lahkuma","lahkunud","lahkumisega"],explanation:'Otsustama kasutab da-infinitiivi: otsustas lahkuda.'},
+   {id:'inf-keelduma-mast',sentence:'Ta keeldus ____.',answer:'vastamast',wrong:["vastama","vastata","vastamisega"],explanation:'Keelduma nõuab mast-infinitiivi: keeldus vastamast.'},
+   {id:'clause-et-teatama',sentence:'Korraldajad teatasid, ____.',answer:'et üritus jääb ära',wrong:["kas üritus jääb ära","millal üritus jääb ära","ürituse jäämisest ära"],explanation:'Teatama võib võtta sisulise teate edasiandva et-kõrvallause.'},
+   {id:'clause-kas-kusima',sentence:'Ta küsis, ____.',answer:'kas rong juba väljus',wrong:["et rong juba väljus","rongi juba väljumisest","millal rong juba väljus"],explanation:'Jah/ei-küsimuse kaudne edasiandmine kasutab kas-kõrvallauset.'},
+   {id:'clause-miks-selgitama',sentence:'Õpetaja selgitas, ____.',answer:'miks vastus on vale',wrong:["et vastus on vale","kas vastus on vale","vastuse valeks olemist"],explanation:'Selgitama võib siduda põhjendust küsiva miks-kõrvallausega.'},
+   {id:'clause-millal-teadma',sentence:'Ma ei tea, ____.',answer:'millal ta saabub',wrong:["et ta saabub","kas ta saabub","ta saabumise aega"],explanation:'Teadma võtab teadmata aja kohta millal-kõrvallause.'},
+   {id:'clause-kuidas-uurima',sentence:'Teadlane uuris, ____.',answer:'kuidas seade töötab',wrong:["et seade töötab","kas seade töötab","seadme töötamist"],explanation:'Uurima võib võtta mehhanismi täpsustava kuidas-kõrvallause.'},
+   {id:'clause-kuhu-kusima',sentence:'Ta küsis, ____.',answer:'kuhu buss sõidab',wrong:["et buss sõidab","kas buss sõidab","bussi sõidusuunda"],explanation:'Küsima võtab suunda täpsustava kuhu-kõrvallause.'},
+   {id:'clause-kuidas-maaram',sentence:'Ma mäletan, ____.',answer:'kuidas me kohtusime',wrong:["et me kohtusime","kas me kohtusime","meie kohtumist"],explanation:'Mäletama võib võtta meenutatavat sündmust täpsustava kuidas-kõrvallause.'},
+   {id:'clause-et-lootma',sentence:'Ma loodan, ____.',answer:'et jõuame õigeks ajaks',wrong:["kas jõuame õigeks ajaks","millal jõuame õigeks ajaks","õigeks ajaks jõudmisest"],explanation:'Lootma võib siduda ootuse sisulise et-kõrvallausega.'}
   ];
   const limit=level===1?4:level===2?10:contexts.length;
   const prompts=['Vali põhisõna nõutud rektsioonivorm.','Täienda lauset sobiva rektsioonilise laiendiga.','Milline vorm vastab selle sõna tähendusele ja rektsioonile?'];
