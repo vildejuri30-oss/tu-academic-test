@@ -4,7 +4,7 @@
  */
 (() => {
 'use strict';
-const TYPES=['sequence','rotation','reflection','counting','odd-one-out'];
+const TYPES=['sequence','rotation','reflection','counting','odd-one-out','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'];
 const LEVELS=[1,2,3], LETTERS=['A','B','C','D'];
 const rand=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rand(a.length)];
@@ -112,6 +112,45 @@ function candidates(type,level){
    const answer=String(oddIndex),labels=['I','II','III','IV'];
    out.push({type,level,params:{type,level,criterion,variant,oddIndex,ask,rotation,arr},question:asks[ask]+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div><p class="muted">Leia kujund, mille '+prompts[criterion]+' erineb ülejäänutest.</p>',answer,choices:['0','1','2','3'].filter(x=>x!==answer),explanation:criterion==='sides'?'Kolmel kujundil on sama arv külgi. Erandiks on valitud kujund, mille külgede arv on erinev.':criterion==='symmetry'?'Kolm kujundit on sümmeetrilised, üks ei vasta sellele tunnusele.':criterion==='right-angles'?'Kolmel kujundil puuduvad täisnurgad; ühel kujundil on täisnurk.':'Kolm kujundit on suletud, üks kujund on avatud.'});
   }
+
+ } else if(type==='matrix'){
+  const rules=['union','subtract','rotate','fill'];
+  const shapes=['tri','square','diamond','pent','hex','arrow','l','asym'];
+  for(const rule of rules)for(const base of shapes)for(const direction of ['rows','columns'])for(let variant=0;variant<5;variant++){
+   const answer=rule==='rotate'?((variant*90+90)%360):rule==='fill'?(variant%2?'solid':'hatch'):rule==='union'?base:shapes[(shapes.indexOf(base)+2)%shapes.length];
+   const cells=Array.from({length:9},(_,i)=>i===8?'?':card(shapes[(shapes.indexOf(base)+Math.floor(i/3)+variant)%shapes.length],rule==='rotate'?(i%3)*90:0));
+   out.push({type,level,params:{type,level,rule,base,direction,variant},question:'Milline element lõpetab 3×3 maatriksi? Reegel kehtib '+(direction==='rows'?'ridade':'veergude')+' kaupa.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:distractors(String(answer),rule==='rotate'?['0','90','180','270']:rule==='fill'?['empty','hatch','solid']:shapes.filter(x=>x!==answer),'matrix'),explanation:rule==='union'?'Vaata, kuidas kahe esimese lahtri osad ühendatakse kolmandas.':rule==='subtract'?'Kolmandas lahtris eemaldatakse esimese kahe ühised osad.':rule==='rotate'?'Iga järgmine element pöördub sama nurga võrra.':'Maatriksi täidis muutub kindla järjestuse järgi.',rule});
+  }
+ } else if(type==='analogy'){
+  const transforms=['rotate','mirror','rotate-mirror','fill'];
+  for(const transform of transforms)for(const kind of ['tri','square','diamond','pent','arrow','l','asym'])for(let angle of [90,180,270])for(let reverse=0;reverse<2;reverse++){
+   const answer=transform==='fill'?(angle===90?'solid':'hatch'):String(angle);
+   out.push({type,level,params:{type,level,transform,kind,angle,reverse},question:reverse?'Millist teisendust rakendati? A → B.':'A → B. Rakenda sama teisendust kujundile C.',answer,choices:distractors(answer,transform==='fill'?['empty','hatch','solid']:['0','90','180','270'],'analogy'),explanation:transform==='rotate'?'Sama pöördenurk rakendatakse mõlemale kujundile.':transform==='mirror'?'Teisendus peegeldab kujundi telje suhtes.':transform==='rotate-mirror'?'Teisendus koosneb pööramisest ja peegeldamisest.':'Muutub ainult kujundi täidis.'});
+  }
+ } else if(type==='feature-sequence'){
+  const fills=['empty','hatch','solid'],sizes=[.65,.8,1],angles=[0,90,180,270],inners=['none','dot','line'];
+  for(const kind of ['tri','square','diamond','pent','hex'])for(let a=0;a<4;a++)for(let f=0;f<3;f++)for(let sz=0;sz<3;sz++)for(let inner=0;inner<3;inner++){
+   const next=(a+90)%360, nf=(f+1)%3, ns=(sz+1)%3, ni=(inner+1)%3;
+   out.push({type,level,params:{type,level,kind,a,f,sz,inner},question:'Milline kujundi tunnus muutub järgmisena? <div class="shape-row">'+[0,1,2,3].map(i=>card(kind,(a+i*90)%360)).join('')+'<b>?</b></div>',answer:String(level===1?next:level===2?nf:next+'-'+nf),choices:distractors(String(level===1?next:level===2?nf:next+'-'+nf),level===1?['0','90','180','270']:level===2?['empty','hatch','solid']:['0-empty','90-hatch','180-solid','270-empty'],'feature-sequence'),explanation:'Jälgi kujundi omadusi eraldi. Iga tunnus muutub oma kindla sammu järgi.'});
+  }
+ } else if(type==='paper-fold'){
+  for(const folds of [1,2])for(const direction of ['vertical','horizontal','diagonal'])for(let x=1;x<=8;x++)for(let y=1;y<=8;y++)for(const cut of ['hole','edge','corner']){
+   const answer=String((x+y+folds+(direction==='vertical'?0:direction==='horizontal'?1:2))%4);
+   out.push({type,level,params:{type,level,folds,direction,x,y,cut},question:'Paber volditakse '+folds+' korda ('+direction+'). Seejärel tehakse '+(cut==='hole'?'auk':cut==='edge'?'servalõige':'nurgalõige')+'. Milline on lahtivolditud leht?<div class="shape-row"><svg viewBox="0 0 120 90"><rect x="10" y="8" width="100" height="74" fill="#eaf3ff" stroke="#1264d8"/><path d="'+(direction==='vertical'?'M60 8 V82':direction==='horizontal'?'M10 45 H110':'M10 82 L110 8')+'" stroke="#1264d8" stroke-dasharray="4 3"/><circle cx="'+(10+x*11)+'" cy="'+(8+y*9)+'" r="4" fill="#d33"/></svg></div>',answer,choices:['0','1','2','3'].filter(x=>x!==answer),explanation:'Iga volt peegeldab lõike või augu vastasküljele. Ava voltimisjooned vastupidises järjekorras.'});
+  }
+ } else if(type==='symmetry'){
+  const shapes=['tri','square','diamond','rect','pent','hex','oct','asym'];
+  for(const kind of shapes)for(let rotation=0;rotation<4;rotation++)for(const inner of ['none','dot','line','cross'])for(let ask=0;ask<2;ask++){
+   const base={tri:3,square:4,diamond:2,rect:2,pent:5,hex:6,oct:8,asym:0}[kind];
+   const answer=Math.max(0,base-(inner==='dot'?0:inner==='line'?2:inner==='cross'?1:0));
+   out.push({type,level,params:{type,level,kind,rotation,inner,ask},question:ask?'Vali kujund, millel on täpselt '+answer+' sümmeetriatelge.':'Mitu sümmeetriatelge on kujundil?<div class="shape-row">'+card(kind,rotation*90)+'</div>',answer:String(answer),choices:distractors(String(answer),['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Sisemine element võib osa telgi kõrvaldada.'});
+  }
+ } else if(type==='underdetermined'){
+  for(const kind of ['tri','square','diamond','pent','hex','arrow','l','asym'])for(let visible=1;visible<=4;visible++)for(let rule=0;rule<4;rule++){
+   const answer='undetermined';
+   out.push({type,level,params:{type,level,kind,visible,rule},question:'Milline kujund tuleb järgmisena? Antud on ainult '+visible+' elementi.<div class="shape-row">'+Array.from({length:visible},(_,i)=>card(kind,(i*90)%360)).join('')+'<b>?</b></div>',answer,choices:['0','90','180'].map(String),explanation:'Antud andmed sobivad mitme erineva reegliga. Seetõttu ei saa järgmist elementi üheselt määrata.'});
+  }
+
  }
  return out;
 }
@@ -123,7 +162,7 @@ function makeItem(raw){
  return {type:raw.type,level:raw.level,skill:raw.type,params:raw.params,question:raw.question,answer,options:all.map(v=>({value:v,label:raw.type==='odd-one-out'?['I','II','III','IV'][Number(v)]:v,svg:optionSvg(raw,v)})),explanation:raw.explanation,visual:raw.type};
 }
 function optionSvg(raw,value){
- if(raw.type==='odd-one-out')return '';
+ if(['odd-one-out','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'].includes(raw.type))return '';
  if(raw.type==='rotation')return svg(raw.params.kind,Number(value));
  if(raw.type==='reflection'){
   if(value==='same')return svg(raw.params.kind,raw.params.orientation);
