@@ -1,6 +1,6 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.0 release candidate: 37 parametric templates across M03 visual reasoning, mathematics, data/logic (including explicit negation and solver-validated matching) and Estonian language (nominative, genitive, partitive, inessive, elative; algorithmic numerals). Includes semantic no-repeat journals, Prediction Gate 2/2 concept mastery, generated cube nets, line/pie/bar SVG charts, continuous practice batches and local-only learner data. Requires iPhone Safari visual acceptance before final release."
+  "notes": "v0.4.1 release candidate: 37 parametric templates across M03 visual reasoning, mathematics, data/logic (including explicit negation and solver-validated matching) and Estonian language (nominative, genitive, partitive, inessive, elative; algorithmic numerals). Includes semantic no-repeat journals, Prediction Gate 2/2 concept mastery, generated cube nets, line/pie/bar SVG charts, continuous practice batches and local-only learner data. Requires iPhone Safari visual acceptance before final release."
 }
