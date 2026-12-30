@@ -9,7 +9,7 @@ const LEVELS=[1,2,3], LETTERS=['A','B','C','D'];
 const rand=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rand(a.length)];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rand(i+1);[b[i],b[j]]=[b[j],b[i]];}return b;};
-const SHAPES=['tri','square','diamond','pent','hex','hept','oct','arrow','l','asym'];
+const SHAPES=['tri','square','diamond','rect','para','pent','hex','hept','oct','arrow','l','asym'];
 const ASK={
  sequence:['Milline kujund jätkab jada?','Vali järgmine kujund.','Milline kujund peab tulema küsimärgi asemele?','Leia mustri järgmine element.'],
  rotation:['Milline kujutis tekib pööramisel?','Vali kujundi õige pööratud asend.','Milline variant vastab antud pöördenurgale?','Kuidas näeb kujund välja pärast pööramist?'],
@@ -54,13 +54,13 @@ function candidates(type,level){
   ]:[
    ['tri','square','pent','hex'],['diamond','hept','tri','oct'],['square','pent','hept','diamond'],['hex','oct','tri','square'],['pent','diamond','oct','hept'],['tri','hex','diamond','square']
   ];
-  for(let si=0;si<sets.length;si++)for(let phase=0;phase<sets[si].length;phase++)for(let ask=0;ask<asks.length;ask++)for(let form=0;form<3;form++){
+  for(let si=0;si<sets.length;si++)for(let phase=0;phase<sets[si].length;phase++)for(let ask=0;ask<asks.length;ask++)for(let form=0;form<4;form++){
    const p=sets[si],seq=Array.from({length:4},(_,i)=>p[(i+phase)%p.length]),answer=p[(4+phase)%p.length];
    out.push({type,level,params:{type,level,pattern:p,phase,ask,form},question:asks[ask]+'<div class="shape-row">'+seq.map(x=>card(x)).join('')+'<span class="shape-card question-mark">?</span></div>',answer,choices:distractors(answer,SHAPES,'sequence'),explanation:'Jadas kordub sama kujundite järjestus. Võrdle järjestikuseid elemente ja jätka korduvat mustrit.'});
   }
  } else if(type==='rotation'){
   const angles=level===1?[90,180]:level===2?[90,180,270]:[45,90,135,180,225,270,315];
-  const shapes=level===1?['arrow','l','tri','diamond']:level===2?['arrow','l','asym','diamond','pent','tri']:SHAPES;
+  const shapes=level===1?['arrow','l','tri','diamond','pent']:level===2?['arrow','l','asym','diamond','pent','tri']:SHAPES;
   for(const kind of shapes)for(const start of [0,90,180,270])for(const angle of angles)for(let ask=0;ask<asks.length;ask++){
    const expected=(start+angle)%360;
    out.push({type,level,params:{type,level,kind,start,angle,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,start)+'<span class="arrow-sep">→</span><span class="shape-card question-mark">?</span></div><p class="muted">Pööra kujundit '+angle+'° päripäeva.</p>',answer:String(expected),choices:distractors(expected,[0,45,90,135,180,225,270,315],'rotation').map(Number),explanation:'Päripäevane pööramine liidab algasendile '+angle+'°. Kujundi kuju jääb samaks; muutub ainult selle orientatsioon.'});
@@ -75,7 +75,7 @@ function candidates(type,level){
   // Parameterized polygon cards, compound cards and line-intersection diagrams.
   const shapeKinds=['tri','square','diamond','pent','hex','hept','oct'];
   if(level===1){
-   for(const kind of shapeKinds)for(let ask=0;ask<2;ask++)for(let variant=0;variant<4;variant++){
+   for(const kind of shapeKinds)for(let ask=0;ask<2;ask++)for(let variant=0;variant<12;variant++){
     const n=polygonSides[kind];
     out.push({type,level,params:{type,level,kind,ask,variant},question:asks[ask]+'<div class="shape-row">'+card(kind)+'</div>',answer:n,choices:distractors(n,[n-2,n-1,n+1,n+2,n+3],'counting').map(Number),explanation:'Hulknurga külgede ja tippude arv on võrdne. Loenda iga külg või tipp üks kord.'});
    }
@@ -96,31 +96,19 @@ function candidates(type,level){
   }
  } else if(type==='odd-one-out'){
   const criteria=['sides','symmetry','right-angles','closed'];
-  const sets={
-   sides:[['tri','square','pent','hex'],['square','pent','hex','oct'],['diamond','tri','hept','square'],['pent','oct','tri','hept']],
-   symmetry:[['square','diamond','asym','l'],['hex','tri','asym','arrow'],['pent','square','l','hept'],['oct','diamond','arrow','asym']],
-   'right-angles':[['square','tri','pent','hex'],['square','diamond','tri','hept'],['square','pent','oct','arrow'],['square','hex','diamond','asym']],
-   closed:[['tri','square','pent','l'],['diamond','hex','arrow','asym'],['pent','oct','l','hept'],['tri','diamond','asym','square']]
+  const groups={
+   sides:{common:['square','diamond','rect','para'],out:['tri','pent','hex','hept','oct']},
+   symmetry:{common:['tri','square','diamond','hex','oct'],out:['asym','l','arrow','para']},
+   'right-angles':{common:['tri','diamond','pent','hex','asym'],out:['square','rect','l']},
+   closed:{common:['tri','square','diamond','pent','hex','oct'],out:['l']}
   };
-  const property={
-   sides:{tri:3,square:4,diamond:4,pent:5,hex:6,hept:7,oct:8,arrow:7,asym:5,l:2},
-   symmetry:{tri:true,square:true,diamond:true,pent:false,hex:true,hept:false,oct:true,arrow:false,asym:false,l:false},
-   'right-angles':{tri:false,square:true,diamond:false,pent:false,hex:false,hept:false,oct:false,arrow:false,asym:false,l:true},
-   closed:{tri:true,square:true,diamond:true,pent:true,hex:true,hept:true,oct:true,arrow:true,asym:true,l:false}
-  };
-  for(let ci=0;ci<criteria.length;ci++)for(let si=0;si<sets[criteria[ci]].length;si++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<4;rotation++){
-   const criterion=criteria[ci],base=sets[criterion][si],odd=base[oddIndex],arr=[...base];
-   // Build a set with exactly one outlier for the selected property.
-   const target=property[criterion][base[0]];
-   for(let j=0;j<4;j++)if(j!==oddIndex){
-    const candidatesFor=SHAPES.filter(k=>k!==odd&&String(property[criterion][k])===String(target));
-    if(candidatesFor.length)arr[j]=candidatesFor[(j+si)%candidatesFor.length];
-   }
-   const vals=arr.map(k=>property[criterion][k]);
-   if(vals.filter(v=>String(v)!==String(vals[oddIndex])).length!==3)continue;
-   const ordered=arr.map((kind,i)=>({kind,i}));const correct=oddIndex;
-   const labels=['I','II','III','IV'];
-   out.push({type,level,params:{type,level,criterion,si,oddIndex,ask,rotation,arr},question:asks[ask]+'<div class="shape-row">'+ordered.map((x,i)=>'<div>'+card(x.kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div><p class="muted">Milline väide eristab üht kujundit?</p>',answer:String(correct),choices:['0','1','2','3'].filter(x=>x!==String(correct)),explanation:criterion==='sides'?'Ühel kujundil on teistest erinev külgede arv.':criterion==='symmetry'?'Ühel kujundil puudub ülejäänud kujunditele omane sümmeetria.':criterion==='right-angles'?'Ühel kujundil on täisnurk, mida teistel ei ole, või vastupidi.':'Üks kujund ei ole suletud; teised on suletud kujundid.'});
+  const prompts={sides:'külgede arv',symmetry:'sümmeetria', 'right-angles':'täisnurkade olemasolu',closed:'suletus'};
+  for(const criterion of criteria)for(let variant=0;variant<12;variant++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<4;rotation++){
+   const g=groups[criterion],odd=pick(g.out),common=[...g.common];
+   const chosen=[common[(variant+0)%common.length],common[(variant+1)%common.length],common[(variant+2)%common.length]];
+   const arr=[...chosen];arr.splice(oddIndex,0,odd);
+   const answer=String(oddIndex),labels=['I','II','III','IV'];
+   out.push({type,level,params:{type,level,criterion,variant,oddIndex,ask,rotation,arr},question:asks[ask]+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div><p class="muted">Leia kujund, mille '+prompts[criterion]+' erineb ülejäänutest.</p>',answer,choices:['0','1','2','3'].filter(x=>x!==answer),explanation:criterion==='sides'?'Kolmel kujundil on sama arv külgi. Erandiks on valitud kujund, mille külgede arv on erinev.':criterion==='symmetry'?'Kolm kujundit on sümmeetrilised, üks ei vasta sellele tunnusele.':criterion==='right-angles'?'Kolmel kujundil puuduvad täisnurgad; ühel kujundil on täisnurk.':'Kolm kujundit on suletud, üks kujund on avatud.'});
   }
  }
  return out;
