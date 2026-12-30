@@ -39,4 +39,4 @@ Upload all files to the repository root on GitHub Pages (HTTPS).
 Never upload exported learner JSON backups to this public repository.
 
 
-Technical audit and per-level capacities: see AUDIT_REPORT.md. Template examples: see TEMPLATE_CATALOG.md.
+Practice continues across batches without returning to the menu. Technical audit and per-level capacities: see AUDIT_REPORT.md. Template examples: see TEMPLATE_CATALOG.md.
