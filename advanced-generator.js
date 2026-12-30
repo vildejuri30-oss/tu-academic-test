@@ -97,7 +97,7 @@ function candidates(type,level=1){
   }
  }else if(type==='logic-statements'){
   const sets=[
-   ['imetajad','koerad','loomad'],['ruudud','ristkülikud','nelinurgad'],['õunad','puuviljad','toiduained'],['õpilased','inimesed','elusolendid'],
+   ['koerad','imetajad','loomad'],['ruudud','ristkülikud','nelinurgad'],['õunad','puuviljad','toiduained'],['õpilased','inimesed','elusolendid'],
    ['kassid','koduloomad','loomad'],['varblased','linnud','loomad'],['kolmnurgad','hulknurgad','kujundid'],['ruudud','nelinurgad','hulknurgad'],
    ['roosid','lilled','taimed'],['bussid','sõidukid','transpordivahendid'],['viiulid','keelpillid','muusikariistad'],['haiglad','asutused','organisatsioonid'],
    ['haigrud','linnud','selgroogsed'],['porrulaugud','köögiviljad','taimed'],['romaanid','raamatud','teosed'],['jalgrattad','sõidukid','transpordivahendid'],
