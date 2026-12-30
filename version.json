@@ -1,6 +1,6 @@
 {
-  "version": "0.4.27",
+  "version": "0.4.28",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.27: Fixed mixed-difficulty generation for mathematics and advanced-reasoning families by selecting a concrete level 1–3 per task. Active pool remains 35 families; review/statistics features and learner data schema retained."
+  "notes": "v0.4.28: Replaced hardcoded lesson-completion claims with the approved six-module, 24-week program structure. Full 96-lesson calendar and personal lesson-progress synchronization remain unintegrated. Active generator pool remains 35 families."
 }
