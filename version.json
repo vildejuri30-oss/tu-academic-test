@@ -1,6 +1,6 @@
 {
-  "version": "0.4.22",
+  "version": "0.4.23",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.22: New EKI-based rektsioon generator family; selector, mixed mode and regression checks updated. Manual update and learner data schema retained."
+  "notes": "v0.4.23: Expanded rektsioon generator from 16 to 32 contexts across verb, noun, adjective, adverb and postposition government. Regression suite updated; manual update and learner data schema retained."
 }
