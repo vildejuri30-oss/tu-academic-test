@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1264d8"><meta name="description" content="TÜ Academic Test — персональная система подготовки">
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!window.__tuControllerReloaded){window.__tuControllerReloaded=true;location.reload();}});}</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.addEventListener("controllerchange",()=>{if(window.reloadAfterUpdate&&!window.__tuControllerReloaded){window.__tuControllerReloaded=true;location.reload();}});}</script>
 <link rel="manifest" href="./manifest.webmanifest"><script src="./generator.js" defer></script><script src="./curriculum-generator.js" defer></script><script src="./advanced-generator.js" defer></script><script src="./language-generator.js" defer></script><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>TÜ Academic Test v0.4.5</title>
 <style>
@@ -58,7 +58,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}
 </main><footer>TÜ Academic Test v1.0 · PWA foundation v0.4.5</footer></div>
 <nav><button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Главная</button><button data-page="program" onclick="show('program')"><span>▦</span>Модули</button><button data-page="tests" onclick="show('tests')"><span>☑</span>Тесты</button><button data-page="stats" onclick="show('stats')"><span>▥</span>Статистика</button><button data-page="settings" onclick="show('settings')"><span>⚙</span>Система</button></nav>
 <script>
-const APP_VERSION='0.4.5', DATA_KEY='tu-academic-test-data-v1';
+const APP_VERSION='0.4.6', DATA_KEY='tu-academic-test-data-v1';
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));scrollTo({top:0,behavior:'smooth'});}
 function getData(){try{return JSON.parse(localStorage.getItem(DATA_KEY))||{schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}catch{return {schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}}
 function downloadBackup(){const payload={app:'TU Academic Test',schema:1,exportedAt:new Date().toISOString(),data:getData()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tu-academic-test-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('backupStatus').textContent='Резервная копия подготовлена.'}
