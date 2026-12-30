@@ -101,17 +101,17 @@ function candidates(type,level){
   // Parameterized polygon cards, compound cards and line-intersection diagrams.
   const shapeKinds=['tri','square','diamond','pent','hex','hept','oct'];
   if(level===1){
-   for(const kind of shapeKinds)for(let ask=0;ask<2;ask++)for(let variant=0;variant<12;variant++){
+   for(const kind of shapeKinds)for(let ask=0;ask<3;ask++)for(let variant=0;variant<12;variant++){
     const n=polygonSides[kind];
-    out.push({type,level,params:{type,level,kind,ask,variant},question:asks[ask]+'<div class="shape-row">'+card(kind,variant*30)+'</div>',answer:n,choices:distractors(n,[n-2,n-1,n+1,n+2,n+3],'counting').map(Number),explanation:'Hulknurga külgede ja tippude arv on võrdne. Loenda iga külg või tipp üks kord.'});
+    out.push({type,level,params:{type,level,kind,ask,variant},question:['Mitu külge on kujundil?','Mitu külge kujundil kokku on?','Loenda kujundi kõik küljed.'][ask]+'<div class="shape-row">'+card(kind,variant*30)+'</div>',answer:n,choices:distractors(n,[n-2,n-1,n+1,n+2,n+3],'counting').map(Number),explanation:'Hulknurga külgede ja tippude arv on võrdne. Loenda iga külg või tipp üks kord.'});
    }
   } else if(level===2){
-   for(let a=0;a<shapeKinds.length;a++)for(let b=0;b<shapeKinds.length;b++)for(let relation=0;relation<3;relation++)for(let ask=0;ask<2;ask++){
+   for(let a=0;a<shapeKinds.length;a++)for(let b=0;b<shapeKinds.length;b++)for(let relation=0;relation<3;relation++)for(let ask=0;ask<6;ask++){
     const count=relation===0?2:relation===1?3:4;
     const kinds=Array.from({length:count},(_,i)=>shapeKinds[(a+i*b+relation)%shapeKinds.length]);
-    const n=relation===0?count:relation===1?kinds.reduce((s,k)=>s+polygonSides[k],0):kinds.reduce((s,k)=>s+polygonSides[k],0)-2;
+    const n=relation===0?count:relation===1?kinds.reduce((s,k)=>s+polygonSides[k],0):kinds.reduce((s,k)=>s+polygonSides[k],0)-2,askType=ask<3?0:1,phr=ask%3;
     const visual=kinds.map(k=>card(k)).join('');
-    out.push({type,level,params:{type,level,a,b,relation,ask},question:(ask===0?'Mitu eraldi kujundit on kaardil?':'Mitu külge on kõigil kujunditel kokku?')+'<div class="shape-row">'+visual+'</div>',answer:ask===0?count:n,choices:distractors(ask===0?count:n,[ask===0?count-1:n-1,ask===0?count+1:n+1,ask===0?count+2:n+2,ask===0?count+3:n+3],'counting').map(Number),explanation:ask===0?'Loenda eraldi suletud kujundid.':'Liida iga kujundi küljed kokku; ühtegi külge ei jäeta vahele.'});
+    out.push({type,level,params:{type,level,a,b,relation,ask},question:(askType===0?['Mitu eraldi kujundit on kaardil?','Kui palju üksikuid kujundeid on näha?','Loenda kõik eraldi kujundid.'][phr]:['Mitu külge on kõigil kujunditel kokku?','Kui palju külgi on kujunditel kokku?','Liida kõigi kujundite küljed.'][phr])+'<div class="shape-row">'+visual+'</div>',answer:askType===0?count:n,choices:distractors(askType===0?count:n,[askType===0?count-1:n-1,askType===0?count+1:n+1,askType===0?count+2:n+2,askType===0?count+3:n+3],'counting').map(Number),explanation:askType===0?'Loenda eraldi suletud kujundid.':'Liida iga kujundi küljed kokku; ühtegi külge ei jäeta vahele.'});
    }
   } else {
    for(let intersections=1;intersections<=6;intersections++)for(let inner=0;inner<=5;inner++)for(let closed=1;closed<=4;closed++)for(let ask=0;ask<3;ask++){
@@ -169,19 +169,19 @@ function candidates(type,level){
    if(rule==='size')scale=sizes[v%3];
     let drawing=svg(k,rot).replace('fill="#eaf3ff"','fill="'+fill+'"');if(rule==='size')drawing=scaleSvg(drawing,scale);return '<div class="matrix-cell">'+drawing+'</div>';
   };
-  for(const rule of rules)for(const kind of shapes)for(let base=0;base<3;base++)for(const direction of ['rows','columns'])for(let step of [1,2]){
+  for(const rule of rules)for(const kind of shapes)for(let base=0;base<3;base++)for(const direction of ['rows','columns'])for(let step of [1,2])for(let ask=0;ask<3;ask++){
    const answerIndex=8,answer=rule==='shape'?shapes[(shapes.indexOf(kind)+base+answerIndex*step)%shapes.length]:String(rule==='rotation'?(base+answerIndex*step)*90%360:(base+answerIndex*step)%3);
    const cells=Array.from({length:9},(_,i)=>{if(i===8)return '<div class="matrix-cell question-mark">?</div>';const rr=Math.floor(i/3),cc=i%3,index=direction==='rows'?rr*3+cc:cc*3+rr;return cell(kind,index,rule,base,step);});
    const options=rule==='shape'?shapes.filter(x=>x!==answer).slice(0,3).concat([answer]):['0','1','2','3'].filter(x=>x!==answer).slice(0,3).concat([answer]);
-   out.push({type,level,params:{type,level,rule,kind,base,direction,step},question:'Milline element lõpetab 3×3 maatriksi? Muutus liigub '+(direction==='rows'?'ridade':'veergude')+' kaupa.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:options,explanation:rule==='shape'?'Jälgi kujundite järjekorda reas või veerus. Iga järgmine lahter liigub sama sammu võrra edasi.':rule==='rotation'?'Iga järgmine lahter pöördub sama nurga võrra.':rule==='fill'?'Täidise toon liigub kolmesammulises tsüklis.':'Kujundi suurus muutub kolmesammulises tsüklis.',rule});
+   out.push({type,level,params:{type,level,rule,kind,base,direction,step,ask},question:['Milline element lõpetab 3×3 maatriksi?','Vali maatriksi puuduv element.','Milline variant järgib maatriksi mustrit?'][ask]+' Muutus liigub '+(direction==='rows'?'ridade':'veergude')+' kaupa.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:options,explanation:rule==='shape'?'Jälgi kujundite järjekorda reas või veerus. Iga järgmine lahter liigub sama sammu võrra edasi.':rule==='rotation'?'Iga järgmine lahter pöördub sama nurga võrra.':rule==='fill'?'Täidise toon liigub kolmesammulises tsüklis.':'Kujundi suurus muutub kolmesammulises tsüklis.',rule});
   }
  } else if(type==='analogy'){
   const transforms=['rotate-90','mirror-v','mirror-h','fill-dark'];
   const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
   const render=(kind,t,angle)=>{let s=svg(kind,(angle+(t==='rotate-90'?90:0))%360,t==='mirror-v',t==='mirror-h');if(t==='fill-dark')s=s.replace('fill="#eaf3ff"','fill="#1264d8"');return s;};
-  for(const transform of transforms)for(const kind of shapes)for(const target of shapes)for(let sourceAngle of [0,90,180,270])for(let targetAngle of [0,90,180,270]){
+  for(const transform of transforms)for(const kind of shapes)for(const target of shapes)for(let sourceAngle of [0,90,180,270])for(let targetAngle of [0,90,180,270])for(let ask=0;ask<3;ask++){
    if(kind===target)continue;
-   out.push({type,level,params:{type,level,transform,kind,target,sourceAngle,targetAngle},question:'Rakenda kujundile C sama teisendus nagu A → B.<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,transform,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer:transform,choices:transforms.filter(x=>x!==transform),explanation:transform==='rotate-90'?'Teisendus on 90° päripäevane pööramine. Rakenda sama pööre kujundile C.':transform==='mirror-v'?'Teisendus on peegeldus vertikaaltelje suhtes.':transform==='mirror-h'?'Teisendus on peegeldus horisontaaltelje suhtes.':'Teisendus muudab kujundi täidise tumedaks, kuju jääb samaks.'});
+   out.push({type,level,params:{type,level,transform,kind,target,sourceAngle,targetAngle,ask},question:['Rakenda kujundile C sama teisendus nagu A → B.','Leia kujundi C tulemus, kui A → B näitab teisendusreeglit.','Milline teisendus viib kujundi C õigesse lõppasendisse?'][ask]+'<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,transform,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer:transform,choices:transforms.filter(x=>x!==transform),explanation:transform==='rotate-90'?'Teisendus on 90° päripäevane pööramine. Rakenda sama pööre kujundile C.':transform==='mirror-v'?'Teisendus on peegeldus vertikaaltelje suhtes.':transform==='mirror-h'?'Teisendus on peegeldus horisontaaltelje suhtes.':'Teisendus muudab kujundi täidise tumedaks, kuju jääb samaks.'});
   }
  } else if(type==='feature-sequence'){
   const shapes=level===1?['tri','square','diamond','pent','hex']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
@@ -226,8 +226,8 @@ function candidates(type,level){
  } else if(type==='symmetry'){
   const shapes=level===1?['tri','square','diamond','rect','pent','hex','oct']:level===2?['tri','square','diamond','rect','pent','hex','oct','asym']:['tri','square','diamond','rect','pent','hex','hept','oct','arrow','asym'];
   const axes={tri:3,square:4,diamond:2,rect:2,pent:5,hex:6,hept:7,oct:8,arrow:1,asym:0};
-  const asks=['Mitu sümmeetriatelge on kujundil?','Leia kujund, millel on täpselt {n} sümmeetriatelge.'];
-  for(const kind of shapes)for(let rotation=0;rotation<12;rotation++)for(let ask=0;ask<2;ask++){
+  const asks=['Mitu sümmeetriatelge on kujundil?','Leia kujund, millel on täpselt {n} sümmeetriatelge.','Loenda kõik kujundi sümmeetriateljed.'];
+  for(const kind of shapes)for(let rotation=0;rotation<12;rotation++)for(let ask=0;ask<3;ask++){
    const answer=String(axes[kind]);
    out.push({type,level,params:{type,level,kind,rotation,ask},question:asks[ask].replace('{n}',answer)+'<div class="shape-row">'+card(kind,rotation*30)+'</div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Pööre ei muuda sümmeetriatelgede arvu.'});
   }
