@@ -118,28 +118,26 @@ function candidates(type,level){
   const rules=['shape','rotation','fill','size'];
   const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
   const fills=['#eaf3ff','#9cc5ff','#1264d8'],sizes=[.62,.8,1];
-  const cell=(kind,r,col,rule,base)=>{let k=kind,rot=0,fill=fills[0],scale=1;
-   if(rule==='shape')k=shapes[(shapes.indexOf(kind)+r+col)%shapes.length];
-   if(rule==='rotation')rot=(base+(r+col)*90)%360;
-   if(rule==='fill')fill=fills[(base+r+col)%3];
-   if(rule==='size')scale=sizes[(base+r+col)%3];
+  const cell=(kind,index,rule,base,step)=>{const v=base+index*step;let k=kind,rot=0,fill=fills[0],scale=1;
+   if(rule==='shape')k=shapes[(shapes.indexOf(kind)+v)%shapes.length];
+   if(rule==='rotation')rot=v*90%360;
+   if(rule==='fill')fill=fills[v%3];
+   if(rule==='size')scale=sizes[v%3];
    return '<div class="matrix-cell size-'+(scale===1?'large':scale===.8?'medium':'small')+'">'+svg(k,rot).replace('fill="#eaf3ff"','fill="'+fill+'"')+'</div>';
   };
-  for(const rule of rules)for(const kind of shapes)for(let base=0;base<3;base++)for(const direction of ['rows','columns'])for(let variant=0;variant<2;variant++){
-   const r=2,cx=2,idx=base+r+cx;
-   const answer=rule==='shape'?shapes[(shapes.indexOf(kind)+idx)%shapes.length]:rule==='rotation'?String((base+idx*90)%360):rule==='fill'?String((base+idx)%3):String((base+idx)%3);
-   const cells=Array.from({length:9},(_,i)=>{const rr=Math.floor(i/3),cc=i%3;if(i===8)return '<div class="matrix-cell question-mark">?</div>';return cell(kind,direction==='rows'?rr:cc,direction==='rows'?cc:rr,rule,base);});
+  for(const rule of rules)for(const kind of shapes)for(let base=0;base<3;base++)for(const direction of ['rows','columns'])for(let step of [1,2]){
+   const answerIndex=8,answer=rule==='shape'?shapes[(shapes.indexOf(kind)+base+answerIndex*step)%shapes.length]:String(rule==='rotation'?(base+answerIndex*step)*90%360:(base+answerIndex*step)%3);
+   const cells=Array.from({length:9},(_,i)=>{if(i===8)return '<div class="matrix-cell question-mark">?</div>';const rr=Math.floor(i/3),cc=i%3,index=direction==='rows'?rr*3+cc:cc*3+rr;return cell(kind,index,rule,base,step);});
    const options=rule==='shape'?shapes.filter(x=>x!==answer).slice(0,3).concat([answer]):['0','1','2','3'].filter(x=>x!==answer).slice(0,3).concat([answer]);
-   out.push({type,level,params:{type,level,rule,kind,base,direction,variant},question:'Milline element lõpetab 3×3 maatriksi? Vaadeldav muutus toimub '+(direction==='rows'?'ridades':'veergudes')+'.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:options,explanation:rule==='shape'?'Jälgi kujundite järjekorda reas või veerus. Iga järgmine lahter liigub sama sammu võrra edasi.':rule==='rotation'?'Iga lahter pöördub eelmise suhtes 90° võrra.':rule==='fill'?'Täidise toon liigub kolmesammulises tsüklis.':'Kujundi suurus muutub kolmesammulises tsüklis.',rule});
+   out.push({type,level,params:{type,level,rule,kind,base,direction,step},question:'Milline element lõpetab 3×3 maatriksi? Muutus liigub '+(direction==='rows'?'ridade':'veergude')+' kaupa.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:options,explanation:rule==='shape'?'Jälgi kujundite järjekorda reas või veerus. Iga järgmine lahter liigub sama sammu võrra edasi.':rule==='rotation'?'Iga järgmine lahter pöördub sama nurga võrra.':rule==='fill'?'Täidise toon liigub kolmesammulises tsüklis.':'Kujundi suurus muutub kolmesammulises tsüklis.',rule});
   }
  } else if(type==='analogy'){
   const transforms=['rotate-90','mirror-v','mirror-h','fill-dark'];
   const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
-  const render=(kind,t)=>{let s=svg(kind,t==='rotate-90'?90:0,t==='mirror-v',t==='mirror-h');if(t==='fill-dark')s=s.replace('fill="#eaf3ff"','fill="#1264d8"');return s;};
-  for(const transform of transforms)for(const kind of shapes)for(const target of shapes)for(let variant=0;variant<2;variant++){
+  const render=(kind,t,angle)=>{let s=svg(kind,(angle+(t==='rotate-90'?90:0))%360,t==='mirror-v',t==='mirror-h');if(t==='fill-dark')s=s.replace('fill="#eaf3ff"','fill="#1264d8"');return s;};
+  for(const transform of transforms)for(const kind of shapes)for(const target of shapes)for(let sourceAngle of [0,90,180,270])for(let targetAngle of [0,90,180,270]){
    if(kind===target)continue;
-   const opts=transforms.slice();
-   out.push({type,level,params:{type,level,transform,kind,target,variant},question:'Rakenda kujundile C sama teisendus nagu A → B.<div class="shape-row"><div>A'+card(kind)+'</div><span>→</span><div>B'+render(kind,transform)+'</div><span class="arrow-sep">|</span><div>C'+card(target)+'</div><span>→</span><div>?</div></div>',answer:transform,choices:opts.filter(x=>x!==transform),explanation:transform==='rotate-90'?'Teisendus on 90° päripäevane pööramine. Rakenda sama pööre kujundile C.':transform==='mirror-v'?'Teisendus on peegeldus vertikaaltelje suhtes.':transform==='mirror-h'?'Teisendus on peegeldus horisontaaltelje suhtes.':'Teisendus muudab kujundi täidise tumedaks, kuju jääb samaks.'});
+   out.push({type,level,params:{type,level,transform,kind,target,sourceAngle,targetAngle},question:'Rakenda kujundile C sama teisendus nagu A → B.<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,transform,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer:transform,choices:transforms.filter(x=>x!==transform),explanation:transform==='rotate-90'?'Teisendus on 90° päripäevane pööramine. Rakenda sama pööre kujundile C.':transform==='mirror-v'?'Teisendus on peegeldus vertikaaltelje suhtes.':transform==='mirror-h'?'Teisendus on peegeldus horisontaaltelje suhtes.':'Teisendus muudab kujundi täidise tumedaks, kuju jääb samaks.'});
   }
  } else if(type==='feature-sequence'){
   const fills=['empty','hatch','solid'],sizes=[.65,.8,1],angles=[0,90,180,270],inners=['none','dot','line'];
@@ -185,7 +183,7 @@ function optionSvg(raw,value){
   const scale=[.62,.8,1][Number(value)]||1;return svg(kind).replace('<g transform=','<g transform="translate('+(50-50*scale)+' '+(50-50*scale)+') scale('+scale+')" ');
  }
  if(raw.type==='analogy'){
-  const t=String(value),kind=raw.params.target;let s=svg(kind,t==='rotate-90'?90:0,t==='mirror-v',t==='mirror-h');
+  const t=String(value),kind=raw.params.target,angle=raw.params.targetAngle;let s=svg(kind,(angle+(t==='rotate-90'?90:0))%360,t==='mirror-v',t==='mirror-h');
   if(t==='fill-dark')s=s.replace('fill="#eaf3ff"','fill="#1264d8"');return s;
  }
  if(raw.type==='rotation')return svg(raw.params.kind,Number(value));
