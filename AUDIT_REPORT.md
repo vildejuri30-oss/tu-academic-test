@@ -357,3 +357,20 @@ Each target is isolated as one blank while the other objects remain visible. The
 This is a curated set based on EKI examples, not a general parser for coordinated objects or a native-speaker review of every possible sentence. No learner data is migrated or reset.
 
 Source: EKI, [Eri käändes sihitised ühes lauses](https://teatmik.eki.ee/teatmik/eri-kaandes-sihitised-uhes-lauses/).
+
+
+## Adjective agreement and clause attachment audit — v0.4.21
+
+Added eight advanced object-case contexts grounded in EKI's guidance on adjective agreement and full-object case:
+
+- `põneva raamatu`: singular genitive full object with agreeing adjective.
+- `põnevat raamatut`: partitive object in a durative reading, with both words in the partitive.
+- `uut autot`: negative clause; adjective and noun both partitive.
+- `uued naabrid`: plural nominative full object; adjective agrees in number and case.
+- `tegi otsuse uus maja ehitada` versus `otsustas uue maja ehitada`: distinguishes the object of the `da`-infinitive from the object governed by the main verb.
+- `Palun esitada uus avaldus`: direct request with a `da`-infinitive and nominative full object.
+- `ei lugenud põnevat raamatut läbi`: negative object remains partitive despite the resultative particle.
+
+The regression suite checks exact phrase forms and full sentence templates, plus all three level-pool counts. The new contexts are L3-only. The level-3 pool now contains 45 contexts / 135 candidates; L1 and L2 remain 6 and 24. This is a curated set, not a complete noun-phrase inflector: the adjective-agreement source explicitly documents exceptions (e.g. indeclinable adjectives and non-agreeing past participles), which are not generalized by this generator.
+
+Sources: EKI, [Omadussõnalise täiendi ühildumine](https://teatmik.eki.ee/teatmik/omadussonalise-taiendi-uhildumine/); [Täissihitise kääne](https://teatmik.eki.ee/teatmik/taissihitise-kaane/); [Erandlikke sihitise kasutusi](https://teatmik.eki.ee/teatmik/erandlikke-sihitise-kasutusi/); [Osasihitis ja täissihitis](https://teatmik.eki.ee/teatmik/osasihitise-ja-taissihitise/).
