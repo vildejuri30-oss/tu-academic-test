@@ -265,7 +265,7 @@ function optionSvg(raw,value){
  if(['odd-one-out','symmetry','underdetermined'].includes(raw.type))return '';
  if(raw.type==='paper-fold'){
   const [cut,coords]=String(value).split('|'),points=coords.split(';').map(p=>p.split(',').map(Number));
-  return '<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':cut==='edge'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(x-5)+' '+(y+5)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' Z" fill="#d33"/>').join('')+'</svg>';
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':cut==='square'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(x-5)+' '+(y+5)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' Z" fill="#d33"/>').join('')+'</svg>';
  }
  if(raw.type==='feature-sequence'){
   const p=raw.params,v=String(value);
