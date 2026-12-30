@@ -15,7 +15,7 @@ const ASK={
  rotation:['Milline kujutis tekib pööramisel?','Vali kujundi õige pööratud asend.','Milline variant vastab antud pöördenurgale?','Kuidas näeb kujund välja pärast pööramist?'],
  reflection:['Milline kujutis on antud kujundi peegelpilt?','Vali õige peegeldus.','Milline variant tekib peegeldamisel?','Leia kujundi peegelpilt näidatud telje suhtes.'],
  counting:['Mitu külge on kujundil?','Mitu nurka on kujundil?','Mitu lõikepunkti on joonisel?','Mitu eraldi kujundit on kaardil?','Mitu sisemist sirglõiku on kujutatud?'],
- 'odd-one-out':['Milline kujund erineb teistest?','Leia rühmast sobimatu kujund.','Milline kujund ei kuulu samasse rühma?','Vali kujund, mis rikub ülejäänud rühma reeglit.']
+ 'odd-one-out':['Milline kujund erineb teistest?','Leia rühmast sobimatu kujund.','Milline kujund ei kuulu samasse rühma?','Vali kujund, mis rikub ülejäänud rühma reeglit.'],\n 'feature-sequence':['Milline kujund jätkab tunnuste muutumise jada?','Vali järgmine kujund tunnuste jadas.','Milline variant sobib mustri jätkuks?']
 };
 const svg=(kind,rotation=0,mirror=false,flip=false)=>{
  const shapes={
@@ -36,7 +36,7 @@ const svg=(kind,rotation=0,mirror=false,flip=false)=>{
  return '<svg viewBox="0 0 100 100" role="img" aria-label="geomeetriline kujund"><g transform="'+(mirror?'translate(100 0) scale(-1 1) ':'')+(flip?'translate(0 100) scale(1 -1) ':'')+'rotate('+rotation+' 50 50)" fill="#eaf3ff" stroke="#1264d8" stroke-width="4" stroke-linejoin="round">'+body+'</g></svg>';
 };
 const card=(kind,rot=0,mir=false,flip=false)=>'<span class="shape-card">'+svg(kind,rot,mir,flip)+'</span>';
-const scaleSvg=(markup,scale)=>markup.replace(/<g transform="[^"]*"/,'<g transform="translate(50 50) scale('+scale+') translate(-50 -50)"');
+const scaleSvg=(markup,scale)=>markup.replace(/<g transform="[^"]*"/,'<g transform="translate(50 50) scale('+scale+') translate(-50 -50)"');\nconst featureSvg=(kind,rotation=0,fill=0,scale=1,inner=0)=>{let s=svg(kind,rotation).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8'][fill%3])+'"');s=scaleSvg(s,scale);if(inner===1)s=s.replace('</g></svg>','<circle cx="50" cy="50" r="6" fill="#d33"/></g></svg>');if(inner===2)s=s.replace('</g></svg>','<path d="M35 50 H65" stroke="#d33" stroke-width="4"/></g></svg>');return s;};
 const polygonSides={tri:3,square:4,diamond:4,pent:5,hex:6,hept:7,oct:8};
 const canonical=o=>JSON.stringify(o);
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0');};
@@ -141,10 +141,24 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,transform,kind,target,sourceAngle,targetAngle},question:'Rakenda kujundile C sama teisendus nagu A → B.<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,transform,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer:transform,choices:transforms.filter(x=>x!==transform),explanation:transform==='rotate-90'?'Teisendus on 90° päripäevane pööramine. Rakenda sama pööre kujundile C.':transform==='mirror-v'?'Teisendus on peegeldus vertikaaltelje suhtes.':transform==='mirror-h'?'Teisendus on peegeldus horisontaaltelje suhtes.':'Teisendus muudab kujundi täidise tumedaks, kuju jääb samaks.'});
   }
  } else if(type==='feature-sequence'){
-  const fills=['empty','hatch','solid'],sizes=[.65,.8,1],angles=[0,90,180,270],inners=['none','dot','line'];
-  for(const kind of ['tri','square','diamond','pent','hex'])for(let a=0;a<4;a++)for(let f=0;f<3;f++)for(let sz=0;sz<3;sz++)for(let inner=0;inner<3;inner++){
-   const next=(a+90)%360, nf=(f+1)%3, ns=(sz+1)%3, ni=(inner+1)%3;
-   out.push({type,level,params:{type,level,kind,a,f,sz,inner},question:'Milline kujundi tunnus muutub järgmisena? <div class="shape-row">'+[0,1,2,3].map(i=>card(kind,(a+i*90)%360)).join('')+'<b>?</b></div>',answer:String(level===1?next:level===2?nf:next+'-'+nf),choices:distractors(String(level===1?next:level===2?nf:next+'-'+nf),level===1?['0','90','180','270']:level===2?['empty','hatch','solid']:['0-empty','90-hatch','180-solid','270-empty'],'feature-sequence'),explanation:'Jälgi kujundi omadusi eraldi. Iga tunnus muutub oma kindla sammu järgi.'});
+  const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
+  for(const kind of shapes)for(let start=0;start<4;start++)for(let step=1;step<=3;step++)for(let ask=0;ask<3;ask++){
+   if(level===1){
+    const seq=[0,1,2,3].map(i=>(start+i*step*90)%360),answer=String((start+4*step)%4*90);
+    const distract=['0','90','180','270'].filter(x=>x!==answer);
+    out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Kujund pöördub igas sammus sama nurga võrra. Jätka sama pöördenurka.'});
+   }else if(level===2){
+    const seq=[0,1,2,3].map(i=>(start+i*step)%3),answer='fill:'+((start+4*step)%3);
+    const distract=['fill:0','fill:1','fill:2'].filter(x=>x!==answer);
+    out.push({type,level,params:{type,level,feature:'fill',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(v=>'<span class="shape-card">'+featureSvg(kind,0,v)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Täidise toon muutub kindlas tsüklis. Jätka sama värvijärjestust.'});
+   }else{
+    for(let inner=0;inner<3;inner++){
+     const seq=[0,1,2,3].map(i=>'<span class="shape-card">'+featureSvg(kind,(start+i*step*90)%360,(start+i*step)%3,1,(inner+i)%3)+'</span>').join('');
+     const answer=((start+4*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+4)%3);
+     const wrong=[((start+3*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+4)%3),((start+4*step)%4*90)+':'+((start+3*step)%3)+':'+((inner+4)%3),((start+4*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+3)%3)];
+     out.push({type,level,params:{type,level,feature:'combined',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq+'<b>?</b></div>',answer,choices:wrong,explanation:'Kolm tunnust muutuvad kindla sammuga: pöördenurk, täidis ja sisemine märk. Jätka iga tunnuse tsüklit eraldi.'});
+    }
+   }
   }
  } else if(type==='paper-fold'){
   for(const folds of [1,2])for(const direction of ['vertical','horizontal','diagonal'])for(let x=1;x<=8;x++)for(let y=1;y<=8;y++)for(const cut of ['hole','edge','corner']){
@@ -175,7 +189,13 @@ function makeItem(raw){
  return {type:raw.type,level:raw.level,skill:raw.type,params:raw.params,question:raw.question,answer,options:all.map(v=>({value:v,label:raw.type==='odd-one-out'?['I','II','III','IV'][Number(v)]:v,svg:optionSvg(raw,v)})),explanation:raw.explanation,visual:raw.type};
 }
 function optionSvg(raw,value){
- if(['odd-one-out','feature-sequence','paper-fold','symmetry','underdetermined'].includes(raw.type))return '';
+ if(['odd-one-out','paper-fold','symmetry','underdetermined'].includes(raw.type))return '';
+ if(raw.type==='feature-sequence'){
+  const p=raw.params,v=String(value);
+  if(p.feature==='rotation')return featureSvg(p.kind,Number(v),0);
+  if(p.feature==='fill')return featureSvg(p.kind,0,Number(v.split(':')[1]));
+  const [angle,fill,inner]=v.split(':').map(Number);return featureSvg(p.kind,angle,fill,1,inner);
+ }
  if(raw.type==='matrix'){
   const kind=raw.params.kind,rule=raw.params.rule,base=raw.params.base;
   if(rule==='shape')return svg(String(value));
