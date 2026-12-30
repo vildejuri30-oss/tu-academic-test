@@ -217,7 +217,7 @@ function candidates(type,level){
   }
  } else if(type==='paper-fold'){
   const folds=level===1?['vertical','horizontal']:level===2?['vertical','horizontal','vertical-horizontal']:['vertical','horizontal','vertical-horizontal','diagonal'];
-  const asks=['Milline kujutis tekib pärast paberi täielikku lahtivoltimist?','Vali õige lahtivolditud paber.','Kuidas paiknevad lõiked pärast mõlema voldi avamist?'];
+  const asks=['Milline kujutis tekib pärast paberi täielikku lahtivoltimist?','Vali õige lahtivolditud paber.','Kuhu jäävad lõiked, kui paber uuesti lahti teha?'];
   const encode=(cut,points)=>cut+'|'+points.map(p=>p.join(',')).sort().join(';');
   const paper=(cut,points)=>'<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':cut==='edge'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(x-5)+' '+(y+5)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' Z" fill="#d33"/>').join('')+'</svg>';
   for(const fold of folds)for(let x=1;x<=(fold==='horizontal'||fold==='diagonal'?8:4);x++)for(let y=1;y<=(fold==='vertical'||fold==='diagonal'?8:4);y++)for(const cut of ['hole','edge','corner'])for(let ask=0;ask<3;ask++){
