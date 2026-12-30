@@ -31,12 +31,12 @@ const permutations=a=>a.length===1?[a]:a.flatMap((v,i)=>permutations(a.filter((_
 function candidates(type,level=1){
  const out=[],push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='divisibility'){
-  const nums=[12,15,18,20,24,30,36,40,42,48,54,60,72,84,90,96,108,120];
+  const nums=level===1?[12,15,18,20,24,30]:level===2?[12,15,18,20,24,30,36,40,42,48,54,60]:[12,15,18,20,24,30,36,40,42,48,54,60,72,84,90,96,108,120,126,144,150,180,210,240,270,300];
   for(let a of nums)for(let b of [2,3,4,5,6,8,9,10,12])for(let phr=0;phr<3;phr++){
    const answer=lcm(a,b),question=['Kaks bussi väljuvad samast peatusest iga '+a+' ja '+b+' minuti järel. Mitme minuti pärast väljuvad nad koos?','Leia arvude '+a+' ja '+b+' vähim ühiskordne.','Milline on väikseim arv, mis jagub nii '+a+' kui ka '+b+'-ga?'][phr];
    push({kind:'lcm',a,b,phr},question,answer,[a*b,gcd(a,b),answer+a],'Vähim ühiskordne on väikseim positiivne arv, mis jagub mõlema arvuga.');
   }
-  for(let a of [24,30,36,40,48,54,60,72,84,90,96,108,120])for(let b of [2,3,4,5,6,8,9,10,12])for(let phr=0;phr<3;phr++){
+  for(let a of (level===1?[24,30,36,40,48,54]:level===2?[24,30,36,40,48,54,60,72,84,90,96,108,120]:[24,30,36,40,48,54,60,72,84,90,96,108,120,144,180,210,240,270,300]))for(let b of [2,3,4,5,6,8,9,10,12])for(let phr=0;phr<3;phr++){
    const answer=gcd(a,b),question=['Leia arvude '+a+' ja '+b+' suurim ühistegur.','Millise suurima võrdse rühma saab moodustada '+a+' ja '+b+' esemest nii, et midagi üle ei jää?','Leia suurim arv, mis jagab nii '+a+' kui ka '+b+' ilma jäägita.'][phr];
    push({kind:'gcd',a,b,phr},question,answer,[lcm(a,b),a+b,Math.min(a,b)],'Suurim ühistegur jagab mõlemad arvud jäägita.');
   }
@@ -56,12 +56,12 @@ function candidates(type,level=1){
   }
  }else if(type==='dice-probability'){
   const choose=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
-  if(level===1||level===3)for(let n=1;n<=8;n++)for(let heads=0;heads<=n;heads++)for(let phr=0;phr<3;phr++){
+  const maxToss=level===1?9:level===2?10:12;\n  for(let n=1;n<=maxToss;n++)for(let heads=0;heads<=n;heads++)for(let phr=0;phr<3;phr++){
    const answer=frac(choose(n,heads),2**n);
    const question=['Visatakse '+n+' õiglast münti. Leia tõenäosus saada täpselt '+heads+' kulli.','Mitu tõenäosus on saada '+n+' mündiviskel täpselt '+heads+' kulli?','Õiglast münti visatakse '+n+' korda. Kui suur on tõenäosus, et kullide arv on '+heads+'?'][phr];
    push({kind:'coins-exact',n,heads,phr},question,answer,[frac(choose(n,Math.min(n,heads+1)),2**n),frac(1,2**n),frac(choose(n,heads),n)],'Kõik mündivisked on sõltumatud. Täpselt k kulli saamise võimaluste arv on kombinatsioonide arv C(n,k), jagatud 2ⁿ-ga.');
   }
-  if(level>=2)for(const kind of (level===2?['sum-equals']:['sum-equals','sum-at-least','difference','even-sum']))for(let target=kind==='sum-equals'?2:kind==='sum-at-least'?3:kind==='difference'?0:0;target<=(kind==='sum-equals'?12:kind==='sum-at-least'?12:kind==='difference'?5:0);target++)for(let phr=0;phr<3;phr++){
+  for(const kind of (level===1?['sum-equals']:level===2?['sum-equals','sum-at-least','difference']:['sum-equals','sum-at-least','difference','even-sum']))for(let target=kind==='sum-equals'?2:kind==='sum-at-least'?3:kind==='difference'?0:0;target<=(kind==='sum-equals'?12:kind==='sum-at-least'?12:kind==='difference'?5:0);target++)for(let phr=0;phr<3;phr++){
    let count=0;for(let x=1;x<=6;x++)for(let y=1;y<=6;y++){if(kind==='sum-equals'&&x+y===target)count++;if(kind==='sum-at-least'&&x+y>=target)count++;if(kind==='difference'&&Math.abs(x-y)===target)count++;if(kind==='even-sum'&&(x+y)%2===0)count++;}
    const answer=frac(count,36),desc=kind==='sum-equals'?'silmatorke summa '+target:kind==='sum-at-least'?'summa vähemalt '+target:kind==='difference'?'täringute silmade vahe '+target:'paarissumma';
    const question=['Visatakse kahte tavalist täringut. Leia tõenäosus saada '+desc+'.','Kaht kuuekülgset täringut visatakse korraga. Kui suur on tõenäosus, et tulemused vastavad tingimusele: '+desc+'?','Leia kahe täringu viskel sündmuse tõenäosus: '+desc+'.'][phr];
