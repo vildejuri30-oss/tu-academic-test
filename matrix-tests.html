@@ -134,6 +134,28 @@ function runAdvancedRandomization(){
  }
  return positions.length+' randomized advanced items checked for valid answer placement.';
 }
+function runEstonianCaseContexts(){
+ const expected={
+  nom:['___ on olemas.','___ asub siin.','___ on oluline.','___ on uus.','___ on huvitav.'],
+  gen:['___ nimi on kirjas.','___ suurus on teada.','___ kirjeldus on lühike.','___ asukoht on teada.','___ värv on hele.'],
+  part:['Ma näen ___.','Ma otsin ___.','Ma mäletan ___.','Ma tunnen ___.','Ma vajan ___.'],
+  iness:['Ma olen ___.','Ma viibin ___.','Ma asun ___.','Ma liigun ___.','Ma peitun ___.'],
+  elat:['Ma tulen ___.','Ma lahkun ___.','Ma eemaldun ___.','Ma liigun välja ___.','Ma tulen tagasi ___.']
+ };
+ const rows=TULanguageGenerator.candidates('case-form',3);
+ for(const [k,phrases] of Object.entries(expected)){
+  const matching=rows.filter(x=>x.params.kase===k);
+  assert(matching.length>0,'Missing case '+k);
+  for(const item of matching){
+   const context=item.params.context;
+   assert(context>=0&&context<phrases.length,'Context index outside approved phrase set');
+   const expectedSentence=phrases[context].replace('___','_____');
+   assert(item.question.includes(expectedSentence),'Unexpected sentence context for '+k+': '+item.question);
+   assert(item.answer&&item.answer.length>0,'Missing inflected answer for '+k);
+  }
+ }
+ return rows.length+' case-form candidates checked against controlled context templates.';
+}
 function run(){
  const results=[
   test('M03 visual generators',runM03),
@@ -142,6 +164,7 @@ function run(){
   test('Complete ranking chains',runOrderChain),
   test('Logic vocabulary facts',runLogicVocabulary),
   test('Estonian numeral boundaries',runLanguageNumeralBoundary),
+  test('Estonian case contexts',runEstonianCaseContexts),
   test('Advanced option placement',runAdvancedRandomization),
   test('Estonian language generators',()=>runGeneratorGroup(groups[3])),
   test('No persistent learner-data access',()=>{
