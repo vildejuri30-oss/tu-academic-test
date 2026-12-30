@@ -80,9 +80,14 @@ function candidates(type,level=1){
    {id:'porridge-result',noun:'puder',sentence:'Poiss sõi ____ ära.',answer:'pudru',wrong:['puder','putru','pudruga'],explanation:'Omastav (pudru) on täissihitis: lause on jaatav, tegevus on tulemuslik, puder on tervik ning sööma võimaldab siin täissihitist.'},
    {id:'porridge-negative',noun:'puder',sentence:'Poiss ei söönud ____ ära.',answer:'putru',wrong:['puder','pudru','pudruga'],explanation:'Eitavas lauses kasutatakse osasihitist: putru. Täissihitise tavatingimused ei kehti eituse korral.'},
    {id:'bread-imperative',noun:'leib',sentence:'Osta homseks ____!',answer:'leib',wrong:['leiva','leiba','leivaga'],explanation:'Käskivas kõneviisis võib täissihitis olla nimetavas: leib. EKI toob sama näite: „osta homseks leib”.'},
-   {id:'partitive-verb',noun:'koosolek',sentence:'Ta alustas ____.',answer:'koosolekut',wrong:['koosolek','koosoleku','koosolekuga'],explanation:'Alustama on partitiivverb ja nõuab osasihitist: koosolekut. Pelgalt lõpetatud tegevus ei muuda seda täissihitiseks.'}
+   {id:'partitive-verb',noun:'koosolek',sentence:'Ta alustas ____.',answer:'koosolekut',wrong:['koosolek','koosoleku','koosolekuga'],explanation:'Alustama on partitiivverb ja nõuab osasihitist: koosolekut. Pelgalt lõpetatud tegevus ei muuda seda täissihitiseks.'},
+   {id:'plural-full-object',noun:'laps',sentence:'Ema saatis ____ kooli.',answer:'lapsed',wrong:['lapse','lapsi','lastega'],explanation:'Mitmuslik täissihitis on nimetavas: lapsed. EKI näide on „ema saatis lapsed kooli”; ainsuse lapse korral oleks vorm omastav.'},
+   {id:'impersonal-full-object',noun:'ettepanek',sentence:'Koosolekul tehti ____.',answer:'ettepanek',wrong:['ettepaneku','ettepanekut','ettepanekuga'],explanation:'Umbisikulises tegumoes on täissihitis nimetavas: tehti ettepanek. Võrdle isikulise tegumoega „tegime ettepaneku”.'},
+   {id:'da-infinitive-object',noun:'kutsikas',sentence:'Pere tegi otsuse ____ võtta.',answer:'kutsikas',wrong:['kutsika','kutsikat','kutsikaga'],explanation:'Sihitis laiendab da-tegevusnime võtta ja on nimetavas: kutsikas. Põhiverbi tegi sihitis on otsuse.'},
+   {id:'da-infinitive-main-verb',noun:'kutsikas',sentence:'Pere otsustas ____ võtta.',answer:'kutsika',wrong:['kutsikas','kutsikat','kutsikaga'],explanation:'Siin kuulub võtta-infinitiiv öeldise otsustas juurde ning selle sihitis on omastavas: kutsika. Võrdle „tegi otsuse kutsikas võtta”.'},
+   {id:'negative-not-but',noun:'rahakott',sentence:'Ta ei leidnud mitte võtit, vaid ____.',answer:'rahakoti',wrong:['rahakott','rahakotti','rahakotiga'],explanation:'Vastanduses „mitte .. vaid” võib täissihitis esineda ka eituse korral: rahakoti. EKI toob sama näite.'}
   ];
-  const limit=level===1?2:level===2?4:5;
+  const limit=level===1?2:level===2?5:10;
   const prompts=['Vali sihitise jaoks õige käändevorm.','Täienda lauset grammatiliselt sobiva vormiga.','Milline vorm sobib selle lause sihitiseks?'];
   for(const item of contexts.slice(0,limit))for(let phr=0;phr<3;phr++){
    const sentence=item.sentence.replace('____','_____');
