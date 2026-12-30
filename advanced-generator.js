@@ -45,44 +45,44 @@ function candidates(type,level=1){
    push({kind:'remainder',n,r,k,phr},question,r,[(r+1)%n,(n-r)%n,n],'Jääk on väiksem kui jagaja ning vastab arvule, mis jääb pärast täisrühmade moodustamist üle.');
   }
  }else if(type==='probability'){
-  for(let red=1;red<=8;red++)for(let blue=1;blue<=8;blue++)for(let draw=1;draw<=2;draw++)for(let phr=0;phr<3;phr++){
+  for(let red=1;red<=8;red++)for(let blue=1;blue<=8;blue++)for(let draw=1;draw<=2;draw++)for(let phr=0;phr<3;phr++){if(level===1&&draw!==1)continue;if(level===2&&draw!==2)continue;}
    const total=red+blue;if(draw===1){const ans=frac(red,total);push({red,blue,draw,phr},['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Mis on tõenäosus võtta juhuslikult punane kuul?','Leia punase kuuli võtmise tõenäosus, kui kokku on '+red+' punast ja '+blue+' sinist kuuli.','Kotis on '+total+' kuuli, neist '+red+' punast. Leia punase kuuli tõenäosus.'][phr],ans,[frac(blue,total),frac(red,blue),frac(1,total)],'Tõenäosus = sobivate tulemuste arv / kõigi võrdvõimalike tulemuste arv.');}
    else{const ans=frac(red*(red-1),total*(total-1));if(red<2)continue;push({red,blue,draw,phr},['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Leia tõenäosus võtta kaks punast kuuli järjest ilma tagasipanekuta.','Kaks kuuli võetakse järjest tagasi panemata. Mis on tõenäosus, et mõlemad on punased?','Leia kahe punase kuuli järjestikuse võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.'][phr],ans,[frac(red*red,total*total),frac(red,total),frac((red-1),total-1)],'Ilma tagasipanekuta muutub teise võtmise nimetaja ja soodsa tulemuse arv.');
   }
   }
-  for(let r=1;r<=6;r++)for(let b=1;b<=6;b++)for(let phr=0;phr<3;phr++){
+  if(level===3)for(let r=1;r<=6;r++)for(let b=1;b<=6;b++)for(let phr=0;phr<3;phr++){
    const total=r+b,none=frac(b*(b-1),total*(total-1)),ans=frac(total*(total-1)-b*(b-1),total*(total-1));
    push({r,b,kind:'at-least-one',phr},['Kotis on '+r+' punast ja '+b+' sinist kuuli. Kaks kuuli võetakse ilma tagasipanekuta. Leia tõenäosus, et vähemalt üks on punane.','Leia vähemalt ühe punase kuuli saamise tõenäosus kahe võtmise korral ilma tagasipanekuta.','Kaks kuuli valitakse järjest. Kui suur on tõenäosus, et vähemalt üks neist on punane?'][phr],ans,[none,frac(r*(r-1),total*(total-1)),frac(r,total)],'Kasuta vastandsündmust: vähemalt üks punane = 1 − mõlemad sinised.');
   }
  }else if(type==='dice-probability'){
   const choose=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
-  for(let n=1;n<=8;n++)for(let heads=0;heads<=n;heads++)for(let phr=0;phr<3;phr++){
+  if(level===1||level===3)for(let n=1;n<=8;n++)for(let heads=0;heads<=n;heads++)for(let phr=0;phr<3;phr++){
    const answer=frac(choose(n,heads),2**n);
    const question=['Visatakse '+n+' õiglast münti. Leia tõenäosus saada täpselt '+heads+' kulli.','Mitu tõenäosus on saada '+n+' mündiviskel täpselt '+heads+' kulli?','Õiglast münti visatakse '+n+' korda. Kui suur on tõenäosus, et kullide arv on '+heads+'?'][phr];
    push({kind:'coins-exact',n,heads,phr},question,answer,[frac(choose(n,Math.min(n,heads+1)),2**n),frac(1,2**n),frac(choose(n,heads),n)],'Kõik mündivisked on sõltumatud. Täpselt k kulli saamise võimaluste arv on kombinatsioonide arv C(n,k), jagatud 2ⁿ-ga.');
   }
-  for(const kind of ['sum-equals','sum-at-least','difference','even-sum'])for(let target=kind==='sum-equals'?2:kind==='sum-at-least'?3:kind==='difference'?0:0;target<=(kind==='sum-equals'?12:kind==='sum-at-least'?12:kind==='difference'?5:0);target++)for(let phr=0;phr<3;phr++){
+  if(level>=2)for(const kind of (level===2?['sum-equals']:['sum-equals','sum-at-least','difference','even-sum']))for(let target=kind==='sum-equals'?2:kind==='sum-at-least'?3:kind==='difference'?0:0;target<=(kind==='sum-equals'?12:kind==='sum-at-least'?12:kind==='difference'?5:0);target++)for(let phr=0;phr<3;phr++){
    let count=0;for(let x=1;x<=6;x++)for(let y=1;y<=6;y++){if(kind==='sum-equals'&&x+y===target)count++;if(kind==='sum-at-least'&&x+y>=target)count++;if(kind==='difference'&&Math.abs(x-y)===target)count++;if(kind==='even-sum'&&(x+y)%2===0)count++;}
    const answer=frac(count,36),desc=kind==='sum-equals'?'silmatorke summa '+target:kind==='sum-at-least'?'summa vähemalt '+target:kind==='difference'?'täringute silmade vahe '+target:'paarissumma';
    const question=['Visatakse kahte tavalist täringut. Leia tõenäosus saada '+desc+'.','Kaht kuuekülgset täringut visatakse korraga. Kui suur on tõenäosus, et tulemused vastavad tingimusele: '+desc+'?','Leia kahe täringu viskel sündmuse tõenäosus: '+desc+'.'][phr];
    push({kind,target,phr},question,answer,[frac(Math.max(0,count-2),36),frac(Math.min(36,count+2),36),frac(1,6)],'Kahe täringu korral on 36 võrdvõimalikku järjestatud tulemust. Loenda tingimusele vastavad paarid ja jaga 36-ga.');
   }
  }else if(type==='grid-area'){
-  for(let w=5;w<=12;w++)for(let h=4;h<=10;h++)for(let cw=1;cw<w-1;cw++)for(let ch=1;ch<h-1;ch++)for(const cutType of ['rect','triangle'])for(let phr=0;phr<3;phr++){
+  const cutTypes=level===1?['rect']:level===2?['triangle']:['rect','triangle'];\n  for(let w=5;w<=12;w++)for(let h=4;h<=10;h++)for(let cw=1;cw<w-1;cw++)for(let ch=1;ch<h-1;ch++)for(const cutType of cutTypes)for(let phr=0;phr<3;phr++){
    const total=w*h,cut=cutType==='rect'?cw*ch:cw*ch/2,ans=total-cut;
    if(!Number.isInteger(ans))continue;
    push({w,h,cw,ch,cutType,phr},['Leia sinise osa pindala ruutühikutes.','Mitu ruutühikut on värvitud alal, kui valge osa on välja lõigatud?','Arvuta kujundi sinise piirkonna pindala.'][phr]+'<div class="shape-row">'+svgGrid(w,h,cw,ch,cutType)+'</div>',ans,[2*(w+h),total,cut],'Pindala leitakse ruutühikute arvuna. Ristküliku korral lahuta väljalõige täisnurga pindalana; kolmnurga korral arvuta alus × kõrgus / 2.');
   }
  }else if(type==='data-graph'){
   const labels=['I','II','III','IV'];
-  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++)for(const chart of ['bar','line','pie'])for(let ask=0;ask<3;ask++){
+  const charts=level===1?['bar']:level===2?['line']:['pie'];\n  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++)for(const chart of charts)for(let ask=0;ask<3;ask++){
    const vals=[a,b,cc,d],idx=(a+b+cc+d)%4,answer=ask===0?vals[idx]:ask===1?Math.max(...vals)-Math.min(...vals):vals.reduce((s,v)=>s+v,0);
    const question=ask===0?'Kui suur väärtus on '+labels[idx]+' perioodil?':ask===1?'Kui suur on suurima ja väikseima perioodi väärtuse vahe?':'Kui suur on nelja perioodi väärtuste summa?';
    push({vals,ask,idx,chart},question+'<div class="shape-row">'+svgChart(vals,labels,chart)+'</div>',answer,[ask===0?vals[(idx+1)%4]:answer+2,ask===0?vals[(idx+2)%4]:Math.max(...vals),ask===0?vals[(idx+3)%4]:Math.min(...vals)],'Loe väärtused graafiku telgedelt või sektorite suurusest ning tee ainult küsitud tehe.');
   }
  }else if(type==='graph-assertion'){
   const labels=['A','B','C','D'];
-  for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)for(let cc=2;cc<=9;cc++)for(let d=2;d<=9;d++)for(const chart of ['bar','line','pie'])for(let phr=0;phr<3;phr++){
+  const charts=level===1?['bar']:level===2?['line']:['pie'];\n  for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)for(let cc=2;cc<=9;cc++)for(let d=2;d<=9;d++)for(const chart of charts)for(let phr=0;phr<3;phr++){
    const vals=[a,b,cc,d],max=Math.max(...vals),min=Math.min(...vals),sum=vals.reduce((s,v)=>s+v,0),trueIdx=vals.indexOf(max),minIdx=vals.indexOf(min);if(new Set(vals).size!==4)continue;
    const statements=['Suurim väärtus oli perioodil '+labels[trueIdx]+'.','Väikseim väärtus oli perioodil '+labels[(minIdx+1)%4]+'.','Nelja perioodi summa oli '+(sum+1)+'.','Perioodide A ja B väärtuste vahe oli '+Math.abs(a-b+1)+'.'];
    const correct=statements[0],wrong=[statements[1],statements[2],statements[3]];
@@ -97,7 +97,7 @@ function candidates(type,level=1){
    ['haigrud','linnud','selgroogsed'],['porrulaugud','köögiviljad','taimed'],['romaanid','raamatud','teosed'],['jalgrattad','sõidukid','transpordivahendid'],
    ['õed','tervishoiutöötajad','töötajad'],['eurod','rahaühikud','mõõtühikud'],['kuubid','ruumilised kujundid','geomeetrilised objektid'],['vaalad','imetajad','loomad']
   ];
-  for(let s=0;s<sets.length;s++)for(let variant=0;variant<4;variant++)for(let phr=0;phr<3;phr++){
+  const variants=level===1?[0,2,3]:level===2?[0,1,2]:[0,1,2,3];\n  for(let s=0;s<sets.length;s++)for(const variant of variants)for(let phr=0;phr<3;phr++){
    const [a,b,c]=sets[s];
    const forms=[
     {prem:'Kõik '+a+' on '+b+'. Kõik '+b+' on '+c+'.',answer:'Kõik '+a+' on '+c+'.',wrong:['Kõik '+c+' on '+a+'.','Mõned '+c+' ei ole '+b+'.','Ükski '+a+' ei ole '+c+'.'],exp:'Universaalse kuuluvuse transitiivsus: kui A kuulub B-sse ja B C-sse, siis A kuulub C-sse.'},
@@ -114,7 +114,7 @@ function candidates(type,level=1){
   for(const assignment of perms){
    const facts=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
    let clues=null;
-   for(const size of [3,4]){for(const subset of combinations(facts,size)){const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));if(solutions.length===1){clues=subset;break;}}if(clues)break;}
+   for(const size of (level===1?[3]:level===2?[4]:[3,4])){for(const subset of combinations(facts,size)){const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));if(solutions.length===1){clues=subset;break;}}if(clues)break;}
    if(!clues)continue;
    const clueText=clues.map(f=>f.person+(f.is?' elab ':' ei ela ')+f.city+'.');
    for(let target=0;target<4;target++)for(let phr=0;phr<3;phr++){
@@ -126,7 +126,7 @@ function candidates(type,level=1){
    }
   }
  }else if(type==='order'){
-  const people=['Mari','Jaan','Kati','Peeter'],perms=permutations(people);
+  const people=level===1?['Mari','Jaan','Kati','Peeter']:level===2?['Mari','Jaan','Kati','Peeter','Liis']:['Mari','Jaan','Kati','Peeter','Liis','Tõnu'],perms=permutations(people);
   const ranks=['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','kõige noorem'];
   for(const order of perms)for(let rank=0;rank<4;rank++)for(let phr=0;phr<3;phr++){
    const relations=[order[0]+' on vanem kui '+order[1]+'.',order[1]+' on vanem kui '+order[2]+'.',order[2]+' on vanem kui '+order[3]+'.'];
