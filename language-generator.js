@@ -39,8 +39,8 @@ const numberToWords=n=>{
  const teens=['kümme','üksteist','kaksteist','kolmteist','neliteist','viisteist','kuusteist','seitseteist','kaheksateist','üheksateist'];
  const tens=['','','kakskümmend','kolmkümmend','nelikümmend','viiskümmend','kuuskümmend','seitsekümmend','kaheksakümmend','üheksakümmend'];
  const hundreds=['','sada','kakssada','kolmsada','nelisada','viissada','kuussada','seitsesada','kaheksasada','üheksasada'];
- if(n===1000)return 'tuhat';
- const parts=[];if(n>=100){parts.push(hundreds[Math.floor(n/100)]);n%=100;}
+ if(n>=1000){const thousands=Math.floor(n/1000);if(thousands!==1)return '';parts.push('tuhat');n%=1000;}
+ if(n>=100){parts.push(hundreds[Math.floor(n/100)]);n%=100;}
  if(n>=10&&n<20)parts.push(teens[n-10]);else{if(n>=20){parts.push(tens[Math.floor(n/10)]);n%=10;}if(n>0)parts.push(ones[n]);}
  return parts.join(' ');
 };
