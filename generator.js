@@ -114,18 +114,31 @@ function candidates(type,level){
   }
 
  } else if(type==='matrix'){
-  const rules=['union','subtract','rotate','fill'];
-  const shapes=['tri','square','diamond','pent','hex','arrow','l','asym'];
-  for(const rule of rules)for(const base of shapes)for(const direction of ['rows','columns'])for(let variant=0;variant<5;variant++){
-   const answer=rule==='rotate'?((variant*90+90)%360):rule==='fill'?(variant%2?'solid':'hatch'):rule==='union'?base:shapes[(shapes.indexOf(base)+2)%shapes.length];
-   const cells=Array.from({length:9},(_,i)=>i===8?'?':card(shapes[(shapes.indexOf(base)+Math.floor(i/3)+variant)%shapes.length],rule==='rotate'?(i%3)*90:0));
-   out.push({type,level,params:{type,level,rule,base,direction,variant},question:'Milline element lõpetab 3×3 maatriksi? Reegel kehtib '+(direction==='rows'?'ridade':'veergude')+' kaupa.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:rule==='rotate'?['0','90','180','270']:rule==='fill'?['empty','hatch','solid','striped']:shapes.filter(x=>x!==answer).slice(0,3).concat([String(answer)]),explanation:rule==='union'?'Vaata, kuidas kahe esimese lahtri osad ühendatakse kolmandas.':rule==='subtract'?'Kolmandas lahtris eemaldatakse esimese kahe ühised osad.':rule==='rotate'?'Iga järgmine element pöördub sama nurga võrra.':'Maatriksi täidis muutub kindla järjestuse järgi.',rule});
+  const rules=['shape','rotation','fill','size'];
+  const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
+  const fills=['#eaf3ff','#9cc5ff','#1264d8'],sizes=[.62,.8,1];
+  const cell=(kind,r,col,rule,base)=>{let k=kind,rot=0,fill=fills[0],scale=1;
+   if(rule==='shape')k=shapes[(shapes.indexOf(kind)+r+col)%shapes.length];
+   if(rule==='rotation')rot=(base+(r+col)*90)%360;
+   if(rule==='fill')fill=fills[(base+r+col)%3];
+   if(rule==='size')scale=sizes[(base+r+col)%3];
+   return '<div class="matrix-cell">'+svg(k,rot).replace('fill="#eaf3ff"','fill="'+fill+'"').replace('<g transform=','<g transform="translate('+(50-50*scale)+' '+(50-50*scale)+') scale('+scale+')" ').replace('transform="translate(0 0) scale(1)" ','transform="')+'</div>';
+  };
+  for(const rule of rules)for(const kind of shapes)for(let base=0;base<3;base++)for(const direction of ['rows','columns'])for(let variant=0;variant<2;variant++){
+   const r=2,cx=2,idx=base+r+cx;
+   const answer=rule==='shape'?shapes[(shapes.indexOf(kind)+idx)%shapes.length]:rule==='rotation'?String((base+idx*90)%360):rule==='fill'?String((base+idx)%3):String((base+idx)%3);
+   const cells=Array.from({length:9},(_,i)=>{const rr=Math.floor(i/3),cc=i%3;if(i===8)return '<div class="matrix-cell question-mark">?</div>';return cell(kind,direction==='rows'?rr:cc,direction==='rows'?cc:rr,rule,base);});
+   const options=rule==='shape'?shapes.filter(x=>x!==answer).slice(0,3).concat([answer]):['0','1','2','3'].filter(x=>x!==answer).slice(0,3).concat([answer]);
+   out.push({type,level,params:{type,level,rule,kind,base,direction,variant},question:'Milline element lõpetab 3×3 maatriksi? Vaadeldav muutus toimub '+(direction==='rows'?'ridades':'veergudes')+'.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:options,explanation:rule==='shape'?'Jälgi kujundite järjekorda reas või veerus. Iga järgmine lahter liigub sama sammu võrra edasi.':rule==='rotation'?'Iga lahter pöördub eelmise suhtes 90° võrra.':rule==='fill'?'Täidise toon liigub kolmesammulises tsüklis.':'Kujundi suurus muutub kolmesammulises tsüklis.',rule});
   }
  } else if(type==='analogy'){
-  const transforms=['rotate','mirror','rotate-mirror','fill'];
-  for(const transform of transforms)for(const kind of ['tri','square','diamond','pent','arrow','l','asym'])for(let angle of [90,180,270])for(let reverse=0;reverse<2;reverse++){
-   const answer=transform==='fill'?(angle===90?'solid':'hatch'):String(angle);
-   out.push({type,level,params:{type,level,transform,kind,angle,reverse},question:reverse?'Millist teisendust rakendati? A → B.':'A → B. Rakenda sama teisendust kujundile C.',answer,choices:transform==='fill'?['empty','hatch','solid','striped']:['0','90','180','270'],explanation:transform==='rotate'?'Sama pöördenurk rakendatakse mõlemale kujundile.':transform==='mirror'?'Teisendus peegeldab kujundi telje suhtes.':transform==='rotate-mirror'?'Teisendus koosneb pööramisest ja peegeldamisest.':'Muutub ainult kujundi täidis.'});
+  const transforms=['rotate-90','mirror-v','mirror-h','fill-dark'];
+  const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
+  const render=(kind,t)=>{let s=svg(kind,t==='rotate-90'?90:0,t==='mirror-v',t==='mirror-h');if(t==='fill-dark')s=s.replace('fill="#eaf3ff"','fill="#1264d8"');return s;};
+  for(const transform of transforms)for(const kind of shapes)for(const target of shapes)for(let variant=0;variant<2;variant++){
+   if(kind===target)continue;
+   const opts=transforms.slice();
+   out.push({type,level,params:{type,level,transform,kind,target,variant},question:'Rakenda kujundile C sama teisendus nagu A → B.<div class="shape-row"><div>A'+card(kind)+'</div><span>→</span><div>B'+render(kind,transform)+'</div><span class="arrow-sep">|</span><div>C'+card(target)+'</div><span>→</span><div>?</div></div>',answer:transform,choices:opts.filter(x=>x!==transform),explanation:transform==='rotate-90'?'Teisendus on 90° päripäevane pööramine. Rakenda sama pööre kujundile C.':transform==='mirror-v'?'Teisendus on peegeldus vertikaaltelje suhtes.':transform==='mirror-h'?'Teisendus on peegeldus horisontaaltelje suhtes.':'Teisendus muudab kujundi täidise tumedaks, kuju jääb samaks.'});
   }
  } else if(type==='feature-sequence'){
   const fills=['empty','hatch','solid'],sizes=[.65,.8,1],angles=[0,90,180,270],inners=['none','dot','line'];
@@ -162,7 +175,18 @@ function makeItem(raw){
  return {type:raw.type,level:raw.level,skill:raw.type,params:raw.params,question:raw.question,answer,options:all.map(v=>({value:v,label:raw.type==='odd-one-out'?['I','II','III','IV'][Number(v)]:v,svg:optionSvg(raw,v)})),explanation:raw.explanation,visual:raw.type};
 }
 function optionSvg(raw,value){
- if(['odd-one-out','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'].includes(raw.type))return '';
+ if(['odd-one-out','feature-sequence','paper-fold','symmetry','underdetermined'].includes(raw.type))return '';
+ if(raw.type==='matrix'){
+  const kind=raw.params.kind,rule=raw.params.rule,base=raw.params.base;
+  if(rule==='shape')return svg(String(value));
+  if(rule==='rotation')return svg(kind,Number(value));
+  if(rule==='fill')return svg(kind,0,false,false).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8'][Number(value)]||'#eaf3ff')+'"');
+  const scale=[.62,.8,1][Number(value)]||1;return svg(kind).replace('<g transform=','<g transform="translate('+(50-50*scale)+' '+(50-50*scale)+') scale('+scale+')" ');
+ }
+ if(raw.type==='analogy'){
+  const t=String(value),kind=raw.params.target;let s=svg(kind,t==='rotate-90'?90:0,t==='mirror-v',t==='mirror-h');
+  if(t==='fill-dark')s=s.replace('fill="#eaf3ff"','fill="#1264d8"');return s;
+ }
  if(raw.type==='rotation')return svg(raw.params.kind,Number(value));
  if(raw.type==='reflection'){
   if(value==='same')return svg(raw.params.kind,raw.params.orientation);
