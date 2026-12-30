@@ -35,6 +35,7 @@ const locationParadigms=[
  {nom:'küla',gen:'küla',part:'küla',iness:'külas',elat:'külast'}
 ];
 const numberToWords=n=>{
+ if(!Number.isInteger(n)||n<1||n>1999)return '';
  const ones=['','üks','kaks','kolm','neli','viis','kuus','seitse','kaheksa','üheksa'];
  const teens=['kümme','üksteist','kaksteist','kolmteist','neliteist','viisteist','kuusteist','seitseteist','kaheksateist','üheksateist'];
  const tens=['','','kakskümmend','kolmkümmend','nelikümmend','viiskümmend','kuuskümmend','seitsekümmend','kaheksakümmend','üheksakümmend'];
