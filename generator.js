@@ -36,6 +36,7 @@ const svg=(kind,rotation=0,mirror=false,flip=false)=>{
  return '<svg viewBox="0 0 100 100" role="img" aria-label="geomeetriline kujund"><g transform="'+(mirror?'translate(100 0) scale(-1 1) ':'')+(flip?'translate(0 100) scale(1 -1) ':'')+'rotate('+rotation+' 50 50)" fill="#eaf3ff" stroke="#1264d8" stroke-width="4" stroke-linejoin="round">'+body+'</g></svg>';
 };
 const card=(kind,rot=0,mir=false,flip=false)=>'<span class="shape-card">'+svg(kind,rot,mir,flip)+'</span>';
+const scaleSvg=(markup,scale)=>markup.replace(/<g transform="[^"]*"/,'<g transform="translate(50 50) scale('+scale+') translate(-50 -50)"');
 const polygonSides={tri:3,square:4,diamond:4,pent:5,hex:6,hept:7,oct:8};
 const canonical=o=>JSON.stringify(o);
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0');};
@@ -123,7 +124,7 @@ function candidates(type,level){
    if(rule==='rotation')rot=v*90%360;
    if(rule==='fill')fill=fills[v%3];
    if(rule==='size')scale=sizes[v%3];
-   return '<div class="matrix-cell size-'+(scale===1?'large':scale===.8?'medium':'small')+'">'+svg(k,rot).replace('fill="#eaf3ff"','fill="'+fill+'"')+'</div>';
+    let drawing=svg(k,rot).replace('fill="#eaf3ff"','fill="'+fill+'"');if(rule==='size')drawing=scaleSvg(drawing,scale);return '<div class="matrix-cell">'+drawing+'</div>';
   };
   for(const rule of rules)for(const kind of shapes)for(let base=0;base<3;base++)for(const direction of ['rows','columns'])for(let step of [1,2]){
    const answerIndex=8,answer=rule==='shape'?shapes[(shapes.indexOf(kind)+base+answerIndex*step)%shapes.length]:String(rule==='rotation'?(base+answerIndex*step)*90%360:(base+answerIndex*step)%3);
@@ -180,7 +181,7 @@ function optionSvg(raw,value){
   if(rule==='shape')return svg(String(value));
   if(rule==='rotation')return svg(kind,Number(value));
   if(rule==='fill')return svg(kind,0,false,false).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8'][Number(value)]||'#eaf3ff')+'"');
-  const scale=[.62,.8,1][Number(value)]||1;return svg(kind).replace('<g transform=','<g transform="translate('+(50-50*scale)+' '+(50-50*scale)+') scale('+scale+')" ');
+  const scale=[.62,.8,1][Number(value)]||1;return scaleSvg(svg(kind),scale);
  }
  if(raw.type==='analogy'){
   const t=String(value),kind=raw.params.target,angle=raw.params.targetAngle;let s=svg(kind,(angle+(t==='rotate-90'?90:0))%360,t==='mirror-v',t==='mirror-h');
