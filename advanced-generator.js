@@ -28,7 +28,9 @@ const make=(type,level,params,question,answer,wrong,explanation)=>{
  return {type,level,params,question,answer:a,choices:w.slice(0,3),explanation};
 };
 const permutations=a=>a.length===1?[a]:a.flatMap((v,i)=>permutations(a.filter((_,j)=>j!==i)).map(p=>[v,...p]));
+const CANDIDATE_CACHE=new Map(),HASH_CACHE=new WeakMap();
 function candidates(type,level=1){
+ const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[],push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='divisibility'){
   const nums=level===1?[12,15,18,20,24,30]:level===2?[12,15,18,20,24,30,36,40,42,48,54,60]:[12,15,18,20,24,30,36,40,42,48,54,60,72,84,90,96,108,120,126,144,150,180,210,240,270,300];
@@ -141,11 +143,11 @@ function candidates(type,level=1){
   }
 
  }
- return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];
+ const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
 }
 function generate(data,{type,level=1}={}){
  const all=candidates(type,level),journal=data.advancedGeneratorJournal||(data.advancedGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
- const available=shuffle(all.filter(x=>!used.has(hash(JSON.stringify(x.params)))));
+ const available=shuffle(all.filter(x=>{let h=HASH_CACHE.get(x);if(!h){h=hash(JSON.stringify(x.params));HASH_CACHE.set(x,h);}return !used.has(h);}));
  if(!available.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
  const raw=available[0],h=hash(JSON.stringify(raw.params)),values=shuffle([raw.answer,...raw.choices]);
  const state=data.advancedPositionState||(data.advancedPositionState={bag:[],counts:[0,0,0,0]});
