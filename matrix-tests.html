@@ -78,11 +78,32 @@ function runGeneratorGroup(group){
  }
  return total+' generated items validated ('+types.length+' types × 3 levels).';
 }
+function runOrderChain(){
+ let total=0;
+ for(const level of [1,2,3]){
+  const expectedPeople=level===1?4:level===2?5:6;
+  const rows=TUAdvancedGenerator.candidates('order',level);
+  assert(rows.length>0,'No order candidates at L'+level);
+  for(const raw of rows){
+   const order=raw.params.order;
+   assert(order.length===expectedPeople,'Wrong number of people at L'+level);
+   assert(new Set(order).size===expectedPeople,'Duplicate people in ordering');
+   const mentioned=order.filter(person=>raw.question.includes(person));
+   assert(mentioned.length===expectedPeople,'Question omits a person at L'+level);
+   const relationCount=(raw.question.match(/ on vanem kui /g)||[]).length;
+   assert(relationCount===expectedPeople-1,'Comparison chain does not cover all people at L'+level);
+   assert(raw.params.rank>=0&&raw.params.rank<expectedPeople,'Rank index outside full ordering');
+   total++;
+  }
+ }
+ return total+' ordering candidates checked; every person appears in the complete comparison chain.';
+}
 function run(){
  const results=[
   test('M03 visual generators',runM03),
   test('Math curriculum generators',()=>runGeneratorGroup(groups[1])),
   test('Advanced reasoning generators',()=>runGeneratorGroup(groups[2])),
+  test('Complete ranking chains',runOrderChain),
   test('Estonian language generators',()=>runGeneratorGroup(groups[3])),
   test('No persistent learner-data access',()=>{
    const src=[...document.scripts].map(x=>x.textContent).join('\n');
