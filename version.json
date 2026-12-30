@@ -2,5 +2,5 @@
   "version": "0.4.0",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "M03 v0.4.0 adds procedural 3x3 matrices, transformation analogies, feature sequences, paper folding, symmetry and underdetermined items. No static question bank; manual update retained."
+  "notes": "v0.4.0 includes expanded M03 generator plus wave-1 curriculum templates: percentages, ratios, scale, motion, average speed, joint work and numeric sequences. Manual updates and local-only learner data retained."
 }
