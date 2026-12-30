@@ -255,3 +255,10 @@ Running the complete regression page in an isolated JavaScript/DOM harness expos
 ## Exhaustive Estonian numeral composition — v0.4.12
 
 The numeral composer now explicitly accepts only integer values from 1 through 1,999; unsupported inputs return an empty string instead of indexing outside the word tables. The regression suite independently parses the generated word tokens back into a numeric value and checks every integer from 1 to 1,999. All 1,999 values round-tripped correctly. It also checks that zero and 2,000 are rejected and that every level-3 numeral candidate has four unique answer/distractor values. The full cross-generator suite passed **10/10** after this change. This verifies the supported cardinal-number composition range; it does not claim coverage of ordinal numbers, inflected numeral phrases, dates, currency expressions, or number agreement in noun phrases.
+
+
+## Estonian case-form distractor integrity — v0.4.13
+
+A deeper inspection of all generated case-form candidates found a content defect that the previous structural checks missed: when a noun supplied fewer than three distinct alternative forms, the generic fallback fabricated strings by appending endings (for example, `raamatsse`). These were not validated Estonian inflections. The fallback is no longer used for case-form candidates. Distractors are now selected from attested forms present in the generator's noun paradigms, and the location paradigms are exposed to the diagnostic suite for explicit validation.
+
+All **1,425 level-3 case-form candidates** were checked: each has three distinct distractors drawn from the lexicon's recorded paradigms, with no fabricated suffix strings. The full regression suite passed **10/10** after the change. Note that distractors drawn from other nouns' paradigms are lexically attested forms but may be semantically unrelated to the target noun; this is a controlled candidate pool, not a complete native-speaker validation of distractor quality or of every sentence's naturalness.
