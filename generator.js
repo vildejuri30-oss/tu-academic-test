@@ -207,7 +207,7 @@ function candidates(type,level){
    const matrixVals=[a0,b0,ab,c0,d0,cd,ac,bd,null];
    const cells=matrixVals.map((v,idx)=>idx===8?'<div class="matrix-cell question-mark">?</div>':cellHtml(rule,v,kind)).join('');
    const ruleLabel=labels[rule];
-   const explain=rule==='union'?'Igas reas ja veerus liidetakse kahe esimese lahtri osad. Puuduv lahter sisaldab mõlema lähteruudu kõiki osi.':rule==='remove'?'Igas reas ja veerus eemaldatakse kattuvad osad. Alles jäävad ainult need osad, mis esinevad täpselt ühes lähteruudus.':rule==='rotation'?'Iga järgmine lahter pöördub 90° päripäeva. Sama samm kehtib nii ridades kui veergudes.':'Täidis liigub igas reas ja veerus ühe sammu võrra samas värvitsüklis.';
+   const explain=rule==='union'?'Igas reas ja veerus liidetakse kahe esimese lahtri osad. Puuduv lahter sisaldab mõlema lähteruudu kõiki osi.':rule==='remove'?'Igas reas ja veerus eemaldatakse kattuvad osad. Alles jäävad ainult need osad, mis esinevad täpselt ühes lähteruudus.':rule==='rotation'?'Pöördenurgad liidetakse nelja asendiga tsüklis: 0°, 90°, 180°, 270°. Kolmanda lahtri nurk saadakse kahe esimese nurkade summana.':'Täidise indeksid liidetakse nelja värvi tsüklis. Kolmanda lahtri täidis saadakse kahe esimese täidise indeksite summana.'
    out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksi?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
   }
  } else if(type==='analogy'){
