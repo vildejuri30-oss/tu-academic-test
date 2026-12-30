@@ -28,11 +28,11 @@ const locationParadigms=[
  {nom:'kool',gen:'kooli',part:'kooli',iness:'koolis',elat:'koolist'},
  {nom:'linn',gen:'linna',part:'linna',iness:'linnas',elat:'linnast'},
  {nom:'tuba',gen:'toa',part:'tuba',iness:'toas',elat:'toast'},
- {nom:'pood',gen:'poe',part:'poodi',iness:'poes',elat:'poest'},
- {nom:'auto',gen:'auto',part:'autot',iness:'autos',elat:'autost'},
  {nom:'maja',gen:'maja',part:'maja',iness:'majas',elat:'majast'},
- {nom:'raamat',gen:'raamatu',part:'raamatut',iness:'raamatus',elat:'raamatust'},
- {nom:'töö',gen:'töö',part:'tööd',iness:'töös',elat:'tööst'}
+ {nom:'jõgi',gen:'jõe',part:'jõge',iness:'jões',elat:'jõest'},
+ {nom:'järv',gen:'järve',part:'järve',iness:'järves',elat:'järvest'},
+ {nom:'meri',gen:'mere',part:'merd',iness:'meres',elat:'merest'},
+ {nom:'küla',gen:'küla',part:'küla',iness:'külas',elat:'külast'}
 ];
 const numberToWords=n=>{
  const ones=['','üks','kaks','kolm','neli','viis','kuus','seitse','kaheksa','üheksa'];
