@@ -49,32 +49,44 @@ function candidates(type,level){
  } else if(type==='scale'){
   for(let s of [1000,2000,2500,5000,10000,20000,25000,50000])for(let d of [1,2,3,4,5,6,8,10])for(let phr=0;phr<3;phr++){const v=d*s/100;push({s,d,phr},Q.scale[phr].replaceAll('{s}',s).replaceAll('{d}',d),fmt(v),[fmt(d*s/10),fmt(d*s/1000),fmt(d*s/100*10)],'Mõõtkava 1:s tähendab, et 1 cm joonisel vastab s cm tegelikkuses; teisenda sentimeetrid meetriteks.');}
  } else if(type==='motion'){
-  for(const mode of ['meeting','catch-up','river-down','river-up'])for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [30,40,50,60,80,100,120,150]){
+  for(const mode of ['meeting','catch-up','river-down','river-up'])for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [30,40,50,60,80,100,120,150])for(let phr=0;phr<3;phr++){
    let answer,question;
-   if(mode==='meeting'){answer=d-(a+b)*t;if(answer<0)continue;question='Kaks liikujat lähenevad teineteisele. Algvahemaa on '+d+' km, kiirused '+a+' ja '+b+' km/h. Kui kaugel nad on '+t+' tunni pärast?';}
-   if(mode==='catch-up'){if(a<=b)continue;answer=(a-b)*t;question='Kiirem liikur sõidab kiirusega '+a+' km/h ja aeglasem '+b+' km/h. Kui palju vahemaast ta '+t+' tunniga vähendab? Algvahemaa on '+d+' km.';}
-   if(mode==='river-down'){answer=(a+b)*t;question='Paadi kiirus seisvas vees on '+a+' km/h ja voolu kiirus '+b+' km/h. Kui pika tee läbib paat '+t+' tunniga allavoolu?';}
-   if(mode==='river-up'){if(a<=b)continue;answer=(a-b)*t;question='Paadi kiirus seisvas vees on '+a+' km/h ja voolu kiirus '+b+' km/h. Kui pika tee läbib paat '+t+' tunniga vastuvoolu?';}
-   push({mode,a,b,t,d},question,fmt(answer),[fmt(answer+1),fmt(answer-1),fmt(answer+Math.max(2,b))],'Kohtumisel liida kiirused; jälitamisel lahuta kiirused; jõe pärivoolu korral liida voolu kiirus ja vastuvoolu korral lahuta see paadi kiirusest.');
+   if(mode==='meeting'){answer=d-(a+b)*t;if(answer<0)continue;question=['Algvahemaa on '+d+' km. Kaks liikujat lähenevad kiirustega '+a+' ja '+b+' km/h. Kui kaugel nad on '+t+' tunni pärast?','Kaks liikujat alustavad '+d+' km kauguselt ja liiguvad teineteisele vastu. Leia vahemaa '+t+' tunni pärast.','Leia kahe liikuva objekti vahemaa pärast '+t+' tundi, kui algvahemaa on '+d+' km ning kiirused '+a+' ja '+b+' km/h.'][phr];}
+   else if(mode==='catch-up'){if(a<=b)continue;answer=d-(a-b)*t;if(answer<0)continue;question=['Algvahemaa on '+d+' km. Kiirem liikur sõidab '+a+' km/h ja aeglasem '+b+' km/h. Leia vahemaa '+t+' tunni pärast.','Kiirem liikur alustab '+d+' km tagant ning sõidab kiirusega '+a+' km/h, aeglasem '+b+' km/h. Kui suur on vahe '+t+' tunni pärast?','Kui suur vahemaa jääb kahe liikuri vahele pärast '+t+' tundi, kui kiirused on '+a+' ja '+b+' km/h ning algvahemaa '+d+' km?'][phr];}
+   else {if(mode==='river-up'&&a<=b)continue;const speed=mode==='river-down'?a+b:a-b;answer=d/speed;if(!Number.isInteger(answer))continue;question=mode==='river-down'?['Paadi kiirus seisvas vees on '+a+' km/h ja voolu kiirus '+b+' km/h. Kui kaua kulub '+d+' km läbimiseks allavoolu?','Paat liigub allavoolu kiirusega '+speed+' km/h. Kui kaua kestab '+d+' km teekond?','Leia aeg, mille jooksul paat läbib '+d+' km allavoolu, kui paadi kiirus seisvas vees on '+a+' km/h ja vool '+b+' km/h.'][phr]:['Paadi kiirus seisvas vees on '+a+' km/h ja voolu kiirus '+b+' km/h. Kui kaua kulub '+d+' km läbimiseks vastuvoolu?','Paat liigub vastuvoolu kiirusega '+speed+' km/h. Kui kaua kestab '+d+' km teekond?','Leia aeg, mille jooksul paat läbib '+d+' km vastuvoolu, kui paadi kiirus seisvas vees on '+a+' km/h ja vool '+b+' km/h.'][phr];}
+   push({mode,a,b,t,d,phr},question,fmt(answer),[fmt(answer+1),fmt(Math.max(0,answer-1)),fmt(answer+Math.max(2,b))],'Kohtumisel liida kiirused; jälitamisel lahuta kiirused. Jõe pärivoolu korral liida voolu kiirus ja vastuvoolu korral lahuta see paadi kiirusest.');
   }
  } else if(type==='average-speed'){
   for(let a of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let b of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);if(!Number.isInteger(v))continue;push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
  } else if(type==='work'){
   for(let a of [2,3,4,5,6,8,10,12,15,20])for(let b of [2,3,4,5,6,8,10,12,15,20])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=frac(a+b,a*b);push({a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[frac(1,a),frac(1,b),frac(a*b,a+b)],'Ühise töö korral liidetakse ühe tunni tööosad: 1/a + 1/b.');}
  } else if(type==='numeric-sequence'){
-  const kinds=['arithmetic','geometric','alternating','growing-difference','squares-plus','cubes-minus'];
-  for(const kind of kinds)for(let start=1;start<=12;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
-   let arr=[],next;
-   if(kind==='arithmetic'){arr=Array.from({length:5},(_,i)=>start+i*step);next=start+5*step;}
-   if(kind==='geometric'){const r=variant%2?2:3;arr=Array.from({length:5},(_,i)=>start*r**i);next=start*r**5;}
-   if(kind==='alternating'){arr=[start,start+step,start+step+1,start+2*step+1,start+2*step+2];next=start+3*step+2;}
-   if(kind==='growing-difference'){let x=start,d=step;arr=[x];for(let i=0;i<4;i++){x+=d;arr.push(x);d+=step;}next=x+d;}
-   if(kind==='squares-plus'){arr=Array.from({length:5},(_,i)=>(i+1)**2+start);next=36+start;}
-   if(kind==='cubes-minus'){arr=Array.from({length:5},(_,i)=>(i+1)**3-start);next=216-start;}
-   const q=Q.sequence[variant].replace('{seq}',arr.join(', '));
-   const wrong=[next+step,next-step,arr[4]+step];
-   push({kind,start,step,variant,arr},q,next,wrong,'Leia esmalt muutuste reegel: püsiv vahe, kordaja või kasvav vahe. Kontrolli reeglit mitme liikme abil.');
+  const phrase=Q.sequence;
+  for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+   const arr=Array.from({length:5},(_,i)=>start+i*step),next=start+5*step;
+   push({kind:'arithmetic',start,step,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+step,next-step,arr[4]+step+1],'Aritmeetilises jadas liidetakse iga kord sama arv.');
   }
+  for(let start=1;start<=30;start++)for(let variant=0;variant<3;variant++){
+   const ratio=variant===1?2:3,arr=Array.from({length:5},(_,i)=>start*ratio**i),next=start*ratio**5;
+   push({kind:'geometric',start,ratio,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next*ratio,next/ratio,arr[4]+ratio],'Geomeetrilises jadas korrutatakse iga liige sama teguriga.');
+  }
+  for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+   const arr=[start,start+step,start+step+1,start+2*step+1,start+2*step+2],next=start+3*step+2;
+   push({kind:'alternating',start,step,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+step,next-1,arr[4]+step],'Jada sisaldab kahte vahelduvat sammu.');
+  }
+  for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+   let x0=start,d=step,arr=[x0];for(let i=0;i<4;i++){x0+=d;arr.push(x0);d+=step;}const next=x0+d;
+   push({kind:'growing-difference',start,step,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+step,next-step,arr[4]+step],'Vahed kasvavad iga sammuga sama suuruse võrra.');
+  }
+  for(let start=1;start<=60;start++)for(let variant=0;variant<3;variant++){
+   const arr=Array.from({length:5},(_,i)=>(i+1)**2+start),next=36+start;
+   push({kind:'squares-plus',start,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+2,next-2,arr[4]+6],'Liikmed põhinevad järjestikustel ruutarvudel, millele liidetakse sama arv.');
+  }
+  for(let start=1;start<=60;start++)for(let variant=0;variant<3;variant++){
+   const arr=Array.from({length:5},(_,i)=>(i+1)**3-start),next=216-start;
+   push({kind:'cubes-minus',start,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+8,next-8,arr[4]+61],'Liikmed põhinevad järjestikustel kuupidel, millest lahutatakse sama arv.');
+  }
+
  }
  return out;
 }
