@@ -1,6 +1,6 @@
 {
-  "version": "0.4.2",
+  "version": "0.4.3",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.2: corrected operation-based 3x3 matrix generator; fixed redundant visual parameterization; asymmetric arrow prevents duplicate rotation options; SVG-only matrix answers; Estonian rule prediction gate; exact parameter and unique visual matrix counts documented. iPhone Safari acceptance and expert review remain pending."
+  "notes": "v0.4.3: fixed a stray duplicate renderGen fragment that threw a ReferenceError during page initialization and prevented UI handlers from being registered. Preserves learner data and generator logic. Runtime and iPhone Safari acceptance remain pending."
 }
