@@ -51,7 +51,6 @@ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');};
 const make=(type,level,params,question,answer,wrong,explanation)=>{
  const a=String(answer),w=[...new Set(wrong.map(String).filter(x=>x!==a))];
- for(let i=1;w.length<3&&i<20;i++){const v=a.includes(' ')?a+' '+['üks','kaks','kolm'][i%3]:a+['t','sse','le','ga','st'][i%5];if(v!==a&&!w.includes(v))w.push(v);}
  if(w.length<3)throw Error('DISTRACTOR_SHORTAGE:'+type);
  return {type,level,params,question,answer:a,choices:w.slice(0,3),explanation};
 };
@@ -80,9 +79,10 @@ function candidates(type,level=1){
   const prompts=['Kirjuta arv sõnadega: {n}.','Milline on arvu {n} sõnaline kuju?','Esita arv {n} eesti keeles sõnadega.'];
   const reverse=['Millist arvu tähistab „{w}”?','Kirjuta sõnadega esitatud arv numbritena: „{w}”.','Leia arv, mis vastab väljendile „{w}”.'];
   for(const n of nums)for(let phr=0;phr<3;phr++){
-   const words=numberToWords(n),wrong=[numberToWords(n+1),numberToWords(Math.max(1,n-1)),numberToWords(n+10)];
+   const words=numberToWords(n),nearbyWords=[n+1,n+2,n+10].filter(x=>x>=1&&x<=1999&&x!==n).map(numberToWords);
+   const wrong=nearbyWords.slice(0,3);
    push({n,direction:'to-words',phr},prompts[phr].replace('{n}',n),words,wrong,'Moodusta arv osade kaupa: sajad, kümned ja ühelised. Kirjuta osad eesti keeles tavapärases järjekorras.');
-   const nearby=[n+1,Math.max(1,n-1),n+10];
+   const nearby=[n+1,n+2,n+10].filter(x=>x>=1&&x<=1999&&x!==n).slice(0,3);
    push({n,direction:'to-number',phr},reverse[phr].replace('{w}',words),n,nearby,'Tõlgenda sõnalist arvu samade kohaväärtuste kaupa: tuhanded, sajad, kümned ja ühelised.');
   }
  }
