@@ -1,6 +1,6 @@
 {
-  "version": "0.4.15",
+  "version": "0.4.16",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.15: corrected location-case sentence contexts; removed the misleading inessive peituma prompt and replaced redundant elative phrase. Regression suite 10/10. Manual update and learner data schema retained."
+  "notes": "v0.4.16: added controlled EKI-based osasihitis/täissihitis contrasts, including resultative full object, negation, imperative nominative object and partitive verb alustama. Regression suite 11/11. Manual update and learner data schema retained."
 }
