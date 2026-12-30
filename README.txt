@@ -1,4 +1,4 @@
-TÜ Academic Test — PWA v0.4.25
+TÜ Academic Test — PWA v0.4.26
 
 Current active test scope
 - 35 parametric academic test families:
@@ -16,12 +16,17 @@ Architecture and learner data
 - Generator journals store issued parameter hashes; attempts and error records are learner data.
 - The service worker manages the app shell only and never clears learner localStorage.
 - Updates are manual and require the learner to use the in-app update control.
-- Data schema remains version 1; this scope correction does not reset or migrate learner records.
+- Data schema remains version 1; review snapshots are additive and stored only for incorrect answers or Prediction Gate errors. Existing learner records remain readable.
 
 Active generator modules
 - generator.js — 14 visual/spatial reasoning families.
 - curriculum-generator.js — 12 mathematics families.
 - advanced-generator.js — 9 probability, data and advanced-logic families.
+
+Review and statistics
+- The review screen reads incorrect answers and Prediction Gate errors from the existing attempts history.
+- Error snapshots preserve answer values and SVG options only for mistakes, limiting storage growth.
+- Statistics are calculated from confirmed attempts in the active 35-family pool; legacy language-generator attempts are excluded from current accuracy.
 
 Validation boundaries
 - Structural and arithmetic regression checks do not replace expert review of reasoning validity, task wording, semantic uniqueness, SVG rendering, or real-device acceptance.
