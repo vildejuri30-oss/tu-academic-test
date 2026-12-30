@@ -182,3 +182,18 @@ The parameter totals above include three alternate Estonian prompt phrasings for
 | Level 3 | 1,050 | 1,106 | 226 | 1,356 | **3,738** |
 
 Thus the answer to “how many unique matrices?” is 3,060 / 3,286 / 3,738 visual matrix structures at levels 1–3. The larger parameter totals are exactly three times these counts because they include three different prompt phrasings. These counts are from direct enumeration of the generator's current loops and filters, not a browser-executed stress test.
+
+
+## Generator regression run — 2026-12-30
+
+A separate JavaScript execution of the current committed generator sources was run with isolated in-memory data objects. Results:
+
+- M03 visual generator: 14 types × 3 levels × 3 sampled candidates = 126 sampled items passed core answer/options/explanation checks.
+- Mathematics curriculum: 12 types × 3 levels = 36 generated items passed.
+- Advanced reasoning: 9 types × 3 levels = 27 generated items passed.
+- Estonian language: 2 types × 3 levels = 6 generated items passed.
+- Total: 195 generated or sampled items passed the implemented structural checks.
+
+The regression page `matrix-tests.html` was expanded into a cross-generator suite. It tests representative items from each family and level, including four-option uniqueness, correct-answer placement, explanations, raw distractor uniqueness, and SVG presence for matrix options. The page uses fresh in-memory objects and does not access learner localStorage.
+
+**Scope limitation:** this is a code-level regression run, not visual inspection in Safari, not a proof of mathematical/pedagogical correctness for every parameter combination, and not an official TÜ exam validation. M03 sampling uses first, middle, and last candidate for each type/level; it does not exhaustively validate every visual template.
