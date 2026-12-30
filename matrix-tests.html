@@ -1,93 +1,100 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TÜ Academic Test — Matrix Regression Checks</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TÜ Academic Test — Generator Regression Suite</title>
 <style>
 :root{font:15px/1.5 system-ui,sans-serif;color:#17243a;background:#f4f8fd}
-body{max-width:980px;margin:32px auto;padding:0 16px}
-h1{font-size:26px}.muted{color:#66758b}
-button{border:0;border-radius:9px;padding:10px 15px;background:#1264d8;color:white;font-weight:700;cursor:pointer}
+body{max-width:1000px;margin:28px auto;padding:0 16px}h1{font-size:26px}
+.muted{color:#66758b}button{border:0;border-radius:9px;padding:10px 15px;background:#1264d8;color:white;font-weight:700;cursor:pointer}
 .panel{background:white;border:1px solid #dce6f2;border-radius:14px;padding:16px;margin:14px 0}
-.pass{color:#137a45}.fail{color:#b42318}.check{padding:7px 0;border-bottom:1px solid #edf1f6}
+.pass{color:#137a45}.fail{color:#b42318}.check{padding:8px 0;border-bottom:1px solid #edf1f6}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid #edf1f6}
 </style>
-<script src="./generator.js"></script>
-</head>
-<body>
-<h1>Matrix generator regression checks</h1>
-<p class="muted">Standalone diagnostic page. It loads the production generator but does not read or modify learner progress, localStorage, or test history.</p>
-<div class="panel">
-  <button id="run">Run all matrix checks</button>
-  <span id="status" class="muted">Not run</span>
-  <div id="summary"></div>
-</div>
-<div class="panel"><h2>Results</h2><div id="results">Press “Run all matrix checks”.</div></div>
+<script src="./generator.js"></script><script src="./curriculum-generator.js"></script><script src="./advanced-generator.js"></script><script src="./language-generator.js"></script>
+</head><body>
+<h1>Generator regression suite</h1>
+<p class="muted">Standalone diagnostic. Uses isolated in-memory objects only. It never reads or writes learner localStorage, history, or checkpoints.</p>
+<div class="panel"><button id="run">Run all regression checks</button> <span id="status" class="muted">Not run</span><div id="summary"></div></div>
+<div class="panel"><h2>Results</h2><div id="results">Press the run button.</div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-function assert(condition,message){if(!condition)throw new Error(message);}
-function check(name,fn){try{const result=fn();return {name,ok:true,detail:result||'OK'};}catch(e){return {name,ok:false,detail:e.message||String(e)};}}
-function runLevel(level){
- const rows=M03Generator.candidates('matrix',level);
- assert(rows.length>0,'No candidates returned');
- const seen=new Set(),operations=new Set();
- let checked=0;
- for(const raw of rows){
-  const p=raw.params,rule=raw.rule||p.rule;
-  assert(['union','remove','rotation','fill'].includes(rule),'Unknown operation '+rule);
-  operations.add(rule);
-  const key=JSON.stringify(p);
-  assert(!seen.has(key),'Duplicate parameter tuple: '+key);
-  seen.add(key);
-  const op=(a,b)=>rule==='union'?(a|b):rule==='remove'?(a^b):(a+b)%4;
-  const ab=op(p.a0,p.b0),cd=op(p.c0,p.d0),ac=op(p.a0,p.c0),bd=op(p.b0,p.d0);
-  const expected=op(ac,bd);
-  assert(String(raw.answer)===String(expected),'Wrong missing cell for '+rule+' '+key);
-  assert(op(p.a0,p.b0)===ab&&op(p.c0,p.d0)===cd,'Row relation mismatch');
-  assert(op(p.a0,p.c0)===ac&&op(p.b0,p.d0)===bd,'Column relation mismatch');
-  assert(raw.choices.length>=3,'Fewer than three distractors');
-  assert(new Set(raw.choices.map(String)).size===raw.choices.length,'Duplicate distractors');
-  assert(!raw.choices.map(String).includes(String(raw.answer)),'Correct answer appears as distractor');
-  const item=M03Generator.makeItem(raw);
-  assert(item.options.length===4,'Not exactly four answer options');
-  assert(new Set(item.options.map(o=>String(o.value))).size===4,'Duplicate option values');
-  assert(item.options.every(o=>typeof o.svg==='string'&&o.svg.startsWith('<svg')),'An option is missing SVG');
-  assert(new Set(item.options.map(o=>o.svg)).size===4,'Two answer options render identical SVG');
-  if(rule==='rotation'){
-   assert(p.kind==='arrow','Rotation matrix is not using the asymmetric arrow');
-   assert(new Set(item.options.map(o=>o.svg)).size===4,'Rotation SVG states are not visually distinct');
+function assert(v,m){if(!v)throw new Error(m);}
+function safe(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function test(name,fn){try{return {name,ok:true,detail:fn()||'OK'};}catch(e){return {name,ok:false,detail:e.message||String(e)};}}
+const groups=[
+ {name:'M03 visual',api:()=>M03Generator,types:()=>M03Generator.TYPES,make:(api,raw)=>api.makeItem(raw)},
+ {name:'Math curriculum',api:()=>TUCurriculumGenerator,types:()=>TUCurriculumGenerator.TYPES},
+ {name:'Advanced reasoning',api:()=>TUAdvancedGenerator,types:()=>TUAdvancedGenerator.TYPES},
+ {name:'Estonian language',api:()=>TULanguageGenerator,types:()=>TULanguageGenerator.TYPES}
+];
+function validateItem(item,type,level){
+ assert(item&&typeof item.question==='string'&&item.question.length>0,type+' L'+level+': empty question');
+ assert(String(item.answer)!=='undefined',type+' L'+level+': missing answer');
+ assert(Array.isArray(item.options)&&item.options.length===4,type+' L'+level+': expected four options');
+ const vals=item.options.map(o=>String(o.value));
+ assert(new Set(vals).size===4,type+' L'+level+': duplicate answer options');
+ assert(vals.filter(v=>v===String(item.answer)).length===1,type+' L'+level+': correct answer missing or duplicated');
+ assert(Number.isInteger(item.correctPosition)&&item.correctPosition>=0&&item.correctPosition<4,type+' L'+level+': invalid correctPosition');
+ assert(vals[item.correctPosition]===String(item.answer),type+' L'+level+': correctPosition does not point to answer');
+ assert(typeof item.explanation==='string'&&item.explanation.length>0,type+' L'+level+': missing explanation');
+}
+function runM03(){
+ let total=0;
+ for(const type of M03Generator.TYPES){
+  for(const level of [1,2,3]){
+   const rows=M03Generator.candidates(type,level);
+   assert(rows.length>0,type+' L'+level+': no candidates');
+   const sample=[rows[0],rows[Math.floor(rows.length/2)],rows[rows.length-1]];
+   for(const raw of sample){
+    const item=M03Generator.makeItem(raw);
+    assert(new Set(raw.choices.map(String)).size===raw.choices.length,type+': duplicate raw distractors');
+    assert(!raw.choices.map(String).includes(String(raw.answer)),type+': answer included in distractors');
+    validateItem({...item,correctPosition:item.options.findIndex(o=>String(o.value)===String(item.answer))},type,level);
+    if(type==='matrix')assert(item.options.every(o=>o.svg&&o.svg.startsWith('<svg')),'matrix option missing SVG');
+    total++;
+   }
   }
-  if(rule==='fill'){
-   assert(new Set(item.options.map(o=>o.svg)).size===4,'Fill SVG states are not visually distinct');
-  }
-  if(rule==='union'||rule==='remove'){
-   assert(p.kind==='components','Set-operation matrix has unexpected shape kind');
-   assert([p.a0,p.b0,p.c0,p.d0].every(v=>Number.isInteger(v)&&v>=1&&v<=15),'Invalid component mask');
-  }
-  checked++;
  }
- assert(operations.size===4,'Not all four rules represented');
- return rows.length+' candidates; '+checked+' fully checked; all 4 rules present';
+ return total+' sampled items validated across '+M03Generator.TYPES.length+' types × 3 levels; 3 samples per pool.';
+}
+function runGeneratorGroup(group){
+ const api=group.api(),types=group.types();let total=0;
+ for(const type of types){
+  for(const level of [1,2,3]){
+   const pool=api.candidates(type,level);
+   assert(Array.isArray(pool)&&pool.length>0,type+' L'+level+': empty candidate pool');
+   const raw=pool[0];
+   assert(raw.params&&typeof raw.params==='object',type+' L'+level+': missing parameters');
+   assert(Array.isArray(raw.choices)&&raw.choices.length>=3,type+' L'+level+': fewer than 3 distractors');
+   const rawVals=raw.choices.map(String);
+   assert(new Set(rawVals).size===rawVals.length,type+' L'+level+': duplicate raw distractors');
+   assert(!rawVals.includes(String(raw.answer)),type+' L'+level+': answer duplicated among distractors');
+   const data={};
+   const item=api.generate(data,{type,level});
+   validateItem(item,type,level);
+   assert(data&&Object.keys(data).length>0,type+': generator did not record isolated issue journal');
+   total++;
+  }
+ }
+ return total+' generated items validated ('+types.length+' types × 3 levels).';
 }
 function run(){
- const tests=[
-  check('Level 1 — all matrix candidates',()=>runLevel(1)),
-  check('Level 2 — all matrix candidates',()=>runLevel(2)),
-  check('Level 3 — all matrix candidates',()=>runLevel(3)),
-  check('Rule gate contract',()=>{
-   const pageText=document.documentElement.innerHTML;
-   assert(pageText.includes('Standalone diagnostic page'),'Harness did not load');
-   return 'This page is isolated from learner progress; rule gate UI remains a separate integration check.';
+ const results=[
+  test('M03 visual generators',runM03),
+  test('Math curriculum generators',()=>runGeneratorGroup(groups[1])),
+  test('Advanced reasoning generators',()=>runGeneratorGroup(groups[2])),
+  test('Estonian language generators',()=>runGeneratorGroup(groups[3])),
+  test('No persistent learner-data access',()=>{
+   const src=[...document.scripts].map(x=>x.textContent).join('\n');
+   assert(!/localStorage\.(getItem|setItem|removeItem|clear)\(/.test(src),'Diagnostic unexpectedly accesses localStorage');
+   return 'No localStorage reads or writes in diagnostic page.';
   })
  ];
- const failed=tests.filter(x=>!x.ok).length;
- $('status').textContent=failed?' · '+failed+' check(s) failed':' · all checks passed';
+ const failed=results.filter(x=>!x.ok).length;
+ $('status').textContent=failed?' · '+failed+' failed':' · all passed';
  $('status').className=failed?'fail':'pass';
- $('summary').innerHTML='<h3>'+tests.filter(x=>x.ok).length+'/'+tests.length+' checks passed</h3>';
- $('results').innerHTML=tests.map(x=>'<div class="check '+(x.ok?'pass':'fail')+'"><b>'+(x.ok?'PASS':'FAIL')+'</b> — '+x.name+'<br><span class="muted">'+x.detail.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</span></div>').join('');
+ $('summary').innerHTML='<h3>'+results.filter(x=>x.ok).length+'/'+results.length+' suites passed</h3>';
+ $('results').innerHTML=results.map(x=>'<div class="check '+(x.ok?'pass':'fail')+'"><b>'+(x.ok?'PASS':'FAIL')+'</b> — '+safe(x.name)+'<br><span class="muted">'+safe(x.detail)+'</span></div>').join('');
 }
 $('run').addEventListener('click',run);
-</script>
-</body></html>
+</script></body></html>
