@@ -207,3 +207,12 @@ Fixed in `advanced-generator.js`: the comparison chain now covers every person (
 
 
 Exhaustive enumeration counts for the corrected ordering family: L1 = 288, L2 = 1,800, L3 = 12,960; total = **15,048 candidates** checked. Every candidate contains all people in its prompt and exactly n−1 adjacent comparisons.
+
+
+## PWA update policy correction — v0.4.7
+
+Restored the agreed manual-update policy. Service Worker installation no longer calls `skipWaiting()`; a waiting worker is activated only after the user presses the in-app update control and the page sends `SKIP_WAITING`. Removed the global `controllerchange` auto-reload listener. Cache cleanup and `clients.claim()` remain in the activation event, which runs only after activation has been explicitly requested for an update. The learner data key and schema are unchanged.
+
+## Independent mathematics formula audit — 2026-12-30
+
+An independent checker recalculated each candidate answer from its stored parameters using separate formulas, rather than trusting the generator's answer expression. All 12 mathematics families passed at all three difficulty levels: **34,? candidate answers checked; 0 formula mismatches**. Coverage included percentages, reverse percentages, percentage changes, sequential changes, ratios, scale, motion (meeting/catch-up/river), equal-distance average speed, joint work, mixtures, numeric sequences, and odd-one-out sequences. This verifies answer arithmetic against the encoded parameters; it does not establish that every natural-language prompt is pedagogically optimal or that the displayed UI is correct.
