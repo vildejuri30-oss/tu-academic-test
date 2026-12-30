@@ -136,12 +136,16 @@ function candidates(type,level=1){
   }
  }else if(type==='order'){
   const people=level===1?['Mari','Jaan','Kati','Peeter']:level===2?['Mari','Jaan','Kati','Peeter','Liis']:['Mari','Jaan','Kati','Peeter','Liis','Tõnu'],perms=permutations(people);
-  const ranks=['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','kõige noorem'];
-  for(const order of perms)for(let rank=0;rank<4;rank++)for(let phr=0;phr<3;phr++){
-   const relations=[order[0]+' on vanem kui '+order[1]+'.',order[1]+' on vanem kui '+order[2]+'.',order[2]+' on vanem kui '+order[3]+'.'];
+  const rankNames={
+   4:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','kõige noorem'],
+   5:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','neljas vanuse järgi','kõige noorem'],
+   6:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','neljas vanuse järgi','viies vanuse järgi','kõige noorem']
+  }[people.length];
+  for(const order of perms)for(let rank=0;rank<people.length;rank++)for(let phr=0;phr<3;phr++){
+   const relations=order.slice(0,-1).map((person,i)=>person+' on vanem kui '+order[i+1]+'.');
    const answer=order[rank],wrong=people.filter(p=>p!==answer);
-   const question=['Vanuse järgi: '+relations.join(' ')+' Kes on '+ranks[rank]+'?','On teada, et '+relations.join(' ')+' Milline inimene on '+ranks[rank]+'?','Võrdle vanuseid: '+relations.join(' ')+' Leia, kes on '+ranks[rank]+'.'][phr];
-   push({order,rank,phr},question,answer,wrong,'Kasuta järjestuse transitiivsust. Ahela põhjal saad järjestada kõik neli inimest.');
+   const question=['Vanuse järgi: '+relations.join(' ')+' Kes on '+rankNames[rank]+'?','On teada, et '+relations.join(' ')+' Milline inimene on '+rankNames[rank]+'?','Võrdle vanuseid: '+relations.join(' ')+' Leia, kes on '+rankNames[rank]+'.'][phr];
+   push({order,rank,phr},question,answer,wrong,'Kasuta järjestuse transitiivsust. Võrdlusahel hõlmab kõiki inimesi ja määrab nende vanusejärjestuse üheselt.');
   }
 
  }
