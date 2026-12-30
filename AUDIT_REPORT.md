@@ -402,3 +402,12 @@ Level pools: L1 4 contexts / 12 prompts; L2 10 / 30; L3 32 / 96. Each context ha
 EKI distinguishes governing-word classes (verb, noun, adjective, adverb, postposition) and explicitly recognizes meaning-dependent and variant patterns. Accepted alternatives such as `klõpsama nuppu/nupul/nupule`, `alustama tundi/tunniga`, `arvestama ettepanekuid/ettepanekutega`, and `osalema arutelus/arutelul` remain excluded from single-answer distractors.
 
 Source: EKI, [Rektsioon](https://teatmik.eki.ee/teatmik/rektsioon/).
+
+
+## Infinitive and subordinate-clause government — v0.4.24
+
+Expanded the L3 rektsioon pool from 32 to 48 distinct contexts. Added eight infinitive-governance contrasts: `hakkama + ma`, `püüdma + da`, `võima + da`, `jääma + ma`, `minema + ma`, `soovima + da`, `otsustama + da`, and `keelduma + mast`. Added eight subordinate-clause complements: `teatama, et`; `küsima, kas`; `selgitama, miks`; `teadma, millal`; `uurima, kuidas`; `küsima, kuhu`; `mäletama, kuidas`; `lootma, et`.
+
+Pools: L1 12, L2 30, L3 144 candidates; L3 contains 48 distinct contexts × 3 phrasings. Existing lower-level coverage remains unchanged. Regression suite verifies every target, sentence frame, option uniqueness, pool sizes and exactly three phrasings per context. This is a curated set, not an exhaustive grammar model.
+
+Source: EKI, [Rektsioon](https://teatmik.eki.ee/teatmik/rektsioon/), which distinguishes verb-form and subordinate-clause government and gives `Palusime esinema tuntud kirjaniku` and `Korraldajad teatasid, et üritus jääb ära` as examples.
