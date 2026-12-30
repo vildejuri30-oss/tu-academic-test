@@ -190,7 +190,7 @@ function runEstonianObjectCases(){
   'da-infinitive-object':'kutsikas','da-infinitive-main-verb':'kutsika',
   'negative-not-but':'rahakoti',
   'pronoun-mind':'Mind','numeral-two-children':'kaks last','numeral-two-pies':'kaks pirukat',
-  'measure-modified':'liitri','weak-partitive-learnt':'luuletuse','weak-partitive-helped':'sõbra','weak-partitive-shoe':'jala','pronoun-all-ready':'kõik','pronoun-all-socks':'kõik sokid','numeral-one-imperative':'üks jäätis','numeral-one-indicative':'ühe jäätise','numeral-mitu':'mitu küsimust','numeral-kymmend':'kümmekond külalist','pair-numeral':'paar raamatut','pair-quantity-noun':'paari kingi','naming-proper-name':'Toomas','direct-command-document':'dokument'
+  'measure-modified':'liitri','weak-partitive-learnt':'luuletuse','weak-partitive-helped':'sõbra','weak-partitive-shoe':'jala','pronoun-all-ready':'kõik','pronoun-all-socks':'kõik sokid','numeral-one-imperative':'üks jäätis','numeral-one-indicative':'ühe jäätise','numeral-mitu':'mitu küsimust','numeral-kymmend':'kümmekond külalist','pair-numeral':'paar raamatut','dozen-measure':'tosina','naming-proper-name':'Toomas','direct-command-document':'dokument'
  };
  const sentence={
   'porridge-open':'Poiss sõi ____.',
@@ -229,7 +229,7 @@ function runEstonianObjectCases(){
  assert(at3.filter(x=>x.params.context==='numeral-one-imperative').every(x=>x.answer==='üks jäätis'),'Imperative numeral one must be nominative.');
  assert(at3.filter(x=>x.params.context==='numeral-one-indicative').every(x=>x.answer==='ühe jäätise'),'Indicative numeral one must be genitive.');
  assert(at3.filter(x=>x.params.context==='pair-numeral').every(x=>x.answer==='paar raamatut'),'Numeral pair must be nominative.');
- assert(at3.filter(x=>x.params.context==='pair-quantity-noun').every(x=>x.answer==='paari kingi'),'Quantity noun pair must be genitive.');
+ assert(at3.filter(x=>x.params.context==='dozen-measure').every(x=>x.answer==='tosina'),'Modified quantity noun dozen must be genitive.');
  return total+' controlled object-case candidates checked; plural, impersonal, da-infinitive, pronoun, numeral, measure, weak-partitive, naming and command contrasts included.';
 }
 
