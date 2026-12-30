@@ -1,18 +1,19 @@
-| Level 1 | 22,116 |\n| Level 2 | 29,262 |\n| Level 3 | 43,554 |# TÜ Academic Test v0.4.2 — технический аудит
+| Level 1 | 22,116 |\n| Level 2 | 29,262 |\n| Level 3 | 43,554 |# TÜ Academic Test v0.4.25 — технический аудит
 
 Дата сборки: 2026-12-30  
-Статус: **release candidate; требуется проверка на реальном iPhone Safari**
+Статус: **рабочая версия; требуется завершить независимый экспертный и мобильный аудит**
 
-## Состав генератора
+## Состав активного академического тестового набора
 
-В приложении подключены четыре независимых параметрических модуля:
+В приложении подключены три активных параметрических модуля:
 
-- `generator.js` — визуальные задания M03.
-- `curriculum-generator.js` — математика.
-- `advanced-generator.js` — вероятность, данные и логика.
-- `language-generator.js` — эстонские падежные формы и числительные.
+- `generator.js` — 14 визуально-пространственных семейств M03.
+- `curriculum-generator.js` — 12 математических семейств.
+- `advanced-generator.js` — 9 семейств вероятности, анализа данных и логики.
 
-Итого: **37 шаблонов**. Задания не хранятся готовым банком. При выдаче создаются из параметров, а журнал хранит хеши уже выданных задач и результаты пользователя.
+Итого: **35 активных академических семейств**. Эстонская грамматика и лексика исключены из текущего тестового набора и смешанного режима. Файл `language-generator.js` сохранён в репозитории как исторический материал, но не загружается приложением. Текст заданий при этом остаётся на эстонском языке.
+
+Задания не хранятся готовым банком. При выдаче они создаются из параметров, а журналы хранят хеши уже выданных задач и результаты пользователя.
 
 ## Пространство M03
 
@@ -411,3 +412,10 @@ Expanded the L3 rektsioon pool from 32 to 48 distinct contexts. Added eight infi
 Pools: L1 12, L2 30, L3 144 candidates; L3 contains 48 distinct contexts × 3 phrasings. Existing lower-level coverage remains unchanged. Regression suite verifies every target, sentence frame, option uniqueness, pool sizes and exactly three phrasings per context. This is a curated set, not an exhaustive grammar model.
 
 Source: EKI, [Rektsioon](https://teatmik.eki.ee/teatmik/rektsioon/), which distinguishes verb-form and subordinate-clause government and gives `Palusime esinema tuntud kirjaniku` and `Korraldajad teatasid, et üritus jääb ära` as examples.
+
+
+## Active academic scope correction — v0.4.25
+
+The current TÜ Academic Test set contains exactly 35 active generator families: 14 visual/spatial reasoning, 12 mathematics, and 9 advanced reasoning/data/logic. The Estonian-language generator is legacy material and is excluded from the selector and mixed-mode sampling. Its source file remains in the repository but is no longer loaded by the app or precached by the service worker. This does not change the learner-data key or schema and does not delete historical learner records.
+
+The mixed-mode pool and explicit type dispatcher were aligned with the three active modules. Unknown or retired generator types now fail explicitly instead of falling through to an unrelated generator.
