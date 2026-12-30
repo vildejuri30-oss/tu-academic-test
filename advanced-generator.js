@@ -56,7 +56,8 @@ function candidates(type,level=1){
   }
  }else if(type==='dice-probability'){
   const choose=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
-  const maxToss=level===1?9:level===2?10:12;\n  for(let n=1;n<=maxToss;n++)for(let heads=0;heads<=n;heads++)for(let phr=0;phr<3;phr++){
+  const maxToss=level===1?9:level===2?10:12;
+  for(let n=1;n<=maxToss;n++)for(let heads=0;heads<=n;heads++)for(let phr=0;phr<3;phr++){
    const answer=frac(choose(n,heads),2**n);
    const question=['Visatakse '+n+' õiglast münti. Leia tõenäosus saada täpselt '+heads+' kulli.','Mitu tõenäosus on saada '+n+' mündiviskel täpselt '+heads+' kulli?','Õiglast münti visatakse '+n+' korda. Kui suur on tõenäosus, et kullide arv on '+heads+'?'][phr];
    push({kind:'coins-exact',n,heads,phr},question,answer,[frac(choose(n,Math.min(n,heads+1)),2**n),frac(1,2**n),frac(choose(n,heads),n)],'Kõik mündivisked on sõltumatud. Täpselt k kulli saamise võimaluste arv on kombinatsioonide arv C(n,k), jagatud 2ⁿ-ga.');
