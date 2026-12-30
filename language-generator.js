@@ -40,7 +40,9 @@ const make=(type,level,params,question,answer,wrong,explanation)=>{
  if(w.length<3)throw Error('DISTRACTOR_SHORTAGE:'+type);
  return {type,level,params,question,answer:a,choices:w.slice(0,3),explanation};
 };
+const CANDIDATE_CACHE=new Map(),HASH_CACHE=new WeakMap();
 function candidates(type,level=1){
+ const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[],push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='case-form'){
   const cases=level===1?['nom','gen']:['nom','gen','part'];
@@ -66,11 +68,11 @@ function candidates(type,level=1){
    push({n,direction:'to-number',phr},reverse[phr].replace('{w}',words),n,nearby,'Tõlgenda sõnalist arvu samade kohaväärtuste kaupa: tuhanded, sajad, kümned ja ühelised.');
   }
  }
- return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];
+ const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
 }
 function generate(data,{type,level=1}={}){
  const all=candidates(type,level),journal=data.languageGeneratorJournal||(data.languageGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
- const available=shuffle(all.filter(x=>!used.has(hash(JSON.stringify(x.params)))));
+ const available=shuffle(all.filter(x=>{let h=HASH_CACHE.get(x);if(!h){h=hash(JSON.stringify(x.params));HASH_CACHE.set(x,h);}return !used.has(h);}));
  if(!available.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
  const raw=available[0],h=hash(JSON.stringify(raw.params)),values=shuffle([raw.answer,...raw.choices]);
  const state=data.languagePositionState||(data.languagePositionState={bag:[],counts:[0,0,0,0]});
