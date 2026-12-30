@@ -168,17 +168,22 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,folds,direction,x,y,cut},question:'Paber volditakse '+folds+' korda ('+direction+'). Seejärel tehakse '+(cut==='hole'?'auk':cut==='edge'?'servalõige':'nurgalõige')+'. Milline on lahtivolditud leht?<div class="shape-row"><svg viewBox="0 0 120 90"><rect x="10" y="8" width="100" height="74" fill="#eaf3ff" stroke="#1264d8"/><path d="'+(direction==='vertical'?'M60 8 V82':direction==='horizontal'?'M10 45 H110':'M10 82 L110 8')+'" stroke="#1264d8" stroke-dasharray="4 3"/><circle cx="'+(10+x*11)+'" cy="'+(8+y*9)+'" r="4" fill="#d33"/></svg></div>',answer,choices:['0','1','2','3'].filter(x=>x!==answer),explanation:'Iga volt peegeldab lõike või augu vastasküljele. Ava voltimisjooned vastupidises järjekorras.'});
   }
  } else if(type==='symmetry'){
-  const shapes=['tri','square','diamond','rect','pent','hex','oct','asym'];
-  for(const kind of shapes)for(let rotation=0;rotation<4;rotation++)for(const inner of ['none','dot','line','cross'])for(let ask=0;ask<2;ask++){
-   const base={tri:3,square:4,diamond:2,rect:2,pent:5,hex:6,oct:8,asym:0}[kind];
-   const answer=Math.max(0,base-(inner==='dot'?0:inner==='line'?2:inner==='cross'?1:0));
-   out.push({type,level,params:{type,level,kind,rotation,inner,ask},question:ask?'Vali kujund, millel on täpselt '+answer+' sümmeetriatelge.':'Mitu sümmeetriatelge on kujundil?<div class="shape-row">'+card(kind,rotation*90)+'</div>',answer:String(answer),choices:distractors(String(answer),['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Sisemine element võib osa telgi kõrvaldada.'});
+  const shapes=level===1?['tri','square','diamond','rect','pent','hex','oct']:level===2?['tri','square','diamond','rect','pent','hex','oct','asym']:['tri','square','diamond','rect','pent','hex','hept','oct','arrow','asym'];
+  const axes={tri:3,square:4,diamond:2,rect:2,pent:5,hex:6,hept:7,oct:8,arrow:1,asym:0};
+  const asks=['Mitu sümmeetriatelge on kujundil?','Leia kujund, millel on täpselt {n} sümmeetriatelge.'];
+  for(const kind of shapes)for(let rotation=0;rotation<12;rotation++)for(let ask=0;ask<2;ask++){
+   const answer=String(axes[kind]);
+   out.push({type,level,params:{type,level,kind,rotation,ask},question:asks[ask].replace('{n}',answer)+'<div class="shape-row">'+card(kind,rotation*30)+'</div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Pööre ei muuda sümmeetriatelgede arvu.'});
   }
  } else if(type==='underdetermined'){
-  for(const kind of ['tri','square','diamond','pent','hex','arrow','l','asym'])for(let visible=1;visible<=4;visible++)for(let rule=0;rule<4;rule++)for(let variant=0;variant<2;variant++){
-   const answer='undetermined';
-   out.push({type,level,params:{type,level,kind,visible,rule,variant},question:'Milline kujund tuleb järgmisena? Antud on ainult '+visible+' elementi.<div class="shape-row">'+Array.from({length:visible},(_,i)=>card(kind,(i*90+variant*45)%360)).join('')+'<b>?</b></div>',answer,choices:['undetermined','0','90','180'],explanation:'Antud andmed sobivad mitme erineva reegliga. Seetõttu ei saa järgmist elementi üheselt määrata.'});
+  const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
+  const asks=['Kas järgmine kujund on antud info põhjal üheselt määratud?','Kas mustri järgmine element on kindlasti teada?','Kas esitatud järjestusest piisab ühe kindla jätku leidmiseks?'];
+  for(const kind of shapes)for(let visible=1;visible<=2;visible++)for(let rule=0;rule<4;rule++)for(let variant=0;variant<2;variant++)for(let start=0;start<4;start++)for(let ask=0;ask<3;ask++){
+   const angle=(i)=>rule===0?start*90:rule===1?(start+i*90)%360:rule===2?(start+i*180)%360:(start+(i%2)*90)%360;
+   const seq=Array.from({length:visible},(_,i)=>card(kind,angle(i))).join('');
+   out.push({type,level,params:{type,level,kind,visible,rule,variant,start,ask},question:asks[ask]+'<div class="shape-row">'+seq+'<b>?</b></div><p class="muted">Võimalikud jätkureeglid ei ole piiratud ühega.</p>',answer:'undetermined',choices:['undetermined','0','90','180'],explanation:'Ühe või kahe nähtava elemendi põhjal sobib rohkem kui üks jätkureegel. Seetõttu ei saa järgmist elementi üheselt määrata.'});
   }
+
 
  }
  return out;
