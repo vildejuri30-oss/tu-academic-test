@@ -83,7 +83,7 @@ function generate(data,{type,level=1}={}){
  const all=candidates(type,level),journal=data.curriculumGeneratorJournal||(data.curriculumGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
  const avail=shuffle(all.filter(x=>!used.has(hash(JSON.stringify(x.params)))));
  if(!avail.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
- const raw=avail[0],hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');};
+ const raw=avail[0];
  const h=hash(JSON.stringify(raw.params)),answer=String(raw.answer),allOptions=shuffle([answer,...raw.choices.map(String).filter(x=>x!==answer).slice(0,3)]);
  const state=data.curriculumPositionState||(data.curriculumPositionState={bag:[],counts:[0,0,0,0]});
  if(!state.bag.length)state.bag=shuffle([0,1,2,3]);
