@@ -221,8 +221,8 @@ function candidates(type,level){
   const encode=(cut,points)=>cut+'|'+points.map(p=>p.join(',')).sort().join(';');
   const paper=(cut,points)=>'<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':cut==='edge'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(x-5)+' '+(y+5)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' Z" fill="#d33"/>').join('')+'</svg>';
   for(const fold of folds)for(let x=1;x<=(fold==='horizontal'||fold==='diagonal'?8:4);x++)for(let y=1;y<=(fold==='vertical'||fold==='diagonal'?8:4);y++)for(const cut of ['hole','edge','corner'])for(let ask=0;ask<3;ask++){
-   const px=10+x*10,py=10+y*10,mirrorX=120-px,mirrorY=120-py;
-   let points=fold==='vertical'?[[px,py],[mirrorX,py]]:fold==='horizontal'?[[px,py],[px,mirrorY]]:[[px,py],[mirrorX,py],[px,mirrorY],[mirrorX,mirrorY]];
+   const px=10+x*10,py=10+y*10,mirrorX=120-px,mirrorY=120-py;if(fold==='diagonal'&&x<=y)continue;
+   let points=fold==='vertical'?[[px,py],[mirrorX,py]]:fold==='horizontal'?[[px,py],[px,mirrorY]]:fold==='diagonal'?[[px,py],[py,px]]:[[px,py],[mirrorX,py],[px,mirrorY],[mirrorX,mirrorY]];
    const answer=encode(cut,points);
    const one=encode(cut,[[px,py]]);
    const wrongA=encode(cut,fold==='vertical'?[[px,py],[px,mirrorY]]:fold==='horizontal'?[[px,py],[mirrorX,py]]:fold==='diagonal'?[[px,py],[mirrorX,py]]:[[px,py],[mirrorX,py],[px,mirrorY]]);
