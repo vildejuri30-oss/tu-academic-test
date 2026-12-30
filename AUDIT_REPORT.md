@@ -340,3 +340,20 @@ Level pools now expose 2, 8 and 27 contexts (6, 24 and 81 generated items per le
 Sources: EKI, [Erandlikke sihitise kasutusi](https://teatmik.eki.ee/teatmik/erandlikke-sihitise-kasutusi/) (pronouns, numerals, quantity nouns, naming, direct commands); [Täissihitise kääne](https://teatmik.eki.ee/teatmik/taissihitise-kaane/) (full-object case conditions); [Tegusõna ja sihitise seos](https://teatmik.eki.ee/teatmik/tegusona-ja-sihitise-seos/) (weak partitive verbs).
 
 User acceptance note: on 2026-12-30 the user reported that the v0.4.18 PWA worked on iPhone. This is user-reported device acceptance, not a test performed by the development harness.
+
+
+## Mixed-case object coordination audit — v0.4.20
+
+Added a controlled advanced-level set based on EKI's article **Eri käändes sihitised ühes lauses**. The new examples test that each object in one coordinated sentence follows its own governing condition, rather than forcing all objects into one case:
+
+- `Õhtul pakume klaasikese veini ja meelelahutust`: a bounded whole/measure phrase alongside an unbounded partitive object.
+- `Võtan kaasa magamiskoti, toidunõud, toitu ja jooke`: singular genitive full object, plural nominative full object, and indefinite partitive objects in one list.
+- `Sportlane lõpetas võistlemise ja alustas treeneritööd`: contrast between a resultative full object with `lõpetama` and the obligatory partitive object of `alustama`.
+- `Komisjon kinnitas esimehe kandidaatideks Mari Maasika ja varasemad esimehed`: singular genitive and plural nominative full objects together.
+- `Kihutaja pani ohtu teised liiklejad, oma kaaslase ja iseennast`: plural nominative, singular genitive and pronoun partitive objects together.
+
+Each target is isolated as one blank while the other objects remain visible. The new examples are added to level 3 only; levels 1 and 2 retain their existing scope. Level 3 now contains 37 contexts and 111 candidates (three instruction phrasings per context). Regression checks verify all target forms, candidate counts, sentence templates, distinct options, and selected cross-object contrasts.
+
+This is a curated set based on EKI examples, not a general parser for coordinated objects or a native-speaker review of every possible sentence. No learner data is migrated or reset.
+
+Source: EKI, [Eri käändes sihitised ühes lauses](https://teatmik.eki.ee/teatmik/eri-kaandes-sihitised-uhes-lauses/).
