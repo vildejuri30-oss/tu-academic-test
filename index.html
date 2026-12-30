@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1264d8"><meta name="description" content="TÜ Academic Test — персональная система подготовки">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>TÜ Academic Test v0.2</title>
+<link rel="manifest" href="./manifest.webmanifest"><script src="./generator.js" defer></script><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>TÜ Academic Test v0.3.1</title>
 <style>
 :root{--blue:#1264d8;--blue2:#eaf3ff;--ink:#17243a;--muted:#66758b;--line:#dce6f2;--bg:#f4f8fd;--white:#fff;--green:#16834a;--greenbg:#eaf8f0;--shadow:0 8px 26px rgba(27,65,112,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button{font:inherit;cursor:pointer}
@@ -23,9 +23,10 @@ h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:7px 0 8px;letter-spaci
 nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#ffffffed;border-top:1px solid var(--line);backdrop-filter:blur(14px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:clamp(8px,5vw,45px)}nav button{border:0;background:none;color:var(--muted);font-size:11px;font-weight:700;display:grid;justify-items:center;gap:3px;min-width:55px}nav button span{font-size:19px}nav button.active{color:var(--blue)}
 footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}
 @media(max-width:600px){header{padding:0 13px}.app{padding:17px 13px 95px}.hero{grid-template-columns:1fr;padding:18px}.ring{width:85px;height:85px;font-size:19px}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:12px}.card{padding:16px}.update{align-items:flex-start;flex-direction:column}.stats{gap:7px}.stat{padding:9px}.stat b{font-size:18px}}
+.shape-card{width:62px;height:62px;border:1px solid var(--line);border-radius:12px;background:#f8fbff;display:grid;place-items:center;flex:0 0 auto}.shape-card svg{width:100%;height:100%}.shape-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}.question-mark{font-size:30px;font-weight:800;color:var(--blue)}.arrow-sep{font-size:24px;color:var(--muted)}.answer-option{min-height:72px;display:flex;align-items:center;gap:10px;justify-content:flex-start}.answer-option svg{width:45px;height:45px}.answer-option.chosen{outline:3px solid var(--blue);background:var(--blue2)}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">TÜ</div><div>TÜ Academic Test <span class="muted">v0.2</span></div></div><div class="version" id="netState">Проверка…</div></header>
+<header><div class="brand"><div class="logo">TÜ</div><div>TÜ Academic Test <span class="muted">v0.3.1</span></div></div><div class="version" id="netState">Проверка…</div></header>
 <div class="app">
 <div class="update" id="updateNotice"><div><b>Доступно обновление</b><p>Новая версия готова. Учебные данные сохраняются отдельно.</p></div><button class="btn" id="applyUpdate">Обновить</button></div>
 <main>
@@ -43,30 +44,89 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}
 <div class="row"><div><b>M03 · Tasapinnalised seaduspärasused</b><br><small class="muted">Диагностика L1: 3/3 · проверка понимания ожидает</small></div><span class="tag current">В работе</span></div>
 </div></div></section>
 <section class="view" id="program"><div class="eyebrow">Учебный план</div><h1>Программа подготовки</h1><p>Утверждённая структура: 24 недели и 96 уроков. Текущая версия PWA не меняет содержание программы.</p><div class="card" style="margin-top:17px"><div class="row"><b>M01</b><span class="tag">Закрыт</span></div><div class="row"><b>M02 · Andmete tõlgendamine</b><span class="tag">Закрыт</span></div><div class="row"><div><b>M03 · Tasapinnalised seaduspärasused</b><br><small class="muted">L1 диагностика 3/3</small></div><span class="tag current">В работе</span></div><div class="notice">Полный перечень уроков будет подключён из утверждённого учебного плана. Неизвестные данные не заполняются предположениями.</div></div></section>
-<section class="view" id="tests"><div class="eyebrow">Тестовая система</div><h1>Тестирование</h1><div class="empty"><div class="symbol">☑</div><h2>Банк заданий не подключён</h2><p>Тестовый движок подключим к реальным вопросам и ключам. Демонстрационные вопросы не попадут в историю обучения.</p></div></section>
+<section class="view" id="tests"><div class="eyebrow">Тестовая система</div><h1>Тестирование и генератор</h1>
+<div class="card"><h2>Генератор новых заданий · M03</h2><p>Каждое задание строится из параметров в момент выдачи. Авторская тренировочная практика, не официальный банк TÜ.</p>
+<div class="row"><label for="genType">Режим</label><select id="genType"><option value="mixed">Смешанный — тема скрыта</option><option value="sequence">Последовательности фигур</option><option value="rotation">Поворот</option><option value="reflection">Отражение</option><option value="counting">Подсчёт элементов</option><option value="odd-one-out">Лишняя фигура</option></select></div><div class="row"><label for="genLevel">Сложность</label><select id="genLevel"><option value="1">Базовая</option><option value="2">Средняя</option><option value="3">Повышенная</option><option value="0">Смешанная</option></select></div>
+<div class="row"><label for="genCount">Количество заданий</label><select id="genCount"><option>5</option><option>10</option></select></div>
+<div class="actions"><button class="btn" id="startGen">Создать тренировку</button></div><p id="genStatus" style="font-size:13px;margin-top:10px"></p></div>
+<div class="card" id="genTask" style="display:none;margin-top:14px"><div class="eyebrow" id="genProgress">Задание 1</div><div id="genQuestion"></div><div id="genOptions" class="actions" style="display:grid;grid-template-columns:1fr 1fr"></div><p id="genFeedback" style="margin-top:14px"></p><button class="btn secondary" id="genTranslate" type="button">Tõlge</button><p id="genTranslation" hidden></p><div class="actions"><button class="btn" id="genConfirm">Подтвердить</button><button class="btn secondary" id="genNext" disabled>Следующее</button></div></div>
+<div class="notice">Сгенерированные задачи проходят проверку структуры и уникальности вариантов до показа. В историю записываются только подтверждённые ответы. Незавершённые тренировки не считаются результатом.</div></section>
 <section class="view" id="review"><div class="eyebrow">Закрепление</div><h1>Работа над ошибками</h1><p>Для каждого типа ошибки действует отдельный критерий устойчивости 2/2.</p><div class="empty"><div class="symbol">↻</div><h2>История будет подключена</h2><p>Не создаём фиктивные ошибки и не изменяем результаты предыдущих попыток.</p></div></section>
 <section class="view" id="stats"><div class="eyebrow">Аналитика</div><h1>Результаты и статистика</h1><div class="stats"><div class="stat"><b>24</b><small>недели</small></div><div class="stat"><b>96</b><small>уроков</small></div><div class="stat"><b>2</b><small>закрытых модуля</small></div></div><div class="card" style="margin-top:15px"><h2>Резервная копия</h2><p>Экспортируй локальные данные приложения перед крупным обновлением или переносом на другое устройство.</p><div class="actions"><button class="btn" id="exportData">Экспортировать данные</button><label class="btn secondary" for="importFile">Импортировать копию</label><input id="importFile" type="file" accept="application/json" hidden></div><p id="backupStatus" style="font-size:12px;margin-top:10px"></p></div></section>
-<section class="view" id="settings"><div class="eyebrow">Система</div><h1>Версия и обновления</h1><div class="card"><div class="row"><span>Установленная версия</span><b id="versionLabel">0.2.0</b></div><div class="row"><span>Проверка обновлений</span><b>При запуске</b></div><div class="row"><span>Режим работы</span><b id="modeLabel">Онлайн</b></div><div class="actions"><button class="btn" id="checkUpdate">Проверить обновления</button><button class="btn secondary" id="exportSettings">Скачать резервную копию</button></div><p id="updateStatus" style="font-size:13px;margin-top:12px"></p></div><div class="notice">Для получения обновлений приложение должно быть размещено на HTTPS-хостинге. Пока архив работает локально, удалённая проверка версий недоступна.</div></section>
-</main><footer>TÜ Academic Test v1.0 · PWA foundation v0.2.0</footer></div>
+<section class="view" id="settings"><div class="eyebrow">Система</div><h1>Версия и обновления</h1><div class="card"><div class="row"><span>Установленная версия</span><b id="versionLabel">0.3.1</b></div><div class="row"><span>Проверка обновлений</span><b>Только вручную</b></div><div class="row"><span>Режим работы</span><b id="modeLabel">Онлайн</b></div><div class="actions"><button class="btn" id="checkUpdate">Проверить и обновить</button><button class="btn secondary" id="exportSettings">Скачать резервную копию</button></div><p id="updateStatus" style="font-size:13px;margin-top:12px"></p></div><div class="notice">Для получения обновлений приложение должно быть размещено на HTTPS-хостинге. Пока архив работает локально, удалённая проверка версий недоступна.</div></section>
+</main><footer>TÜ Academic Test v1.0 · PWA foundation v0.3.1</footer></div>
 <nav><button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Главная</button><button data-page="program" onclick="show('program')"><span>▦</span>Модули</button><button data-page="tests" onclick="show('tests')"><span>☑</span>Тесты</button><button data-page="stats" onclick="show('stats')"><span>▥</span>Статистика</button><button data-page="settings" onclick="show('settings')"><span>⚙</span>Система</button></nav>
 <script>
-const APP_VERSION='0.2.0', DATA_KEY='tu-academic-test-data-v1';
+const APP_VERSION='0.3.1', DATA_KEY='tu-academic-test-data-v1';
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));scrollTo({top:0,behavior:'smooth'});}
 function getData(){try{return JSON.parse(localStorage.getItem(DATA_KEY))||{schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}catch{return {schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}}
 function downloadBackup(){const payload={app:'TU Academic Test',schema:1,exportedAt:new Date().toISOString(),data:getData()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tu-academic-test-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);document.getElementById('backupStatus').textContent='Резервная копия подготовлена.'}
 document.getElementById('exportData').onclick=downloadBackup;document.getElementById('exportSettings').onclick=downloadBackup;
 document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(obj.app!=='TU Academic Test'||!obj.data||obj.schema!==1)throw Error('Формат копии не распознан');if(!confirm('Импорт заменит локальные данные этой установки. Продолжить?'))return;localStorage.setItem(DATA_KEY,JSON.stringify(obj.data));document.getElementById('backupStatus').textContent='Копия импортирована.'}catch(err){document.getElementById('backupStatus').textContent='Ошибка импорта: '+err.message}};
+
+// M03 generator integration. Issued-task journal and error queue live in the existing data key.
+function ensureGeneratorData(d){d.attempts=d.attempts||[];d.generatorJournal=d.generatorJournal||[];d.generatorErrors=d.generatorErrors||{};d.generatorPositionState=d.generatorPositionState||{bag:[],counts:[0,0,0,0]};return d;}
+document.getElementById('startGen').onclick=()=>{try{const d=ensureGeneratorData(getData());const type=document.getElementById('genType').value;const level=+document.getElementById('genLevel').value;const count=+document.getElementById('genCount').value;genItems=[];for(let i=0;i<count;i++)genItems.push(M03Generator.generate(d,{type:type==='mixed'?null:type,level,mixed:type==='mixed'}));localStorage.setItem(DATA_KEY,JSON.stringify(d));genIndex=0;document.getElementById('genTask').style.display='block';document.getElementById('genStatus').textContent=`Loodud ${count} uut unikaalset ülesannet. Teema ei kuvata segarežiimis.`;renderGen();}catch(e){document.getElementById('genStatus').textContent='Генерация остановлена: пространство уникальных параметров исчерпано или обнаружена ошибка ('+e.message+').';}};
+function renderGen(){const q=genItems[genIndex];genCurrent=q;genChoice=null;genLocked=false;document.getElementById('genProgress').textContent=`Задание ${genIndex+1} из ${genItems.length}`;document.getElementById('genQuestion').innerHTML=q.question;document.getElementById('genFeedback').textContent='';document.getElementById('genTranslation').hidden=true;document.getElementById('genConfirm').disabled=false;document.getElementById('genNext').disabled=true;document.getElementById('genTranslate').hidden=!['rotation','reflection'].includes(q.type);const box=document.getElementById('genOptions');box.innerHTML='';q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='btn secondary answer-option';b.innerHTML=`<b>${'ABCD'[i]}.</b> ${typeof o.svg==='string'&&o.svg.startsWith('<svg')?o.svg:o.label}`;b.onclick=()=>{if(genLocked)return;genChoice=o.value;box.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen')};box.appendChild(b)});}
+document.getElementById('genTranslate').onclick=()=>{const dict={rotation:'Pööramine — поворот фигуры вокруг заданного центра.',reflection:'Peegeldamine — зеркальное отражение относительно оси.'};const el=document.getElementById('genTranslation');el.textContent=dict[genCurrent.type]||'';el.hidden=!el.hidden;};
+document.getElementById('genConfirm').onclick=()=>{if(genChoice===null){document.getElementById('genFeedback').textContent='Vali enne vastus.';return;}if(genLocked)return;genLocked=true;const q=genCurrent,correct=String(genChoice)===String(q.answer);const d=ensureGeneratorData(getData());const attempt={eventId:'generated-'+crypto.randomUUID(),source:'generated',questionId:q.id,parameterHash:q.hash,type:q.type,level:q.level,question:q.question,options:q.options.map(o=>o.label),selected:String(genChoice),correctAnswer:q.answer,correct,explanation:q.explanation,answeredAt:new Date().toISOString()};d.attempts.push(attempt);if(!correct){const e=d.generatorErrors[q.type]||(d.generatorErrors[q.type]={pending:[],streak:0,mastered:false});e.pending.push({questionId:q.id,hash:q.hash,level:q.level,answer:q.answer,question:q.question,options:q.options.map(o=>o.label),explanation:q.explanation});e.streak=0;e.mastered=false;}else if(d.generatorErrors[q.type]&&d.generatorErrors[q.type].pending.length){const e=d.generatorErrors[q.type];e.streak=(e.streak||0)+1;if(e.streak>=2){e.pending=[];e.mastered=true;e.streak=2;}}
+localStorage.setItem(DATA_KEY,JSON.stringify(d));const answer=q.options.find(o=>String(o.value)===String(q.answer));document.getElementById('genFeedback').innerHTML=correct?`<b>Õige vastus.</b> ${q.explanation}`:`<b>Õige vastus: ${answer.label}.</b> ${q.explanation}`;document.getElementById('genConfirm').disabled=true;document.getElementById('genNext').disabled=false;};
+document.getElementById('genNext').onclick=()=>{if(genIndex+1<genItems.length){genIndex++;renderGen();}else{document.getElementById('genTask').style.display='none';document.getElementById('genStatus').textContent='Treening lõpetatud. Vastused ja väljastatud ülesanded on salvestatud.';}};
 const net=()=>{const online=navigator.onLine;document.getElementById('netState').textContent=online?'На связи':'Офлайн';document.getElementById('modeLabel').textContent=online?'Онлайн':'Офлайн'};addEventListener('online',net);addEventListener('offline',net);net();
-let waitingWorker=null;
-function offerUpdate(worker){waitingWorker=worker;document.getElementById('updateNotice').classList.add('show');document.getElementById('updateStatus').textContent='Новая версия загружена и готова к установке.'}
-document.getElementById('applyUpdate').onclick=()=>{if(waitingWorker)waitingWorker.postMessage({type:'SKIP_WAITING'});};
-if('serviceWorker'in navigator&&location.protocol!=='file:'){
-  navigator.serviceWorker.register('./sw.js').then(reg=>{
-    if(reg.waiting)offerUpdate(reg.waiting);
-    reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)offerUpdate(w);});});
-    document.getElementById('checkUpdate').onclick=async()=>{const s=document.getElementById('updateStatus');if(!navigator.onLine){s.textContent='Для проверки обновлений нужно подключение к интернету.';return;}s.textContent='Проверяем…';try{await reg.update();if(!reg.waiting&&!waitingWorker)s.textContent='Установлена последняя доступная версия.';}catch{s.textContent='Не удалось проверить обновления. Попробуй позже.'}};
-    navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload());
-    reg.update().catch(()=>{});
-  }).catch(()=>{document.getElementById('updateStatus').textContent='Service Worker недоступен в этом режиме запуска.'});
-}else{document.getElementById('updateStatus').textContent='Открой приложение через HTTPS или localhost для работы обновлений.'}
+let updateRegistration=null, updateInProgress=false, reloadAfterUpdate=false;
+const updateButton=document.getElementById('checkUpdate');
+const updateStatus=document.getElementById('updateStatus');
+function setUpdateStatus(message){updateStatus.textContent=message;}
+function activateAndReload(worker){
+  if(!worker){setUpdateStatus('Новая версия не подготовлена. Попробуй ещё раз.');updateButton.disabled=false;return;}
+  reloadAfterUpdate=true;
+  setUpdateStatus('Новая версия установлена. Перезапускаем приложение…');
+  worker.postMessage({type:'SKIP_WAITING'});
+}
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  navigator.serviceWorker.register('./sw.js').then(reg=>{updateRegistration=reg;}).catch(()=>{
+    setUpdateStatus('Не удалось подключить механизм обновления. Проверь HTTPS и попробуй позже.');
+  });
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(reloadAfterUpdate) location.reload();
+  });
+  updateButton.onclick=async()=>{
+    if(updateInProgress)return;
+    if(!navigator.onLine){setUpdateStatus('Для обновления необходимо подключение к интернету.');return;}
+    updateInProgress=true;updateButton.disabled=true;updateButton.textContent='Проверяем…';
+    try{
+      if(!updateRegistration) updateRegistration=await navigator.serviceWorker.getRegistration('./') || await navigator.serviceWorker.register('./sw.js');
+      const reg=updateRegistration;
+      let installingWorker=null;
+      const onFound=()=>{
+        installingWorker=reg.installing;
+        if(!installingWorker)return;
+        installingWorker.addEventListener('statechange',()=>{
+          if(installingWorker.state==='installed' && navigator.serviceWorker.controller){
+            activateAndReload(reg.waiting || installingWorker);
+          }
+        });
+      };
+      reg.addEventListener('updatefound',onFound,{once:true});
+      await reg.update();
+      if(reg.waiting){activateAndReload(reg.waiting);return;}
+      if(installingWorker && installingWorker.state==='installed' && navigator.serviceWorker.controller){activateAndReload(reg.waiting || installingWorker);return;}
+      if(installingWorker && installingWorker.state!=='installed'){
+        setUpdateStatus('Новая версия загружается. Не закрывай приложение…');
+        const worker=installingWorker;
+        const finish=()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller){activateAndReload(reg.waiting||worker);}else if(worker.state==='redundant'){setUpdateStatus('Не удалось установить обновление. Попробуй ещё раз.');updateButton.disabled=false;updateInProgress=false;updateButton.textContent='Проверить и обновить';}};
+        worker.addEventListener('statechange',finish);
+        return;
+      }
+      setUpdateStatus('Установлена последняя версия приложения. Обновлений нет.');
+    }catch(error){
+      setUpdateStatus('Не удалось проверить или загрузить обновление. Проверь соединение и повтори попытку.');
+    }finally{
+      if(!reloadAfterUpdate){updateInProgress=false;updateButton.disabled=false;updateButton.textContent='Проверить и обновить';}
+    }
+  };
+}else{
+  setUpdateStatus('Для обновления открой приложение через HTTPS или localhost.');
+  updateButton.disabled=true;
+}
 </script></body></html>

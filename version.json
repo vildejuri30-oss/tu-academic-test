@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.1",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "PWA foundation with update prompt and backup/restore"
+  "notes": "Manual update only: check, download, install and restart only after the learner presses the update button. Learner data remains in localStorage key tu-academic-test-data-v1."
 }
