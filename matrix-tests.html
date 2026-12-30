@@ -190,7 +190,7 @@ function runEstonianObjectCases(){
   'da-infinitive-object':'kutsikas','da-infinitive-main-verb':'kutsika',
   'negative-not-but':'rahakoti',
   'pronoun-mind':'Mind','numeral-two-children':'kaks last','numeral-two-pies':'kaks pirukat',
-  'measure-modified':'liitri','weak-partitive-learnt':'luuletuse','weak-partitive-helped':'sõbra','weak-partitive-shoe':'jala','pronoun-all-ready':'kõik','pronoun-all-socks':'kõik sokid','numeral-one-imperative':'üks jäätis','numeral-one-indicative':'ühe jäätise','numeral-mitu':'mitu küsimust','numeral-kymmend':'kümmekond külalist','pair-numeral':'paar raamatut','dozen-measure':'tosina','naming-proper-name':'Toomas','direct-command-document':'dokument'
+  'measure-modified':'liitri','weak-partitive-learnt':'luuletuse','weak-partitive-helped':'sõbra','weak-partitive-shoe':'jala','pronoun-all-ready':'kõik','pronoun-all-socks':'kõik sokid','numeral-one-imperative':'üks jäätis','numeral-one-indicative':'ühe jäätise','numeral-mitu':'mitu küsimust','numeral-kymmend':'kümmekond külalist','pair-numeral':'paar raamatut','dozen-measure':'tosina','naming-proper-name':'Toomas','direct-command-document':'dokument','mixed-objects-wine':'veini','mixed-objects-entertainment':'meelelahutust','mixed-objects-sleeping-bag':'magamiskoti','mixed-objects-dishes':'toidunõud','mixed-objects-food':'toitu','mixed-verbs-finish':'võistlemise','mixed-verbs-start':'treeneritööd','mixed-singular-plural':'varasemad esimehed','mixed-object-pronoun':'teised liiklejad','mixed-object-companion':'oma kaaslase'
  };
  const sentence={
   'porridge-open':'Poiss sõi ____.',
@@ -205,12 +205,12 @@ function runEstonianObjectCases(){
   'negative-not-but':'Ta ei leidnud mitte võtit, vaid ____.',
   'pronoun-mind':'Mind viidi linna vaatama.','numeral-two-children':'Õpetaja kutsus ____ last klassi.',
   'numeral-two-pies':'Ta sõi ____ korraga.','measure-modified':'Ostsin terve ____ piima.',
-  'weak-partitive-learnt':'Poiss õppis ____ ära.','weak-partitive-helped':'Aitasin ____ püsti.','weak-partitive-shoe':'King hõõrus ____ katki.','pronoun-all-ready':'Teeme ____ homseks valmis.','pronoun-all-socks':'Panin ____ kuivama.','numeral-one-imperative':'Osta ____!','numeral-one-indicative':'Ostsin ____.','numeral-mitu':'Kuulaja esitas ____.','numeral-kymmend':'Kutsusime ____.','pair-numeral':'Ostsin poest ____.','dozen-measure':'Kõndisime terve ____ kilomeetreid.','naming-proper-name':'Vanemad panid pojale nimeks ____.','direct-command-document':'Palume kaasa võtta isikut tõendav ____.'
+  'weak-partitive-learnt':'Poiss õppis ____ ära.','weak-partitive-helped':'Aitasin ____ püsti.','weak-partitive-shoe':'King hõõrus ____ katki.','pronoun-all-ready':'Teeme ____ homseks valmis.','pronoun-all-socks':'Panin ____ kuivama.','numeral-one-imperative':'Osta ____!','numeral-one-indicative':'Ostsin ____.','numeral-mitu':'Kuulaja esitas ____.','numeral-kymmend':'Kutsusime ____.','pair-numeral':'Ostsin poest ____.','dozen-measure':'Kõndisime terve ____ kilomeetreid.','naming-proper-name':'Vanemad panid pojale nimeks ____.','direct-command-document':'Palume kaasa võtta isikut tõendav ____.','mixed-objects-wine':'Õhtul pakume klaasikese ____ ja meelelahutust.','mixed-objects-entertainment':'Õhtul pakume klaasikese veini ja ____.','mixed-objects-sleeping-bag':'Võtan kaasa ____, toidunõud, toitu ja jooke.','mixed-objects-dishes':'Võtan kaasa magamiskoti, ____, toitu ja jooke.','mixed-objects-food':'Võtan kaasa magamiskoti, toidunõud, ____ ja jooke.','mixed-verbs-finish':'Sportlane lõpetas ____ ja alustas treeneritööd.','mixed-verbs-start':'Sportlane lõpetas võistlemise ja alustas ____.','mixed-singular-plural':'Komisjon kinnitas esimehe kandidaatideks Mari Maasika ja ____.','mixed-object-pronoun':'Kihutaja pani ohtu ____, oma kaaslase ja iseennast.','mixed-object-companion':'Kihutaja pani ohtu teised liiklejad, ____ ja iseennast.'
  };
  let total=0;
  for(const level of [1,2,3]){
   const rows=TULanguageGenerator.candidates('object-case',level);
-  const expectedCount=[0,6,24,81][level];
+  const expectedCount=[0,6,24,111][level];
   assert(rows.length===expectedCount,'Unexpected object-case pool size at L'+level+': '+rows.length);
   for(const item of rows){
    const id=item.params.context;
