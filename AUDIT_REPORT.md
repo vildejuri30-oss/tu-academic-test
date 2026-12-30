@@ -223,3 +223,6 @@ An independent checker recalculated each candidate answer from its stored parame
 Independent recalculation of the arithmetic answer families passed for divisibility (LCM/GCD/remainders), probability, coin/dice probability, grid area, and data-graph reading across all levels. No arithmetic mismatches were found in the candidate pools. Graph assertions, logic statements, matching, and ordering require semantic validation rather than numeric formula comparison.
 
 A factual taxonomy error was found in the logic-statement premise vocabulary: the set `imetajad → koerad → loomad` stated that all mammals are dogs. Reversed the first two categories to `koerad → imetajad → loomad`, preserving valid syllogistic structure while making the premises factually sound. Existing learner records remain untouched; only future generated prompts change.
+
+
+The advanced arithmetic cross-check covered **86,316 candidate answers**: divisibility 6,966; probability 828; coin/dice probability 825; grid area 18,648; and data-graph arithmetic 59,049. All independently recalculated values matched. This excludes semantic families (graph assertions, syllogisms, matching, and ordering), which are tested with family-specific logic instead.
