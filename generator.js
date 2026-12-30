@@ -272,7 +272,7 @@ function candidates(type,level){
   for(const kind of shapes)for(let visible=1;visible<=2;visible++)for(let rule=0;rule<4;rule++)for(let start=0;start<4;start++)for(let ask=0;ask<3;ask++){
    const angle=(i)=>rule===0?start*90:rule===1?(start+i*90)%360:rule===2?(start+i*180)%360:(start+(i%2)*90)%360;
    const seq=Array.from({length:visible},(_,i)=>card(kind,angle(i))).join('');
-   out.push({type,level,params:{type,level,kind,visible,rule,start,ask},question:asks[ask]+'<div class="shape-row">'+seq+'<b>?</b></div><p class="muted">Võimalikud jätkureeglid ei ole piiratud ühega.</p>',answer:'undetermined',choices:['undetermined','0','90','180'],explanation:'Ühe või kahe nähtava elemendi põhjal sobib rohkem kui üks jätkureegel. Seetõttu ei saa järgmist elementi üheselt määrata.'});
+   out.push({type,level,params:{type,level,kind,visible,rule,start,ask},question:asks[ask]+'<div class="shape-row">'+seq+'<b>?</b></div><p class="muted">Võimalikud jätkureeglid ei ole piiratud ühega.</p>',answer:'undetermined',choices:['0','90','180'],explanation:'Ühe või kahe nähtava elemendi põhjal sobib rohkem kui üks jätkureegel. Seetõttu ei saa järgmist elementi üheselt määrata.'});
   }
 
 
