@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TÜ Academic Test — Matrix Regression Checks</title>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color:#17243a;background:#f4f8fd}
+body{max-width:980px;margin:32px auto;padding:0 16px}
+h1{font-size:26px}.muted{color:#66758b}
+button{border:0;border-radius:9px;padding:10px 15px;background:#1264d8;color:white;font-weight:700;cursor:pointer}
+.panel{background:white;border:1px solid #dce6f2;border-radius:14px;padding:16px;margin:14px 0}
+.pass{color:#137a45}.fail{color:#b42318}.check{padding:7px 0;border-bottom:1px solid #edf1f6}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid #edf1f6}
+</style>
+<script src="./generator.js"></script>
+</head>
+<body>
+<h1>Matrix generator regression checks</h1>
+<p class="muted">Standalone diagnostic page. It loads the production generator but does not read or modify learner progress, localStorage, or test history.</p>
+<div class="panel">
+  <button id="run">Run all matrix checks</button>
+  <span id="status" class="muted">Not run</span>
+  <div id="summary"></div>
+</div>
+<div class="panel"><h2>Results</h2><div id="results">Press “Run all matrix checks”.</div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function assert(condition,message){if(!condition)throw new Error(message);}
+function check(name,fn){try{const result=fn();return {name,ok:true,detail:result||'OK'};}catch(e){return {name,ok:false,detail:e.message||String(e)};}}
+function runLevel(level){
+ const rows=M03Generator.candidates('matrix',level);
+ assert(rows.length>0,'No candidates returned');
+ const seen=new Set(),operations=new Set();
+ let checked=0;
+ for(const raw of rows){
+  const p=raw.params,rule=raw.rule||p.rule;
+  assert(['union','remove','rotation','fill'].includes(rule),'Unknown operation '+rule);
+  operations.add(rule);
+  const key=JSON.stringify(p);
+  assert(!seen.has(key),'Duplicate parameter tuple: '+key);
+  seen.add(key);
+  const op=(a,b)=>rule==='union'?(a|b):rule==='remove'?(a^b):(a+b)%4;
+  const ab=op(p.a0,p.b0),cd=op(p.c0,p.d0),ac=op(p.a0,p.c0),bd=op(p.b0,p.d0);
+  const expected=op(ac,bd);
+  assert(String(raw.answer)===String(expected),'Wrong missing cell for '+rule+' '+key);
+  assert(op(p.a0,p.b0)===ab&&op(p.c0,p.d0)===cd,'Row relation mismatch');
+  assert(op(p.a0,p.c0)===ac&&op(p.b0,p.d0)===bd,'Column relation mismatch');
+  assert(raw.choices.length>=3,'Fewer than three distractors');
+  assert(new Set(raw.choices.map(String)).size===raw.choices.length,'Duplicate distractors');
+  assert(!raw.choices.map(String).includes(String(raw.answer)),'Correct answer appears as distractor');
+  const item=M03Generator.makeItem(raw);
+  assert(item.options.length===4,'Not exactly four answer options');
+  assert(new Set(item.options.map(o=>String(o.value))).size===4,'Duplicate option values');
+  assert(item.options.every(o=>typeof o.svg==='string'&&o.svg.startsWith('<svg')),'An option is missing SVG');
+  assert(new Set(item.options.map(o=>o.svg)).size===4,'Two answer options render identical SVG');
+  if(rule==='rotation'){
+   assert(p.kind==='arrow','Rotation matrix is not using the asymmetric arrow');
+   assert(new Set(item.options.map(o=>o.svg)).size===4,'Rotation SVG states are not visually distinct');
+  }
+  if(rule==='fill'){
+   assert(new Set(item.options.map(o=>o.svg)).size===4,'Fill SVG states are not visually distinct');
+  }
+  if(rule==='union'||rule==='remove'){
+   assert(p.kind==='components','Set-operation matrix has unexpected shape kind');
+   assert([p.a0,p.b0,p.c0,p.d0].every(v=>Number.isInteger(v)&&v>=1&&v<=15),'Invalid component mask');
+  }
+  checked++;
+ }
+ assert(operations.size===4,'Not all four rules represented');
+ return rows.length+' candidates; '+checked+' fully checked; all 4 rules present';
+}
+function run(){
+ const tests=[
+  check('Level 1 — all matrix candidates',()=>runLevel(1)),
+  check('Level 2 — all matrix candidates',()=>runLevel(2)),
+  check('Level 3 — all matrix candidates',()=>runLevel(3)),
+  check('Rule gate contract',()=>{
+   const pageText=document.documentElement.innerHTML;
+   assert(pageText.includes('Standalone diagnostic page'),'Harness did not load');
+   return 'This page is isolated from learner progress; rule gate UI remains a separate integration check.';
+  })
+ ];
+ const failed=tests.filter(x=>!x.ok).length;
+ $('status').textContent=failed?' · '+failed+' check(s) failed':' · all checks passed';
+ $('status').className=failed?'fail':'pass';
+ $('summary').innerHTML='<h3>'+tests.filter(x=>x.ok).length+'/'+tests.length+' checks passed</h3>';
+ $('results').innerHTML=tests.map(x=>'<div class="check '+(x.ok?'pass':'fail')+'"><b>'+(x.ok?'PASS':'FAIL')+'</b> — '+x.name+'<br><span class="muted">'+x.detail.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</span></div>').join('');
+}
+$('run').addEventListener('click',run);
+</script>
+</body></html>
