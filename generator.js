@@ -21,6 +21,8 @@ const svg=(kind,rotation=0,mirror=false,flip=false)=>{
  const shapes={
  tri:'<polygon points="50,9 92,88 8,88"/>',
  square:'<rect x="15" y="15" width="70" height="70"/>',
+ rect:'<rect x="8" y="25" width="84" height="50"/>',
+ para:'<polygon points="22,20 88,20 72,80 6,80"/>',
  diamond:'<polygon points="50,7 91,50 50,93 9,50"/>',
  pent:'<polygon points="50,7 95,39 78,92 22,92 5,39"/>',
  hex:'<polygon points="27,8 73,8 96,50 73,92 27,92 4,50"/>',
