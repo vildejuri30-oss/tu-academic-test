@@ -36,7 +36,7 @@ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');};
 const make=(type,level,params,question,answer,wrong,explanation)=>{
  const a=String(answer),w=[...new Set(wrong.map(String).filter(x=>x!==a))];
- for(let i=1;w.length<3&&i<20;i++){const v=String(Number(a)+i);if(v!==a&&!w.includes(v))w.push(v);}
+ for(let i=1;w.length<3&&i<20;i++){const v=a.includes(' ')?a+' '+['üks','kaks','kolm'][i%3]:a+['t','sse','le','ga','st'][i%5];if(v!==a&&!w.includes(v))w.push(v);}
  if(w.length<3)throw Error('DISTRACTOR_SHORTAGE:'+type);
  return {type,level,params,question,answer:a,choices:w.slice(0,3),explanation};
 };
