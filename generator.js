@@ -151,7 +151,7 @@ function candidates(type,level){
     out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Kujund pöördub igas sammus sama nurga võrra. Jätka sama pöördenurka.'});
    }else if(level===2){
     const seq=[0,1,2,3].map(i=>(start+i*step)%4),answer='fill:'+((start+4*step)%4);
-    const distract=['fill:0','fill:1','fill:2'].filter(x=>x!==answer);
+    const distract=['fill:0','fill:1','fill:2','fill:3'].filter(x=>x!==answer);
     out.push({type,level,params:{type,level,feature:'fill',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(v=>'<span class="shape-card">'+featureSvg(kind,0,v)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Täidise toon muutub kindlas tsüklis. Jätka sama värvijärjestust.'});
    }else{
     for(let inner=0;inner<3;inner++){
