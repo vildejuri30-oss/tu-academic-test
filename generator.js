@@ -57,8 +57,8 @@ function candidates(type,level){
    ['tri','square','pent','hex'],['diamond','hept','tri','oct'],['square','pent','hept','diamond'],['hex','oct','tri','square'],['pent','diamond','oct','hept'],['tri','hex','diamond','square']
   ];
   for(let si=0;si<sets.length;si++)for(let phase=0;phase<sets[si].length;phase++)for(let ask=0;ask<asks.length;ask++)for(let form=0;form<4;form++){
-   const p=sets[si],seq=Array.from({length:4},(_,i)=>p[(i+phase)%p.length]),answer=p[(4+phase)%p.length];
-   out.push({type,level,params:{type,level,pattern:p,phase,ask,form},question:asks[ask]+'<div class="shape-row">'+seq.map(x=>card(x)).join('')+'<span class="shape-card question-mark">?</span></div>',answer,choices:distractors(answer,SHAPES,'sequence'),explanation:'Jadas kordub sama kujundite järjestus. Võrdle järjestikuseid elemente ja jätka korduvat mustrit.'});
+   const p=sets[si],seq=Array.from({length:3+form},(_,i)=>p[(i+phase)%p.length]),answer=p[(3+form+phase)%p.length];
+   out.push({type,level,params:{type,level,pattern:p,phase,ask,displayLength:3+form},question:asks[ask]+'<div class="shape-row">'+seq.map(x=>card(x)).join('')+'<span class="shape-card question-mark">?</span></div>',answer,choices:distractors(answer,SHAPES,'sequence'),explanation:'Jadas kordub sama kujundite järjestus. Võrdle järjestikuseid elemente ja jätka korduvat mustrit.'});
   }
  } else if(type==='rotation'){
   const angles=level===1?[90,180]:level===2?[90,180,270]:[45,90,135,180,225,270,315];
