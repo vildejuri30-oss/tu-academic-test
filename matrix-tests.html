@@ -188,7 +188,9 @@ function runEstonianObjectCases(){
   'bread-imperative':'leib','partitive-verb':'koosolekut',
   'plural-full-object':'lapsed','impersonal-full-object':'ettepanek',
   'da-infinitive-object':'kutsikas','da-infinitive-main-verb':'kutsika',
-  'negative-not-but':'rahakoti'
+  'negative-not-but':'rahakoti',
+  'pronoun-mind':'Mind','numeral-two-children':'kaks last','numeral-two-pies':'kaks pirukat',
+  'measure-modified':'liitri','weak-partitive-learnt':'luuletuse','weak-partitive-helped':'sõbra','weak-partitive-shoe':'jala'
  };
  const sentence={
   'porridge-open':'Poiss sõi ____.',
@@ -200,12 +202,15 @@ function runEstonianObjectCases(){
   'impersonal-full-object':'Koosolekul tehti ____.',
   'da-infinitive-object':'Pere tegi otsuse ____ võtta.',
   'da-infinitive-main-verb':'Pere otsustas ____ võtta.',
-  'negative-not-but':'Ta ei leidnud mitte võtit, vaid ____.'
+  'negative-not-but':'Ta ei leidnud mitte võtit, vaid ____.',
+  'pronoun-mind':'Mind viidi linna vaatama.','numeral-two-children':'Ema saatis ____ kooli.',
+  'numeral-two-pies':'Ta sõi ____ korraga.','measure-modified':'Ostsin terve ____ piima.',
+  'weak-partitive-learnt':'Poiss õppis ____ ära.','weak-partitive-helped':'Aitasin ____ püsti.','weak-partitive-shoe':'King hõõrus ____ katki.'
  };
  let total=0;
  for(const level of [1,2,3]){
   const rows=TULanguageGenerator.candidates('object-case',level);
-  const expectedCount=[0,6,15,30][level];
+  const expectedCount=[0,6,24,51][level];
   assert(rows.length===expectedCount,'Unexpected object-case pool size at L'+level+': '+rows.length);
   for(const item of rows){
    const id=item.params.context;
@@ -221,7 +226,7 @@ function runEstonianObjectCases(){
  for(const id of ['plural-full-object','impersonal-full-object','da-infinitive-object'])assert(at3.filter(x=>x.params.context===id).every(x=>x.answer===expected[id]),'Nominative full-object condition failed: '+id);
  assert(at3.filter(x=>x.params.context==='da-infinitive-main-verb').every(x=>x.answer==='kutsika'),'Main verb infinitive contrast must use genitive.');
  assert(at3.filter(x=>x.params.context==='negative-not-but').every(x=>x.answer==='rahakoti'),'Mitte .. vaid full-object exception failed.');
- return total+' controlled object-case candidates checked; plural, impersonal, da-infinitive and mitte..vaid contrasts included.';
+ return total+' controlled object-case candidates checked; plural, impersonal, da-infinitive, pronoun, numeral, measure and weak-partitive contrasts included.';
 }
 
 function run(){
