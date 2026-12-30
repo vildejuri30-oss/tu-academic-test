@@ -4,7 +4,7 @@
  */
 (() => {
 'use strict';
-const TYPES=['sequence','rotation','reflection','counting','odd-one-out','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'];
+const TYPES=['sequence','rotation','reflection','counting','odd-one-out','cube-net','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'];
 const LEVELS=[1,2,3], LETTERS=['A','B','C','D'];
 const rand=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rand(a.length)];
@@ -47,6 +47,27 @@ const distractors=(answer,values,kind)=>{
  for(const v of values){if(String(v)!==String(answer)&&!out.some(x=>String(x)===String(v)))out.push(v);}
  if(out.length<3)throw new Error('INSUFFICIENT_DISTRACTORS:'+kind);
  return out.slice(0,3);
+};
+const normalizePoly=cells=>{
+ const transforms=[(x,y)=>[x,y],(x,y)=>[x,-y],(x,y)=>[-x,y],(x,y)=>[-x,-y],(x,y)=>[y,x],(x,y)=>[y,-x],(x,y)=>[-y,x],(x,y)=>[-y,-x]];
+ return transforms.map(fn=>{const pts=cells.map(([x,y])=>fn(x,y)),minX=Math.min(...pts.map(p=>p[0])),minY=Math.min(...pts.map(p=>p[1]));return pts.map(([x,y])=>[x-minX,y-minY]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]).map(p=>p.join(',')).join(';');}).sort()[0];
+};
+const buildHexominoes=()=>{
+ let shapes=[[[0,0]]];
+ for(let size=2;size<=6;size++){const next=new Map();for(const shape of shapes)for(const [x,y] of shape)for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const p=[x+dx,y+dy];if(shape.some(q=>q[0]===p[0]&&q[1]===p[1]))continue;const candidate=[...shape,p],key=normalizePoly(candidate);if(!next.has(key))next.set(key,key.split(';').map(v=>v.split(',').map(Number)));}shapes=[...next.values()];}
+ return shapes;
+};
+const neg=v=>v.map(x=>-x),eq=(a,b)=>a.every((x,i)=>x===b[i]);
+const foldCubeNet=cells=>{
+ const key=(x,y)=>x+','+y,orient=new Map([[key(...cells[0]),{u:[1,0,0],v:[0,1,0],n:[0,0,1]}]]),queue=[cells[0]];
+ while(queue.length){const [x,y]=queue.shift(),o=orient.get(key(x,y));for(const [dx,dy,dir] of [[1,0,'E'],[-1,0,'W'],[0,1,'S'],[0,-1,'N']]){if(!cells.some(p=>p[0]===x+dx&&p[1]===y+dy))continue;let z;if(dir==='E')z={u:neg(o.n),v:o.v,n:o.u};if(dir==='W')z={u:o.n,v:o.v,n:neg(o.u)};if(dir==='S')z={u:o.u,v:neg(o.n),n:o.v};if(dir==='N')z={u:o.u,v:o.n,n:neg(o.v)};const k=key(x+dx,y+dy),old=orient.get(k);if(old){if(!eq(old.n,z.n)||!eq(old.u,z.u)||!eq(old.v,z.v))return null;}else{orient.set(k,z);queue.push([x+dx,y+dy]);}}}
+ if(orient.size!==6)return null;const normals=[...orient.values()].map(o=>o.n);if(new Set(normals.map(n=>n.join(','))).size!==6)return null;
+ return cells.map(p=>orient.get(key(...p)));
+};
+const CUBE_NETS=buildHexominoes().filter(cells=>foldCubeNet(cells));
+const cubeNetSvg=(cells,labels,target)=>{
+ const minX=Math.min(...cells.map(p=>p[0])),minY=Math.min(...cells.map(p=>p[1])),maxX=Math.max(...cells.map(p=>p[0])),maxY=Math.max(...cells.map(p=>p[1])),size=34,pad=8;
+ return '<svg viewBox="0 0 '+((maxX-minX+1)*size+pad*2)+' '+((maxY-minY+1)*size+pad*2)+'" role="img" aria-label="kuubi lahtivõte">'+cells.map(([x,y],i)=>'<rect x="'+(pad+(x-minX)*size)+'" y="'+(pad+(y-minY)*size)+'" width="'+size+'" height="'+size+'" fill="'+(i===target?'#ffd9d2':'#eaf3ff')+'" stroke="#1264d8" stroke-width="2"/><text x="'+(pad+(x-minX)*size+size/2)+'" y="'+(pad+(y-minY)*size+size/2+5)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#17243a">'+labels[i]+'</text>').join('')+'</svg>';
 };
 function candidates(type,level){
  const out=[];
@@ -117,6 +138,15 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,criterion,variant,oddIndex,ask,rotation,arr},question:asks[ask]+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div><p class="muted">Leia kujund, mille '+prompts[criterion]+' erineb ülejäänutest.</p>',answer,choices:['0','1','2','3'].filter(x=>x!==answer),explanation:criterion==='sides'?'Kolmel kujundil on sama arv külgi. Erandiks on valitud kujund, mille külgede arv on erinev.':criterion==='symmetry'?'Kolm kujundit on sümmeetrilised, üks ei vasta sellele tunnusele.':criterion==='right-angles'?'Kolmel kujundil puuduvad täisnurgad; ühel kujundil on täisnurk.':'Kolm kujundit on suletud, üks kujund on avatud.'});
   }
 
+ } else if(type==='cube-net'){
+  const asks=['Milline tahk asub märgitud tahu vastas?','Leia tahk, mis jääb märgitud tahu vastasküljele.','Milline number paikneb kuubis märgitud tahuga vastastikku?'];
+  for(let ni=0;ni<CUBE_NETS.length;ni++){
+   const cells=CUBE_NETS[ni],orient=foldCubeNet(cells);
+   for(let shift=0;shift<6;shift++)for(let target=0;target<6;target++)for(let ask=0;ask<3;ask++){
+    const labels=cells.map((_,i)=>String((i+shift)%6+1)),normal=orient[target].n,opposite=orient.findIndex(o=>eq(o.n,neg(normal))),answer=labels[opposite],wrong=labels.filter((v,i)=>i!==opposite).slice(0,3);
+    push({net:ni,shift,target,ask,cells,labels},asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,wrong,'Kuubi kokkupanekul kohtuvad kuus ruutu kuue eri tahuna. Vastastahkude normaalvektorid on vastassuunalised.');
+   }
+  }
  } else if(type==='matrix'){
   const rules=['shape','rotation','fill','size'];
   const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
