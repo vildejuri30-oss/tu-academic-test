@@ -14,7 +14,7 @@ Added: 3×3 matrices, transformation analogies, feature sequences, paper folding
 
 Wave 1 curriculum generator is integrated from curriculum-generator.js: percentages, reverse percentages, percent changes, sequential percentages, ratios, mixtures, scale, motion (meeting / catch-up / river), average speed, joint work, numeric sequences and odd-term sequences. Wave 2 is integrated from advanced-generator.js: divisibility/LCM/GCD/remainders, ball/coin/dice probability, grid areas with rectangular/triangular cutouts, bar/line/pie charts, graph assertions, syllogisms, solver-validated matching and ordering.
 
-Language templates are integrated from language-generator.js: Estonian case forms are generated from noun paradigms and sentence roles; numerals are composed algorithmically. M03 also includes generated cube nets, opposite-face identification, impossible-cube choices and composite triangle/rectangle counting. See TEMPLATE_CATALOG.md for parameter capacities and Estonian examples.
+Language templates are integrated from language-generator.js: Estonian case forms are generated from noun paradigms and sentence roles (nominative, genitive, partitive, plus inessive/elative at level 3); numerals are composed algorithmically. M03 also includes generated cube nets, opposite-face identification, impossible-cube choices and composite triangle/rectangle counting. See TEMPLATE_CATALOG.md for parameter capacities and Estonian examples.
 
 Quality checks
 - Each family/level is enumerated from parameter templates and hashed.
