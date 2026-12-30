@@ -163,8 +163,8 @@ function runEstonianCaseContexts(){
   nom:['___ on olemas.','___ asub siin.','___ on oluline.','___ on uus.','___ on huvitav.'],
   gen:['___ nimi on kirjas.','___ suurus on teada.','___ kirjeldus on lühike.','___ asukoht on teada.','___ värv on hele.'],
   part:['Ma näen ___.','Ma otsin ___.','Ma mäletan ___.','Ma tunnen ___.','Ma vajan ___.'],
-  iness:['Ma olen ___.','Ma viibin ___.','Ma asun ___.','Ma liigun ___.','Ma peitun ___.'],
-  elat:['Ma tulen ___.','Ma lahkun ___.','Ma eemaldun ___.','Ma liigun välja ___.','Ma tulen tagasi ___.']
+  iness:['Ma olen ___.','Ma viibin ___.','Ma asun ___.','Ma liigun ___.','Ma elan ___.'],
+  elat:['Ma tulen ___.','Ma lahkun ___.','Ma eemaldun ___.','Ma väljun ___.','Ma tulen tagasi ___.']
  };
  const known=new Set([...TULanguageGenerator.paradigms,...TULanguageGenerator.locationParadigms].flatMap(x=>Object.values(x)));
  const rows=TULanguageGenerator.candidates('case-form',3);
@@ -173,6 +173,7 @@ function runEstonianCaseContexts(){
   assert(matching.length>0,'Missing case '+k);
   for(const item of matching){
    assert(item.question.includes(phrases[item.params.context].replace('___','_____')),'Unexpected sentence context for '+k);
+   if(k==='iness')assert(!item.question.includes('Ma peitun'),'Peituma destination sense must not be tested as inessive.');
    assert(item.answer&&item.answer.length>0,'Missing inflected answer for '+k);
    assert(item.choices.every(x=>known.has(x)),'Fabricated/non-paradigm distractor: '+item.choices.join(','));
    assert(new Set([item.answer,...item.choices]).size===4,'Duplicate case-form options');
