@@ -128,6 +128,31 @@ function candidates(type,level=1){
    const sentence=item.sentence.replace('____','_____');
    push({context:item.id,phr,noun:item.noun},prompts[phr]+'<p>'+sentence+'</p>',item.answer,item.wrong,item.explanation);
   }
+ }else if(type==='rektsioon'){
+  const contexts=[
+   {id:'interest-elative',sentence:'Ta huvitub ____.',answer:'muusikast',wrong:['muusikale','muusikasse','muusikaga'],explanation:'Huvituma nõuab huviobjekti seestütlevas käändes: huvituma millest? Ta huvitub muusikast.'},
+   {id:'rely-allative',sentence:'Projekt tugineb ____.',answer:'viieaastasele töökogemusele',wrong:['viieaastases töökogemuses','viieaastasest töökogemusest','viieaastase töökogemusega'],explanation:'Tuginema nõuab alaleütlevat käänet: tuginema millele? EKI näide: tugineb viieaastasele töökogemusele.'},
+   {id:'based-adessive',sentence:'Uus lahendus põhineb ____.',answer:'uuringul',wrong:['uuringule','uuringust','uuringuga'],explanation:'Põhinema rektsioonis domineerib alalütlev: põhinema millel? Uus lahendus põhineb uuringul.'},
+   {id:'hope-postposition',sentence:'Ma loodan ____.',answer:'sinu peale',wrong:['sinu pealele','sinust','sinu peal'],explanation:'Lootma selles tähenduses kasutab kaassõnaühendit kelle/mille peale: loodan sinu peale. Võrdle: usaldan sind.'},
+   {id:'inform-partitive',sentence:'Teavitasin __ muudatusest.',answer:'sind',wrong:['sinule','sinust','sinu peale'],explanation:'Teavitama nõuab teavitamise adressaati osastavas: teavitan keda? Teavitasin sind muudatusest. Võrdle: teatasin sulle muudatusest.'},
+   {id:'announce-allative',sentence:'Teatasin __ muudatusest.',answer:'sulle',wrong:['sind','sinust','sinu peale'],explanation:'Teatama kasutab adressaadi puhul alaleütlevat: teatan kellele? Teatasin sulle muudatusest. Võrdle: teavitasin sind muudatusest.'},
+   {id:'understand-partitive',sentence:'Ma mõistan ____.',answer:'sind',wrong:['sinust','sinule','sinu peale'],explanation:'Mõistma võtab inimese tähenduses sihitise osastavas: mõistan keda? Mõistan sind. Võrdle: saan sinust aru.'},
+   {id:'understand-elative',sentence:'Ma saan ____ aru.',answer:'sinust',wrong:['sind','sinule','sinu peale'],explanation:'Väljend aru saama nõuab elatiivi: saan kellest/millest aru? Saan sinust aru. Võrdle: mõistan sind.'},
+   {id:'guide-partitive',sentence:'Õpetaja juhendab ____.',answer:'õpilasi',wrong:['õpilastele','õpilastest','õpilastega'],explanation:'Juhendama kasutab juhendatava kohta osastavas sihitist: juhendan keda? Õpetaja juhendab õpilasi.'},
+   {id:'give-advice-allative',sentence:'Õpetaja annab ____ nõu.',answer:'õpilastele',wrong:['õpilasi','õpilastest','õpilastega'],explanation:'Andma väljendab nõu saajat alaleütlevas: annab kellele? Õpetaja annab õpilastele nõu.'},
+   {id:'perform-comitative',sentence:'Näitleja esineb laval ____.',answer:'ettekandega',wrong:['ettekandena','ettekandest','ettekandele'],explanation:'Esinema tähenduses „midagi avalikult ette kandma” kasutab kaasaütlevat: esineb ettekandega.'},
+   {id:'perform-essive',sentence:'Ta esineb selles loos ____.',answer:'eraisikuna',wrong:['eraisikuga','eraisikust','eraisikule'],explanation:'Esinema tähenduses „end kellegi rolli panema” kasutab saavkäänet: esineb eraisikuna.'},
+   {id:'participate-project',sentence:'Ta osaleb ____.',answer:'projektis',wrong:['projektile','projektist','projektiga'],explanation:'Osalema kasutatakse tavaliselt seesütlevaga projektide, programmide ja tööde puhul: osaleb projektis.'},
+   {id:'participate-competition',sentence:'Ta osaleb ____.',answer:'võistlusel',wrong:['võistlusesse','võistlusest','võistlusega'],explanation:'Võistluse, konkursi või ürituse puhul kasutatakse tavaliselt alalütlevat: osaleb võistlusel.'},
+   {id:'register-program',sentence:'Ta registreerus täiendusõppe____.',answer:'programmi',wrong:['programmil','programmist','programmiga'],explanation:'Täiendusõppeprogrammi puhul on tavapärane sisseütlev suunarektsioon: registreerus programmi.'},
+   {id:'register-course',sentence:'Ta registreerus ____.',answer:'kursusele',wrong:['kursusesse','kursusest','kursusega'],explanation:'Kursuse puhul kasutatakse tavaliselt alaleütlevat: registreerus kursusele.'}
+  ];
+  const limit=level===1?4:level===2?10:contexts.length;
+  const prompts=['Vali põhisõna nõutud rektsioonivorm.','Täienda lauset sobiva rektsioonilise laiendiga.','Milline vorm vastab selle sõna tähendusele ja rektsioonile?'];
+  for(const item of contexts.slice(0,limit))for(let phr=0;phr<3;phr++){
+   const sentence=item.sentence.replace('____','_____');
+   push({context:item.id,phr},prompts[phr]+'<p>'+sentence+'</p>',item.answer,item.wrong,item.explanation);
+  }
  }else if(type==='numerals'){
   const nums=[];const limit=level===1?30:99;for(let n=1;n<=limit;n++)nums.push(n);if(level===1)nums.push(40,50,100);else if(level===2)nums.push(100,200,500);else nums.push(100,101,110,125,200,250,300,500,999,1000);
   const prompts=['Kirjuta arv sõnadega: {n}.','Milline on arvu {n} sõnaline kuju?','Esita arv {n} eesti keeles sõnadega.'];
@@ -153,6 +178,6 @@ function generate(data,{type,level=1}={}){
  state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,type,level,issuedAt:new Date().toISOString()});
  return {...raw,id:'lang-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
 }
-const TYPES=['case-form','object-case','numerals'];
+const TYPES=['case-form','object-case','rektsioon','numerals'];
 window.TULanguageGenerator={TYPES,candidates,generate,numberToWords,paradigms,locationParadigms,hash};
 })();
