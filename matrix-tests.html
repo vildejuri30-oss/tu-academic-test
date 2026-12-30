@@ -233,6 +233,13 @@ function runEstonianObjectCases(){
  return total+' controlled object-case candidates checked; plural, impersonal, da-infinitive, pronoun, numeral, measure, weak-partitive, naming and command contrasts included.';
 }
 
+function runEstonianRektsioon(){
+ const expected={'interest-elative':'muusikast','rely-allative':'viieaastasele töökogemusele','based-adessive':'uuringul','hope-postposition':'sinu peale','inform-partitive':'sind','announce-allative':'sulle','understand-partitive':'sind','understand-elative':'sinust','guide-partitive':'õpilasi','give-advice-allative':'õpilastele','perform-comitative':'ettekandega','perform-essive':'eraisikuna','participate-project':'projektis','participate-competition':'võistlusel','register-program':'programmi','register-course':'kursusele'};
+ const sentences={'interest-elative':'Ta huvitub ____.','rely-allative':'Projekt tugineb ____.','based-adessive':'Uus lahendus põhineb ____.','hope-postposition':'Ma loodan ____.','inform-partitive':'Teavitasin __ muudatusest.','announce-allative':'Teatasin __ muudatusest.','understand-partitive':'Ma mõistan ____.','understand-elative':'Ma saan ____ aru.','guide-partitive':'Õpetaja juhendab ____.','give-advice-allative':'Õpetaja annab ____ nõu.','perform-comitative':'Näitleja esineb laval ____.','perform-essive':'Ta esineb selles loos ____.','participate-project':'Ta osaleb ____.','participate-competition':'Ta osaleb ____.','register-program':'Ta registreerus täiendusõppe____.','register-course':'Ta registreerus ____.'};
+ let total=0;for(const level of [1,2,3]){const rows=TULanguageGenerator.candidates('rektsioon',level),count=[0,12,30,48][level];assert(rows.length===count,'Unexpected rektsioon pool size L'+level+': '+rows.length);for(const item of rows){const id=item.params.context;assert(expected[id]!==undefined,'Unknown rektsioon context '+id);assert(item.answer===expected[id],'Wrong rektsioon answer '+id);assert(item.question.includes(sentences[id].replace('____','_____')),'Wrong rektsioon sentence '+id);assert(new Set([item.answer,...item.choices]).size===4,'Duplicate rektsioon options '+id);total++;}}
+ const all=TULanguageGenerator.candidates('rektsioon',3);for(const id of ['inform-partitive','announce-allative','understand-partitive','understand-elative','perform-comitative','perform-essive','participate-project','participate-competition'])assert(all.filter(x=>x.params.context===id).every(x=>x.answer===expected[id]),'Rektsioon contrast failed '+id);
+ return total+' controlled rektsioon candidates checked; case government, postpositions, semantic verb senses and event-type contrasts included. Accepted variants are excluded from single-answer distractors.';
+}
 function run(){
  const results=[
   test('M03 visual generators',runM03),
@@ -243,6 +250,7 @@ function run(){
   test('Estonian numeral boundaries',runLanguageNumeralBoundary),
   test('Estonian case contexts',runEstonianCaseContexts),
   test('Estonian object cases',runEstonianObjectCases),
+  test('Estonian rektsioon',runEstonianRektsioon),
   test('Advanced option placement',runAdvancedRandomization),
   test('Estonian language generators',()=>runGeneratorGroup(groups[3])),
   test('No persistent learner-data access',()=>{
