@@ -304,3 +304,19 @@ Levels now expose 2, 5 and 10 contexts, each with three instruction phrasings, g
 
 Sources: EKI, [Täissihitise kääne](https://teatmik.eki.ee/teatmik/taissihitise-kaane/) (plural, impersonal and `da`-infinitive conditions); [Osasihitis ja täissihitis](https://teatmik.eki.ee/teatmik/osasihitis-ja-taissihitis/) (`mitte .. vaid` exception); [Erandlikke sihitise kasutusi](https://teatmik.eki.ee/teatmik/erandlikke-sihitise-kasutusi/) (additional exceptions).
 
+
+
+## EKI object-case exceptions and weak partitive verbs — v0.4.18
+
+Extended the controlled `object-case` family with source-backed examples while deliberately excluding alternatives that EKI accepts in parallel:
+
+- Pronoun: `Mind viidi linna vaatama` tests the partitive form `mind` in the impersonal construction. The alternative forms `sinu ~ su ~ sind` and `enda ~ ennast ~ end` were not made single-answer questions because EKI explicitly accepts parallel forms.
+- Numeral phrases: `Ema saatis kaks last kooli` and `Ta sõi kaks pirukat korraga` test a nominative full-object phrase whose noun component is morphologically partitive (`last`, `pirukat`).
+- Measure phrase: `Ostsin terve liitri piima` tests genitive `liitri`; the modifier `terve` rules out the nominative alternative that EKI allows only in restricted unmodified measure phrases.
+- Weak partitive verbs: `Poiss õppis luuletuse ära`, `Aitasin sõbra püsti` and `King hõõrus jala katki` test full objects licensed by resultative adverbial material / `ära`.
+
+Temporary-result alternations such as `laena mulle seda raamatut ~ see raamat`, `keerame lehte ~ lehe` and `tõstsid kätt ~ käe` remain excluded: EKI accepts both forms, so they do not support a unique-answer item without additional meaning context. Unmodified measure phrases such as `liiter piima` are also excluded as single-answer prompts because EKI describes nominative as permissible, though less preferred. Pronoun alternatives `sina ~ su ~ sind` and `enda ~ ennast ~ end` are likewise intentionally not tested as one-answer contrasts.
+
+The family now exposes 2, 8 and 17 contexts at levels 1–3, producing 6, 24 and 51 candidate items respectively (81 total across the three pools; level pools overlap by design). Regression checks verify exact target forms, sentence templates, option uniqueness and the new rule-specific contrasts. This is a curated training subset, not a complete pronoun/number/measure morphology engine or native-speaker review.
+
+Sources: EKI, [Erandlikke sihitise kasutusi](https://teatmik.eki.ee/teatmik/erandlikke-sihitise-kasutusi/); [Täissihitise kääne](https://teatmik.eki.ee/teatmik/taissihitise-kaane/); [Tegusõna ja sihitise seos](https://teatmik.eki.ee/teatmik/tegusona-ja-sihitise-seos/); [Osasihitis ja täissihitis](https://teatmik.eki.ee/teatmik/osasihitis-ja-taissihitis/).
