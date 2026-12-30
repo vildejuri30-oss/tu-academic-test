@@ -107,3 +107,58 @@
 - Резервная копия остаётся отдельной от публичного репозитория.
 
 **Решение:** v0.4.0 можно считать технически собранным кандидатом на релиз. Финальное принятие — после проверки интерфейса и реальной практики на iPhone Safari и экспертной проверки содержания.
+
+
+## M03 matrix generator — corrected in v0.4.1
+
+The former placeholder matrix family was replaced. The new 3×3 construction is:
+
+`a  b  op(a,b)
+c  d  op(c,d)
+op(a,c)  op(b,d)  ?`
+
+The missing bottom-right cell is constrained independently by its row and its column. The four available operations are `Ühendamine`, `Eemaldamine`, `Pööramine` and `Täidise muutmine`. Union and removal use four SVG components (circle, square, triangle, diamond); removal is symmetric difference, so shared parts disappear. Rotation uses the 0°/90°/180°/270° cycle. Fill uses a four-colour SVG cycle. All answer choices are SVG drawings.
+
+### Three deterministic acceptance examples
+
+**Example 1 — Ühendamine**
+
+- Given matrix (component masks):
+  `1  1  1`
+  `1  2  3`
+  `1  3  ?`
+- Mask 1 = circle; mask 2 = square; mask 3 = circle + square.
+- Rule: bitwise union. Row 1: 1 OR 1 = 1. Row 2: 1 OR 2 = 3. Column 1: 1 OR 1 = 1. Column 2: 1 OR 2 = 3. Therefore bottom-right = 1 OR 3 = **3** (circle + square).
+- Distractors: **2** removes the shared circle instead of uniting; **1** omits the square; **7** adds an unrelated triangle.
+
+**Example 2 — Eemaldamine**
+
+- Given matrix:
+  `1  2  3`
+  `3  5  6`
+  `2  7  ?`
+- Rule: symmetric difference (shared components cancel). Row 1: 1 XOR 2 = 3. Row 2: 3 XOR 5 = 6. Column 1: 1 XOR 3 = 2. Column 2: 2 XOR 5 = 7. Therefore bottom-right = 2 XOR 7 = **5** (circle + triangle).
+- Distractors: **7** incorrectly keeps the common square; **4** omits the circle; **1** omits the triangle.
+
+**Example 3 — Pööramine**
+
+- Given matrix (angle indices 0=0°, 1=90°, 2=180°, 3=270°):
+  `0  1  1`
+  `2  3  1`
+  `2  0  ?`
+- Rule: add the two angle indices modulo 4. Row 1: 0+1=1. Row 2: 2+3=1 (mod 4). Column 1: 0+2=2. Column 2: 1+3=0 (mod 4). Therefore bottom-right = 2+0 = **2**, an arrow at 180°.
+- Distractors: **3** is 270° (one quarter-turn too far); **0** is 0°; **1** is 90°.
+
+**Fill operation check:** the same four-position arithmetic is used on the SVG fill cycle. For seed 0,1,2,3 the matrix is `0 1 1 / 2 3 1 / 2 0 ?`; the answer is fill index **2**. The options are rendered as four different SVG fills, not text codes.
+
+### Parameter-space enumeration
+
+The generator enumerates seed values [1,2,3,4,5,8] for component operations and [0,1,2,3] for rotation/fill, with three Estonian prompt variants. A deterministic enumeration of the current generator constraints yields the following unique matrix candidates after semantic de-duplication in the model:
+
+| Difficulty | Candidate count |
+|---|---:|
+| Level 1 | 10,536 |
+| Level 2 | 11,892 |
+| Level 3 | 14,604 |
+
+These are generator-space counts, not a claim that every task has been independently expert-reviewed. Browser runtime and iPhone Safari acceptance remain outstanding. The matrix Prediction Gate is shown before the SVG options and records the selected rule identifier separately from the answer.
