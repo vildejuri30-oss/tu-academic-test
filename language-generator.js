@@ -60,11 +60,11 @@ function candidates(type,level=1){
   const cases=level===1?['nom','gen']:level===2?['nom','gen','part']:['nom','gen','part','iness','elat'];
   const nouns=level===3?[...paradigms,...locationParadigms]:paradigms;
   const phrases={
-   nom:['___ on laual.','___ asub siin.','___ on uus.','___ seisab kõrval.','___ paistab hästi.','___ on suur.','___ jõudis kohale.'],
-   gen:['___ kaas on punane.','___ nimi on kirjas.','___ hind on kõrge.','___ uks on lahti.','___ värv on hele.','___ kuju on huvitav.','___ algus on oluline.'],
-   part:['Ma näen ___.','Ma vajan ___.','Ma otsin ___.','Ma mäletan ___.','Ma tunnen ___.','Ma leian ___.','Ma kasutan ___.'],
-   iness:['Ma viibin ___.','Me kohtume ___.','See toimub ___.','Ma olen ___.','Me räägime ___.'],
-   elat:['Ma tulen ___.','Ma lahkun ___.','Ma väljun ___.','See pärineb ___.','Ta saabus ___.']
+   nom:['___ on olemas.','___ asub siin.','___ on oluline.','___ on uus.','___ on huvitav.'],
+   gen:['___ nimi on kirjas.','___ suurus on teada.','___ kirjeldus on lühike.','___ asukoht on teada.','___ värv on hele.'],
+   part:['Ma näen ___.','Ma otsin ___.','Ma mäletan ___.','Ma tunnen ___.','Ma vajan ___.'],
+   iness:['Ma olen ___.','Ma viibin ___.','Ma asun ___.','Ma liigun ___.','Ma peitun ___.'],
+   elat:['Ma tulen ___.','Ma lahkun ___.','Ma eemaldun ___.','Ma liigun välja ___.','Ma tulen tagasi ___.']
   };
   const prompts=['Vali lausesse grammatiliselt õige vorm.','Täienda lauset sobiva käändevormiga.','Milline vorm sobib antud lause konteksti?'];
   for(let ni=0;ni<nouns.length;ni++)for(const kase of cases)for(let pi=0;pi<5;pi++)for(let phr=0;phr<3;phr++){
