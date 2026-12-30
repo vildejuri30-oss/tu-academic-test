@@ -91,7 +91,7 @@
 | Площади на клетчатой бумаге | Уровень 1: прямоугольные вырезы; уровень 2: треугольные; уровень 3: оба вида | 5 460 / 3 864 / 9 324 |
 | Данные и графики | Параметрические столбчатые, линейные и круговые SVG-графики | 19 683 на уровень |
 | Верные утверждения по графику | Единственный максимум; три типовые ложные интерпретации | 5 040 на уровень |
-| Логические высказывания | 20 предметных множеств × 4 формы вывода × 3 формулировки | 180 / 180 / 240 |
+| Логические высказывания и отрицания | 20 предметных множеств; «все/некоторые/ни один», транзитивность и отрицание | 180 / 180 / 360 |
 | Соответствия | 4 человека × 4 города; 3/4 подсказки по уровню; решатель проверяет ровно одно решение | 288 на уровень |
 | Порядок | 4 / 5 / 6 человек × все ранги × 3 формулировки | 288 / 1 440 / 4 320 |
 
@@ -130,7 +130,7 @@
 **17. Логические высказывания**
 - Kõik imetajad on loomad. Kõik koerad on imetajad. Milline järeldus peab kindlasti paika?
 - Kõik A-d on B-d. Ükski B ei ole C. Milline järeldus tuleneb sellest?
-- Mõned õpilased on sportlased. Kõik sportlased on terved. Milline järeldus on vältimatu?
+- Mõned õpilased on sportlased. Kõik sportlased on terved. Milline järeldus on vältimatu?\n- Väide: kõik õpilased on sportlased. Milline lause eitab seda väidet?
 
 **18. Соответствия**
 - Nelja inimese elukohad on erinevad. Vihjed: Mari elab Narva. Jaan elab Tartu. Kati elab Tallinn. Kes elab linnas Pärnu?
