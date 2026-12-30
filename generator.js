@@ -157,7 +157,7 @@ function candidates(type,level){
     for(let inner=0;inner<3;inner++){
      const seq=[0,1,2,3].map(i=>'<span class="shape-card">'+featureSvg(kind,(start+i*step*90)%360,(start+i*step)%3,1,(inner+i)%3)+'</span>').join('');
      const answer=((start+4*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+4)%3);
-     const wrong=[((start+3*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+4)%3),((start+4*step)%4*90)+':'+((start+3*step)%3)+':'+((inner+4)%3),((start+4*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+3)%3)];
+     const [angleNext,fillNext,innerNext]=answer.split(':').map(Number);const wrong=[((angleNext+90)%360)+':'+fillNext+':'+innerNext,angleNext+':'+((fillNext+1)%4)+':'+innerNext,angleNext+':'+fillNext+':'+((innerNext+1)%3)];
      out.push({type,level,params:{type,level,feature:'combined',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq+'<b>?</b></div>',answer,choices:wrong,explanation:'Kolm tunnust muutuvad kindla sammuga: pöördenurk, täidis ja sisemine märk. Jätka iga tunnuse tsüklit eraldi.'});
     }
    }
