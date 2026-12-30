@@ -98,12 +98,23 @@ function runOrderChain(){
  }
  return total+' ordering candidates checked; every person appears in the complete comparison chain.';
 }
+function runLogicVocabulary(){
+ let checked=0;
+ for(const level of [1,2,3]){
+  for(const raw of TUAdvancedGenerator.candidates('logic-statements',level)){
+   if(raw.params.sets===0)assert(!/Kõik imetajad on koerad/.test(raw.question),'Mammal/dog hierarchy is reversed');
+   checked++;
+  }
+ }
+ return checked+' logic-statement candidates checked for the corrected dog → mammal → animal hierarchy.';
+}
 function run(){
  const results=[
   test('M03 visual generators',runM03),
   test('Math curriculum generators',()=>runGeneratorGroup(groups[1])),
   test('Advanced reasoning generators',()=>runGeneratorGroup(groups[2])),
   test('Complete ranking chains',runOrderChain),
+  test('Logic vocabulary facts',runLogicVocabulary),
   test('Estonian language generators',()=>runGeneratorGroup(groups[3])),
   test('No persistent learner-data access',()=>{
    const src=[...document.scripts].map(x=>x.textContent).join('\n');
