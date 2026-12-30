@@ -391,3 +391,14 @@ The family has 4, 10 and 16 contexts at L1–L3, yielding 12, 30 and 48 candidat
 Important exclusions: EKI documents accepted alternations such as `alustama tundi ~ tunniga`, `arvestama ettepanekuid ~ ettepanekutega`, `klõpsama nuppu ~ nupul ~ nupule`, and `kokku leppima vormi ja sisu ~ vormis ja sisus`. These are not treated as wrong-answer pairs. Similar place-case variation and style-sensitive alternatives are excluded from single-answer tests. The examples are a curated subset, not an exhaustive rektsioon dictionary or native-speaker review.
 
 Source: EKI, [Rektsioon](https://teatmik.eki.ee/teatmik/rektsioon/).
+
+
+## Rektsioon generator expansion and category audit — v0.4.23
+
+Expanded the curated lexicon from 16 to 32 contexts (96 L3 candidates). Additions cover verb government (`jaotama rühmadesse`, `kartma pimedust`, `uskuma sinusse`, `sõltuma sinust`, `loobuma võimalusest`, `rääkima oma tööst`, `mõtlema tulevikule`, `vastama küsimusele`, `valmistuma eksamiks`), noun government (`õigustega kaasnevad kohustused`, `edu spordis`), adjective government (`lumest puhas`, `tulemusega rahul`, `kunstist huvitatud`), adverb government (`kodust kaugel`), and postpositional government (`külgetõmme tema vastu`).
+
+Level pools: L1 4 contexts / 12 prompts; L2 10 / 30; L3 32 / 96. Each context has three distinct instruction phrasings. Existing L1/L2 content is unchanged. Regression checks verify all new target forms and sentence templates, level counts, exactly three phrasings per context, option uniqueness and existing contrast cases.
+
+EKI distinguishes governing-word classes (verb, noun, adjective, adverb, postposition) and explicitly recognizes meaning-dependent and variant patterns. Accepted alternatives such as `klõpsama nuppu/nupul/nupule`, `alustama tundi/tunniga`, `arvestama ettepanekuid/ettepanekutega`, and `osalema arutelus/arutelul` remain excluded from single-answer distractors.
+
+Source: EKI, [Rektsioon](https://teatmik.eki.ee/teatmik/rektsioon/).
