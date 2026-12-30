@@ -1,6 +1,6 @@
 {
-  "version": "0.3.1",
+  "version": "0.3.2",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "Manual update only: check, download, install and restart only after the learner presses the update button. Learner data remains in localStorage key tu-academic-test-data-v1."
+  "notes": "Manual update v0.3.2: stable updatefound/install wait, explicit activation and reload only after button press; learner data remains in localStorage."
 }
