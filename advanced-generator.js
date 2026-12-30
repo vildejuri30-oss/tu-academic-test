@@ -1,0 +1,100 @@
+/* TÜ Academic Test — generator wave 2
+ * Divisibility, probability, grid areas, data graphs and reasoning.
+ * No prewritten item bank. Every item is assembled from parameters.
+ */
+(() => {
+'use strict';
+const rand=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]];}return b;};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const lcm=(a,b)=>a*b/gcd(a,b);
+const frac=(n,d)=>{const g=gcd(n,d)||1;return (n/g)+'/'+(d/g);};
+const fmt=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(2)));
+const svgBars=(vals,labels)=>'<svg viewBox="0 0 320 180" role="img" aria-label="tulpdiagram"><path d="M30 10 V145 H305" stroke="#66758b" fill="none"/>'+vals.map((v,i)=>'<rect x="'+(48+i*48)+'" y="'+(145-v*5)+'" width="25" height="'+(v*5)+'" fill="#1264d8"/><text x="'+(60+i*48)+'" y="162" text-anchor="middle" font-size="10">'+labels[i]+'</text><text x="'+(60+i*48)+'" y="'+(137-v*5)+'" text-anchor="middle" font-size="10">'+v+'</text>').join('')+'</svg>';
+const svgGrid=(w,h,cutW,cutH)=>'<svg viewBox="0 0 180 140" role="img" aria-label="ruudustikuga pindala"><rect x="10" y="10" width="'+(w*10)+'" height="'+(h*10)+'" fill="#9cc5ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:w-1},(_,i)=>'<path d="M'+(20+i*10)+' 10 V'+(10+h*10)+'" stroke="#fff"/>').join('')+Array.from({length:h-1},(_,i)=>'<path d="M10 '+(20+i*10)+' H'+(10+w*10)+'" stroke="#fff"/>').join('')+(cutW&&cutH?'<rect x="'+(10+(w-cutW)*10)+'" y="'+(10+(h-cutH)*10)+'" width="'+(cutW*10)+'" height="'+(cutH*10)+'" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>':'')+'</svg>';
+const make=(type,level,params,question,answer,wrong,explanation)=>{
+ const a=String(answer),w=[...new Set(wrong.map(String).filter(x=>x!==a))];
+ let n=1;while(w.length<3&&n<20){const v=String(Number(a)+n);if(v!==a&&!w.includes(v))w.push(v);n++;}
+ if(w.length<3)throw Error('DISTRACTOR_SHORTAGE:'+type);
+ return {type,level,params,question,answer:a,choices:w.slice(0,3),explanation};
+};
+const permutations=a=>a.length===1?[a]:a.flatMap((v,i)=>permutations(a.filter((_,j)=>j!==i)).map(p=>[v,...p]));
+function candidates(type,level=1){
+ const out=[],push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
+ if(type==='divisibility'){
+  const nums=[12,15,18,20,24,30,36,40,42,48,54,60,72,84,90,96,108,120];
+  for(let a of nums)for(let b of [2,3,4,5,6,8,9,10,12])for(let phr=0;phr<3;phr++){
+   const answer=lcm(a,b),question=['Kaks bussi väljuvad samast peatusest iga '+a+' ja '+b+' minuti järel. Mitme minuti pärast väljuvad nad koos?','Leia arvude '+a+' ja '+b+' vähim ühiskordne.','Milline on väikseim arv, mis jagub nii '+a+' kui ka '+b+'-ga?'][phr];
+   push({kind:'lcm',a,b,phr},question,answer,[a*b,gcd(a,b),answer+a],'Vähim ühiskordne on väikseim positiivne arv, mis jagub mõlema arvuga.');
+  }
+  for(let a of [24,30,36,40,48,54,60,72,84,90,96,108,120])for(let b of [2,3,4,5,6,8,9,10,12])for(let phr=0;phr<3;phr++){
+   const answer=gcd(a,b),question=['Leia arvude '+a+' ja '+b+' suurim ühistegur.','Millise suurima võrdse rühma saab moodustada '+a+' ja '+b+' esemest nii, et midagi üle ei jää?','Leia suurim arv, mis jagab nii '+a+' kui ka '+b+' ilma jäägita.'][phr];
+   push({kind:'gcd',a,b,phr},question,answer,[lcm(a,b),a+b,Math.min(a,b)],'Suurim ühistegur jagab mõlemad arvud jäägita.');
+  }
+  for(let n=2;n<=12;n++)for(let r=1;r<n;r++)for(let k=1;k<=8;k++)for(let phr=0;phr<3;phr++){
+   const value=n*k+r,question=['Mis jääk tekib, kui '+value+' jagada '+n+'-ga?','Leia arvu '+value+' jagamisel arvuga '+n+' saadav jääk.','Kui '+value+' eset jagada '+n+' kaupa, mitu eset jääb üle?'][phr];
+   push({kind:'remainder',n,r,k,phr},question,r,[(r+1)%n,(n-r)%n,n],'Jääk on väiksem kui jagaja ning vastab arvule, mis jääb pärast täisrühmade moodustamist üle.');
+  }
+ }else if(type==='probability'){
+  for(let red=1;red<=8;red++)for(let blue=1;blue<=8;blue++)for(let draw=1;draw<=2;draw++)for(let phr=0;phr<3;phr++){
+   const total=red+blue;if(draw===1){const ans=frac(red,total);push({red,blue,draw,phr},['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Mis on tõenäosus võtta juhuslikult punane kuul?','Leia punase kuuli võtmise tõenäosus, kui kokku on '+red+' punast ja '+blue+' sinist kuuli.','Kotis on '+total+' kuuli, neist '+red+' punast. Leia punase kuuli tõenäosus.'][phr],ans,[frac(blue,total),frac(red,blue),frac(1,total)],'Tõenäosus = sobivate tulemuste arv / kõigi võrdvõimalike tulemuste arv.');}
+   else{const ans=frac(red*(red-1),total*(total-1));if(red<2)continue;push({red,blue,draw,phr},['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Leia tõenäosus võtta kaks punast kuuli järjest ilma tagasipanekuta.','Kaks kuuli võetakse järjest tagasi panemata. Mis on tõenäosus, et mõlemad on punased?','Leia kahe punase kuuli järjestikuse võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.'][phr],ans,[frac(red*red,total*total),frac(red,total),frac((red-1),total-1)],'Ilma tagasipanekuta muutub teise võtmise nimetaja ja soodsa tulemuse arv.');
+  }
+  for(let r=1;r<=6;r++)for(let b=1;b<=6;b++)for(let phr=0;phr<3;phr++){
+   const total=r+b,none=frac(b*(b-1),total*(total-1)),ans=frac(total*(total-1)-b*(b-1),total*(total-1));
+   push({r,b,kind:'at-least-one',phr},['Kotis on '+r+' punast ja '+b+' sinist kuuli. Kaks kuuli võetakse ilma tagasipanekuta. Leia tõenäosus, et vähemalt üks on punane.','Leia vähemalt ühe punase kuuli saamise tõenäosus kahe võtmise korral ilma tagasipanekuta.','Kaks kuuli valitakse järjest. Kui suur on tõenäosus, et vähemalt üks neist on punane?'][phr],ans,[none,frac(r*(r-1),total*(total-1)),frac(r,total)],'Kasuta vastandsündmust: vähemalt üks punane = 1 − mõlemad sinised.');
+  }
+ }else if(type==='grid-area'){
+  for(let w=5;w<=12;w++)for(let h=4;h<=10;h++)for(let cw=1;cw<w-1;cw++)for(let ch=1;ch<h-1;ch++)for(let phr=0;phr<3;phr++){
+   const total=w*h,cut=cw*ch,ans=total-cut;
+   push({w,h,cw,ch,phr},['Leia sinise osa pindala ruutühikutes.','Mitu ruutühikut on värvitud alal, kui valge osa on välja lõigatud?','Arvuta kujundi sinise piirkonna pindala.'][phr]+'<div class="shape-row">'+svgGrid(w,h,cw,ch)+'</div>',ans,[2*(w+h),total,cut],'Pindala leitakse ruutühikute arvuna. Lahuta kogu ristküliku pindalast väljalõigatud ristküliku pindala.');
+  }
+ }else if(type==='data-graph'){
+  const labels=['I','II','III','IV'];
+  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let c=2;c<=10;c++)for(let d=2;d<=10;d++)for(let ask=0;ask<3;ask++){
+   const vals=[a,b,c,d],idx=(a+b+c+d)%4,answer=ask===0?vals[idx]:ask===1?Math.max(...vals)-Math.min(...vals):vals.reduce((s,v)=>s+v,0);
+   const question=ask===0?'Kui suur väärtus on '+labels[idx]+' perioodil?':ask===1?'Kui suur on suurima ja väikseima perioodi väärtuse vahe?':'Kui suur on nelja perioodi väärtuste summa?';
+   push({vals,ask,idx},question+'<div class="shape-row">'+svgBars(vals,labels)+'</div>',answer,[ask===0?vals[(idx+1)%4]:answer+2,ask===0?vals[(idx+2)%4]:Math.max(...vals),ask===0?vals[(idx+3)%4]:Math.min(...vals)],'Loe väärtused graafiku telgedelt ning kasuta küsimuses nimetatud perioodi või tehet.');
+  }
+ }else if(type==='graph-assertion'){
+  const labels=['A','B','C','D'];
+  for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)for(let c=2;c<=9;c++)for(let d=2;d<=9;d++)for(let phr=0;phr<3;phr++){
+   const vals=[a,b,c,d],max=Math.max(...vals),min=Math.min(...vals),sum=vals.reduce((s,v)=>s+v,0),trueIdx=vals.indexOf(max);
+   const statements=['Suurim väärtus oli perioodil '+labels[trueIdx]+'.','Väikseim väärtus oli perioodil '+labels[(trueIdx+1)%4]+'.','Nelja perioodi summa oli '+(sum+1)+'.','Perioodide A ja B väärtuste vahe oli '+Math.abs(a-b+1)+'.'];
+   const correct=statements[0];const wrong=[statements[1],statements[2],statements[3]];
+   const q=['Milline väide on graafiku põhjal õige?','Vali ainus väide, mida andmed kinnitavad.','Milline järeldus vastab esitatud andmetele?'][phr];
+   push({vals,phr},q+'<div class="shape-row">'+svgBars(vals,labels)+'</div>',correct,wrong,'Võrdle väidet graafiku täpsete väärtustega. Kontrolli perioodi ja väärtust eraldi.');
+  }
+ }else if(type==='logic-statements'){
+  const sets=[['imetajad','koerad','loomad'],['ruudud','ristkülikud','nelinurgad'],['õunad','puuviljad','toiduained'],['õpilased','inimesed','elusolendid']];
+  for(let s=0;s<sets.length;s++)for(let variant=0;variant<4;variant++)for(let phr=0;phr<3;phr++){
+   const [a,b,c]=sets[s],q=['Kõik '+a+' on '+b+'. Kõik '+b+' on '+c+'. Milline järeldus peab kindlasti paika?','Eeldused: kõik '+a+' kuuluvad hulka '+b+' ning kõik '+b+' kuuluvad hulka '+c+'. Vali vajalik järeldus.','Kui iga '+a+' on '+b+' ja iga '+b+' on '+c+', siis mida saab kindlalt järeldada?'][phr];
+   const answer='Kõik '+a+' on '+c+'.',wrong=['Kõik '+c+' on '+a+'.','Mõned '+c+' ei ole '+b+'.','Ükski '+a+' ei ole '+c+'.'];
+   push({sets:s,variant,phr},q,answer,wrong,'Kui A kuulub alati hulka B ja B alati hulka C, siis A kuulub alati ka hulka C. Pöördjäreldus ei kehti.');
+  }
+ }else if(type==='order'){
+  const people=['Mari','Jaan','Kati','Peeter'];
+  const perms=permutations(people);
+  for(const order of perms)for(let phr=0;phr<3;phr++){
+   const relations=[order[0]+' on vanem kui '+order[1]+'.',order[1]+' on vanem kui '+order[2]+'.',order[2]+' on vanem kui '+order[3]+'.'];
+   const answer=order[0],wrong=order.slice(1);
+   push({order,phr},['Vanuse järgi: '+relations.join(' ')+' Kes on kõige vanem?','On teada, et '+relations.join(' ')+' Kes on vanim?','Võrdle vanuseid: '+relations.join(' ')+' Milline inimene on kõige vanem?'][phr],answer,wrong,'Kasuta järjestuse transitiivsust: kui A on vanem kui B ja B vanem kui C, siis A on vanem kui C.');
+  }
+ }
+ return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];
+}
+function generate(data,{type,level=1}={}){
+ const all=candidates(type,level),journal=data.advancedGeneratorJournal||(data.advancedGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
+ const available=shuffle(all.filter(x=>!used.has(hash(JSON.stringify(x.params)))));
+ if(!available.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
+ const raw=available[0],h=hash(JSON.stringify(raw.params)),values=shuffle([raw.answer,...raw.choices]);
+ const state=data.advancedPositionState||(data.advancedPositionState={bag:[],counts:[0,0,0,0]});
+ if(!state.bag.length)state.bag=shuffle([0,1,2,3]);
+ const pos=state.bag.pop(),answer=String(raw.answer),options=values.filter(x=>String(x)!==answer);options.splice(pos,0,answer);
+ state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,type,level,issuedAt:new Date().toISOString()});
+ return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
+}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
+const TYPES=['divisibility','probability','grid-area','data-graph','graph-assertion','logic-statements','order'];
+window.TUAdvancedGenerator={TYPES,candidates,generate,hash};
+})();
