@@ -122,7 +122,7 @@ function candidates(type,level){
    if(rule==='rotation')rot=(base+(r+col)*90)%360;
    if(rule==='fill')fill=fills[(base+r+col)%3];
    if(rule==='size')scale=sizes[(base+r+col)%3];
-   return '<div class="matrix-cell">'+svg(k,rot).replace('fill="#eaf3ff"','fill="'+fill+'"').replace('<g transform=','<g transform="translate('+(50-50*scale)+' '+(50-50*scale)+') scale('+scale+')" ').replace('transform="translate(0 0) scale(1)" ','transform="')+'</div>';
+   return '<div class="matrix-cell size-'+(scale===1?'large':scale===.8?'medium':'small')+'">'+svg(k,rot).replace('fill="#eaf3ff"','fill="'+fill+'"')+'</div>';
   };
   for(const rule of rules)for(const kind of shapes)for(let base=0;base<3;base++)for(const direction of ['rows','columns'])for(let variant=0;variant<2;variant++){
    const r=2,cx=2,idx=base+r+cx;
