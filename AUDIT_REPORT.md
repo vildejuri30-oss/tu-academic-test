@@ -320,3 +320,23 @@ Temporary-result alternations such as `laena mulle seda raamatut ~ see raamat`, 
 The family now exposes 2, 8 and 17 contexts at levels 1–3, producing 6, 24 and 51 candidate items respectively (81 total across the three pools; level pools overlap by design). Regression checks verify exact target forms, sentence templates, option uniqueness and the new rule-specific contrasts. The full isolated JavaScript/DOM-harness regression suite passed **11/11 checks** after the change, including all 81 object-case candidate instances across the three level pools. This is a curated training subset, not a complete pronoun/number/measure morphology engine or native-speaker review.
 
 Sources: EKI, [Erandlikke sihitise kasutusi](https://teatmik.eki.ee/teatmik/erandlikke-sihitise-kasutusi/); [Täissihitise kääne](https://teatmik.eki.ee/teatmik/taissihitise-kaane/); [Tegusõna ja sihitise seos](https://teatmik.eki.ee/teatmik/tegusona-ja-sihitise-seos/); [Osasihitis ja täissihitis](https://teatmik.eki.ee/teatmik/osasihitis-ja-taissihitis/).
+
+
+## EKI object-case: pronoun kõik, quantity expressions, naming and direct commands — v0.4.19
+
+Added controlled contrasts from EKI's exception guidance:
+
+- `Teeme kõik homseks valmis` and `Panin kõik sokid kuivama`: `kõik` is always nominative as a full object.
+- `Osta üks jäätis!` versus `Ostsin ühe jäätise`: the singular cardinal `üks` follows the ordinary full-object case rule, so imperative nominative contrasts with indicative genitive.
+- `Kuulaja esitas mitu küsimust` and `Kutsusime kümmekond külalist`: `mitu` and approximate-quantity `kümmekond` are nominative as the head of a full-object phrase; the following noun is partitive.
+- `Paar raamatut` versus `paari kingi`: distinguishes numeral-like `paar` (about two) from the quantity noun `paar` (one pair).
+- `Vanemad panid pojale nimeks Toomas`: a proper name used as a name complement/object is normally nominative.
+- `Palume kaasa võtta isikut tõendav dokument`: a direct request/command with a `da`-infinitive takes a nominative full object.
+
+The regression test also checks the contrasting `üks` and `paar` patterns explicitly. Ambiguous forms remain excluded: `pool ~ poole`, temporary-result alternations, and reported commands where EKI accepts both nominative and genitive. The third-person pronoun variants `tema ~ ta` are not tested as a single-answer choice.
+
+Level pools now expose 2, 8 and 28 contexts (6, 24 and 84 generated items per level). These are overlapping cumulative pools, not 114 distinct contexts. All examples are curated from EKI's published descriptions; this is not a general-purpose Estonian object-case parser or native-speaker review of every distractor.
+
+Sources: EKI, [Erandlikke sihitise kasutusi](https://teatmik.eki.ee/teatmik/erandlikke-sihitise-kasutusi/) (pronouns, numerals, quantity nouns, naming, direct commands); [Täissihitise kääne](https://teatmik.eki.ee/teatmik/taissihitise-kaane/) (full-object case conditions); [Tegusõna ja sihitise seos](https://teatmik.eki.ee/teatmik/tegusona-ja-sihitise-seos/) (weak partitive verbs).
+
+User acceptance note: on 2026-12-30 the user reported that the v0.4.18 PWA worked on iPhone. This is user-reported device acceptance, not a test performed by the development harness.
