@@ -423,3 +423,8 @@ The mixed-mode pool and explicit type dispatcher were aligned with the three act
 ## Review and statistics implementation — v0.4.26
 
 The former review placeholder now renders incorrect answers and Prediction Gate rule errors from the existing attempts history. For new error records, answer values and SVG option snapshots are stored only when the answer is incorrect or the Prediction Gate selection is wrong; this avoids storing SVG markup for every correct attempt. Historical attempts without snapshots remain visible with an explicit limitation notice. The statistics screen now calculates attempt count, answer accuracy, wrong answers, concept errors, per-family results and recent attempts from local learner data. Archived language-generator attempts remain in storage but are excluded from current academic-set accuracy. The localStorage key and schema version remain unchanged.
+
+
+## Mixed-difficulty generation correction — v0.4.27
+
+A regression probe of all 35 active generator families at the UI's mixed-difficulty setting (level 0) found that the mathematics family `numeric-sequence` had no candidates because its candidate builder only defines levels 1–3. The mathematics and advanced-reasoning dispatchers now normalize level 0 to a concrete random level from 1–3 before candidate enumeration and record the actual generated level in the journal. Visual reasoning already enumerates all three levels for level 0. Validation is required across all 35 families at level 0 as well as fixed levels 1–3.
