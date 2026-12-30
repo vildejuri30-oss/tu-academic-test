@@ -4,7 +4,7 @@
  */
 (() => {
 'use strict';
-const TYPES=['sequence','rotation','reflection','counting','odd-one-out','cube-net','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'];
+const TYPES=['sequence','rotation','reflection','counting','odd-one-out','composite-counting','cube-net','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'];
 const LEVELS=[1,2,3], LETTERS=['A','B','C','D'];
 const rand=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rand(a.length)];
@@ -138,6 +138,18 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,criterion,variant,oddIndex,ask,rotation,arr},question:asks[ask]+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div><p class="muted">Leia kujund, mille '+prompts[criterion]+' erineb ülejäänutest.</p>',answer,choices:['0','1','2','3'].filter(x=>x!==answer),explanation:criterion==='sides'?'Kolmel kujundil on sama arv külgi. Erandiks on valitud kujund, mille külgede arv on erinev.':criterion==='symmetry'?'Kolm kujundit on sümmeetrilised, üks ei vasta sellele tunnusele.':criterion==='right-angles'?'Kolmel kujundil puuduvad täisnurgad; ühel kujundil on täisnurk.':'Kolm kujundit on suletud, üks kujund on avatud.'});
   }
 
+ } else if(type==='composite-counting'){
+  const rectSvg=(w,h,rot)=>'<svg viewBox="0 0 160 120"><g transform="rotate('+rot+' 80 60)"><rect x="20" y="15" width="'+(w*12)+'" height="'+(h*12)+'" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:w-1},(_,i)=>'<path d="M'+(32+i*12)+' 15 V'+(15+h*12)+'" stroke="#1264d8"/>').join('')+Array.from({length:h-1},(_,i)=>'<path d="M20 '+(27+i*12)+' H'+(20+w*12)+'" stroke="#1264d8"/>').join('')+'</g></svg>';
+  const triSvg=(n,rot)=>'<svg viewBox="0 0 160 140"><g transform="rotate('+rot+' 80 70)"><path d="M80 10 L'+(80-n*8)+' '+(10+n*12)+' H'+(80+n*8)+' Z" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:n-1},(_,i)=>{const y=10+(i+1)*12,x1=80-(i+1)*8,x2=80+(i+1)*8;return '<path d="M'+x1+' '+y+' H'+x2+' M'+(80-(i+1)*8)+' '+y+' L80 10 M'+(80+(i+1)*8)+' '+y+' L80 10" stroke="#1264d8" fill="none"/>';}).join('')+'</g></svg>';
+  for(const kind of ['rectangles','triangles'])for(let a=2;a<=8;a++)for(let b=2;b<=8;b++)for(const rot of [0,180])for(let phr=0;phr<3;phr++){
+   if(kind==='triangles'&&a!==b)continue;
+   const answer=kind==='rectangles'?((a*(a+1)*b*(b+1))/4):Math.floor(a*(a+2)*(2*a+1)/8);
+   if(kind==='triangles'&&b!==2)continue;
+   const question=kind==='rectangles'?['Mitu ristkülikut on ruudustikus kokku?','Loenda kõik võimalikud ristkülikud, mille küljed järgivad ruudustiku jooni.','Kui palju erineva suurusega ristkülikuid saab joonisel moodustada?'][phr]:['Mitu kolmnurka on jaotatud suure kolmnurga sees?','Loenda kõik väikesed ja suuremad kolmnurgad joonisel.','Kui palju kolmnurki saab joonisel moodustada?'][phr];
+   const drawing=kind==='rectangles'?rectSvg(a,b,rot):triSvg(a,rot);
+   const simple=kind==='rectangles'?a*b:a;
+   out.push({type,level,params:{type,level,kind,a,b,rot,phr},question:question+'<div class="shape-row">'+drawing+'</div>',answer,choices:distractors(answer,[answer-1,answer+1,simple],'composite-counting').map(Number),explanation:kind==='rectangles'?'Ristkülikute arv saadakse kõigi vertikaalsete ja horisontaalsete piirjoonte paaride valikust.':'Loenda nii väiksed kui ka mitme väiksema kolmnurga ühendamisel tekkivad suuremad kolmnurgad.'});
+  }
  } else if(type==='cube-net'){
   const asks=['Milline tahk asub märgitud tahu vastas?','Leia tahk, mis jääb märgitud tahu vastasküljele.','Milline number paikneb kuubis märgitud tahuga vastastikku?'];
   for(let ni=0;ni<CUBE_NETS.length;ni++){
