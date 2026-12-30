@@ -21,7 +21,17 @@ const Q={
  work:['Töötaja A teeb töö {a} tunniga ja B {b} tunniga. Kui suure osa tööst teevad nad ühe tunniga koos?','A lõpetab töö {a} tunniga, B {b} tunniga. Leia nende ühine tunnitöö.','Millise osa tööst teevad A ja B ühe tunniga, kui kogu töö eraldi kestaks vastavalt {a} ja {b} tundi?'],
  sequence:['Leia arvjada järgmine liige: {seq}, …','Milline arv jätkab jada {seq}, …?','Täienda arvjada: {seq}, …']
 };
-const make=(type,level,params,question,answer,wrong,explanation)=>({type,level,params,question,answer:String(answer),choices:[...new Set(wrong.map(String).filter(x=>x!==String(answer)))].slice(0,3),explanation});
+const numericValue=v=>{const s=String(v);if(s.includes('/')){const [n,d]=s.split('/').map(Number);return n/d;}return Number(s);};
+const make=(type,level,params,question,answer,wrong,explanation)=>{
+ const a=String(answer),out=[...new Set(wrong.map(String).filter(x=>x!==a))];
+ let step=1;
+ while(out.length<3&&step<20){const n=numericValue(a);let candidate;
+  if(Number.isFinite(n))candidate=fmt(n+(step%2?1:-1)*Math.ceil(step/2));
+  else candidate='Variant '+step;
+  if(candidate!==a&&!out.includes(candidate))out.push(candidate);step++;
+ }
+ return {type,level,params,question,answer:a,choices:out.slice(0,3),explanation};
+};
 function candidates(type,level){
  const out=[]; const push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='percent'){
@@ -33,7 +43,7 @@ function candidates(type,level){
  } else if(type==='percent-change'){
   for(let n of [40,50,60,80,100,120,150,200,240,300,400,500])for(let p of [5,10,15,20,25,30,40,50])for(let sign of [1,-1])for(let phr=0;phr<3;phr++){const v=n*(1+sign*p/100);push({n,p,sign,phr},Q.change[phr].replace('{n}',n).replace('{p}',(sign>0?'+':'−')+p),fmt(v),[fmt(n*(1-sign*p/100)),fmt(n+sign*p),fmt(n*(1+sign*(p/100)*2))],'Protsendimuutus arvutatakse algväärtusest, mitte protsendipunktide liitmisega.');}
  } else if(type==='sequential-percent'){
-  for(let n of [80,100,120,160,200,240,300,400,500,600])for(let p of [10,20,25,50])for(let q of [10,20,25,50])for(let phr=0;phr<3;phr++){const v=n*(1+p/100)*(1-q/100);push({n,p,q,phr},Q.sequential[phr].replaceAll('{n}',n).replaceAll('{p}',p).replaceAll('{q}',q),fmt(v),[fmt(n),fmt(n*(1+(p-q)/100)),fmt(n*(1+p/100+q/100))],'Järjestikused muutused arvutatakse alati eelnevalt saadud väärtusest.');}
+  for(let n of [100,200,300,400,500,600,800,1000,1200,1600])for(let p of [10,20,25,50])for(let q of [10,20,25,50])for(let phr=0;phr<3;phr++){const v=n*(1+p/100)*(1-q/100);push({n,p,q,phr},Q.sequential[phr].replaceAll('{n}',n).replaceAll('{p}',p).replaceAll('{q}',q),fmt(v),[fmt(n),fmt(n*(1+(p-q)/100)),fmt(n*(1+p/100+q/100))],'Järjestikused muutused arvutatakse alati eelnevalt saadud väärtusest.');}
  } else if(type==='ratio'){
   for(let n of [60,72,80,90,100,120,144,150,180,200,240,300])for(let a of [1,2,3,4,5,6])for(let b of [1,2,3,4,5,6])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=n*a/(a+b);if(!Number.isInteger(v))continue;push({n,a,b,phr},Q.ratio[phr].replaceAll('{n}',n).replaceAll('{a}',a).replaceAll('{b}',b),v,[n*b/(a+b),n/(a+b),n*a/b],'Jaga kogus suhte osade summaga ja korruta esimese suhtearvuga.');}
  } else if(type==='scale'){
@@ -41,7 +51,7 @@ function candidates(type,level){
  } else if(type==='motion'){
   for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [30,40,50,60,80,100,120,150])for(let phr=0;phr<2;phr++){const v=d-(a+b)*t;if(v<0)continue;push({a,b,t,d,phr},Q.motion[phr].replaceAll('{a}',a).replaceAll('{b}',b).replaceAll('{t}',t).replaceAll('{d}',d),v,[d-Math.abs(a-b)*t,d-(a+b),d-(a+b)*t/2],'Vastassuunas liikudes liidetakse kiirused; läbitud teepikkus on kiiruste summa korda aeg.');}
  } else if(type==='average-speed'){
-  for(let a of [20,30,40,50,60,80,90,100,120])for(let b of [30,40,50,60,80,90,100,120,150])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);if(!Number.isInteger(v))continue;push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
+  for(let a of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let b of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);if(!Number.isInteger(v))continue;push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
  } else if(type==='work'){
   for(let a of [2,3,4,5,6,8,10,12,15,20])for(let b of [2,3,4,5,6,8,10,12,15,20])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=frac(a+b,a*b);push({a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[frac(1,a),frac(1,b),frac(a*b,a+b)],'Ühise töö korral liidetakse ühe tunni tööosad: 1/a + 1/b.');}
  } else if(type==='numeric-sequence'){
@@ -50,7 +60,7 @@ function candidates(type,level){
    let arr=[],next;
    if(kind==='arithmetic'){arr=Array.from({length:5},(_,i)=>start+i*step);next=start+5*step;}
    if(kind==='geometric'){const r=variant%2?2:3;arr=Array.from({length:5},(_,i)=>start*r**i);next=start*r**5;}
-   if(kind==='alternating'){arr=Array.from({length:5},(_,i)=>start+(i%2===0?i*step:i*step+step));next=start+5*step;}
+   if(kind==='alternating'){arr=[start,start+step,start+step+1,start+2*step+1,start+2*step+2];next=start+3*step+2;}
    if(kind==='growing-difference'){let x=start,d=step;arr=[x];for(let i=0;i<4;i++){x+=d;arr.push(x);d+=step;}next=x+d;}
    if(kind==='squares-plus'){arr=Array.from({length:5},(_,i)=>(i+1)**2+start);next=36+start;}
    if(kind==='cubes-minus'){arr=Array.from({length:5},(_,i)=>(i+1)**3-start);next=216-start;}
