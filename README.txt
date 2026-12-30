@@ -10,7 +10,9 @@ Architecture
 
 M03 generator families
 Existing: shape sequences, rotation, reflection, element counting, odd-one-out.
-Added: 3×3 matrices, transformation analogies, feature sequences, paper folding, symmetry, underdetermined patterns.\n\nWave 1 curriculum generator is integrated from curriculum-generator.js: percentages, reverse percentages, percent changes, sequential percentages, ratios, scale, motion (meeting / catch-up / river), average speed, joint work, numeric sequences. See TEMPLATE_CATALOG.md for parameter counts and three Estonian example phrasings per template.
+Added: 3×3 matrices, transformation analogies, feature sequences, paper folding, symmetry, underdetermined patterns.
+
+Wave 1 curriculum generator is integrated from curriculum-generator.js: percentages, reverse percentages, percent changes, sequential percentages, ratios, mixtures, scale, motion (meeting / catch-up / river), average speed, joint work, numeric sequences and odd-term sequences. Wave 2 is integrated from advanced-generator.js: divisibility/LCM/GCD/remainders, ball/coin/dice probability, grid areas with rectangular/triangular cutouts, bar/line/pie charts, graph assertions, syllogisms, solver-validated matching and ordering. See TEMPLATE_CATALOG.md for the roadmap and examples.
 
 Quality checks
 - Each family/level is enumerated from parameter templates and hashed.
@@ -20,10 +22,11 @@ Quality checks
 - Matrix/analogy rule-prediction selection is stored separately as conceptError metadata.
 
 Limitations / next work
-- Matrix and analogy visual logic is a first procedural implementation and requires expert content review before exam-grade use.\n- Wave 1 arithmetic templates pass structural option validation, but need a separate mathematical-content audit and level calibration before exam-grade use.
-- Paper-fold answer diagrams use a constrained fold/cut parameter model; broaden geometric simulation before claiming full spatial-folding coverage.
-- Feature-sequence templates emphasize rotation and feature-state combinations; independent multi-feature progression needs further refinement.
-- Symmetry counts for compound figures need formal geometric validation.
+- Matrix and analogy tasks use visible rule transformations and require an independent expert review before exam-grade use.
+- Wave 1 arithmetic templates now include weighted mixtures and odd-one-out number sequences. Fractional arithmetic is restricted to simple reduced fractions in probability tasks; percentage outputs are constrained to integer results. All current wave-1 templates have been structurally checked.
+- Paper-fold answer diagrams reflect cut coordinates across one or two orthogonal folds. They are a constrained 2D model, not a full 3D origami simulator.
+- Feature-sequence templates now show rotation, fill-state, and combined progression with SVG answer options.
+- Symmetry tasks use regular polygon/shape templates with explicit axis-count mappings.
 - Calibrate “cannot determine” frequency to approximately 1/15 in mixed mode.
 - Full interactive SVG answer renderings and complete Estonian glossary remain future work.
 
