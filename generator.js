@@ -144,7 +144,7 @@ function candidates(type,level){
    const cells=CUBE_NETS[ni],orient=foldCubeNet(cells);
    for(let shift=0;shift<6;shift++)for(let target=0;target<6;target++)for(let ask=0;ask<3;ask++){
     const labels=cells.map((_,i)=>String((i+shift)%6+1)),normal=orient[target].n,opposite=orient.findIndex(o=>eq(o.n,neg(normal))),answer=labels[opposite],wrong=labels.filter((v,i)=>i!==opposite).slice(0,3);
-    push({net:ni,shift,target,ask,cells,labels},asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,wrong,'Kuubi kokkupanekul kohtuvad kuus ruutu kuue eri tahuna. Vastastahkude normaalvektorid on vastassuunalised.');
+    out.push({type,level,params:{type,level,net:ni,shift,target,ask,cells,labels},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,choices:wrong,explanation:'Kuubi kokkupanekul kohtuvad kuus ruutu kuue eri tahuna. Vastastahkude normaalvektorid on vastassuunalised.'});
    }
   }
  } else if(type==='matrix'){
