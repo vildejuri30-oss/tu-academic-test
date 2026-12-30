@@ -428,3 +428,8 @@ The former review placeholder now renders incorrect answers and Prediction Gate 
 ## Mixed-difficulty generation correction — v0.4.27
 
 A regression probe of all 35 active generator families at the UI's mixed-difficulty setting (level 0) found that the mathematics family `numeric-sequence` had no candidates because its candidate builder only defines levels 1–3. The mathematics and advanced-reasoning dispatchers now normalize level 0 to a concrete random level from 1–3 before candidate enumeration and record the actual generated level in the journal. Visual reasoning already enumerates all three levels for level 0. Validation is required across all 35 families at level 0 as well as fixed levels 1–3.
+
+
+## Exhaustive answer-option integrity scan — v0.4.27
+
+Enumerated all 253,064 candidate items across the 35 active generator families and all three fixed difficulty levels. Each candidate was checked for exactly four answer options, four distinct option values, and exactly one occurrence of the keyed correct answer. All 253,064 candidates passed; no structural option-set failures were found. This is an exhaustive structural scan of the current candidate pools, not an expert proof that every verbal or visual rule is unambiguous or pedagogically valid.
