@@ -62,8 +62,8 @@ function candidates(type,level=1){
  }else if(type==='graph-assertion'){
   const labels=['A','B','C','D'];
   for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)for(let c=2;c<=9;c++)for(let d=2;d<=9;d++)for(let phr=0;phr<3;phr++){
-   const vals=[a,b,c,d],max=Math.max(...vals),min=Math.min(...vals),sum=vals.reduce((s,v)=>s+v,0),trueIdx=vals.indexOf(max);
-   const statements=['Suurim väärtus oli perioodil '+labels[trueIdx]+'.','Väikseim väärtus oli perioodil '+labels[(trueIdx+1)%4]+'.','Nelja perioodi summa oli '+(sum+1)+'.','Perioodide A ja B väärtuste vahe oli '+Math.abs(a-b+1)+'.'];
+    const vals=[a,b,c,d],max=Math.max(...vals),min=Math.min(...vals),sum=vals.reduce((s,v)=>s+v,0),trueIdx=vals.indexOf(max),minIdx=vals.indexOf(min);if(new Set(vals).size!==4)continue;
+    const statements=['Suurim väärtus oli perioodil '+labels[trueIdx]+'.','Väikseim väärtus oli perioodil '+labels[(minIdx+1)%4]+'.','Nelja perioodi summa oli '+(sum+1)+'.','Perioodide A ja B väärtuste vahe oli '+Math.abs(a-b+1)+'.'];
    const correct=statements[0];const wrong=[statements[1],statements[2],statements[3]];
    const q=['Milline väide on graafiku põhjal õige?','Vali ainus väide, mida andmed kinnitavad.','Milline järeldus vastab esitatud andmetele?'][phr];
    push({vals,phr},q+'<div class="shape-row">'+svgBars(vals,labels)+'</div>',correct,wrong,'Võrdle väidet graafiku täpsete väärtustega. Kontrolli perioodi ja väärtust eraldi.');
