@@ -57,7 +57,8 @@ function candidates(type,level=1){
  const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[],push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='case-form'){
-  const cases=level===1?['nom','gen']:level===2?['nom','gen','part']:['nom','gen','part','iness','elat'];\n  const nouns=level===3?[...paradigms,...locationParadigms]:paradigms;
+  const cases=level===1?['nom','gen']:level===2?['nom','gen','part']:['nom','gen','part','iness','elat'];
+  const nouns=level===3?[...paradigms,...locationParadigms]:paradigms;
   const phrases={
    nom:['___ on laual.','___ asub siin.','___ on uus.','___ seisab kõrval.','___ paistab hästi.','___ on suur.','___ jõudis kohale.'],
    gen:['___ kaas on punane.','___ nimi on kirjas.','___ hind on kõrge.','___ uks on lahti.','___ värv on hele.','___ kuju on huvitav.','___ algus on oluline.'],
