@@ -1,6 +1,6 @@
 {
-  "version": "0.4.10",
+  "version": "0.4.11",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.10: improved Estonian case sentence contexts and added exhaustive case-context regression checks. Manual PWA updates and learner data schema retained."
+  "notes": "v0.4.11: fixed raw distractor list in underdetermined M03 items; all 10 regression suites pass. Manual PWA updates and learner data schema retained."
 }
