@@ -1,6 +1,6 @@
 {
-  "version": "0.4.9",
+  "version": "0.4.10",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.9: fixed advanced-generator Fisher–Yates shuffle and Estonian numeral composition above 1,000. Manual PWA updates retained. Learner data schema and local storage key unchanged."
+  "notes": "v0.4.10: improved Estonian case sentence contexts and added exhaustive case-context regression checks. Manual PWA updates and learner data schema retained."
 }
