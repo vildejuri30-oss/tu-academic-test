@@ -119,13 +119,13 @@ function candidates(type,level){
   for(const rule of rules)for(const base of shapes)for(const direction of ['rows','columns'])for(let variant=0;variant<5;variant++){
    const answer=rule==='rotate'?((variant*90+90)%360):rule==='fill'?(variant%2?'solid':'hatch'):rule==='union'?base:shapes[(shapes.indexOf(base)+2)%shapes.length];
    const cells=Array.from({length:9},(_,i)=>i===8?'?':card(shapes[(shapes.indexOf(base)+Math.floor(i/3)+variant)%shapes.length],rule==='rotate'?(i%3)*90:0));
-   out.push({type,level,params:{type,level,rule,base,direction,variant},question:'Milline element lõpetab 3×3 maatriksi? Reegel kehtib '+(direction==='rows'?'ridade':'veergude')+' kaupa.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:distractors(String(answer),rule==='rotate'?['0','90','180','270']:rule==='fill'?['empty','hatch','solid']:shapes.filter(x=>x!==answer),'matrix'),explanation:rule==='union'?'Vaata, kuidas kahe esimese lahtri osad ühendatakse kolmandas.':rule==='subtract'?'Kolmandas lahtris eemaldatakse esimese kahe ühised osad.':rule==='rotate'?'Iga järgmine element pöördub sama nurga võrra.':'Maatriksi täidis muutub kindla järjestuse järgi.',rule});
+   out.push({type,level,params:{type,level,rule,base,direction,variant},question:'Milline element lõpetab 3×3 maatriksi? Reegel kehtib '+(direction==='rows'?'ridade':'veergude')+' kaupa.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:rule==='rotate'?['0','90','180','270']:rule==='fill'?['empty','hatch','solid']:shapes.filter(x=>x!==answer).slice(0,3).concat([String(answer)]),explanation:rule==='union'?'Vaata, kuidas kahe esimese lahtri osad ühendatakse kolmandas.':rule==='subtract'?'Kolmandas lahtris eemaldatakse esimese kahe ühised osad.':rule==='rotate'?'Iga järgmine element pöördub sama nurga võrra.':'Maatriksi täidis muutub kindla järjestuse järgi.',rule});
   }
  } else if(type==='analogy'){
   const transforms=['rotate','mirror','rotate-mirror','fill'];
   for(const transform of transforms)for(const kind of ['tri','square','diamond','pent','arrow','l','asym'])for(let angle of [90,180,270])for(let reverse=0;reverse<2;reverse++){
    const answer=transform==='fill'?(angle===90?'solid':'hatch'):String(angle);
-   out.push({type,level,params:{type,level,transform,kind,angle,reverse},question:reverse?'Millist teisendust rakendati? A → B.':'A → B. Rakenda sama teisendust kujundile C.',answer,choices:distractors(answer,transform==='fill'?['empty','hatch','solid']:['0','90','180','270'],'analogy'),explanation:transform==='rotate'?'Sama pöördenurk rakendatakse mõlemale kujundile.':transform==='mirror'?'Teisendus peegeldab kujundi telje suhtes.':transform==='rotate-mirror'?'Teisendus koosneb pööramisest ja peegeldamisest.':'Muutub ainult kujundi täidis.'});
+   out.push({type,level,params:{type,level,transform,kind,angle,reverse},question:reverse?'Millist teisendust rakendati? A → B.':'A → B. Rakenda sama teisendust kujundile C.',answer,choices:transform==='fill'?['empty','hatch','solid']:['0','90','180','270'],explanation:transform==='rotate'?'Sama pöördenurk rakendatakse mõlemale kujundile.':transform==='mirror'?'Teisendus peegeldab kujundi telje suhtes.':transform==='rotate-mirror'?'Teisendus koosneb pööramisest ja peegeldamisest.':'Muutub ainult kujundi täidis.'});
   }
  } else if(type==='feature-sequence'){
   const fills=['empty','hatch','solid'],sizes=[.65,.8,1],angles=[0,90,180,270],inners=['none','dot','line'];
@@ -148,7 +148,7 @@ function candidates(type,level){
  } else if(type==='underdetermined'){
   for(const kind of ['tri','square','diamond','pent','hex','arrow','l','asym'])for(let visible=1;visible<=4;visible++)for(let rule=0;rule<4;rule++){
    const answer='undetermined';
-   out.push({type,level,params:{type,level,kind,visible,rule},question:'Milline kujund tuleb järgmisena? Antud on ainult '+visible+' elementi.<div class="shape-row">'+Array.from({length:visible},(_,i)=>card(kind,(i*90)%360)).join('')+'<b>?</b></div>',answer,choices:['0','90','180'].map(String),explanation:'Antud andmed sobivad mitme erineva reegliga. Seetõttu ei saa järgmist elementi üheselt määrata.'});
+   out.push({type,level,params:{type,level,kind,visible,rule},question:'Milline kujund tuleb järgmisena? Antud on ainult '+visible+' elementi.<div class="shape-row">'+Array.from({length:visible},(_,i)=>card(kind,(i*90)%360)).join('')+'<b>?</b></div>',answer,choices:['undetermined','0','90','180'],explanation:'Antud andmed sobivad mitme erineva reegliga. Seetõttu ei saa järgmist elementi üheselt määrata.'});
   }
 
  }
