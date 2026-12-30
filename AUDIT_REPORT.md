@@ -197,3 +197,10 @@ A separate JavaScript execution of the current committed generator sources was r
 The regression page `matrix-tests.html` was expanded into a cross-generator suite. It tests representative items from each family and level, including four-option uniqueness, correct-answer placement, explanations, raw distractor uniqueness, and SVG presence for matrix options. The page uses fresh in-memory objects and does not access learner localStorage.
 
 **Scope limitation:** this is a code-level regression run, not visual inspection in Safari, not a proof of mathematical/pedagogical correctness for every parameter combination, and not an official TÜ exam validation. M03 sampling uses first, middle, and last candidate for each type/level; it does not exhaustively validate every visual template.
+
+
+## Follow-up content audit — ordering tasks
+
+A defect was found in the `order` reasoning family: difficulty levels 2 and 3 introduced five or six people, but the question only stated three comparisons among the first four. The extra people were therefore not constrained, so the requested age rank could not be deduced uniquely.
+
+Fixed in `advanced-generator.js`: the comparison chain now covers every person (n−1 comparisons), the requested rank labels are generated for the full group of 4/5/6 people, and the explanation reflects the complete chain. The regression page now exhaustively checks all generated ordering candidates at all three levels for complete person coverage and n−1 relations. The fix affects only future generated tasks; learner history and stored results are unchanged.
