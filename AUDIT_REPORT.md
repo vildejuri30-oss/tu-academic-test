@@ -438,3 +438,8 @@ Enumerated all 253,064 candidate items across the 35 active generator families a
 ## Approved curriculum and progress-state audit — v0.4.28
 
 The PWA previously hardcoded M01 and M02 as completed and M03 as in progress. These statuses were not derived from learner records and did not have a reliable completion source. The UI now removes those claims and displays the approved high-level structure: 24 weeks, 96 lessons, six modules, four lessons per week — mathematics, data analysis, flat patterns, spatial reasoning, complex tasks, and exam practice. The complete lesson-by-lesson calendar and personal lesson-progress synchronization are not present in the repository and remain unintegrated. Generator practice results are kept distinct from curriculum lesson completion. No lesson is marked complete by inference.
+
+
+## Active review queue isolation — v0.4.29
+
+The review screen can retain old attempts from the archived language generator for historical visibility, but those records are not actionable in the current test set. Active pending counts and queue badges now include only the 35 current academic families; archived language-generator records are labelled as archived history and are excluded from active queue totals. Learner history remains intact.
