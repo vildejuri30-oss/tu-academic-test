@@ -1,6 +1,6 @@
 {
-  "version": "0.4.11",
+  "version": "0.4.12",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.11: fixed raw distractor list in underdetermined M03 items; all 10 regression suites pass. Manual PWA updates and learner data schema retained."
+  "notes": "v0.4.12: bounded Estonian numeral composer input and added exhaustive 1–1,999 round-trip regression. Manual updates and learner data schema retained."
 }
