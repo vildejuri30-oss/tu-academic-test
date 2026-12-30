@@ -329,11 +329,11 @@ Added controlled contrasts from EKI's exception guidance:
 - `Teeme kõik homseks valmis` and `Panin kõik sokid kuivama`: `kõik` is always nominative as a full object.
 - `Osta üks jäätis!` versus `Ostsin ühe jäätise`: the singular cardinal `üks` follows the ordinary full-object case rule, so imperative nominative contrasts with indicative genitive.
 - `Kuulaja esitas mitu küsimust` and `Kutsusime kümmekond külalist`: `mitu` and approximate-quantity `kümmekond` are nominative as the head of a full-object phrase; the following noun is partitive.
-- `Paar raamatut` versus `paari kingi`: distinguishes numeral-like `paar` (about two) from the quantity noun `paar` (one pair).
+- `Paar raamatut` tests numeral-like `paar` (about two). `Kõndisime terve tosina kilomeetreid` tests a modified quantity noun; the modifier `terve` rules out the nominative variant.
 - `Vanemad panid pojale nimeks Toomas`: a proper name used as a name complement/object is normally nominative.
 - `Palume kaasa võtta isikut tõendav dokument`: a direct request/command with a `da`-infinitive takes a nominative full object.
 
-The regression test also checks the contrasting `üks` and `paar` patterns explicitly. Ambiguous forms remain excluded: `pool ~ poole`, temporary-result alternations, and reported commands where EKI accepts both nominative and genitive. The third-person pronoun variants `tema ~ ta` are not tested as a single-answer choice.
+The regression test also checks the contrasting `üks` patterns and the modified `tosin` quantity noun explicitly. A potentially ambiguous `paar kingi` distractor was rejected because it can also be interpreted as a numeral phrase; the modified `terve tosina` context is used instead. Ambiguous forms remain excluded: `pool ~ poole`, temporary-result alternations, and reported commands where EKI accepts both nominative and genitive. The third-person pronoun variants `tema ~ ta` are not tested as a single-answer choice.
 
 Level pools now expose 2, 8 and 27 contexts (6, 24 and 81 generated items per level). These are overlapping cumulative pools, not 111 distinct items. All examples are curated from EKI's published descriptions; this is not a general-purpose Estonian object-case parser or native-speaker review of every distractor.
 
