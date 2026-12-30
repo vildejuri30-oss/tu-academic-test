@@ -90,7 +90,7 @@ function candidates(type,level){
   } else {
    for(let intersections=1;intersections<=6;intersections++)for(let inner=0;inner<=5;inner++)for(let closed=1;closed<=4;closed++)for(let ask=0;ask<3;ask++){
     const answer=ask===0?intersections:ask===1?inner:closed;
-    const lines='<svg viewBox="0 0 180 110" role="img" aria-label="joonte skeem"><g stroke="#1264d8" stroke-width="3" fill="none"><path d="M15 15 L165 95 M15 95 L165 15"/>'+Array.from({length:inner},(_,i)=>'<path d="M'+(20+i*25)+' 20 L'+(30+i*22)+' 88"/>').join('')+'</g><g fill="#eaf3ff" stroke="#1264d8">'+Array.from({length:closed},(_,i)=>'<circle cx="'+(22+i*40)+'" cy="55" r="7"/>').join('')+'</g></svg>';
+    const lines='<svg viewBox="0 0 220 110" role="img" aria-label="joonte skeem"><g stroke="#1264d8" stroke-width="3" fill="none">'+Array.from({length:intersections},(_,i)=>{const x=18+i*32;return '<path d="M'+(x-8)+' 35 L'+(x+8)+' 67 M'+(x-8)+' 67 L'+(x+8)+' 35"/>';}).join('')+Array.from({length:inner},(_,i)=>'<path d="M'+(12+i*32)+' 12 L'+(28+i*32)+' 12"/>').join('')+'</g><g fill="#eaf3ff" stroke="#1264d8">'+Array.from({length:closed},(_,i)=>'<circle cx="'+(18+i*40)+'" cy="88" r="7"/>').join('')+'</g></svg>';
     out.push({type,level,params:{type,level,intersections,inner,closed,ask},question:(ask===0?'Mitu lõikepunkti on joonisel?':ask===1?'Mitu sisemist sirglõiku on kujutatud?':'Mitu suletud märgitud elementi on joonisel?')+'<div class="shape-row">'+lines+'</div>',answer,choices:distractors(answer,[answer-2,answer-1,answer+1,answer+2,answer+3],'counting').map(Number),explanation:ask===0?'Loenda ainult joonte tegelikud ristumiskohad.':ask===1?'Loenda sisemised sirglõigud, mitte välispiiri.':'Loenda iga suletud märgitud elementi üks kord.'});
    }
   }
