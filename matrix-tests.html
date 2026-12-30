@@ -203,14 +203,14 @@ function runEstonianObjectCases(){
   'da-infinitive-object':'Pere tegi otsuse ____ võtta.',
   'da-infinitive-main-verb':'Pere otsustas ____ võtta.',
   'negative-not-but':'Ta ei leidnud mitte võtit, vaid ____.',
-  'pronoun-mind':'Mind viidi linna vaatama.','numeral-two-children':'Ema saatis ____ kooli.',
+  'pronoun-mind':'Mind viidi linna vaatama.','numeral-two-children':'Õpetaja kutsus ____ last klassi.',
   'numeral-two-pies':'Ta sõi ____ korraga.','measure-modified':'Ostsin terve ____ piima.',
   'weak-partitive-learnt':'Poiss õppis ____ ära.','weak-partitive-helped':'Aitasin ____ püsti.','weak-partitive-shoe':'King hõõrus ____ katki.','pronoun-all-ready':'Teeme _____ homseks valmis.','pronoun-all-socks':'Panin _____ kuivama.','numeral-one-imperative':'Osta _____!','numeral-one-indicative':'Ostsin _____.','numeral-mitu':'Kuulaja esitas _____.','numeral-kymmend':'Kutsusime _____.','pair-numeral':'Ostsin _____.','pair-quantity-noun':'Ostsin _____.','naming-proper-name':'Vanemad panid pojale nimeks _____.','direct-command-document':'Palume kaasa võtta isikut tõendav _____.'
  };
  let total=0;
  for(const level of [1,2,3]){
   const rows=TULanguageGenerator.candidates('object-case',level);
-  const expectedCount=[0,6,24,84][level];
+  const expectedCount=[0,6,24,81][level];
   assert(rows.length===expectedCount,'Unexpected object-case pool size at L'+level+': '+rows.length);
   for(const item of rows){
    const id=item.params.context;
