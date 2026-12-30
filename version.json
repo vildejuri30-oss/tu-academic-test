@@ -1,6 +1,6 @@
 {
-  "version": "0.4.18",
+  "version": "0.4.19",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.17: expanded EKI-based object-case contrasts for pronouns, numerals, measure phrases and weak partitive verbs. Regression suite 11/11. Manual update and learner data schema retained."
+  "notes": "v0.4.19: expanded EKI-based object-case contrasts for kõik, numerals, quantity words, naming and direct commands. Regression suite 11/11. Regression suite 11/11. Manual update and learner data schema retained."
 }
