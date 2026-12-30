@@ -289,3 +289,18 @@ The new family uses a narrow, explicitly curated contrast set rather than inferr
 EKI sources: [Osasihitis ja täissihitis](https://teatmik.eki.ee/teatmik/osasihitis-ja-taissihitis/), [Tegusõna ja sihitise seos](https://teatmik.eki.ee/teatmik/tegusona-ja-sihitise-seos/), and [Alustamisest ja algatamisest](https://keeleabi.eki.ee/index.php?id=374&leht=0). This is a focused training subset, not a complete object-case grammar or native-speaker review of every possible construction.
 
 Regression coverage now includes 33 controlled object-case candidates across levels (6 + 12 + 15), checking exact target forms, source-backed sentence contrasts, unique options, negation, imperative nominative and the partitive verb `alustama`. The full isolated JavaScript/DOM-harness regression suite passed **11/11 checks** after the change. The learner data schema and localStorage key are unchanged.
+
+
+## Extended Estonian object-case contrasts — v0.4.17
+
+Expanded the controlled `object-case` family using the exact EKI examples for the nominative full-object conditions and the negative `mitte .. vaid` exception. New contrasts:
+- Plural full object: `Ema saatis lapsed kooli` (nominative plural).
+- Impersonal predicate: `Koosolekul tehti ettepanek` (nominative full object).
+- Object extending a `da`-infinitive: `Pere tegi otsuse kutsikas võtta` (the infinitive's object is nominative; the main predicate's object is `otsuse`).
+- Contrasting syntactic attachment: `Pere otsustas kutsika võtta` (the object of the `da`-infinitive construction is genitive here).
+- The negative contrastive construction: `Ta ei leidnud mitte võtit, vaid rahakoti`, where EKI explicitly allows a full object after `vaid` despite negation.
+
+Levels now expose 2, 5 and 10 contexts, each with three instruction phrasings, giving 6 / 15 / 30 candidate items. The regression test checks all 51 candidates, exact target forms, sentence templates, unique options and the rule-specific contrasts. This is still a bounded example-based set, not a productive morphology engine for arbitrary plural nouns or a comprehensive treatment of all object exceptions. In particular, pronoun object variants, numerals and measure phrases, temporary-result alternations, and weak partitive verbs remain outside this generator.
+
+Sources: EKI, [Täissihitise kääne](https://teatmik.eki.ee/teatmik/taissihitise-kaane/) (plural, impersonal and `da`-infinitive conditions); [Osasihitis ja täissihitis](https://teatmik.eki.ee/teatmik/osasihitis-ja-taissihitis/) (`mitte .. vaid` exception); [Erandlikke sihitise kasutusi](https://teatmik.eki.ee/teatmik/erandlikke-sihitise-kasutusi/) (additional exceptions).
+
