@@ -37,7 +37,7 @@
 **4. Последовательные проценты**
 - Hinda 100 eurot suurendatakse 10% ja seejärel vähendatakse 10%. Leia lõpphind.
 - Algväärtusele 200 rakendatakse järjest muutusi +20% ja −10%. Mis on tulemus?
-- Leia lõppväärtus pärast kaht järjestikust protsendimuutust: +25% ja −20%.
+- Leia lõppväärtus pärast kaht järjestikust protsendimuutust, kui algväärtus on 400: +25% ja −20%.
 
 **5. Отношения**
 - Jaga 120 suurune summa suhtes 2:4. Kui suur on esimene osa?
