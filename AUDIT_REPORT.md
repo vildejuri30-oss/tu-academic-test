@@ -169,3 +169,16 @@ These are exact parameter-tuple counts from the current enumerator, not counts m
 Rotation matrices now use an asymmetric arrow at every difficulty level. Symmetric shapes such as squares can render identically after quarter-turn rotations, which would create visually duplicated answer options even when the internal angle values differ. This restriction prevents that specific ambiguity.
 
 The parameter count excludes redundant shape labels for union/removal: those operations always draw the same fixed component vocabulary, so enumerating a separate base-shape name would create visually identical duplicates.
+
+
+### Visual matrix count versus prompt variants
+
+The parameter totals above include three alternate Estonian prompt phrasings for each visual matrix. Counting each visual matrix only once (excluding the wording variant) gives:
+
+| Difficulty | Ühendamine | Eemaldamine | Pööramine | Täidise muutmine | Unique visual matrices |
+|---|---:|---:|---:|---:|---:|
+| Level 1 | 1,050 | 1,106 | 226 | 678 | **3,060** |
+| Level 2 | 1,050 | 1,106 | 226 | 904 | **3,286** |
+| Level 3 | 1,050 | 1,106 | 226 | 1,356 | **3,738** |
+
+Thus the answer to “how many unique matrices?” is 3,060 / 3,286 / 3,738 visual matrix structures at levels 1–3. The larger parameter totals are exactly three times these counts because they include three different prompt phrasings. These counts are from direct enumeration of the generator's current loops and filters, not a browser-executed stress test.
