@@ -6,16 +6,16 @@
 
 | Шаблон | Пространство параметров (уровень 1) | Уникальных |
 |---|---|---:|
-| Процент от числа | 16 баз × 10 ставок × 3 формулировки | 480 |
+| Процент от числа | Чистые целые результаты после фильтра | 441 |
 | Число по проценту | 12 баз × 6 ставок × 3 формулировки | 216 |
-| Процентное изменение | 12 баз × 8 ставок × 2 направления × 3 формулировки | 576 |
-| Последовательные проценты | 10 баз × 4 первых × 4 вторых изменения × 3 формулировки | 480 |
+| Процентное изменение | Чистые целые результаты, оба направления | 519 |
+| Последовательные проценты | Целые результаты, 3 формулировки | 369 |
 | Отношения | 12 сумм × 6 × 6 частей × 3 формулировки, допустимые целые ответы | 576 |
 | Масштаб | 8 масштабов × 8 измерений × 3 формулировки | 192 |
-| Движение | Встречное движение, догонка, река; скорость/время/дистанция и формулировка | 12 072 |
+| Движение | Встречное движение, догонка, река; семантически дедуплицировано | 9 471 |
 | Средняя скорость | Пары скоростей с целым гармоническим средним × 3 формулировки | 246 |
 | Совместная работа | 10 × 10 длительностей × 3 формулировки | 270 |
-| Числовые последовательности | Арифметическая, геометрическая, чередующаяся, растущая разность, квадраты и кубы | 1 710 |
+| Смеси | Объёмы и концентрации двух растворов, целый результат | 3 420 |\n| Числовые последовательности | Арифметическая, геометрическая, чередующаяся, растущая разность, квадраты и кубы | 1 710 |\n| Лишнее число в последовательности | Арифметическая, геометрическая и растущая разность | 4 560 |
 
 ### Три примера формулировок по шаблонам
 
@@ -78,3 +78,73 @@
 - **Эстонский язык:** падежные формы по парадигмам; числительные по правилам образования и частотности.
 
 Эти пункты — план работ, а не утверждение, что они уже реализованы.
+
+## Волна 2 — делимость, вероятность, данные и логика
+
+| Шаблон | Пространство параметров (уровень 1) | Уникальных |
+|---|---|---:|
+| Делимость, НОД/НОК и остатки | Контекстные пары чисел и делители | 2 421 |
+| Вероятность шаров | Один/два шара, без возвращения, «хотя бы один» | 468 |
+| Монеты и кубики | До 8 бросков монеты; суммы, разности и чётность двух кубиков | 216 |
+| Площади на клетчатой бумаге | Целые прямоугольники и треугольные вырезы | 9 324 |
+| Данные и графики | Параметрические столбчатые, линейные и круговые SVG-графики | 59 047 |
+| Верные утверждения по графику | Единственный максимум; три типовые ложные интерпретации | 15 120 |
+| Логические высказывания | 20 предметных множеств × 4 формы вывода × 3 формулировки | 240 |
+| Соответствия | 4 человека × 4 города; решатель проверяет ровно одно решение | 288 |
+| Порядок | 24 перестановки × 4 позиции × 3 формулировки | 288 |
+
+### Примеры волны 2
+
+**11. Делимость, НОД/НОК и остатки**
+- Kaks bussi väljuvad samast peatusest iga 12 ja 18 minuti järel. Mitme minuti pärast väljuvad nad koos?
+- Leia arvude 36 ja 48 suurim ühistegur.
+- Mis jääk tekib, kui 53 jagada 8-ga?
+
+**12. Вероятность шаров**
+- Kotis on 3 punast ja 5 sinist kuuli. Mis on tõenäosus võtta juhuslikult punane kuul?
+- Kaks kuuli võetakse järjest tagasi panemata. Mis on tõenäosus, et mõlemad on punased?
+- Kotis on 4 punast ja 3 sinist kuuli. Leia tõenäosus, et kahe võtmisega saad vähemalt ühe punase kuuli.
+
+**13. Монеты и кубики**
+- Visatakse 4 õiglast münti. Leia tõenäosus saada täpselt 2 kulli.
+- Visatakse kahte tavalist täringut. Leia tõenäosus saada summa 7.
+- Kaht kuuekülgset täringut visatakse korraga. Kui suur on tõenäosus, et tulemuste summa on vähemalt 10?
+
+**14. Площади на клетчатой бумаге**
+- Leia sinise osa pindala ruutühikutes.
+- Mitu ruutühikut on värvitud alal, kui valge kolmnurkne osa on välja lõigatud?
+- Arvuta kujundi sinise piirkonna pindala.
+
+**15. Данные и графики**
+- Kui suur väärtus on II perioodil?
+- Kui suur on suurima ja väikseima perioodi väärtuse vahe?
+- Kui suur on nelja perioodi väärtuste summa?
+
+**16. Верные утверждения по графику**
+- Milline väide on graafiku põhjal õige?
+- Vali ainus väide, mida andmed kinnitavad.
+- Milline järeldus vastab esitatud andmetele?
+
+**17. Логические высказывания**
+- Kõik imetajad on loomad. Kõik koerad on imetajad. Milline järeldus peab kindlasti paika?
+- Kõik A-d on B-d. Ükski B ei ole C. Milline järeldus tuleneb sellest?
+- Mõned õpilased on sportlased. Kõik sportlased on terved. Milline järeldus on vältimatu?
+
+**18. Соответствия**
+- Nelja inimese elukohad on erinevad. Vihjed: Mari elab Narva. Jaan elab Tartu. Kati elab Tallinn. Kes elab linnas Pärnu?
+- Iga inimene elab eri linnas. Antud vihjete põhjal: Mari ei ela Tartu. Jaan elab Narva. Leia, kes elab linnas Tallinn.
+- Loe tingimusi ja leia, millise inimese elukoht on Tartu.
+
+**19. Порядок**
+- Vanuse järgi: Mari on vanem kui Jaan. Jaan on vanem kui Kati. Kati on vanem kui Peeter. Kes on kõige vanem?
+- On teada, et Peeter on vanem kui Kati, Kati on vanem kui Jaan ja Jaan on vanem kui Mari. Milline inimene on kõige noorem?
+- Võrdle vanuseid ja leia, kes on teine vanuse järgi.
+
+## Оставшиеся шаблоны утверждённой дорожной карты
+
+- **Развёртки куба:** генерация гексомино, 3D-fold solver, противоположные грани и проверка собираемости.
+- **Подсчёт составных фигур:** SVG-схемы с автоматическим подсчётом треугольников и прямоугольников.
+- **Эстонские падежные формы:** формы по парадигмам склонения и синтаксическому контексту.
+- **Эстонские числительные:** алгоритмическое преобразование числа в словесную форму и обратно.
+
+Эти четыре направления ещё не реализованы в текущей сборке.
