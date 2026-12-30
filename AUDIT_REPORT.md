@@ -1,4 +1,4 @@
-| Level 1 | 22,116 |\n| Level 2 | 29,262 |\n| Level 3 | 43,554 |# TÜ Academic Test v0.4.0 — технический аудит
+| Level 1 | 22,116 |\n| Level 2 | 29,262 |\n| Level 3 | 43,554 |# TÜ Academic Test v0.4.1 — технический аудит
 
 Дата сборки: 2026-12-30  
 Статус: **release candidate; требуется проверка на реальном iPhone Safari**
@@ -157,9 +157,9 @@ The generator enumerates seed values [1,2,3,4,5,8] for component operations and 
 
 | Difficulty | Candidate count |
 |---|---:|
-| Level 1 | 10,536 |
-| Level 2 | 11,892 |
-| Level 3 | 14,604 |
+| Level 1 | 9,180 |
+| Level 2 | 9,858 |
+| Level 3 | 11,214 |
 
 These are exact parameter-tuple counts from the current enumerator, not counts measured by running the browser UI and not a claim that every task has been independently expert-reviewed. Browser runtime and iPhone Safari acceptance remain outstanding. The matrix Prediction Gate is shown before the SVG options and records the selected rule identifier separately from the answer.
 
