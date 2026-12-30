@@ -22,6 +22,7 @@ const paradigms=[
  {nom:'auto',gen:'auto',part:'autot'},
  {nom:'tänav',gen:'tänava',part:'tänavat'}
 ];
+const allKnownForms=[...new Set([...paradigms].flatMap(noun=>Object.values(noun).filter(Boolean)))];
 const locationParadigms=[
  {nom:'mets',gen:'metsa',part:'metsa',iness:'metsas',elat:'metsast'},
  {nom:'park',gen:'pargi',part:'parki',iness:'pargis',elat:'pargist'},
@@ -34,6 +35,7 @@ const locationParadigms=[
  {nom:'meri',gen:'mere',part:'merd',iness:'meres',elat:'merest'},
  {nom:'küla',gen:'küla',part:'küla',iness:'külas',elat:'külast'}
 ];
+allKnownForms.push(...locationParadigms.flatMap(noun=>Object.values(noun).filter(Boolean)));
 const numberToWords=n=>{
  if(!Number.isInteger(n)||n<1||n>1999)return '';
  const ones=['','üks','kaks','kolm','neli','viis','kuus','seitse','kaheksa','üheksa'];
@@ -70,7 +72,7 @@ function candidates(type,level=1){
   const prompts=['Vali lausesse grammatiliselt õige vorm.','Täienda lauset sobiva käändevormiga.','Milline vorm sobib antud lause konteksti?'];
   for(let ni=0;ni<nouns.length;ni++)for(const kase of cases)for(let pi=0;pi<5;pi++)for(let phr=0;phr<3;phr++){
    const noun=nouns[ni];if(!noun[kase])continue;const answer=noun[kase],sentence=phrases[kase][pi].replace('___','_____');
-   const wrong=[noun.nom,noun.gen,noun.part,noun.iness,noun.elat,noun.gen+'t'].filter(x=>x&&x!==answer);
+   const wrong=[...new Set([noun.nom,noun.gen,noun.part,noun.iness,noun.elat,...allKnownForms].filter(x=>x&&x!==answer))].slice(0,3);
    const explanation={nom:'Nimetav kääne märgib tavaliselt lause alust.',gen:'Omastav kääne väljendab sageli kuuluvust või nimisõna täiendit.',part:'Osastav kääne esineb sageli sihitise ja kestva/osasihitisega tegevuse korral.',iness:'Seesütlev inessiiv vastab küsimusele kus? ja märgib asukohta sees.',elat:'Seestütlev elatiiv vastab küsimusele kust? ja märgib lähtekohta või seest väljumist.'}[kase];push({noun:ni,kase,context:pi,phr},prompts[phr]+'<p>'+sentence+'</p> ('+noun.nom+')',answer,wrong,explanation);
   }
  }else if(type==='numerals'){
