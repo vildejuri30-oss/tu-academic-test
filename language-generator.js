@@ -145,7 +145,23 @@ function candidates(type,level=1){
    {id:'participate-project',sentence:'Ta osaleb ____.',answer:'projektis',wrong:['projektile','projektist','projektiga'],explanation:'Osalema kasutatakse tavaliselt seesütlevaga projektide, programmide ja tööde puhul: osaleb projektis.'},
    {id:'participate-competition',sentence:'Ta osaleb ____.',answer:'võistlusel',wrong:['võistlusesse','võistlusest','võistlusega'],explanation:'Võistluse, konkursi või ürituse puhul kasutatakse tavaliselt alalütlevat: osaleb võistlusel.'},
    {id:'register-program',sentence:'Ta registreerus täiendusõppe____.',answer:'programmi',wrong:['programmil','programmist','programmiga'],explanation:'Täiendusõppeprogrammi puhul on tavapärane sisseütlev suunarektsioon: registreerus programmi.'},
-   {id:'register-course',sentence:'Ta registreerus ____.',answer:'kursusele',wrong:['kursusesse','kursusest','kursusega'],explanation:'Kursuse puhul kasutatakse tavaliselt alaleütlevat: registreerus kursusele.'}
+   {id:'register-course',sentence:'Ta registreerus ____.',answer:'kursusele',wrong:['kursusesse','kursusest','kursusega'],explanation:'Kursuse puhul kasutatakse tavaliselt alaleütlevat: registreerus kursusele.'},
+   {id:'divide-illative',sentence:'Lapsed jaotati ____.',answer:'rühmadesse',wrong:["rühmades","rühmadest","rühmadele"],explanation:'Jaotama nõuab sihtkohta väljendavat sisseütlevat: jaotati rühmadesse.'},
+   {id:'accompany-comitative',sentence:'____ kaasnevad kohustused.',answer:'õigustega',wrong:["õigustesse","õigustest","õigustele"],explanation:'Kaasnema kasutab siin kaasaütlevat: õigustega kaasnevad kohustused.'},
+   {id:'clean-elative',sentence:'Tee oli ____.',answer:'lumest puhas',wrong:["lumele puhas","lumes puhas","lumega puhas"],explanation:'Omadussõna puhas laiend on selles tähenduses seestütlevas: lumest puhas.'},
+   {id:'success-inessive',sentence:'Tal on ____ edu.',answer:'spordis',wrong:["spordile","spordist","spordiga"],explanation:'Nimisõna edu laiend väljendab tegevusala seesütlevas: edu spordis.'},
+   {id:'far-elative',sentence:'Ma olen ____.',answer:'kodust kaugel',wrong:["kodule kaugel","kodus kaugel","koduga kaugel"],explanation:'Määrsõna kaugel seob lähtekohta väljendava laiendi seestütlevaga: kodust kaugel.'},
+   {id:'attraction-postposition',sentence:'Tunnen ____ külgetõmmet.',answer:'tema vastu',wrong:["temale peale","temast läbi","temaga kaasa"],explanation:'Külgetõmme kellegi vastu väljendub kaassõnaühendiga vastu + osastav: tema vastu.'},
+   {id:'fear-partitive',sentence:'Ta kardab ____.',answer:'pimedust',wrong:["pimedusele","pimedusest","pimedusega"],explanation:'Kartma on partitiivverb: kardab mida? pimedust.'},
+   {id:'believe-illative',sentence:'Ma usun ____.',answer:'sinusse',wrong:["sinust","sinule","sinuga"],explanation:'Tähenduses uskuma kellessegi kasutatakse sisseütlevat: usun sinusse.'},
+   {id:'depend-elative',sentence:'Ta sõltub ____.',answer:'sinust',wrong:["sinusse","sinule","sinuga"],explanation:'Sõltuma nõuab seestütlevat: sõltub kellest? sinust.'},
+   {id:'give-up-elative',sentence:'Ta loobus ____.',answer:'võimalusest',wrong:["võimalusele","võimalusesse","võimalusega"],explanation:'Loobuma nõuab seestütlevat: loobus millest? võimalusest.'},
+   {id:'talk-elative',sentence:'Ta räägib ____.',answer:'oma tööst',wrong:["oma tööle","oma töösse","oma tööga"],explanation:'Rääkima teemast kasutab seestütlevat: räägib millest? oma tööst.'},
+   {id:'think-allative',sentence:'Ta mõtleb ____.',answer:'tulevikule',wrong:["tulevikus","tulevikust","tulevikuga"],explanation:'Mõtlema kasutab mõtteobjekti puhul alaleütlevat: mõtleb millele? tulevikule.'},
+   {id:'answer-allative',sentence:'Ta vastab ____.',answer:'küsimusele',wrong:["küsimuses","küsimusest","küsimusega"],explanation:'Vastama nõuab alaleütlevat: vastab millele? küsimusele.'},
+   {id:'prepare-translative',sentence:'Ta valmistub ____.',answer:'eksamiks',wrong:["eksamil","eksamist","eksamile"],explanation:'Valmistuma kasutab saavkäänet: valmistub milleks? eksamiks.'},
+   {id:'satisfied-comitative',sentence:'Ta on ____ rahul.',answer:'tulemusega',wrong:["tulemusele","tulemusest","tulemuses"],explanation:'Rahul olema nõuab kaasaütlevat: millega rahul? tulemusega.'},
+   {id:'interested-adjective-elative',sentence:'Ta on ____.',answer:'kunstist huvitatud',wrong:["kunstile huvitatud","kunstiga huvitatud","kunstis huvitatud"],explanation:'Omadussõna huvitatud laiend on seestütlevas: kunstist huvitatud.'}
   ];
   const limit=level===1?4:level===2?10:contexts.length;
   const prompts=['Vali põhisõna nõutud rektsioonivorm.','Täienda lauset sobiva rektsioonilise laiendiga.','Milline vorm vastab selle sõna tähendusele ja rektsioonile?'];
