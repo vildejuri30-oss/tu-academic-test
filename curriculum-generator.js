@@ -69,7 +69,7 @@ function candidates(type,level){
   }
  } else if(type==='numeric-sequence'){
   const phrase=Q.sequence;
-  for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+  if(level===1)for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
    const arr=Array.from({length:5},(_,i)=>start+i*step),next=start+5*step;
    push({kind:'arithmetic',start,step,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+step,next-step,arr[4]+step+1],'Aritmeetilises jadas liidetakse iga kord sama arv.');
   }
@@ -77,19 +77,19 @@ function candidates(type,level){
    const ratio=variant===1?2:3,arr=Array.from({length:5},(_,i)=>start*ratio**i),next=start*ratio**5;
    push({kind:'geometric',start,ratio,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next*ratio,next/ratio,arr[4]+ratio],'Geomeetrilises jadas korrutatakse iga liige sama teguriga.');
   }
-  for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+  if(level===2)for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
    const arr=[start,start+step,start+step+1,start+2*step+1,start+2*step+2],next=start+3*step+2;
    push({kind:'alternating',start,step,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+step,next-1,arr[4]+step],'Jada sisaldab kahte vahelduvat sammu.');
   }
-  for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+  if(level===2)for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
    let x0=start,d=step,arr=[x0];for(let i=0;i<4;i++){x0+=d;arr.push(x0);d+=step;}const next=x0+d;
    push({kind:'growing-difference',start,step,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+step,next-step,arr[4]+step],'Vahed kasvavad iga sammuga sama suuruse võrra.');
   }
-  for(let start=1;start<=60;start++)for(let variant=0;variant<3;variant++){
+  if(level===3)for(let start=1;start<=60;start++)for(let variant=0;variant<3;variant++){
    const arr=Array.from({length:5},(_,i)=>(i+1)**2+start),next=36+start;
    push({kind:'squares-plus',start,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+2,next-2,arr[4]+6],'Liikmed põhinevad järjestikustel ruutarvudel, millele liidetakse sama arv.');
   }
-  for(let start=1;start<=60;start++)for(let variant=0;variant<3;variant++){
+  if(level===3)for(let start=1;start<=60;start++)for(let variant=0;variant<3;variant++){
    const arr=Array.from({length:5},(_,i)=>(i+1)**3-start),next=216-start;
    push({kind:'cubes-minus',start,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+8,next-8,arr[4]+61],'Liikmed põhinevad järjestikustel kuupidel, millest lahutatakse sama arv.');
   }
