@@ -104,7 +104,7 @@ function candidates(type,level){
   };
   const prompts={sides:'külgede arv',symmetry:'sümmeetria', 'right-angles':'täisnurkade olemasolu',closed:'suletus'};
   for(const criterion of criteria)for(let variant=0;variant<12;variant++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<4;rotation++){
-   const g=groups[criterion],odd=pick(g.out),common=[...g.common];
+   const g=groups[criterion],odd=g.out[variant%g.out.length],common=[...g.common];
    const chosen=[common[(variant+0)%common.length],common[(variant+1)%common.length],common[(variant+2)%common.length]];
    const arr=[...chosen];arr.splice(oddIndex,0,odd);
    const answer=String(oddIndex),labels=['I','II','III','IV'];
@@ -121,6 +121,7 @@ function makeItem(raw){
  return {type:raw.type,level:raw.level,skill:raw.type,params:raw.params,question:raw.question,answer,options:all.map(v=>({value:v,label:raw.type==='odd-one-out'?['I','II','III','IV'][Number(v)]:v,svg:optionSvg(raw,v)})),explanation:raw.explanation,visual:raw.type};
 }
 function optionSvg(raw,value){
+ if(raw.type==='odd-one-out')return '';
  if(raw.type==='rotation')return svg(raw.params.kind,Number(value));
  if(raw.type==='reflection'){
   if(value==='same')return svg(raw.params.kind,raw.params.orientation);
