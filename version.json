@@ -1,6 +1,6 @@
 {
-  "version": "0.3.2",
+  "version": "0.3.3",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "Manual update v0.3.2: stable updatefound/install wait, explicit activation and reload only after button press; learner data remains in localStorage."
+  "notes": "M03 generator expansion: procedural parameter spaces, correct diamond SVG, matching source/answer geometry, expanded reflection/counting/odd-one-out templates. Manual updater retained."
 }
