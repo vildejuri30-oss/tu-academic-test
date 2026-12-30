@@ -1,4 +1,4 @@
-TÜ Academic Test — PWA v0.4.26
+TÜ Academic Test — PWA v0.4.27
 
 Current active test scope
 - 35 parametric academic test families:
@@ -22,6 +22,9 @@ Active generator modules
 - generator.js — 14 visual/spatial reasoning families.
 - curriculum-generator.js — 12 mathematics families.
 - advanced-generator.js — 9 probability, data and advanced-logic families.
+
+Mixed difficulty
+- The mixed-difficulty setting chooses an explicit level 1, 2, or 3 for each generated mathematics and advanced-reasoning task. Visual reasoning already samples across levels.
 
 Review and statistics
 - The review screen reads incorrect answers and Prediction Gate errors from the existing attempts history.
