@@ -1,6 +1,6 @@
 {
-  "version": "0.4.16",
+  "version": "0.4.17",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.16: added controlled EKI-based osasihitis/täissihitis contrasts, including resultative full object, negation, imperative nominative object and partitive verb alustama. Regression suite 11/11. Manual update and learner data schema retained."
+  "notes": "v0.4.17: expanded EKI-based object-case contrasts for plural, impersonal, da-infinitive and mitte..vaid constructions. Regression suite 11/11. Manual update and learner data schema retained."
 }
