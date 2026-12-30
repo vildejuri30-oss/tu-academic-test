@@ -216,3 +216,10 @@ Restored the agreed manual-update policy. Service Worker installation no longer 
 ## Independent mathematics formula audit — 2026-12-30
 
 An independent checker recalculated each candidate answer from its stored parameters using separate formulas, rather than trusting the generator's answer expression. All 12 mathematics families passed at all three difficulty levels: **47,718 candidate answers checked; 0 formula mismatches**. Coverage included percentages, reverse percentages, percentage changes, sequential changes, ratios, scale, motion (meeting/catch-up/river), equal-distance average speed, joint work, mixtures, numeric sequences, and odd-one-out sequences. This verifies answer arithmetic against the encoded parameters; it does not establish that every natural-language prompt is pedagogically optimal or that the displayed UI is correct.
+
+
+## Advanced-generator formula and premise audit — 2026-12-30
+
+Independent recalculation of the arithmetic answer families passed for divisibility (LCM/GCD/remainders), probability, coin/dice probability, grid area, and data-graph reading across all levels. No arithmetic mismatches were found in the candidate pools. Graph assertions, logic statements, matching, and ordering require semantic validation rather than numeric formula comparison.
+
+A factual taxonomy error was found in the logic-statement premise vocabulary: the set `imetajad → koerad → loomad` stated that all mammals are dogs. Reversed the first two categories to `koerad → imetajad → loomad`, preserving valid syllogistic structure while making the premises factually sound. Existing learner records remain untouched; only future generated prompts change.
