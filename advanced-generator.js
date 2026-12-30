@@ -54,6 +54,19 @@ function candidates(type,level=1){
    const total=r+b,none=frac(b*(b-1),total*(total-1)),ans=frac(total*(total-1)-b*(b-1),total*(total-1));
    push({r,b,kind:'at-least-one',phr},['Kotis on '+r+' punast ja '+b+' sinist kuuli. Kaks kuuli võetakse ilma tagasipanekuta. Leia tõenäosus, et vähemalt üks on punane.','Leia vähemalt ühe punase kuuli saamise tõenäosus kahe võtmise korral ilma tagasipanekuta.','Kaks kuuli valitakse järjest. Kui suur on tõenäosus, et vähemalt üks neist on punane?'][phr],ans,[none,frac(r*(r-1),total*(total-1)),frac(r,total)],'Kasuta vastandsündmust: vähemalt üks punane = 1 − mõlemad sinised.');
   }
+ }else if(type==='dice-probability'){
+  const choose=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
+  for(let n=1;n<=8;n++)for(let heads=0;heads<=n;heads++)for(let phr=0;phr<3;phr++){
+   const answer=frac(choose(n,heads),2**n);
+   const question=['Visatakse '+n+' õiglast münti. Leia tõenäosus saada täpselt '+heads+' kulli.','Mitu tõenäosus on saada '+n+' mündiviskel täpselt '+heads+' kulli?','Õiglast münti visatakse '+n+' korda. Kui suur on tõenäosus, et kullide arv on '+heads+'?'][phr];
+   push({kind:'coins-exact',n,heads,phr},question,answer,[frac(choose(n,Math.min(n,heads+1)),2**n),frac(1,2**n),frac(choose(n,heads),n)],'Kõik mündivisked on sõltumatud. Täpselt k kulli saamise võimaluste arv on kombinatsioonide arv C(n,k), jagatud 2ⁿ-ga.');
+  }
+  for(const kind of ['sum-equals','sum-at-least','difference','even-sum'])for(let target=kind==='sum-equals'?2:kind==='sum-at-least'?3:kind==='difference'?0:0;target<=(kind==='sum-equals'?12:kind==='sum-at-least'?12:kind==='difference'?5:0);target++)for(let phr=0;phr<3;phr++){
+   let count=0;for(let x=1;x<=6;x++)for(let y=1;y<=6;y++){if(kind==='sum-equals'&&x+y===target)count++;if(kind==='sum-at-least'&&x+y>=target)count++;if(kind==='difference'&&Math.abs(x-y)===target)count++;if(kind==='even-sum'&&(x+y)%2===0)count++;}
+   const answer=frac(count,36),desc=kind==='sum-equals'?'silmatorke summa '+target:kind==='sum-at-least'?'summa vähemalt '+target:kind==='difference'?'täringute silmade vahe '+target:'paarissumma';
+   const question=['Visatakse kahte tavalist täringut. Leia tõenäosus saada '+desc+'.','Kaht kuuekülgset täringut visatakse korraga. Kui suur on tõenäosus, et tulemused vastavad tingimusele: '+desc+'?','Leia kahe täringu viskel sündmuse tõenäosus: '+desc+'.'][phr];
+   push({kind,target,phr},question,answer,[frac(Math.max(0,count-2),36),frac(Math.min(36,count+2),36),frac(1,6)],'Kahe täringu korral on 36 võrdvõimalikku järjestatud tulemust. Loenda tingimusele vastavad paarid ja jaga 36-ga.');
+  }
  }else if(type==='grid-area'){
   for(let w=5;w<=12;w++)for(let h=4;h<=10;h++)for(let cw=1;cw<w-1;cw++)for(let ch=1;ch<h-1;ch++)for(const cutType of ['rect','triangle'])for(let phr=0;phr<3;phr++){
    const total=w*h,cut=cutType==='rect'?cw*ch:cw*ch/2,ans=total-cut;
@@ -137,6 +150,6 @@ function generate(data,{type,level=1}={}){
  return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
-const TYPES=['divisibility','probability','grid-area','data-graph','graph-assertion','logic-statements','matching','order'];
+const TYPES=['divisibility','probability','dice-probability','grid-area','data-graph','graph-assertion','logic-statements','matching','order'];
 window.TUAdvancedGenerator={TYPES,candidates,generate,hash};
 })();
