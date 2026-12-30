@@ -70,7 +70,7 @@ function candidates(type,level=1){
   for(let ni=0;ni<nouns.length;ni++)for(const kase of cases)for(let pi=0;pi<5;pi++)for(let phr=0;phr<3;phr++){
    const noun=nouns[ni];if(!noun[kase])continue;const answer=noun[kase],sentence=phrases[kase][pi].replace('___','_____');
    const wrong=[noun.nom,noun.gen,noun.part,noun.iness,noun.elat,noun.gen+'t'].filter(x=>x&&x!==answer);
-   push({noun:ni,kase,context:pi,phr},prompts[phr]+'<p>'+sentence+'</p> ('+noun.nom+')',answer,wrong,'Lause roll määrab käände: alus on tavaliselt nimetavas, nimisõna täiend omastavas ning sihitis sageli osastavas käändes.');
+   const explanation={nom:'Nimetav kääne märgib tavaliselt lause alust.',gen:'Omastav kääne väljendab sageli kuuluvust või nimisõna täiendit.',part:'Osastav kääne esineb sageli sihitise ja kestva/osasihitisega tegevuse korral.',iness:'Sisseütlevas kohakäändes olev inessiiv vastab küsimusele kus? ja märgib asukohta sees.',elat:'Seestütlev elatiiv vastab küsimusele kust? ja märgib lähtekohta või seest väljumist.'}[kase];push({noun:ni,kase,context:pi,phr},prompts[phr]+'<p>'+sentence+'</p> ('+noun.nom+')',answer,wrong,explanation);
   }
  }else if(type==='numerals'){
   const nums=[];const limit=level===1?30:99;for(let n=1;n<=limit;n++)nums.push(n);if(level===1)nums.push(40,50,100);else if(level===2)nums.push(100,200,500);else nums.push(100,101,110,125,200,250,300,500,999,1000);
