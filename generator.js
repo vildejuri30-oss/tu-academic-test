@@ -169,21 +169,40 @@ function candidates(type,level){
    for(const triple of invalid)for(let ask=0;ask<3;ask++){const answer=triple.join('/'),wrong=valid.slice(0,3).map(t=>t.join('/'));out.push({type,level,params:{type,level,net:ni,shift,invalid:triple,ask},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,0)+'</div><p class="muted">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>',answer,choices:wrong,explanation:'Kuubi vastastahud ei saa ühes kuubinurgas kõrvuti asuda. Selles variandis on vähemalt üks vastastahkude paar samal nähtaval nurgal.'});}
   }}
  } else if(type==='matrix'){
-  const rules=['shape','rotation','fill','size'];
-  const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
-  const fills=['#eaf3ff','#9cc5ff','#1264d8'],sizes=[.62,.8,1];
-  const cell=(kind,index,rule,base,step)=>{const v=base+index*step;let k=kind,rot=0,fill=fills[0],scale=1;
-   if(rule==='shape')k=shapes[(shapes.indexOf(kind)+v)%shapes.length];
-   if(rule==='rotation')rot=v*90%360;
-   if(rule==='fill')fill=fills[v%3];
-   if(rule==='size')scale=sizes[v%3];
-    let drawing=svg(k,rot).replace('fill="#eaf3ff"','fill="'+fill+'"');if(rule==='size')drawing=scaleSvg(drawing,scale);return '<div class="matrix-cell">'+drawing+'</div>';
+  const rules=['union','remove','rotation','fill'];
+  const labels={union:'Ühendamine',remove:'Eemaldamine',rotation:'Pööramine',fill:'Täidise muutmine'};
+  const apply=(rule,a,b)=>rule==='union'?(a|b):rule==='remove'?(a^b):rule==='rotation'?(a+b)%4:(a+b)%4;
+  const drawCell=(rule,v,kind)=>{
+   if(rule==='union'||rule==='remove'){
+    const parts=[['circle',22,22],['rect',68,22],['tri',22,68],['diamond',68,68]];
+    const body=parts.map(([shape,x,y],i)=>{if(!(v&(1<<i)))return '';if(shape==='circle')return '<circle cx="'+x+'" cy="'+y+'" r="13"/>';if(shape==='rect')return '<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24"/>';if(shape==='tri')return '<polygon points="'+x+','+(y-15)+' '+(x+14)+','+(y+12)+' '+(x-14)+','+(y+12)+'"/>';return '<polygon points="'+x+','+(y-15)+' '+(x+15)+','+y+' '+x+','+(y+15)+' '+(x-15)+','+y+'"/>';}).join('');
+    return '<svg viewBox="0 0 100 100" role="img" aria-label="Koondkujund"><g fill="#9cc5ff" stroke="#1264d8" stroke-width="3">'+body+'</g></svg>';
+   }
+   const angles=[0,90,180,270],fills=['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'];
+   if(rule==='rotation')return svg(kind,angles[v%4]);
+   return svg(kind).replace('fill="#eaf3ff"','fill="'+fills[v%4]+'"');
   };
-  for(const rule of rules)for(const kind of shapes)for(let base=0;base<3;base++)for(const direction of ['rows','columns'])for(let step of [1,2])for(let ask=0;ask<3;ask++){
-   const answerIndex=8,answer=rule==='shape'?shapes[(shapes.indexOf(kind)+base+answerIndex*step)%shapes.length]:String(rule==='rotation'?(base+answerIndex*step)*90%360:(base+answerIndex*step)%3);
-   const cells=Array.from({length:9},(_,i)=>{if(i===8)return '<div class="matrix-cell question-mark">?</div>';const rr=Math.floor(i/3),cc=i%3,index=direction==='rows'?rr*3+cc:cc*3+rr;return cell(kind,index,rule,base,step);});
-   const options=rule==='shape'?shapes.filter(x=>x!==answer).slice(0,3).concat([answer]):['0','1','2','3'].filter(x=>x!==answer).slice(0,3).concat([answer]);
-   out.push({type,level,params:{type,level,rule,kind,base,direction,step,ask},question:['Milline element lõpetab 3×3 maatriksi?','Vali maatriksi puuduv element.','Milline variant järgib maatriksi mustrit?'][ask]+' Muutus liigub '+(direction==='rows'?'ridade':'veergude')+' kaupa.<div class="matrix-grid">'+cells.join('')+'</div>',answer:String(answer),choices:options,explanation:rule==='shape'?'Jälgi kujundite järjekorda reas või veerus. Iga järgmine lahter liigub sama sammu võrra edasi.':rule==='rotation'?'Iga järgmine lahter pöördub sama nurga võrra.':rule==='fill'?'Täidise toon liigub kolmesammulises tsüklis.':'Kujundi suurus muutub kolmesammulises tsüklis.',rule});
+  const cellHtml=(rule,v,kind)=>'<div class="matrix-cell shape-card">'+drawCell(rule,v,kind)+'</div>';
+  const opSets=[
+   {rule:'union',values:[1,2,4,8,3,5,6,9,10,12,7,11,13,14,15]},
+   {rule:'remove',values:[1,2,4,8,3,5,6,9,10,12,7,11,13,14,15]},
+   {rule:'rotation',values:[0,1,2,3]},
+   {rule:'fill',values:[0,1,2,3]}
+  ];
+  for(const spec of opSets)for(const kind of (level===1?['tri','square','pent']:level===2?['tri','square','pent','hex']:['tri','square','pent','hex','arrow','diamond']))for(const a0 of spec.values)for(const b0 of spec.values)for(const c0 of spec.values)for(const d0 of spec.values)for(let ask=0;ask<3;ask++){
+   const rule=spec.rule, ab=apply(rule,a0,b0), cd=apply(rule,c0,d0), ac=apply(rule,a0,c0), bd=apply(rule,b0,d0), answer=apply(rule,ac,bd);
+   const vals=[a0,b0,ab,c0,d0,cd,ac,bd];
+   if(new Set(vals).size<3)continue;
+   const distract=[];
+   for(const alt of rules){if(alt===rule)continue;const v=apply(alt,ac,bd);if(v!==answer&&!distract.includes(v))distract.push(v);}
+   for(const delta of [1,3,2]){const v=rule==='union'||rule==='remove'?((answer^(1<<((delta-1)%4)))&15):(answer+delta)%4;if(v!==answer&&!distract.includes(v))distract.push(v);}
+   if(distract.length<3)continue;
+   const choices=distract.slice(0,3).map(String);
+   const matrixVals=[a0,b0,ab,c0,d0,cd,ac,bd,null];
+   const cells=matrixVals.map((v,idx)=>idx===8?'<div class="matrix-cell question-mark">?</div>':cellHtml(rule,v,kind)).join('');
+   const ruleLabel=labels[rule];
+   const explain=rule==='union'?'Igas reas ja veerus liidetakse kahe esimese lahtri osad. Puuduv lahter sisaldab mõlema lähteruudu kõiki osi.':rule==='remove'?'Igas reas ja veerus eemaldatakse kattuvad osad. Alles jäävad ainult need osad, mis esinevad täpselt ühes lähteruudus.':rule==='rotation'?'Iga järgmine lahter pöördub 90° päripäeva. Sama samm kehtib nii ridades kui veergudes.':'Täidis liigub igas reas ja veerus ühe sammu võrra samas värvitsüklis.';
+   out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksi?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
   }
  } else if(type==='analogy'){
   const transforms=['rotate-90','mirror-v','mirror-h','fill-dark'];
@@ -259,7 +278,7 @@ function makeItem(raw){
  const answer=String(raw.answer);
  choices=distractors(answer,choices,raw.type);
  const all=shuffle([answer,...choices]);
- return {type:raw.type,level:raw.level,skill:raw.type,params:raw.params,question:raw.question,answer,options:all.map(v=>({value:v,label:raw.type==='odd-one-out'?['I','II','III','IV'][Number(v)]:v,svg:optionSvg(raw,v)})),explanation:raw.explanation,visual:raw.type};
+ return {type:raw.type,level:raw.level,skill:raw.type,params:raw.params,question:raw.question,answer,options:all.map(v=>({value:v,label:raw.type==='odd-one-out'?['I','II','III','IV'][Number(v)]:(raw.type==='matrix'?'':v),svg:optionSvg(raw,v)})),explanation:raw.explanation,visual:raw.type};
 }
 function optionSvg(raw,value){
  if(['odd-one-out','symmetry','underdetermined'].includes(raw.type))return '';
@@ -275,11 +294,14 @@ function optionSvg(raw,value){
  }
  if(raw.type==='cube-net-validity'){const [a,b,c]=String(value).split('/');return '<svg viewBox="0 0 100 90" role="img" aria-label="kuubi tahud"><polygon points="50,5 88,26 50,47 12,26" fill="#dbeaff" stroke="#1264d8" stroke-width="2"/><polygon points="12,26 50,47 50,85 12,64" fill="#a9ccf5" stroke="#1264d8" stroke-width="2"/><polygon points="50,47 88,26 88,64 50,85" fill="#78a9e8" stroke="#1264d8" stroke-width="2"/><g font-size="12" font-weight="700" fill="#17243a" text-anchor="middle"><text x="50" y="29">'+a+'</text><text x="31" y="61">'+b+'</text><text x="69" y="61">'+c+'</text></g></svg>';}
  if(raw.type==='matrix'){
-  const kind=raw.params.kind,rule=raw.params.rule,base=raw.params.base;
-  if(rule==='shape')return svg(String(value));
-  if(rule==='rotation')return svg(kind,Number(value));
-  if(rule==='fill')return svg(kind,0,false,false).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8'][Number(value)]||'#eaf3ff')+'"');
-  const scale=[.62,.8,1][Number(value)]||1;return scaleSvg(svg(kind),scale);
+  const rule=raw.rule||raw.params.rule, v=Number(value), kind=raw.params.kind;
+  if(rule==='union'||rule==='remove'){
+   const parts=[['circle',22,22],['rect',68,22],['tri',22,68],['diamond',68,68]];
+   const body=parts.map(([shape,x,y],i)=>{if(!(v&(1<<i)))return '';if(shape==='circle')return '<circle cx="'+x+'" cy="'+y+'" r="13"/>';if(shape==='rect')return '<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24"/>';if(shape==='tri')return '<polygon points="'+x+','+(y-15)+' '+(x+14)+','+(y+12)+' '+(x-14)+','+(y+12)+'"/>';return '<polygon points="'+x+','+(y-15)+' '+(x+15)+','+y+' '+x+','+(y+15)+' '+(x-15)+','+y+'"/>';}).join('');
+   return '<svg viewBox="0 0 100 100" role="img" aria-label="Vastusekujund"><g fill="#9cc5ff" stroke="#1264d8" stroke-width="3">'+body+'</g></svg>';
+  }
+  if(rule==='rotation')return svg(kind,[0,90,180,270][v%4]);
+  return svg(kind).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][v%4])+'"');
  }
  if(raw.type==='analogy'){
   const t=String(value),kind=raw.params.target,angle=raw.params.targetAngle;let s=svg(kind,(angle+(t==='rotate-90'?90:0))%360,t==='mirror-v',t==='mirror-h');
