@@ -153,7 +153,7 @@ The missing bottom-right cell is constrained independently by its row and its co
 
 ### Parameter-space enumeration
 
-The generator enumerates seed values [1,2,3,4,5,8] for component operations and [0,1,2,3] for rotation/fill, with three Estonian prompt variants. Rotation uses an asymmetric arrow so 0°/90°/180°/270° remain four visibly distinct SVGs. A deterministic enumeration of the exact current loop constraints yields the following unique parameter candidates (each tuple includes rule, shape, four seed values and prompt variant):
+The generator enumerates seed values [1,2,3,4,5,8] for component operations and [0,1,2,3] for rotation/fill, with three Estonian prompt variants. Component-mask operations have no redundant shape parameter because their four components are fixed SVG primitives. Rotation uses one asymmetric arrow so 0°/90°/180°/270° remain four visibly distinct SVGs. A deterministic enumeration of the exact current loop constraints yields the following unique parameter candidates (each tuple includes rule, shape, four seed values and prompt variant):
 
 | Difficulty | Candidate count |
 |---|---:|
@@ -167,3 +167,5 @@ These are exact parameter-tuple counts from the current enumerator, not counts m
 ### SVG distinctness safeguard
 
 Rotation matrices now use an asymmetric arrow at every difficulty level. Symmetric shapes such as squares can render identically after quarter-turn rotations, which would create visually duplicated answer options even when the internal angle values differ. This restriction prevents that specific ambiguity.
+
+The parameter count excludes redundant shape labels for union/removal: those operations always draw the same fixed component vocabulary, so enumerating a separate base-shape name would create visually identical duplicates.
