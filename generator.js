@@ -146,9 +146,9 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,kind,rotation,inner,ask},question:ask?'Vali kujund, millel on täpselt '+answer+' sümmeetriatelge.':'Mitu sümmeetriatelge on kujundil?<div class="shape-row">'+card(kind,rotation*90)+'</div>',answer:String(answer),choices:distractors(String(answer),['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Sisemine element võib osa telgi kõrvaldada.'});
   }
  } else if(type==='underdetermined'){
-  for(const kind of ['tri','square','diamond','pent','hex','arrow','l','asym'])for(let visible=1;visible<=4;visible++)for(let rule=0;rule<4;rule++){
+  for(const kind of ['tri','square','diamond','pent','hex','arrow','l','asym'])for(let visible=1;visible<=4;visible++)for(let rule=0;rule<4;rule++)for(let variant=0;variant<2;variant++){
    const answer='undetermined';
-   out.push({type,level,params:{type,level,kind,visible,rule},question:'Milline kujund tuleb järgmisena? Antud on ainult '+visible+' elementi.<div class="shape-row">'+Array.from({length:visible},(_,i)=>card(kind,(i*90)%360)).join('')+'<b>?</b></div>',answer,choices:['undetermined','0','90','180'],explanation:'Antud andmed sobivad mitme erineva reegliga. Seetõttu ei saa järgmist elementi üheselt määrata.'});
+   out.push({type,level,params:{type,level,kind,visible,rule,variant},question:'Milline kujund tuleb järgmisena? Antud on ainult '+visible+' elementi.<div class="shape-row">'+Array.from({length:visible},(_,i)=>card(kind,(i*90+variant*45)%360)).join('')+'<b>?</b></div>',answer,choices:['undetermined','0','90','180'],explanation:'Antud andmed sobivad mitme erineva reegliga. Seetõttu ei saa järgmist elementi üheselt määrata.'});
   }
 
  }
