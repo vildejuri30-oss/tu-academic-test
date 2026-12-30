@@ -125,7 +125,7 @@ function candidates(type,level){
   const transforms=['rotate','mirror','rotate-mirror','fill'];
   for(const transform of transforms)for(const kind of ['tri','square','diamond','pent','arrow','l','asym'])for(let angle of [90,180,270])for(let reverse=0;reverse<2;reverse++){
    const answer=transform==='fill'?(angle===90?'solid':'hatch'):String(angle);
-   out.push({type,level,params:{type,level,transform,kind,angle,reverse},question:reverse?'Millist teisendust rakendati? A → B.':'A → B. Rakenda sama teisendust kujundile C.',answer,choices:transform==='fill'?['empty','hatch','solid']:['0','90','180','270'],explanation:transform==='rotate'?'Sama pöördenurk rakendatakse mõlemale kujundile.':transform==='mirror'?'Teisendus peegeldab kujundi telje suhtes.':transform==='rotate-mirror'?'Teisendus koosneb pööramisest ja peegeldamisest.':'Muutub ainult kujundi täidis.'});
+   out.push({type,level,params:{type,level,transform,kind,angle,reverse},question:reverse?'Millist teisendust rakendati? A → B.':'A → B. Rakenda sama teisendust kujundile C.',answer,choices:transform==='fill'?['empty','hatch','solid','striped']:['0','90','180','270'],explanation:transform==='rotate'?'Sama pöördenurk rakendatakse mõlemale kujundile.':transform==='mirror'?'Teisendus peegeldab kujundi telje suhtes.':transform==='rotate-mirror'?'Teisendus koosneb pööramisest ja peegeldamisest.':'Muutub ainult kujundi täidis.'});
   }
  } else if(type==='feature-sequence'){
   const fills=['empty','hatch','solid'],sizes=[.65,.8,1],angles=[0,90,180,270],inners=['none','dot','line'];
