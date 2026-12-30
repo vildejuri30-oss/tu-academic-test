@@ -1,4 +1,4 @@
-# TÜ Academic Test v0.4.0 — технический аудит
+| Level 1 | 22,116 |\n| Level 2 | 29,262 |\n| Level 3 | 43,554 |# TÜ Academic Test v0.4.0 — технический аудит
 
 Дата сборки: 2026-12-30  
 Статус: **release candidate; требуется проверка на реальном iPhone Safari**
@@ -153,7 +153,7 @@ The missing bottom-right cell is constrained independently by its row and its co
 
 ### Parameter-space enumeration
 
-The generator enumerates seed values [1,2,3,4,5,8] for component operations and [0,1,2,3] for rotation/fill, with three Estonian prompt variants. A deterministic enumeration of the current generator constraints yields the following unique matrix candidates after semantic de-duplication in the model:
+The generator enumerates seed values [1,2,3,4,5,8] for component operations and [0,1,2,3] for rotation/fill, with three Estonian prompt variants. Rotation uses an asymmetric arrow so 0°/90°/180°/270° remain four visibly distinct SVGs. A deterministic enumeration of the exact current loop constraints yields the following unique parameter candidates (each tuple includes rule, shape, four seed values and prompt variant):
 
 | Difficulty | Candidate count |
 |---|---:|
@@ -161,4 +161,9 @@ The generator enumerates seed values [1,2,3,4,5,8] for component operations and 
 | Level 2 | 11,892 |
 | Level 3 | 14,604 |
 
-These are generator-space counts, not a claim that every task has been independently expert-reviewed. Browser runtime and iPhone Safari acceptance remain outstanding. The matrix Prediction Gate is shown before the SVG options and records the selected rule identifier separately from the answer.
+These are exact parameter-tuple counts from the current enumerator, not counts measured by running the browser UI and not a claim that every task has been independently expert-reviewed. Browser runtime and iPhone Safari acceptance remain outstanding. The matrix Prediction Gate is shown before the SVG options and records the selected rule identifier separately from the answer.
+
+
+### SVG distinctness safeguard
+
+Rotation matrices now use an asymmetric arrow at every difficulty level. Symmetric shapes such as squares can render identically after quarter-turn rotations, which would create visually duplicated answer options even when the internal angle values differ. This restriction prevents that specific ambiguity.
