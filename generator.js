@@ -218,7 +218,7 @@ function candidates(type,level){
   const asks=['Milline kujutis tekib pärast paberi täielikku lahtivoltimist?','Vali õige lahtivolditud paber.','Kuidas paiknevad lõiked pärast mõlema voldi avamist?'];
   const encode=(cut,points)=>cut+'|'+points.map(p=>p.join(',')).sort().join(';');
   const paper=(cut,points)=>'<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':cut==='edge'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(x-5)+' '+(y+5)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' Z" fill="#d33"/>').join('')+'</svg>';
-  for(const fold of folds)for(let x=1;x<=8;x++)for(let y=1;y<=8;y++)for(const cut of ['hole','edge','corner'])for(let ask=0;ask<3;ask++){
+  for(const fold of folds)for(let x=1;x<=(fold==='horizontal'?8:4);x++)for(let y=1;y<=(fold==='vertical'?8:4);y++)for(const cut of ['hole','edge','corner'])for(let ask=0;ask<3;ask++){
    const px=10+x*10,py=10+y*10,mirrorX=120-px,mirrorY=120-py;
    let points=fold==='vertical'?[[px,py],[mirrorX,py]]:fold==='horizontal'?[[px,py],[px,mirrorY]]:[[px,py],[mirrorX,py],[px,mirrorY],[mirrorX,mirrorY]];
    const answer=encode(cut,points);
@@ -234,7 +234,7 @@ function candidates(type,level){
  } else if(type==='symmetry'){
   const shapes=level===1?['tri','square','diamond','rect','pent','hex','oct']:level===2?['tri','square','diamond','rect','pent','hex','oct','asym']:['tri','square','diamond','rect','pent','hex','hept','oct','arrow','asym'];
   const axes={tri:3,square:4,diamond:2,rect:2,pent:5,hex:6,hept:7,oct:8,arrow:1,asym:0};
-  const asks=['Mitu sümmeetriatelge on kujundil?','Leia kujund, millel on täpselt {n} sümmeetriatelge.','Loenda kõik kujundi sümmeetriateljed.'];
+  const asks=['Mitu sümmeetriatelge on kujundil?','Leia kujundi sümmeetriatelgede arv.','Loenda kujundi kõik sümmeetriateljed.'];
   for(const kind of shapes)for(let rotation=0;rotation<12;rotation++)for(let ask=0;ask<3;ask++){
    const answer=String(axes[kind]);
    out.push({type,level,params:{type,level,kind,rotation,ask},question:asks[ask].replace('{n}',answer)+'<div class="shape-row">'+card(kind,rotation*30)+'</div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Pööre ei muuda sümmeetriatelgede arvu.'});
