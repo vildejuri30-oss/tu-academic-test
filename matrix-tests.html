@@ -109,16 +109,31 @@ function runLogicVocabulary(){
  return checked+' logic-statement candidates checked for the corrected dog → mammal → animal hierarchy.';
 }
 function runLanguageNumeralBoundary(){
- const checks=[100,101,110,125,999,1000,1001,1010];
- for(const n of checks){
+ const ones=['','üks','kaks','kolm','neli','viis','kuus','seitse','kaheksa','üheksa'];
+ const teens=['kümme','üksteist','kaksteist','kolmteist','neliteist','viisteist','kuusteist','seitseteist','kaheksateist','üheksateist'];
+ const tens=['','','kakskümmend','kolmkümmend','nelikümmend','viiskümmend','kuuskümmend','seitsekümmend','kaheksakümmend','üheksakümmend'];
+ const hundreds=['','sada','kakssada','kolmsada','nelisada','viissada','kuussada','seitsesada','kaheksasada','üheksasada'];
+ const wordValue=word=>{
+  const tokens=word.split(' ');let value=0;
+  if(tokens[0]==='tuhat'){value=1000;tokens.shift();}
+  if(tokens.length&&hundreds.includes(tokens[0])&&tokens[0]!==''){value+=hundreds.indexOf(tokens.shift())*100;}
+  if(tokens.length){const t=tokens.shift();if(teens.includes(t))value+=10+teens.indexOf(t);else if(tens.includes(t)&&t!==''){value+=tens.indexOf(t)*10;if(tokens.length)value+=ones.indexOf(tokens.shift());}else value+=ones.indexOf(t);}
+  assert(tokens.length===0,'Unexpected numeral token: '+word);
+  return value;
+ };
+ for(let n=1;n<=1999;n++){
   const words=TULanguageGenerator.numberToWords(n);
-  assert(typeof words==='string'&&words.length>0&&!words.includes('undefined'),'Invalid Estonian numeral for '+n+': '+words);
+  assert(words&& !words.includes('undefined'),'Invalid Estonian numeral '+n+': '+words);
+  assert(wordValue(words)===n,'Numeral round-trip mismatch for '+n+': '+words+' -> '+wordValue(words));
  }
+ assert(TULanguageGenerator.numberToWords(0)==='','Zero must be outside this generator scope.');
+ assert(TULanguageGenerator.numberToWords(2000)==='','Values above 1,999 must be rejected.');
  for(const raw of TULanguageGenerator.candidates('numerals',3)){
-  if(raw.params.n>=990)assert(!raw.choices.some(x=>String(x).includes('undefined')),'Malformed distractor for '+raw.params.n);
+  assert(new Set([String(raw.answer),...raw.choices.map(String)]).size===4,'Duplicate numeral choices for '+raw.params.n);
  }
- return 'Boundary numerals 100–1,010 and level-3 distractors checked.';
+ return 'All 1,999 supported numerals round-trip through an independent parser; candidate options are unique.';
 }
+
 function runAdvancedShuffleSource(){
  const source=[...document.scripts].map(x=>x.textContent).join('\n');
  assert(source.includes('[b[i],b[j]]=[b[j],b[i]]'),'Diagnostic source does not include expected shuffle implementation check.');
