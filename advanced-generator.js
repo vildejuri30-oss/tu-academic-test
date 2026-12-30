@@ -103,14 +103,16 @@ function candidates(type,level=1){
    ['haigrud','linnud','selgroogsed'],['porrulaugud','köögiviljad','taimed'],['romaanid','raamatud','teosed'],['jalgrattad','sõidukid','transpordivahendid'],
    ['õed','tervishoiutöötajad','töötajad'],['eurod','rahaühikud','mõõtühikud'],['kuubid','ruumilised kujundid','geomeetrilised objektid'],['vaalad','imetajad','loomad']
   ];
-  const variants=level===1?[0,2,3]:level===2?[0,1,2]:[0,1,2,3];
+  const variants=level===1?[0,2,4]:level===2?[0,1,5]:[0,1,2,3,4,5];
   for(let s=0;s<sets.length;s++)for(const variant of variants)for(let phr=0;phr<3;phr++){
    const [a,b,c]=sets[s];
    const forms=[
     {prem:'Kõik '+a+' on '+b+'. Kõik '+b+' on '+c+'.',answer:'Kõik '+a+' on '+c+'.',wrong:['Kõik '+c+' on '+a+'.','Mõned '+c+' ei ole '+b+'.','Ükski '+a+' ei ole '+c+'.'],exp:'Universaalse kuuluvuse transitiivsus: kui A kuulub B-sse ja B C-sse, siis A kuulub C-sse.'},
     {prem:'Kõik '+a+' on '+b+'. Ükski '+b+' ei ole '+c+'.',answer:'Ükski '+a+' ei ole '+c+'.',wrong:['Kõik '+a+' on '+c+'.','Mõned '+a+' on '+c+'.','Kõik '+c+' on '+b+'.'],exp:'Kui A kuulub B-sse ja B-l pole ühisosa C-ga, siis A-l pole ühisosa C-ga.'},
     {prem:'Mõned '+a+' on '+b+'. Kõik '+b+' on '+c+'.',answer:'Mõned '+a+' on '+c+'.',wrong:['Kõik '+a+' on '+c+'.','Ükski '+a+' ei ole '+c+'.','Kõik '+c+' on '+a+'.'],exp:'Kui vähemalt üks A on B ja kõik B-d on C, siis vähemalt üks A on ka C.'},
-    {prem:'Ükski '+a+' ei ole '+b+'. Kõik '+c+' on '+a+'.',answer:'Ükski '+c+' ei ole '+b+'.',wrong:['Kõik '+c+' on '+b+'.','Mõned '+c+' on '+b+'.','Kõik '+b+' on '+a+'.'],exp:'Kui C kuulub A-sse ja A-l pole ühisosa B-ga, siis ka C-l pole ühisosa B-ga.'}
+    {prem:'Ükski '+a+' ei ole '+b+'. Kõik '+c+' on '+a+'.',answer:'Ükski '+c+' ei ole '+b+'.',wrong:['Kõik '+c+' on '+b+'.','Mõned '+c+' on '+b+'.','Kõik '+b+' on '+a+'.'],exp:'Kui C kuulub A-sse ja A-l pole ühisosa B-ga, siis ka C-l pole ühisosa B-ga.'},
+    {prem:'Väide: kõik '+a+' on '+b+'. Milline lause eitab seda väidet?',answer:'On olemas vähemalt üks '+a+', mis ei ole '+b+'.',wrong:['Ükski '+a+' ei ole '+b+'.','Kõik '+b+' on '+a+'.','Kõik '+a+' on '+b+'.'],exp:'Väite „kõik A on B” eitus on „leidub vähemalt üks A, mis ei ole B”.'},
+    {prem:'Väide: mõned '+a+' on '+b+'. Milline lause eitab seda väidet?',answer:'Ükski '+a+' ei ole '+b+'.',wrong:['Kõik '+a+' on '+b+'.','Mõned '+a+' ei ole '+b+'.','Kõik '+b+' on '+a+'.'],exp:'Väite „mõned A on B” eitus on „ükski A ei ole B”.'}
    ][variant];
    const q=['Eeldused: '+forms.prem+' Milline järeldus peab kindlasti paika?','Väidete põhjal: '+forms.prem+' Vali loogiliselt vältimatu järeldus.','Milline väide tuleneb tingimata järgmistest eeldustest? '+forms.prem][phr];
    push({sets:s,variant,phr},q,forms.answer,forms.wrong,forms.exp);
