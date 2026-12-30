@@ -204,3 +204,6 @@ The regression page `matrix-tests.html` was expanded into a cross-generator suit
 A defect was found in the `order` reasoning family: difficulty levels 2 and 3 introduced five or six people, but the question only stated three comparisons among the first four. The extra people were therefore not constrained, so the requested age rank could not be deduced uniquely.
 
 Fixed in `advanced-generator.js`: the comparison chain now covers every person (n−1 comparisons), the requested rank labels are generated for the full group of 4/5/6 people, and the explanation reflects the complete chain. The regression page now exhaustively checks all generated ordering candidates at all three levels for complete person coverage and n−1 relations. The fix affects only future generated tasks; learner history and stored results are unchanged.
+
+
+Exhaustive enumeration counts for the corrected ordering family: L1 = 288, L2 = 1,800, L3 = 12,960; total = **15,048 candidates** checked. Every candidate contains all people in its prompt and exactly n−1 adjacent comparisons.
