@@ -45,7 +45,7 @@ function candidates(type,level=1){
    push({kind:'remainder',n,r,k,phr},question,r,[(r+1)%n,(n-r)%n,n],'Jääk on väiksem kui jagaja ning vastab arvule, mis jääb pärast täisrühmade moodustamist üle.');
   }
  }else if(type==='probability'){
-  for(let red=1;red<=8;red++)for(let blue=1;blue<=8;blue++)for(let draw=1;draw<=2;draw++)for(let phr=0;phr<3;phr++){if(level===1&&draw!==1)continue;if(level===2&&draw!==2)continue;}
+  for(let red=1;red<=8;red++)for(let blue=1;blue<=8;blue++)for(let draw=1;draw<=2;draw++)for(let phr=0;phr<3;phr++){if(level===1&&draw!==1)continue;if(level===2&&draw!==2)continue;
    const total=red+blue;if(draw===1){const ans=frac(red,total);push({red,blue,draw,phr},['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Mis on tõenäosus võtta juhuslikult punane kuul?','Leia punase kuuli võtmise tõenäosus, kui kokku on '+red+' punast ja '+blue+' sinist kuuli.','Kotis on '+total+' kuuli, neist '+red+' punast. Leia punase kuuli tõenäosus.'][phr],ans,[frac(blue,total),frac(red,blue),frac(1,total)],'Tõenäosus = sobivate tulemuste arv / kõigi võrdvõimalike tulemuste arv.');}
    else{const ans=frac(red*(red-1),total*(total-1));if(red<2)continue;push({red,blue,draw,phr},['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Leia tõenäosus võtta kaks punast kuuli järjest ilma tagasipanekuta.','Kaks kuuli võetakse järjest tagasi panemata. Mis on tõenäosus, et mõlemad on punased?','Leia kahe punase kuuli järjestikuse võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.'][phr],ans,[frac(red*red,total*total),frac(red,total),frac((red-1),total-1)],'Ilma tagasipanekuta muutub teise võtmise nimetaja ja soodsa tulemuse arv.');
   }
