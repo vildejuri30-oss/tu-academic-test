@@ -184,13 +184,14 @@ function candidates(type,level){
   };
   const cellHtml=(rule,v,kind)=>'<div class="matrix-cell shape-card">'+drawCell(rule,v,kind)+'</div>';
   const opSets=[
-   {rule:'union',values:[1,2,4,8]},
+   {rule:'union',values:[1,2,3,4,5,6,8,9,10,12]},
    {rule:'remove',values:[1,2,4,8,3,5,6,9,10,12,7,11,13,14,15]},
    {rule:'rotation',values:[0,1,2,3]},
    {rule:'fill',values:[0,1,2,3]}
   ];
   for(const spec of opSets)for(const kind of (level===1?['tri','square','pent']:level===2?['tri','square','pent','hex']:['tri','square','pent','hex','arrow','diamond']))for(const a0 of spec.values)for(const b0 of spec.values)for(const c0 of spec.values)for(const d0 of spec.values)for(let ask=0;ask<3;ask++){
    const rule=spec.rule, ab=apply(rule,a0,b0), cd=apply(rule,c0,d0), ac=apply(rule,a0,c0), bd=apply(rule,b0,d0), answer=apply(rule,ac,bd);
+   if((rule==='union'||rule==='remove')&&!( (a0&b0)||(c0&d0)||(a0&c0)||(b0&d0) ))continue;
    const vals=[a0,b0,ab,c0,d0,cd,ac,bd];
    if(new Set(vals).size<3)continue;
    const distract=[];
