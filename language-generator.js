@@ -22,6 +22,18 @@ const paradigms=[
  {nom:'auto',gen:'auto',part:'autot'},
  {nom:'tänav',gen:'tänava',part:'tänavat'}
 ];
+const locationParadigms=[
+ {nom:'mets',gen:'metsa',part:'metsa',iness:'metsas',elat:'metsast'},
+ {nom:'park',gen:'pargi',part:'parki',iness:'pargis',elat:'pargist'},
+ {nom:'kool',gen:'kooli',part:'kooli',iness:'koolis',elat:'koolist'},
+ {nom:'linn',gen:'linna',part:'linna',iness:'linnas',elat:'linnast'},
+ {nom:'tuba',gen:'toa',part:'tuba',iness:'toas',elat:'toast'},
+ {nom:'pood',gen:'poe',part:'poodi',iness:'poes',elat:'poest'},
+ {nom:'auto',gen:'auto',part:'autot',iness:'autos',elat:'autost'},
+ {nom:'maja',gen:'maja',part:'maja',iness:'majas',elat:'majast'},
+ {nom:'raamat',gen:'raamatu',part:'raamatut',iness:'raamatus',elat:'raamatust'},
+ {nom:'töö',gen:'töö',part:'tööd',iness:'töös',elat:'tööst'}
+];
 const numberToWords=n=>{
  const ones=['','üks','kaks','kolm','neli','viis','kuus','seitse','kaheksa','üheksa'];
  const teens=['kümme','üksteist','kaksteist','kolmteist','neliteist','viisteist','kuusteist','seitseteist','kaheksateist','üheksateist'];
@@ -45,7 +57,7 @@ function candidates(type,level=1){
  const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[],push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='case-form'){
-  const cases=level===1?['nom','gen']:['nom','gen','part'];
+  const cases=level===1?['nom','gen']:level===2?['nom','gen','part']:['nom','gen','part','iness','elat'];\n  const nouns=level===3?[...paradigms,...locationParadigms]:paradigms;
   const phrases={
    nom:['___ on laual.','___ asub siin.','___ on uus.','___ seisab kõrval.','___ paistab hästi.','___ on suur.','___ jõudis kohale.'],
    gen:['___ kaas on punane.','___ nimi on kirjas.','___ hind on kõrge.','___ uks on lahti.','___ värv on hele.','___ kuju on huvitav.','___ algus on oluline.'],
@@ -54,7 +66,7 @@ function candidates(type,level=1){
   const prompts=['Vali lausesse grammatiliselt õige vorm.','Täienda lauset sobiva käändevormiga.','Milline vorm sobib antud lause konteksti?'];
   for(let ni=0;ni<paradigms.length;ni++)for(const kase of cases)for(let pi=0;pi<(level===3?7:5);pi++)for(let phr=0;phr<3;phr++){
    const noun=paradigms[ni],answer=noun[kase],sentence=phrases[kase][pi].replace('___','_____');
-   const wrong=[noun.nom,noun.gen,noun.part, noun.gen+'t'].filter(x=>x!==answer);
+   const wrong=[noun.nom,noun.gen,noun.part,noun.iness,noun.elat,noun.gen+'t'].filter(x=>x&&x!==answer);
    push({noun:ni,kase,context:pi,phr},prompts[phr]+'<p>'+sentence+'</p> ('+noun.nom+')',answer,wrong,'Lause roll määrab käände: alus on tavaliselt nimetavas, nimisõna täiend omastavas ning sihitis sageli osastavas käändes.');
   }
  }else if(type==='numerals'){
