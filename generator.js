@@ -184,7 +184,7 @@ function candidates(type,level){
   };
   const cellHtml=(rule,v,kind)=>'<div class="matrix-cell shape-card">'+drawCell(rule,v,kind)+'</div>';
   const opSets=[
-   {rule:'union',values:[1,2,4,8,3,5,6,9,10,12,7,11,13,14,15]},
+   {rule:'union',values:[1,2,4,8]},
    {rule:'remove',values:[1,2,4,8,3,5,6,9,10,12,7,11,13,14,15]},
    {rule:'rotation',values:[0,1,2,3]},
    {rule:'fill',values:[0,1,2,3]}
@@ -194,8 +194,13 @@ function candidates(type,level){
    const vals=[a0,b0,ab,c0,d0,cd,ac,bd];
    if(new Set(vals).size<3)continue;
    const distract=[];
-   for(const alt of rules){if(alt===rule)continue;const v=apply(alt,ac,bd);if(v!==answer&&!distract.includes(v))distract.push(v);}
-   for(const delta of [1,3,2]){const v=rule==='union'||rule==='remove'?((answer^(1<<((delta-1)%4)))&15):(answer+delta)%4;if(v!==answer&&!distract.includes(v))distract.push(v);}
+   if(rule==='union'||rule==='remove'){
+    const alternate=apply(rule==='union'?'remove':'union',ac,bd);
+    if(alternate!==answer)distract.push(alternate);
+    for(const bit of [1,2,4,8]){const v=answer^bit;if(v!==answer&&!distract.includes(v))distract.push(v);}
+   }else{
+    for(const delta of [1,2,3]){const v=(answer+delta)%4;if(v!==answer&&!distract.includes(v))distract.push(v);}
+   }
    if(distract.length<3)continue;
    const choices=distract.slice(0,3).map(String);
    const matrixVals=[a0,b0,ab,c0,d0,cd,ac,bd,null];
