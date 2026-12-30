@@ -1,6 +1,6 @@
 {
-  "version": "0.4.20",
+  "version": "0.4.21",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.20: EKI mixed-case object coordination contrasts. Regression suite updated; manual update and learner data schema retained."
+  "notes": "v0.4.21: EKI adjective agreement, negative objects and da-infinitive attachment contrasts. Regression suite updated; manual update and learner data schema retained."
 }
