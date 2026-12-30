@@ -1,6 +1,6 @@
 {
-  "version": "0.4.4",
+  "version": "0.4.5",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.4: automatic Service Worker activation and controller-change reload. Allows installed PWAs to recover from a broken older UI without requiring a click on the old page. Learner data schema and local storage key unchanged."
+  "notes": "v0.4.5: fixed order-reasoning tasks so all 4/5/6 people are connected by a complete n−1 comparison chain. Regression suite exhaustively validates 15,048 ordering candidates. Learner data schema and local storage key unchanged."
 }
