@@ -143,14 +143,14 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,transform,kind,target,sourceAngle,targetAngle},question:'Rakenda kujundile C sama teisendus nagu A → B.<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,transform,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer:transform,choices:transforms.filter(x=>x!==transform),explanation:transform==='rotate-90'?'Teisendus on 90° päripäevane pööramine. Rakenda sama pööre kujundile C.':transform==='mirror-v'?'Teisendus on peegeldus vertikaaltelje suhtes.':transform==='mirror-h'?'Teisendus on peegeldus horisontaaltelje suhtes.':'Teisendus muudab kujundi täidise tumedaks, kuju jääb samaks.'});
   }
  } else if(type==='feature-sequence'){
-  const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
+  const shapes=level===1?['tri','square','diamond','pent','hex']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
   for(const kind of shapes)for(let start=0;start<4;start++)for(let step=1;step<=3;step++)for(let ask=0;ask<3;ask++){
    if(level===1){
     const seq=[0,1,2,3].map(i=>(start+i*step*90)%360),answer=String((start+4*step)%4*90);
     const distract=['0','90','180','270'].filter(x=>x!==answer);
     out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Kujund pöördub igas sammus sama nurga võrra. Jätka sama pöördenurka.'});
    }else if(level===2){
-    const seq=[0,1,2,3].map(i=>(start+i*step)%3),answer='fill:'+((start+4*step)%3);
+    const seq=[0,1,2,3].map(i=>(start+i*step)%4),answer='fill:'+((start+4*step)%4);
     const distract=['fill:0','fill:1','fill:2'].filter(x=>x!==answer);
     out.push({type,level,params:{type,level,feature:'fill',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(v=>'<span class="shape-card">'+featureSvg(kind,0,v)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Täidise toon muutub kindlas tsüklis. Jätka sama värvijärjestust.'});
    }else{
