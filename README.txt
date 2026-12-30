@@ -1,4 +1,4 @@
-TÜ Academic Test — PWA v0.4.27
+TÜ Academic Test — PWA v0.4.28
 
 Current active test scope
 - 35 parametric academic test families:
@@ -30,6 +30,10 @@ Review and statistics
 - The review screen reads incorrect answers and Prediction Gate errors from the existing attempts history.
 - Error snapshots preserve answer values and SVG options only for mistakes, limiting storage growth.
 - Statistics are calculated from confirmed attempts in the active 35-family pool; legacy language-generator attempts are excluded from current accuracy.
+
+Approved curriculum boundary
+- The approved plan remains 24 weeks, 96 lessons, 6 modules, and 4 lessons per week: mathematics, data analysis, flat patterns, spatial reasoning, complex tasks, and exam practice.
+- The PWA shows this six-module structure but does not yet contain the complete 96-lesson calendar or synchronized lesson-completion records. Generator attempts do not automatically close curriculum lessons.
 
 Validation boundaries
 - Exhaustive structural scan: 253,064 candidate items across all 35 families and three levels passed four-option uniqueness and single-key checks.
