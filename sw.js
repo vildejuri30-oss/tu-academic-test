@@ -1,8 +1,8 @@
-const VERSION='0.4.5';
+const VERSION='0.4.6';
 const CACHE_NAME='tu-academic-test-shell-'+VERSION;
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./version.json','./generator.js','./curriculum-generator.js','./advanced-generator.js','./language-generator.js'];
-self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(FILES);await self.skipWaiting();})()));
-// Hotfix releases activate automatically so a broken old PWA UI cannot block recovery.
+self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(FILES);})()));
+// Updates wait for explicit user action in the app's update control.
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('tu-academic-test-shell-')&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim();})()));
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==location.origin)return;
