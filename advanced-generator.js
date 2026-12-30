@@ -97,7 +97,6 @@ function candidates(type,level=1){
    push({order,rank,phr},question,answer,wrong,'Kasuta järjestuse transitiivsust. Ahela põhjal saad järjestada kõik neli inimest.');
   }
 
-  }
  }
  return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];
 }
