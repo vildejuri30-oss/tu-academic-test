@@ -301,6 +301,7 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  const used=new Set(journal.flatMap(x=>[x.hash,x.paramHash,x.semanticHash].filter(Boolean)));
  const poolKey=(mixed?'mixed':type||'sequence')+':'+level;let pool=POOL_CACHE.get(poolKey);
  if(!pool){pool=[];const types=mixed?TYPES:[type||'sequence'];for(const t of types)for(const lv of (level===0?LEVELS:[level]))pool.push(...candidates(t,lv));POOL_CACHE.set(poolKey,pool);}
+ if(type&&data.generatorConceptErrors&&data.generatorConceptErrors[type]&&data.generatorConceptErrors[type].pending&&data.generatorConceptErrors[type].pending.length){const target=data.generatorConceptErrors[type].pending[0].expectedRule;const focused=pool.filter(x=>(x.rule||x.params.rule||x.params.transform)===target);if(focused.length)pool=focused;}
  const hashes=x=>{let h=TASK_HASH_CACHE.get(x);if(!h){h={paramHash:hash(canonical(x.params)),semanticHash:hash(canonical({question:x.question,answer:String(x.answer),choices:x.choices.map(String).sort()}))};TASK_HASH_CACHE.set(x,h);}return h;};
  const available=shuffle(pool.filter(x=>{const h=hashes(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
  if(!available.length)throw new Error('PARAMETER_SPACE_EXHAUSTED');
