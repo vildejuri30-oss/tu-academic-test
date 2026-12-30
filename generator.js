@@ -163,9 +163,22 @@ function candidates(type,level){
    }
   }
  } else if(type==='paper-fold'){
-  for(const folds of [1,2])for(const direction of ['vertical','horizontal','diagonal'])for(let x=1;x<=8;x++)for(let y=1;y<=8;y++)for(const cut of ['hole','edge','corner']){
-   const answer=String((x+y+folds+(direction==='vertical'?0:direction==='horizontal'?1:2))%4);
-   out.push({type,level,params:{type,level,folds,direction,x,y,cut},question:'Paber volditakse '+folds+' korda ('+direction+'). Seejärel tehakse '+(cut==='hole'?'auk':cut==='edge'?'servalõige':'nurgalõige')+'. Milline on lahtivolditud leht?<div class="shape-row"><svg viewBox="0 0 120 90"><rect x="10" y="8" width="100" height="74" fill="#eaf3ff" stroke="#1264d8"/><path d="'+(direction==='vertical'?'M60 8 V82':direction==='horizontal'?'M10 45 H110':'M10 82 L110 8')+'" stroke="#1264d8" stroke-dasharray="4 3"/><circle cx="'+(10+x*11)+'" cy="'+(8+y*9)+'" r="4" fill="#d33"/></svg></div>',answer,choices:['0','1','2','3'].filter(x=>x!==answer),explanation:'Iga volt peegeldab lõike või augu vastasküljele. Ava voltimisjooned vastupidises järjekorras.'});
+  const folds=['vertical','horizontal','vertical-horizontal','horizontal-vertical'];
+  const asks=['Milline kujutis tekib pärast paberi täielikku lahtivoltimist?','Vali õige lahtivolditud paber.','Kuidas paiknevad lõiked pärast mõlema voldi avamist?'];
+  const encode=(cut,points)=>cut+'|'+points.map(p=>p.join(',')).sort().join(';');
+  const paper=(cut,points)=>'<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':cut==='edge'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(x-5)+' '+(y+5)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' Z" fill="#d33"/>').join('')+'</svg>';
+  for(const fold of folds)for(let x=1;x<=8;x++)for(let y=1;y<=8;y++)for(const cut of ['hole','edge','corner'])for(let ask=0;ask<3;ask++){
+   const px=10+x*10,py=10+y*10,mirrorX=120-px,mirrorY=120-py;
+   let points=fold==='vertical'?[[px,py],[mirrorX,py]]:fold==='horizontal'?[[px,py],[px,mirrorY]]:[[px,py],[mirrorX,py],[px,mirrorY],[mirrorX,mirrorY]];
+   const answer=encode(cut,points);
+   const one=encode(cut,[[px,py]]);
+   const wrongA=encode(cut,fold==='vertical'?[[px,py],[px,mirrorY]]:fold==='horizontal'?[[px,py],[mirrorX,py]]:[[px,py],[mirrorX,py],[px,mirrorY]]);
+   const shifted=encode(cut,points.map(([xx,yy])=>[Math.min(110,xx+5),yy]));
+   const choices=[one,wrongA,shifted].filter(v=>v!==answer);
+   while(new Set([answer,...choices]).size<4)choices.push(encode(cut,[[Math.max(10,px-5),py],[mirrorX,mirrorY]]));
+   const foldLine=fold==='vertical'?'M60 10 V110':fold==='horizontal'?'M10 60 H110':fold.startsWith('vertical')?'M60 10 V110 M10 60 H110':'M10 60 H110 M60 10 V110';
+   const qSvg='<svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/><path d="'+foldLine+'" stroke="#1264d8" stroke-dasharray="4 3" stroke-width="2"/><circle cx="'+px+'" cy="'+py+'" r="5" fill="#d33"/></svg>';
+   out.push({type,level,params:{type,level,fold,x,y,cut,ask},question:asks[ask]+'<div class="shape-row">'+qSvg+'</div><p class="muted">Voldi jooned on sinise katkendjoonega. Punane märk tähistab lõiget.</p>',answer,choices:choices.slice(0,3),explanation:'Iga voltimisjoon peegeldab lõike teisele poole joont. Kahe voldi korral tekivad lõike sümmeetrilised koopiad mõlemas teljes.'});
   }
  } else if(type==='symmetry'){
   const shapes=level===1?['tri','square','diamond','rect','pent','hex','oct']:level===2?['tri','square','diamond','rect','pent','hex','oct','asym']:['tri','square','diamond','rect','pent','hex','hept','oct','arrow','asym'];
@@ -196,7 +209,11 @@ function makeItem(raw){
  return {type:raw.type,level:raw.level,skill:raw.type,params:raw.params,question:raw.question,answer,options:all.map(v=>({value:v,label:raw.type==='odd-one-out'?['I','II','III','IV'][Number(v)]:v,svg:optionSvg(raw,v)})),explanation:raw.explanation,visual:raw.type};
 }
 function optionSvg(raw,value){
- if(['odd-one-out','paper-fold','symmetry','underdetermined'].includes(raw.type))return '';
+ if(['odd-one-out','symmetry','underdetermined'].includes(raw.type))return '';
+ if(raw.type==='paper-fold'){
+  const [cut,coords]=String(value).split('|'),points=coords.split(';').map(p=>p.split(',').map(Number));
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':cut==='edge'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(x-5)+' '+(y+5)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' Z" fill="#d33"/>').join('')+'</svg>';
+ }
  if(raw.type==='feature-sequence'){
   const p=raw.params,v=String(value);
   if(p.feature==='rotation')return featureSvg(p.kind,Number(v),0);
