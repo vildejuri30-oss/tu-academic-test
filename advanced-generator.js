@@ -8,7 +8,7 @@ const rand=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]];}return b;};
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const lcm=(a,b)=>a*b/gcd(a,b);
-const frac=(n,d)=>{const g=gcd(n,d)||1;return (n/g)+'/'+(d/g);};
+const frac=(n,d)=>{const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):n+'/'+d;};
 const fmt=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(2)));
 const svgBars=(vals,labels)=>'<svg viewBox="0 0 320 180" role="img" aria-label="tulpdiagram"><path d="M30 10 V145 H305" stroke="#66758b" fill="none"/>'+vals.map((v,i)=>'<rect x="'+(48+i*48)+'" y="'+(145-v*5)+'" width="25" height="'+(v*5)+'" fill="#1264d8"/><text x="'+(60+i*48)+'" y="162" text-anchor="middle" font-size="10">'+labels[i]+'</text><text x="'+(60+i*48)+'" y="'+(137-v*5)+'" text-anchor="middle" font-size="10">'+v+'</text>').join('')+'</svg>';
 const svgChart=(vals,labels,kind='bar')=>{
