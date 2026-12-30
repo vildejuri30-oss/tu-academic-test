@@ -1,6 +1,6 @@
 {
-  "version": "0.4.21",
+  "version": "0.4.22",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.21: EKI adjective agreement, negative objects and da-infinitive attachment contrasts. Regression suite updated; manual update and learner data schema retained."
+  "notes": "v0.4.22: New EKI-based rektsioon generator family; selector, mixed mode and regression checks updated. Manual update and learner data schema retained."
 }
