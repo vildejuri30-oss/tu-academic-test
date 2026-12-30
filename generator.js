@@ -296,13 +296,14 @@ function optionSvg(raw,value){
 function make(type,level){const all=candidates(type,level);if(!all.length)throw new Error('EMPTY_PARAMETER_SPACE');return makeItem(pick(all));}
 function generate(data,{type=null,level=1,mixed=false}={}){
  const journal=data.generatorJournal||(data.generatorJournal=[]);
- const used=new Set(journal.map(x=>x.hash));
+ const used=new Set(journal.flatMap(x=>[x.hash,x.paramHash,x.semanticHash].filter(Boolean)));
  const pool=[];
  const types=mixed?TYPES:[type||'sequence'];
  for(const t of types)for(const lv of (level===0?LEVELS:[level]))pool.push(...candidates(t,lv));
- const available=shuffle(pool.filter(x=>!used.has(hash(canonical(x.params)))));
+ const hashes=x=>({paramHash:hash(canonical(x.params)),semanticHash:hash(canonical({question:x.question,answer:String(x.answer),choices:x.choices.map(String).sort()}))});
+ const available=shuffle(pool.filter(x=>{const h=hashes(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
  if(!available.length)throw new Error('PARAMETER_SPACE_EXHAUSTED');
- const raw=available[0],item=makeItem(raw),h=hash(canonical(raw.params));
+ const raw=available[0],item=makeItem(raw),{paramHash,semanticHash}=hashes(raw),h=semanticHash;
  const state=data.generatorPositionState||(data.generatorPositionState={bag:[],counts:[0,0,0,0]});
  if(!Array.isArray(state.bag))state.bag=[];
  if(!state.bag.length)state.bag=shuffle([0,1,2,3]);
