@@ -1,6 +1,6 @@
 {
-  "version": "0.4.7",
+  "version": "0.4.8",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.7: PWA updates are activated only by the explicit in-app update button; no automatic controllerchange reload. Independent formula audit passed for all 47,718 math candidates; learner data schema and local storage key unchanged."
+  "notes": "v0.4.8: corrected a factual category hierarchy in logic-statement tasks (dogs → mammals → animals). Manual PWA update activation retained. Learner data schema and local storage key unchanged."
 }
