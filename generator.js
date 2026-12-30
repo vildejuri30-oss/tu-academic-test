@@ -69,7 +69,9 @@ const cubeNetSvg=(cells,labels,target)=>{
  const minX=Math.min(...cells.map(p=>p[0])),minY=Math.min(...cells.map(p=>p[1])),maxX=Math.max(...cells.map(p=>p[0])),maxY=Math.max(...cells.map(p=>p[1])),size=34,pad=8;
  return '<svg viewBox="0 0 '+((maxX-minX+1)*size+pad*2)+' '+((maxY-minY+1)*size+pad*2)+'" role="img" aria-label="kuubi lahtivõte">'+cells.map(([x,y],i)=>'<rect x="'+(pad+(x-minX)*size)+'" y="'+(pad+(y-minY)*size)+'" width="'+size+'" height="'+size+'" fill="'+(i===target?'#ffd9d2':'#eaf3ff')+'" stroke="#1264d8" stroke-width="2"/><text x="'+(pad+(x-minX)*size+size/2)+'" y="'+(pad+(y-minY)*size+size/2+5)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#17243a">'+labels[i]+'</text>').join('')+'</svg>';
 };
+const CANDIDATE_CACHE=new Map(),POOL_CACHE=new Map(),TASK_HASH_CACHE=new WeakMap();
 function candidates(type,level){
+ const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[];
  const asks=ASK[type];
  if(type==='sequence'){
@@ -250,7 +252,7 @@ function candidates(type,level){
 
 
  }
- return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].map(String).sort()]),x])).values()];
+ const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].map(String).sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
 }
 function makeItem(raw){
  let choices=raw.choices.map(String);
@@ -297,10 +299,9 @@ function make(type,level){const all=candidates(type,level);if(!all.length)throw 
 function generate(data,{type=null,level=1,mixed=false}={}){
  const journal=data.generatorJournal||(data.generatorJournal=[]);
  const used=new Set(journal.flatMap(x=>[x.hash,x.paramHash,x.semanticHash].filter(Boolean)));
- const pool=[];
- const types=mixed?TYPES:[type||'sequence'];
- for(const t of types)for(const lv of (level===0?LEVELS:[level]))pool.push(...candidates(t,lv));
- const hashes=x=>({paramHash:hash(canonical(x.params)),semanticHash:hash(canonical({question:x.question,answer:String(x.answer),choices:x.choices.map(String).sort()}))});
+ const poolKey=(mixed?'mixed':type||'sequence')+':'+level;let pool=POOL_CACHE.get(poolKey);
+ if(!pool){pool=[];const types=mixed?TYPES:[type||'sequence'];for(const t of types)for(const lv of (level===0?LEVELS:[level]))pool.push(...candidates(t,lv));POOL_CACHE.set(poolKey,pool);}
+ const hashes=x=>{let h=TASK_HASH_CACHE.get(x);if(!h){h={paramHash:hash(canonical(x.params)),semanticHash:hash(canonical({question:x.question,answer:String(x.answer),choices:x.choices.map(String).sort()}))};TASK_HASH_CACHE.set(x,h);}return h;};
  const available=shuffle(pool.filter(x=>{const h=hashes(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
  if(!available.length)throw new Error('PARAMETER_SPACE_EXHAUSTED');
  const raw=available[0],item=makeItem(raw),{paramHash,semanticHash}=hashes(raw),h=semanticHash;
