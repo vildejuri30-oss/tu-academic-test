@@ -12,8 +12,8 @@ const fmt=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(2)));
 const Q={
  percent:['Kui suur on {p}% arvust {n}?','Leia {p}% suurusest {n}.','Arvuta {n} põhjal {p} protsenti.'],
  reverse:['{p}% arvust on {v}. Leia algarv.','Milline arv on tervik, kui {p}% sellest võrdub {v}-ga?','Leia arv, mille {p}% on {v}.'],
- change:['Hind oli {n} eurot ja muutus {p}%. Leia uus hind.','Arv suurenes {p}%. Milline on uus väärtus, kui algväärtus oli {n}?','Leia väärtus pärast {p}% muutust, kui algväärtus on {n}.'],
- sequential:['Hinda {n} eurot suurendatakse {p}% ja seejärel vähendatakse {q}%. Leia lõpphind.','Algväärtusele {n} rakendatakse järjest muutusi +{p}% ja −{q}%. Mis on tulemus?','Leia lõppväärtus pärast kaht järjestikust protsendimuutust: +{p}% ja −{q}%.'],
+ change:['Hind oli {n} eurot ja muutus {p}%. Leia uus hind.','Arv muutus {p}%. Milline on uus väärtus, kui algväärtus oli {n}?','Leia väärtus pärast {p}% muutust, kui algväärtus on {n}.'],
+ sequential:['Hinda {n} eurot suurendatakse {p}% ja seejärel vähendatakse {q}%. Leia lõpphind.','Algväärtusele {n} rakendatakse järjest muutusi +{p}% ja −{q}%. Mis on tulemus?','Algväärtust {n} muudetakse järjest +{p}% ja −{q}%. Leia lõppväärtus.'],
  ratio:['Jaga {n} suurune summa suhtes {a}:{b}. Kui suur on esimene osa?','Summa {n} jagatakse osadeks suhtes {a}:{b}. Leia esimene osa.','Leia esimene osa, kui kogus {n} jaotatakse suhtes {a}:{b}.'],
  scale:['Kaardil on vahemaa {d} cm. Mõõtkava on 1:{s}. Leia tegelik vahemaa meetrites.','Joonise mõõtkava on 1:{s}; joonisel mõõdeti {d} cm. Kui pikk on tegelik vahemaa meetrites?','Kui pikk on tegelikkuses {d} cm pikkune lõik mõõtkaval 1:{s}?'],
  motion:['Kaks liikujat alustavad samal ajal teineteisele vastu. Nende kiirused on {a} ja {b} km/h. Kui kaugel nad on {t} tunni pärast, kui algvahemaa on {d} km?','Algvahemaa on {d} km. Kiirused on {a} ja {b} km/h. Leia vahemaa pärast {t} tundi.','Leia kahe vastassuunas teineteisele liikuva objekti kohtumiseni kuluv aeg, kui vahemaa on {d} km ja kiirused {a} ning {b} km/h.'],
@@ -37,13 +37,13 @@ function candidates(type,level){
  if(type==='percent'){
   const ns=[80,100,120,150,160,200,240,250,300,400,500,600,800,900,1200,1500];
   const ps=[5,10,12.5,20,25,30,40,50,60,75];
-  for(let n of ns)for(let p of ps)for(let phr=0;phr<3;phr++){const ans=n*p/100;push({n,p,phr},Q.percent[phr].replace('{n}',n).replace('{p}',p),fmt(ans),[fmt(n*(p+5)/100),fmt(n*(100-p)/100),fmt(n+p)],'Protsendi leidmiseks korruta arv protsendimääraga ja jaga sajaga.');}
+  for(let n of ns)for(let p of ps)for(let phr=0;phr<3;phr++){const ans=n*p/100;if(!Number.isInteger(ans))continue;push({n,p,phr},Q.percent[phr].replace('{n}',n).replace('{p}',p),fmt(ans),[fmt(n*(p+5)/100),fmt(n*(100-p)/100),fmt(n+p)],'Protsendi leidmiseks korruta arv protsendimääraga ja jaga sajaga.');}
  } else if(type==='reverse-percent'){
   for(let base of [80,100,120,160,200,240,300,400,500,600,800,1000])for(let p of [10,20,25,40,50,75])for(let phr=0;phr<3;phr++){const v=base*p/100;push({base,p,phr},Q.reverse[phr].replaceAll('{p}',p).replaceAll('{v}',fmt(v)),base,[fmt(v*100/(p+10)),fmt(v*100/(100-p)),fmt(v*100/p* (p/100))],'Jagatud osa tuleb jagada protsendimääraga kümnendmurruna.');}
  } else if(type==='percent-change'){
-  for(let n of [40,50,60,80,100,120,150,200,240,300,400,500])for(let p of [5,10,15,20,25,30,40,50])for(let sign of [1,-1])for(let phr=0;phr<3;phr++){const v=n*(1+sign*p/100);push({n,p,sign,phr},Q.change[phr].replace('{n}',n).replace('{p}',(sign>0?'+':'−')+p),fmt(v),[fmt(n*(1-sign*p/100)),fmt(n+sign*p),fmt(n*(1+sign*(p/100)*2))],'Protsendimuutus arvutatakse algväärtusest, mitte protsendipunktide liitmisega.');}
+  for(let n of [40,50,60,80,100,120,150,200,240,300,400,500])for(let p of [5,10,15,20,25,30,40,50])for(let sign of [1,-1])for(let phr=0;phr<3;phr++){const v=n*(1+sign*p/100);if(!Number.isInteger(v))continue;push({n,p,sign,phr},Q.change[phr].replace('{n}',n).replace('{p}',(sign>0?'+':'−')+p),fmt(v),[fmt(n*(1-sign*p/100)),fmt(n+sign*p),fmt(n*(1+sign*(p/100)*2))],'Protsendimuutus arvutatakse algväärtusest, mitte protsendipunktide liitmisega.');}
  } else if(type==='sequential-percent'){
-  for(let n of [100,200,300,400,500,600,800,1000,1200,1600])for(let p of [10,20,25,50])for(let q of [10,20,25,50])for(let phr=0;phr<3;phr++){const v=n*(1+p/100)*(1-q/100);push({n,p,q,phr},Q.sequential[phr].replaceAll('{n}',n).replaceAll('{p}',p).replaceAll('{q}',q),fmt(v),[fmt(n),fmt(n*(1+(p-q)/100)),fmt(n*(1+p/100+q/100))],'Järjestikused muutused arvutatakse alati eelnevalt saadud väärtusest.');}
+  for(let n of [100,200,300,400,500,600,800,1000,1200,1600])for(let p of [10,20,25,50])for(let q of [10,20,25,50])for(let phr=0;phr<3;phr++){const v=n*(1+p/100)*(1-q/100);if(!Number.isInteger(v))continue;push({n,p,q,phr},Q.sequential[phr].replaceAll('{n}',n).replaceAll('{p}',p).replaceAll('{q}',q),fmt(v),[fmt(n),fmt(n*(1+(p-q)/100)),fmt(n*(1+p/100+q/100))],'Järjestikused muutused arvutatakse alati eelnevalt saadud väärtusest.');}
  } else if(type==='ratio'){
   for(let n of [60,72,80,90,100,120,144,150,180,200,240,300])for(let a of [1,2,3,4,5,6])for(let b of [1,2,3,4,5,6])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=n*a/(a+b);if(!Number.isInteger(v))continue;push({n,a,b,phr},Q.ratio[phr].replaceAll('{n}',n).replaceAll('{a}',a).replaceAll('{b}',b),v,[n*b/(a+b),n/(a+b),n*a/b],'Jaga kogus suhte osade summaga ja korruta esimese suhtearvuga.');}
  } else if(type==='scale'){
