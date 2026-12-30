@@ -108,7 +108,7 @@ function candidates(type,level){
   }
 
  }
- return [...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];
+ const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
 }
 function capacity(type,level){const a=candidates(type,level),s=new Set(a.map(x=>JSON.stringify(x.params)));return {type,level,total:a.length,unique:s.size};}
 function generate(data,{type,level=1}={}){
