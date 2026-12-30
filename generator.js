@@ -105,7 +105,7 @@ function candidates(type,level){
    closed:{common:['tri','square','diamond','pent','hex','oct'],out:['l']}
   };
   const prompts={sides:'külgede arv',symmetry:'sümmeetria', 'right-angles':'täisnurkade olemasolu',closed:'suletus'};
-  for(const criterion of criteria)for(let variant=0;variant<12;variant++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<4;rotation++){
+  const levelCriteria=level===1?['sides','closed']:level===2?['symmetry','right-angles']:criteria;\n  for(const criterion of levelCriteria)for(let variant=0;variant<12;variant++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<4;rotation++){
    const g=groups[criterion],odd=g.out[variant%g.out.length],common=[...g.common];
    const chosen=[common[(variant+0)%common.length],common[(variant+1)%common.length],common[(variant+2)%common.length]];
    const arr=[...chosen];arr.splice(oddIndex,0,odd);
