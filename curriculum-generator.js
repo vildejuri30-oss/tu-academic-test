@@ -32,7 +32,9 @@ const make=(type,level,params,question,answer,wrong,explanation)=>{
  }
  return {type,level,params,question,answer:a,choices:out.slice(0,3),explanation};
 };
+const CANDIDATE_CACHE=new Map(),HASH_CACHE=new WeakMap();
 function candidates(type,level){
+ const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[]; const push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='percent'){
   const ns=[80,100,120,150,160,200,240,250,300,400,500,600,800,900,1200,1500];
