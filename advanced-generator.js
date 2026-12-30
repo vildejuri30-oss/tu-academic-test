@@ -68,21 +68,24 @@ function candidates(type,level=1){
    push({kind,target,phr},question,answer,[frac(Math.max(0,count-2),36),frac(Math.min(36,count+2),36),frac(1,6)],'Kahe täringu korral on 36 võrdvõimalikku järjestatud tulemust. Loenda tingimusele vastavad paarid ja jaga 36-ga.');
   }
  }else if(type==='grid-area'){
-  const cutTypes=level===1?['rect']:level===2?['triangle']:['rect','triangle'];\n  for(let w=5;w<=12;w++)for(let h=4;h<=10;h++)for(let cw=1;cw<w-1;cw++)for(let ch=1;ch<h-1;ch++)for(const cutType of cutTypes)for(let phr=0;phr<3;phr++){
+  const cutTypes=level===1?['rect']:level===2?['triangle']:['rect','triangle'];
+  for(let w=5;w<=12;w++)for(let h=4;h<=10;h++)for(let cw=1;cw<w-1;cw++)for(let ch=1;ch<h-1;ch++)for(const cutType of cutTypes)for(let phr=0;phr<3;phr++){
    const total=w*h,cut=cutType==='rect'?cw*ch:cw*ch/2,ans=total-cut;
    if(!Number.isInteger(ans))continue;
    push({w,h,cw,ch,cutType,phr},['Leia sinise osa pindala ruutühikutes.','Mitu ruutühikut on värvitud alal, kui valge osa on välja lõigatud?','Arvuta kujundi sinise piirkonna pindala.'][phr]+'<div class="shape-row">'+svgGrid(w,h,cw,ch,cutType)+'</div>',ans,[2*(w+h),total,cut],'Pindala leitakse ruutühikute arvuna. Ristküliku korral lahuta väljalõige täisnurga pindalana; kolmnurga korral arvuta alus × kõrgus / 2.');
   }
  }else if(type==='data-graph'){
   const labels=['I','II','III','IV'];
-  const charts=level===1?['bar']:level===2?['line']:['pie'];\n  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++)for(const chart of charts)for(let ask=0;ask<3;ask++){
+  const charts=level===1?['bar']:level===2?['line']:['pie'];
+  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++)for(const chart of charts)for(let ask=0;ask<3;ask++){
    const vals=[a,b,cc,d],idx=(a+b+cc+d)%4,answer=ask===0?vals[idx]:ask===1?Math.max(...vals)-Math.min(...vals):vals.reduce((s,v)=>s+v,0);
    const question=ask===0?'Kui suur väärtus on '+labels[idx]+' perioodil?':ask===1?'Kui suur on suurima ja väikseima perioodi väärtuse vahe?':'Kui suur on nelja perioodi väärtuste summa?';
    push({vals,ask,idx,chart},question+'<div class="shape-row">'+svgChart(vals,labels,chart)+'</div>',answer,[ask===0?vals[(idx+1)%4]:answer+2,ask===0?vals[(idx+2)%4]:Math.max(...vals),ask===0?vals[(idx+3)%4]:Math.min(...vals)],'Loe väärtused graafiku telgedelt või sektorite suurusest ning tee ainult küsitud tehe.');
   }
  }else if(type==='graph-assertion'){
   const labels=['A','B','C','D'];
-  const charts=level===1?['bar']:level===2?['line']:['pie'];\n  for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)for(let cc=2;cc<=9;cc++)for(let d=2;d<=9;d++)for(const chart of charts)for(let phr=0;phr<3;phr++){
+  const charts=level===1?['bar']:level===2?['line']:['pie'];
+  for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)for(let cc=2;cc<=9;cc++)for(let d=2;d<=9;d++)for(const chart of charts)for(let phr=0;phr<3;phr++){
    const vals=[a,b,cc,d],max=Math.max(...vals),min=Math.min(...vals),sum=vals.reduce((s,v)=>s+v,0),trueIdx=vals.indexOf(max),minIdx=vals.indexOf(min);if(new Set(vals).size!==4)continue;
    const statements=['Suurim väärtus oli perioodil '+labels[trueIdx]+'.','Väikseim väärtus oli perioodil '+labels[(minIdx+1)%4]+'.','Nelja perioodi summa oli '+(sum+1)+'.','Perioodide A ja B väärtuste vahe oli '+Math.abs(a-b+1)+'.'];
    const correct=statements[0],wrong=[statements[1],statements[2],statements[3]];
@@ -97,7 +100,8 @@ function candidates(type,level=1){
    ['haigrud','linnud','selgroogsed'],['porrulaugud','köögiviljad','taimed'],['romaanid','raamatud','teosed'],['jalgrattad','sõidukid','transpordivahendid'],
    ['õed','tervishoiutöötajad','töötajad'],['eurod','rahaühikud','mõõtühikud'],['kuubid','ruumilised kujundid','geomeetrilised objektid'],['vaalad','imetajad','loomad']
   ];
-  const variants=level===1?[0,2,3]:level===2?[0,1,2]:[0,1,2,3];\n  for(let s=0;s<sets.length;s++)for(const variant of variants)for(let phr=0;phr<3;phr++){
+  const variants=level===1?[0,2,3]:level===2?[0,1,2]:[0,1,2,3];
+  for(let s=0;s<sets.length;s++)for(const variant of variants)for(let phr=0;phr<3;phr++){
    const [a,b,c]=sets[s];
    const forms=[
     {prem:'Kõik '+a+' on '+b+'. Kõik '+b+' on '+c+'.',answer:'Kõik '+a+' on '+c+'.',wrong:['Kõik '+c+' on '+a+'.','Mõned '+c+' ei ole '+b+'.','Ükski '+a+' ei ole '+c+'.'],exp:'Universaalse kuuluvuse transitiivsus: kui A kuulub B-sse ja B C-sse, siis A kuulub C-sse.'},
