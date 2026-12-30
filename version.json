@@ -2,5 +2,5 @@
   "version": "0.4.0",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.0 release candidate: M03 visual families (matrices, analogies, feature sequences, symmetry, paper folding, cube nets, composite counting); wave-1 mathematics (percentages, ratios, mixtures, motion, work, sequences); wave-2 data, probability and logic; Estonian case paradigms and algorithmic numerals. Local-only learner data and manual updates retained."
+  "notes": "v0.4.0 release candidate: 37 parametric templates across M03 visual reasoning, mathematics, data/logic and Estonian language. Includes semantic no-repeat journals, Prediction Gate 2/2 concept mastery, generated cube nets, line/pie/bar SVG charts and local-only learner data. Requires iPhone Safari visual acceptance before final release."
 }
