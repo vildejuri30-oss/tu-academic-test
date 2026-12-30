@@ -74,6 +74,20 @@ function candidates(type,level=1){
    const wrong=[...new Set([noun.nom,noun.gen,noun.part,noun.iness,noun.elat,...allKnownForms].filter(x=>x&&x!==answer))].slice(0,3);
    const explanation={nom:'Nimetav kääne märgib tavaliselt lause alust.',gen:'Omastav kääne väljendab sageli kuuluvust või nimisõna täiendit.',part:'Osastav kääne esineb sageli sihitise ja kestva/osasihitisega tegevuse korral.',iness:'Seesütlev inessiiv vastab küsimusele kus? ja märgib asukohta sees.',elat:'Seestütlev elatiiv vastab küsimusele kust? ja märgib lähtekohta või seest väljumist.'}[kase];push({noun:ni,kase,context:pi,phr},prompts[phr]+'<p>'+sentence+'</p> ('+noun.nom+')',answer,wrong,explanation);
   }
+ }else if(type==='object-case'){
+  const contexts=[
+   {id:'porridge-open',noun:'puder',sentence:'Poiss sõi ____.',answer:'putru',wrong:['puder','pudru','pudruga'],explanation:'Osastav (putru) sobib, sest lause ei esita söömist tervikliku tulemusena. EKI nimetab osastavat kõige tavalisemaks sihitise käändeks.'},
+   {id:'porridge-result',noun:'puder',sentence:'Poiss sõi ____ ära.',answer:'pudru',wrong:['puder','putru','pudruga'],explanation:'Omastav (pudru) on täissihitis: lause on jaatav, tegevus on tulemuslik, puder on tervik ning sööma võimaldab siin täissihitist.'},
+   {id:'porridge-negative',noun:'puder',sentence:'Poiss ei söönud ____ ära.',answer:'putru',wrong:['puder','pudru','pudruga'],explanation:'Eitavas lauses kasutatakse osasihitist: putru. Täissihitise tavatingimused ei kehti eituse korral.'},
+   {id:'bread-imperative',noun:'leib',sentence:'Osta homseks ____!',answer:'leib',wrong:['leiva','leiba','leivaga'],explanation:'Käskivas kõneviisis võib täissihitis olla nimetavas: leib. EKI toob sama näite: „osta homseks leib”.'},
+   {id:'partitive-verb',noun:'koosolek',sentence:'Ta alustas ____.',answer:'koosolekut',wrong:['koosolek','koosoleku','koosolekuga'],explanation:'Alustama on partitiivverb ja nõuab osasihitist: koosolekut. Pelgalt lõpetatud tegevus ei muuda seda täissihitiseks.'}
+  ];
+  const limit=level===1?2:level===2?4:5;
+  const prompts=['Vali sihitise jaoks õige käändevorm.','Täienda lauset grammatiliselt sobiva vormiga.','Milline vorm sobib selle lause sihitiseks?'];
+  for(const item of contexts.slice(0,limit))for(let phr=0;phr<3;phr++){
+   const sentence=item.sentence.replace('____','_____');
+   push({context:item.id,phr,noun:item.noun},prompts[phr]+'<p>'+sentence+'</p>',item.answer,item.wrong,item.explanation);
+  }
  }else if(type==='numerals'){
   const nums=[];const limit=level===1?30:99;for(let n=1;n<=limit;n++)nums.push(n);if(level===1)nums.push(40,50,100);else if(level===2)nums.push(100,200,500);else nums.push(100,101,110,125,200,250,300,500,999,1000);
   const prompts=['Kirjuta arv sõnadega: {n}.','Milline on arvu {n} sõnaline kuju?','Esita arv {n} eesti keeles sõnadega.'];
@@ -99,6 +113,6 @@ function generate(data,{type,level=1}={}){
  state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,type,level,issuedAt:new Date().toISOString()});
  return {...raw,id:'lang-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
 }
-const TYPES=['case-form','numerals'];
+const TYPES=['case-form','object-case','numerals'];
 window.TULanguageGenerator={TYPES,candidates,generate,numberToWords,paradigms,locationParadigms,hash};
 })();
