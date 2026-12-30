@@ -278,3 +278,14 @@ A review against EKI's lexical guidance identified a misleading inessive prompt:
 All **1,425 level-3 case-form candidates** were regenerated and checked; all five inessive and five elative contexts match the approved lists. The complete cross-generator suite passed **10/10**. The EKI entry notes that `peituma` has distinct senses: a destination sense (`kuhu`) and a state/content sense (`milles`); the change removes the ambiguity from this particular exercise rather than claiming that every use of `peituma` excludes inessive complements.
 
 Source: EKI, `Rektsioon` (11 September 2024) and EKI Basic Vocabulary Dictionary, `peituma`. See links in the release notes.
+
+
+## Estonian object-case contrast audit — v0.4.16
+
+Added a separate `object-case` generator family based on EKI's distinction between `osasihitis` and `täissihitis`. The controlled examples cover: (1) unbounded/unspecified eating with `putru` (partitive); (2) resultative affirmative whole-object eating with `pudru ära` (genitive full object); (3) negation with `putru` (partitive); (4) imperative full object `leib` in nominative; and (5) the partitive verb `alustama` with `koosolekut`, which remains partitive even when the action is completed. Three instruction phrasings are generated per contrast. Levels 1–3 progressively expose 2, 4 and 5 contrast types.
+
+The new family uses a narrow, explicitly curated contrast set rather than inferring object case from the existing noun paradigms. Distractors are genuine inflected forms for the same lexical target (including nominative, genitive, partitive and comitative forms); they are structurally distinct and intentionally illustrate non-object or competing case forms. The set does not yet cover plural objects, impersonal constructions, da-infinitive complements, the `mitte .. vaid` exception, or weak partitive verbs with special resultative constructions.
+
+EKI sources: [Osasihitis ja täissihitis](https://teatmik.eki.ee/teatmik/osasihitis-ja-taissihitis/), [Tegusõna ja sihitise seos](https://teatmik.eki.ee/teatmik/tegusona-ja-sihitise-seos/), and [Alustamisest ja algatamisest](https://keeleabi.eki.ee/index.php?id=374&leht=0). This is a focused training subset, not a complete object-case grammar or native-speaker review of every possible construction.
+
+Regression coverage now includes 33 controlled object-case candidates across levels (6 + 12 + 15), checking exact target forms, source-backed sentence contrasts, unique options, negation, imperative nominative and the partitive verb `alustama`. The full suite is expected to contain 11 checks; no learner data schema or localStorage key is changed.
