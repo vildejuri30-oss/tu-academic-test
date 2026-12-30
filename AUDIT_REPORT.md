@@ -1,4 +1,4 @@
-| Level 1 | 22,116 |\n| Level 2 | 29,262 |\n| Level 3 | 43,554 |# TÜ Academic Test v0.4.1 — технический аудит
+| Level 1 | 22,116 |\n| Level 2 | 29,262 |\n| Level 3 | 43,554 |# TÜ Academic Test v0.4.2 — технический аудит
 
 Дата сборки: 2026-12-30  
 Статус: **release candidate; требуется проверка на реальном iPhone Safari**
@@ -109,7 +109,7 @@
 **Решение:** v0.4.0 можно считать технически собранным кандидатом на релиз. Финальное принятие — после проверки интерфейса и реальной практики на iPhone Safari и экспертной проверки содержания.
 
 
-## M03 matrix generator — corrected in v0.4.1
+## M03 matrix generator — corrected in v0.4.2
 
 The former placeholder matrix family was replaced. The new 3×3 construction is:
 
