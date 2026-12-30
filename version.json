@@ -1,6 +1,6 @@
 {
-  "version": "0.4.19",
+  "version": "0.4.20",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.19: EKI-based object-case contrasts for kõik, numerals, quantity expressions, naming and direct commands. Regression suite 11/11. Manual update and learner data schema retained."
+  "notes": "v0.4.20: EKI mixed-case object coordination contrasts. Regression suite updated; manual update and learner data schema retained."
 }
