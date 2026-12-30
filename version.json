@@ -1,6 +1,6 @@
 {
-  "version": "0.4.12",
+  "version": "0.4.13",
   "build": "2026-12-30",
   "minimumDataSchema": 1,
-  "notes": "v0.4.12: bounded Estonian numeral composer input and added exhaustive 1–1,999 round-trip regression. Manual updates and learner data schema retained."
+  "notes": "v0.4.13: replaced fabricated case-form distractors with attested paradigm forms and added lexical regression coverage. Manual update and learner data schema retained."
 }
