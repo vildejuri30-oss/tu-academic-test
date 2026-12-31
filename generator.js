@@ -111,7 +111,7 @@ function candidates(type,level){
    for(let a=0;a<shapeKinds.length;a++)for(let b=0;b<shapeKinds.length;b++)for(let relation=0;relation<3;relation++)for(let ask=0;ask<6;ask++){
     const count=relation===0?2:relation===1?3:4;
     const kinds=Array.from({length:count},(_,i)=>shapeKinds[(a+i*b+relation)%shapeKinds.length]);
-    const n=relation===0?count:relation===1?kinds.reduce((s,k)=>s+polygonSides[k],0):kinds.reduce((s,k)=>s+polygonSides[k],0)-2,askType=ask<3?0:1,phr=ask%3;
+    const n=kinds.reduce((s,k)=>s+polygonSides[k],0),askType=ask<3?0:1,phr=ask%3;
     const visual=kinds.map(k=>card(k)).join('');
     out.push({type,level,params:{type,level,a,b,relation,ask},question:(askType===0?['Mitu eraldi kujundit on kaardil?','Kui palju üksikuid kujundeid on näha?','Loenda kõik eraldi kujundid.'][phr]:['Mitu külge on kõigil kujunditel kokku?','Kui palju külgi on kujunditel kokku?','Liida kõigi kujundite küljed.'][phr])+'<div class="shape-row">'+visual+'</div>',answer:askType===0?count:n,choices:distractors(askType===0?count:n,[askType===0?count-1:n-1,askType===0?count+1:n+1,askType===0?count+2:n+2,askType===0?count+3:n+3],'counting').map(Number),explanation:askType===0?'Loenda eraldi suletud kujundid.':'Liida iga kujundi küljed kokku; ühtegi külge ei jäeta vahele.'});
    }
@@ -260,7 +260,7 @@ function candidates(type,level){
   }
  } else if(type==='symmetry'){
   const shapes=level===1?['tri','square','diamond','rect','pent','hex','oct']:level===2?['tri','square','diamond','rect','pent','hex','oct','asym']:['tri','square','diamond','rect','pent','hex','hept','oct','arrow','asym'];
-  const axes={tri:3,square:4,diamond:2,rect:2,pent:5,hex:6,hept:0,oct:8,arrow:1,asym:0};
+  const axes={tri:1,square:4,diamond:2,rect:2,pent:1,hex:2,hept:0,oct:8,arrow:1,asym:0};
   const asks=['Mitu sümmeetriatelge on kujundil?','Leia kujundi sümmeetriatelgede arv.','Loenda kujundi kõik sümmeetriateljed.'];
   for(const kind of shapes)for(let rotation=0;rotation<12;rotation++)for(let ask=0;ask<3;ask++){
    const answer=String(axes[kind]);
