@@ -659,3 +659,22 @@ The post-v0.4.42 source audit found stale visible version labels in `index.html`
 The title, header, settings label, footer, internal `APP_VERSION`, `version.json`, and service-worker cache identifier are now aligned at v0.4.43. The localStorage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` remain unchanged.
 
 Limitations: these are code-level and algorithmic regressions. Real iPhone Safari acceptance, native-speaker review, expert assessment of distractor quality, and psychometric difficulty calibration remain open release gates.
+
+
+## Paper-fold cut-orientation validity — v0.4.44
+
+A further semantic review of the paper-fold family found that triangular cuts were represented only by their centre coordinates. The answer renderer drew every reflected triangle with the same upright orientation, even when reflection across a horizontal or diagonal fold should change its orientation. That made the visual result physically inaccurate. The double-fold parameter space also allowed cuts to lie directly on either fold axis, creating duplicate reflected coordinates.
+
+Corrections:
+- Removed triangular cut markers from this family until orientation is represented explicitly. The active cut types are now circular holes and squares, both invariant under the supported reflections.
+- Excluded double-fold positions on either fold axis, so each cut produces four distinct reflected locations.
+
+Fresh v0.4.44 regression:
+- 105 candidate pools across 35 active families × L1–L3.
+- 203,439 candidates; zero empty pools and zero four-option contract failures.
+- Paper-fold: 1,512 candidates; zero coordinate/key mismatches, zero duplicate reflected positions, and no unsupported cut types.
+- 192 double-fold candidates; every item has four distinct reflected locations.
+- All active generator scripts, service worker, and inline application script pass syntax compilation.
+- `index.html`, `version.json`, service-worker cache, and internal `APP_VERSION` are aligned at v0.4.44.
+
+This intentionally reduces paper-fold visual variety in exchange for physically correct transformations. Triangle cuts can be reintroduced only with orientation-aware encoding and rendering. iPhone Safari acceptance remains outstanding.
