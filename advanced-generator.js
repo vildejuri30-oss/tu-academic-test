@@ -10,10 +10,10 @@ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const lcm=(a,b)=>a*b/gcd(a,b);
 const frac=(n,d)=>{const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):n+'/'+d;};
 const fmt=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(2)));
-const svgBars=(vals,labels)=>'<svg viewBox="0 0 320 180" role="img" aria-label="tulpdiagram"><path d="M30 10 V145 H305" stroke="#66758b" fill="none"/>'+vals.map((v,i)=>'<rect x="'+(48+i*48)+'" y="'+(145-v*5)+'" width="25" height="'+(v*5)+'" fill="#1264d8"/><text x="'+(60+i*48)+'" y="162" text-anchor="middle" font-size="10">'+labels[i]+'</text><text x="'+(60+i*48)+'" y="'+(137-v*5)+'" text-anchor="middle" font-size="10">'+v+'</text>').join('')+'</svg>';
+const svgBars=(vals,labels)=>'<svg viewBox="0 0 320 190" role="img" aria-label="tulpdiagramm; loe väärtus vertikaalteljelt"><path d="M38 10 V150 H305" stroke="#66758b" fill="none"/>'+[0,2,4,6,8,10].map(v=>'<path d="M38 '+(145-v*11)+' H300" stroke="#d7e0eb" stroke-width="1"/><text x="30" y="'+(149-v*11)+'" text-anchor="end" font-size="9" fill="#66758b">'+v+'</text>').join('')+vals.map((v,i)=>'<rect x="'+(55+i*58)+'" y="'+(145-v*11)+'" width="28" height="'+(v*11)+'" fill="#1264d8"/><text x="'+(69+i*58)+'" y="166" text-anchor="middle" font-size="10">'+labels[i]+'</text>').join('')+'</svg>';
 const svgChart=(vals,labels,kind='bar')=>{
  if(kind==='bar')return svgBars(vals,labels);
- if(kind==='line'){const max=Math.max(...vals),pts=vals.map((v,i)=>(45+i*72)+','+(140-v/max*110)).join(' ');return '<svg viewBox="0 0 320 180" role="img" aria-label="joondiagramm"><path d="M30 10 V145 H305" stroke="#66758b" fill="none"/><polyline points="'+pts+'" fill="none" stroke="#1264d8" stroke-width="3"/>'+vals.map((v,i)=>'<circle cx="'+(45+i*72)+'" cy="'+(140-v/max*110)+'" r="4" fill="#1264d8"/><text x="'+(45+i*72)+'" y="'+(130-v/max*110)+'" text-anchor="middle" font-size="10">'+v+'</text><text x="'+(45+i*72)+'" y="162" text-anchor="middle" font-size="10">'+labels[i]+'</text>').join('')+'</svg>';}
+ if(kind==='line'){const y=v=>140-v*11,pts=vals.map((v,i)=>(55+i*72)+','+y(v)).join(' ');return '<svg viewBox="0 0 320 190" role="img" aria-label="joondiagramm; loe väärtus vertikaalteljelt"><path d="M38 10 V150 H305" stroke="#66758b" fill="none"/>'+[0,2,4,6,8,10].map(v=>'<path d="M38 '+y(v)+' H300" stroke="#d7e0eb" stroke-width="1"/><text x="30" y="'+(y(v)+4)+'" text-anchor="end" font-size="9" fill="#66758b">'+v+'</text>').join('')+'<polyline points="'+pts+'" fill="none" stroke="#1264d8" stroke-width="3"/>'+vals.map((v,i)=>'<circle cx="'+(55+i*72)+'" cy="'+y(v)+'" r="4" fill="#1264d8"/><text x="'+(55+i*72)+'" y="166" text-anchor="middle" font-size="10">'+labels[i]+'</text>').join('')+'</svg>';}
  const total=vals.reduce((s,v)=>s+v,0);let angle=-90;const colors=['#1264d8','#4d91eb','#8ab7f2','#c6dcfa'];
  const sectors=vals.map((v,i)=>{const end=angle+v/total*360,rad=a=>a*Math.PI/180,x1=90+70*Math.cos(rad(angle)),y1=90+70*Math.sin(rad(angle)),x2=90+70*Math.cos(rad(end)),y2=90+70*Math.sin(rad(end)),large=end-angle>180?1:0,path='M90 90 L'+x1+' '+y1+' A70 70 0 '+large+' 1 '+x2+' '+y2+' Z';const s='<path d="'+path+'" fill="'+colors[i]+'" stroke="#fff" stroke-width="1"/>';angle=end;return s;}).join('');
  return '<svg viewBox="0 0 280 180" role="img" aria-label="sektordiagramm">'+sectors.replaceAll('cx="90"','cx="80"').replaceAll('cy="90"','cy="90"')+vals.map((v,i)=>'<rect x="170" y="'+(25+i*32)+'" width="10" height="10" fill="'+colors[i]+'"/><text x="185" y="'+(34+i*32)+'" font-size="11">'+labels[i]+': '+v+'</text>').join('')+'</svg>';
@@ -89,7 +89,7 @@ function candidates(type,level=1){
   }
  }else if(type==='data-graph'){
   const labels=['I','II','III','IV'];
-  const charts=level===1?['bar']:level===2?['line']:['pie'];
+  const charts=level===1?['bar']:['line'];
   for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++)for(const chart of charts)for(let ask=0;ask<3;ask++){
    const vals=[a,b,cc,d],idx=(a+b+cc+d)%4,answer=ask===0?vals[idx]:ask===1?Math.max(...vals)-Math.min(...vals):vals.reduce((s,v)=>s+v,0);
    const question=ask===0?'Kui suur väärtus on '+labels[idx]+' perioodil?':ask===1?'Kui suur on suurima ja väikseima perioodi väärtuse vahe?':'Kui suur on nelja perioodi väärtuste summa?';
@@ -97,7 +97,7 @@ function candidates(type,level=1){
   }
  }else if(type==='graph-assertion'){
   const labels=['A','B','C','D'];
-  const charts=level===1?['bar']:level===2?['line']:['pie'];
+  const charts=level===1?['bar']:['line'];
   for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)for(let cc=2;cc<=9;cc++)for(let d=2;d<=9;d++)for(const chart of charts)for(let phr=0;phr<3;phr++){
    const vals=[a,b,cc,d],max=Math.max(...vals),min=Math.min(...vals),sum=vals.reduce((s,v)=>s+v,0),trueIdx=vals.indexOf(max),minIdx=vals.indexOf(min);if(new Set(vals).size!==4)continue;
    const statements=['Suurim väärtus oli perioodil '+labels[trueIdx]+'.','Väikseim väärtus oli perioodil '+labels[(minIdx+1)%4]+'.','Nelja perioodi summa oli '+(sum+1)+'.','Perioodide A ja B väärtuste vahe oli '+Math.abs(a-b+1)+'.'];
