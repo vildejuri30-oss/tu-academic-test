@@ -61,3 +61,10 @@ Never upload exported learner JSON backups to this public repository.
 Prompt audit update — v0.4.33
 - Catch-up motion prompts now explicitly state same-direction travel and that the faster mover starts behind, matching the relative-speed formula.
 - Corrected one Estonian probability-question wording error.
+
+
+v0.4.34–v0.4.35 visual QA updates
+- Symmetry visuals now match their keyed axis counts: equilateral triangle (3), irregular heptagon (0), regular octagon (8).
+- Odd-one-out categories corrected: a rotated-square diamond is not treated as a no-right-angle shape, and a symmetric arrow is not treated as an asymmetric shape.
+- Regression checks: 360 symmetry candidates with zero answer-key mismatches; 5,376 odd-one-out candidates with zero feature-category mismatches.
+- Full generator scan: 239,978 candidates across 105 family/level pools; zero empty pools and zero distractor-contract failures. All JavaScript syntax checks passed.
