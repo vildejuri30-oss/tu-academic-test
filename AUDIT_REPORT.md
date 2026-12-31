@@ -518,3 +518,8 @@ Regression validation enumerated 5,376 odd-one-out candidates across L1–L3 and
 A viewport-bound check found that the largest L3 rectangular grids could extend below the fixed 120-unit SVG viewport. The 180° rotation was also performed around a fixed point rather than the actual grid centre. The rectangular diagram now sizes its viewport from grid height and rotates around its own centre. The triangular-grid diagram now uses a square viewport and a centred rotation origin so the largest L3 grid remains visible at all four rotations.
 
 Regression validation enumerated 1,230 composite-counting candidates (930 rectangular-grid and 300 triangular-grid items). All rectangle bounds and all rotated triangle vertices remain inside their SVG viewports; zero clipping-bound failures were found. This verifies geometric bounds, not a full visual review on iPhone Safari.
+
+
+### v0.4.36 full generator regression recheck
+
+After the geometry/category and viewport fixes, all three active generator modules, the service worker, and the inline application script passed syntax compilation. All 105 family/level pools were re-enumerated: 239,978 candidates, zero empty pools, and zero distractor-contract failures. The 360 symmetry candidates and 5,376 odd-one-out candidates passed their targeted semantic checks. The 1,230 composite-counting candidates passed viewport-bound checks. Version metadata, visible HTML labels, and service-worker cache are aligned at v0.4.36; the active HTML does not load the archived language generator. Learner storage key and schema remain unchanged.
