@@ -1,6 +1,6 @@
 {
-  "version": "0.4.54",
+  "version": "0.4.55",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.54: paper-fold now displays folded packets and models one/two crease reflections with one or two cuts; geometry and regression verified."
+  "notes": "v0.4.55: symmetry answer keys corrected to rendered geometry; level pools use disjoint silhouettes with no exact cross-level item reuse."
 }
