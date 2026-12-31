@@ -18,7 +18,7 @@ const svgChart=(vals,labels,kind='bar')=>{
  const sectors=vals.map((v,i)=>{const end=angle+v/total*360,rad=a=>a*Math.PI/180,x1=90+70*Math.cos(rad(angle)),y1=90+70*Math.sin(rad(angle)),x2=90+70*Math.cos(rad(end)),y2=90+70*Math.sin(rad(end)),large=end-angle>180?1:0,path='M90 90 L'+x1+' '+y1+' A70 70 0 '+large+' 1 '+x2+' '+y2+' Z';const s='<path d="'+path+'" fill="'+colors[i]+'" stroke="#fff" stroke-width="1"/>';angle=end;return s;}).join('');
  return '<svg viewBox="0 0 280 180" role="img" aria-label="sektordiagramm">'+sectors.replaceAll('cx="90"','cx="80"').replaceAll('cy="90"','cy="90"')+vals.map((v,i)=>'<rect x="170" y="'+(25+i*32)+'" width="10" height="10" fill="'+colors[i]+'"/><text x="185" y="'+(34+i*32)+'" font-size="11">'+labels[i]+': '+v+'</text>').join('')+'</svg>';
 };
-const svgGrid=(w,h,cutW,cutH,cutType='rect')=>'<svg viewBox="0 0 180 140" role="img" aria-label="ruudustikuga pindala"><rect x="10" y="10" width="'+(w*10)+'" height="'+(h*10)+'" fill="#9cc5ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:w-1},(_,i)=>'<path d="M'+(20+i*10)+' 10 V'+(10+h*10)+'" stroke="#fff"/>').join('')+Array.from({length:h-1},(_,i)=>'<path d="M10 '+(20+i*10)+' H'+(10+w*10)+'" stroke="#fff"/>').join('')+(cutW&&cutH?(cutType==='triangle'?'<path d="M'+(10+(w-cutW)*10)+' '+(10+h*10)+' L'+(10+w*10)+' '+(10+h*10)+' L'+(10+w*10)+' '+(10+(h-cutH)*10)+' Z" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>':'<rect x="'+(10+(w-cutW)*10)+'" y="'+(10+(h-cutH)*10)+'" width="'+(cutW*10)+'" height="'+(cutH*10)+'" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>'):'')+'</svg>';
+const svgGrid=(w,h,cutW,cutH,cutType='rect')=>'<svg viewBox="0 0 180 140" role="img" aria-label="ruudustikuga pindala"><rect x="10" y="10" width="'+(w*10)+'" height="'+(h*10)+'" fill="#9cc5ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:w-1},(_,i)=>'<path d="M'+(20+i*10)+' 10 V'+(10+h*10)+'" stroke="#fff"/>').join('')+Array.from({length:h-1},(_,i)=>'<path d="M10 '+(20+i*10)+' H'+(10+w*10)+'" stroke="#fff"/>').join('')+(cutW&&cutH?(cutType==='triangle'||cutType==='double-triangle'?'<path d="M'+(10+(w-cutW)*10)+' '+(10+h*10)+' L'+(10+w*10)+' '+(10+h*10)+' L'+(10+w*10)+' '+(10+(h-cutH)*10)+' Z" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>':'<rect x="'+(10+(w-cutW)*10)+'" y="'+(10+(h-cutH)*10)+'" width="'+(cutW*10)+'" height="'+(cutH*10)+'" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>')+(cutType==='double-triangle'?'<path d="M10 10 L'+(10+cutW*10)+' 10 L10 '+(10+cutH*10)+' Z" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>':''):'')+'</svg>';
 const make=(type,level,params,question,answer,wrong,explanation)=>{
  const a=String(answer),w=[...new Set(wrong.map(String).filter(x=>x!==a))];
  if(type==='probability'||type==='dice-probability'){
@@ -111,13 +111,14 @@ function candidates(type,level=1){
    }
   }
  }else if(type==='grid-area'){
-  const cutTypes=level===1?['rect']:level===2?['triangle']:['rect','triangle'];
-  for(let w=5;w<=12;w++)for(let h=4;h<=10;h++)for(let cw=1;cw<w-1;cw++)for(let ch=1;ch<h-1;ch++)for(const cutType of cutTypes)for(let phr=0;phr<3;phr++){
-   const total=w*h,cut=cutType==='rect'?cw*ch:cw*ch/2,ans=total-cut;
-   if(!Number.isInteger(ans))continue;
-   push({w,h,cw,ch,cutType,phr},['Leia sinise osa pindala ruutühikutes.','Mitu ruutühikut on värvitud alal, kui valge osa on välja lõigatud?','Arvuta kujundi sinise piirkonna pindala.'][phr]+'<div class="shape-row">'+svgGrid(w,h,cw,ch,cutType)+'</div>',ans,[2*(w+h),total,cut],'Pindala leitakse ruutühikute arvuna. Ristküliku korral lahuta väljalõige täisnurga pindalana; kolmnurga korral arvuta alus × kõrgus / 2.');
-  }
- }else if(type==='data-graph'){
+   const cutType=level===1?'rect':level===2?'triangle':'double-triangle';
+   for(let w=5;w<=12;w++)for(let h=4;h<=10;h++)for(let cw=1;cw<w-1;cw++)for(let ch=1;ch<h-1;ch++)for(let phr=0;phr<3;phr++){
+    const total=w*h,cut=cutType==='rect'?cw*ch:cutType==='triangle'?cw*ch/2:cw*ch,ans=total-cut;
+    if(!Number.isInteger(ans))continue;
+    const prompt=level===1?'Eemalda ristkülikukujuline valge osa ja leia sinise piirkonna pindala.':level===2?'Valge osa on täisnurkne kolmnurk. Arvuta sinise piirkonna pindala.':'Kujundist on eemaldatud kaks täisnurkset kolmnurka. Leia allesjäänud sinise piirkonna pindala.';
+    push({w,h,cw,ch,cutType,phr},prompt+'<div class="shape-row">'+svgGrid(w,h,cw,ch,cutType)+'</div>',ans,[total,cut,total-2*cut],'L1: lahuta ristküliku pindala. L2: kolmnurga pindala on alus × kõrgus / 2. L3: liida kahe eraldi täisnurkse kolmnurga pindalad (igaüks alus × kõrgus / 2) ja lahuta nende summa algsest ristkülikust.');
+   }
+  }else if(type==='data-graph'){
   const labels=['I','II','III','IV'];
   const charts=level===1?['bar']:['line'];
   for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++)for(const chart of charts)for(const ask of (level===3?[3,4]:[0,1,2])){
