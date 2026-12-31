@@ -88,13 +88,13 @@ function candidates(type,level){
   }
  } else if(type==='rotation'){
   const angles=level===1?[90,180]:level===2?[90,180,270]:[45,90,135,180,225,270,315];
-  const shapes=level===1?['arrow','l','tri','diamond','pent']:level===2?['arrow','l','asym','diamond','pent','tri']:SHAPES;
+  const shapes=['l','asym']; // Asymmetric silhouettes keep all 45°/90° rotation states visually distinct.
   for(const kind of shapes)for(const start of [0,90,180,270])for(const angle of angles)for(let ask=0;ask<asks.length;ask++){
    const expected=(start+angle)%360;
    out.push({type,level,params:{type,level,kind,start,angle,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,start)+'<span class="arrow-sep">→</span><span class="shape-card question-mark">?</span></div><p class="muted">Pööra kujundit '+angle+'° päripäeva.</p>',answer:String(expected),choices:distractors(expected,[0,45,90,135,180,225,270,315],'rotation').map(Number),explanation:'Päripäevane pööramine liidab algasendile '+angle+'°. Kujundi kuju jääb samaks; muutub ainult selle orientatsioon.'});
   }
  } else if(type==='reflection'){
-  const shapes=level===1?['l','arrow','tri','diamond','pent']:level===2?['l','arrow','asym','diamond','pent','tri']:SHAPES;
+  const shapes=['l','asym']; // No reflection axis or half-turn symmetry: all four answer states remain distinct.
   for(const kind of shapes)for(const axis of ['vertical','horizontal'])for(const orientation of [0,90,180,270])for(let ask=0;ask<asks.length;ask++){
    const correct=axis==='vertical'?'vertical-mirror':'horizontal-mirror';
    out.push({type,level,params:{type,level,kind,axis,orientation,ask},question:asks[ask]+' Telg: '+(axis==='vertical'?'vertikaalne':'horisontaalne')+'.<div class="shape-row">'+card(kind,orientation)+'<span class="arrow-sep">│</span><span class="shape-card question-mark">?</span></div>',answer:correct,choices:['same','vertical-mirror','horizontal-mirror','rotation-180'].filter(x=>x!==correct),explanation:'Peegeldamisel paiknevad punktid telje suhtes võrdsel kaugusel teisel pool telge. Peegeldus ei ole pööramine.'});
@@ -219,7 +219,7 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,transform,kind,target,sourceAngle,targetAngle,ask},question:['Rakenda kujundile C sama teisendus nagu A → B.','Leia kujundi C tulemus, kui A → B näitab teisendusreeglit.','Milline kujutis näitab kujundi C tulemust sama teisenduse rakendamisel?'][ask]+'<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,transform,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer:transform,choices:transforms.filter(x=>x!==transform),explanation:transform==='rotate-90'?'Teisendus on 90° päripäevane pööramine. Rakenda sama pööre kujundile C.':transform==='mirror-v'?'Teisendus on peegeldus vertikaaltelje suhtes.':transform==='mirror-h'?'Teisendus on peegeldus horisontaaltelje suhtes.':'Teisendus muudab kujundi täidise tumedaks, kuju jääb samaks.'});
   }
  } else if(type==='feature-sequence'){
-  const shapes=level===1?['tri','square','diamond','pent','hex']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
+  const shapes=level===2?['tri','square','diamond','pent','hex','arrow']:['l','asym']; // Rotation-bearing levels require asymmetric silhouettes.
   for(const kind of shapes)for(let start=0;start<4;start++)for(let step=1;step<=3;step++)for(let ask=0;ask<3;ask++){
    if(level===1){
     for(let inner=0;inner<3;inner++){
