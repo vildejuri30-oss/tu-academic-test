@@ -142,15 +142,18 @@ function candidates(type,level){
   }
 
  } else if(type==='composite-counting'){
-  const rectSvg=(w,h,rot)=>'<svg viewBox="0 0 160 '+(30+h*12)+'"><g transform="rotate('+rot+' '+(20+w*6)+' '+(15+h*6)+')"><rect x="20" y="15" width="'+(w*12)+'" height="'+(h*12)+'" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:w-1},(_,i)=>'<path d="M'+(32+i*12)+' 15 V'+(15+h*12)+'" stroke="#1264d8"/>').join('')+Array.from({length:h-1},(_,i)=>'<path d="M20 '+(27+i*12)+' H'+(20+w*12)+'" stroke="#1264d8"/>').join('')+'</g></svg>';
+  const rectSvg=(w,h,rot)=>'<svg viewBox="0 0 '+(40+w*12)+' '+(30+h*12)+'"><g transform="rotate('+rot+' '+(20+w*6)+' '+(15+h*6)+')"><rect x="20" y="15" width="'+(w*12)+'" height="'+(h*12)+'" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:w-1},(_,i)=>'<path d="M'+(32+i*12)+' 15 V'+(15+h*12)+'" stroke="#1264d8"/>').join('')+Array.from({length:h-1},(_,i)=>'<path d="M20 '+(27+i*12)+' H'+(20+w*12)+'" stroke="#1264d8"/>').join('')+'</g></svg>';
   const triSvg=(n,rot)=>{const P0=[140,10],P1=[140-n*8,10+n*12],P2=[140+n*8,10+n*12],mix=(a,b,t)=>[a[0]*(1-t)+b[0]*t,a[1]*(1-t)+b[1]*t],lines=[];for(let i=1;i<n;i++){const t=i/n;let A=mix(P0,P2,t),B=mix(P1,P2,t);lines.push('M'+A.join(' ')+' L'+B.join(' '));A=mix(P0,P1,t);B=mix(P2,P1,t);lines.push('M'+A.join(' ')+' L'+B.join(' '));A=mix(P1,P0,t);B=mix(P2,P0,t);lines.push('M'+A.join(' ')+' L'+B.join(' '));}return '<svg viewBox="0 0 280 280"><g transform="rotate('+rot+' 140 140)"><path d="M'+P0.join(' ')+' L'+P1.join(' ')+' L'+P2.join(' ')+' Z" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/><path d="'+lines.join(' ')+'" fill="none" stroke="#1264d8"/></g></svg>';};
-  for(let w=2;w<=(level===1?6:level===2?8:10);w++)for(let h=2;h<=(level===1?6:level===2?8:10);h++)for(const rot of [0,180])for(let phr=0;phr<3;phr++){
+  const ranges=level===1?{rect:[2,4],tri:[2,4]}:level===2?{rect:[5,7],tri:[5,8]}:{rect:[8,10],tri:[9,15]};
+  const rectDistractors=(answer,w,h)=>[w*h,answer-1,answer+w+h].filter((v,i,a)=>v!==answer&&v>0&&a.indexOf(v)===i).slice(0,3);
+  const triDistractors=(answer,n)=>[n*(n+1)/2,answer-1,answer+n].filter((v,i,a)=>v!==answer&&v>0&&a.indexOf(v)===i).slice(0,3);
+  for(let w=ranges.rect[0];w<=ranges.rect[1];w++)for(let h=ranges.rect[0];h<=ranges.rect[1];h++)for(const rot of [0,180])for(let phr=0;phr<3;phr++){
    const answer=w*(w+1)*h*(h+1)/4,question=['Mitu ristkülikut on ruudustikus kokku?','Loenda kõik võimalikud ristkülikud, mille küljed järgivad ruudustiku jooni.','Kui palju erineva suurusega ristkülikuid saab joonisel moodustada?'][phr];
-   out.push({type,level,params:{type,level,kind:'rectangles',w,h,rot,phr},question:question+'<div class="shape-row">'+rectSvg(w,h,rot)+'</div>',answer,choices:[answer-1,answer+1,answer+2],explanation:'Ristkülikute arv saadakse kõigi vertikaalsete ja horisontaalsete piirjoonte paaride valikust: w(w+1)h(h+1)/4.'});
+   out.push({type,level,params:{type,level,kind:'rectangles',w,h,rot,phr},question:question+'<div class="shape-row">'+rectSvg(w,h,rot)+'</div>',answer,choices:rectDistractors(answer,w,h),explanation:'Vali kaks vertikaalset ja kaks horisontaalset piirjoont. Ristkülikute arv on C(w+1,2) × C(h+1,2), ehk w(w+1)h(h+1)/4.'});
   }
-  for(let n=level===1?2:level===2?2:5;n<=(level===1?6:level===2?10:15);n++)for(const rot of [0,90,180,270])for(let phr=0;phr<3;phr++){
+  for(let n=ranges.tri[0];n<=ranges.tri[1];n++)for(const rot of [0,90,180,270])for(let phr=0;phr<3;phr++){
    const answer=Math.floor(n*(n+2)*(2*n+1)/8),question=['Mitu kolmnurka on jaotatud suure kolmnurga sees?','Loenda kõik väikesed ja suuremad kolmnurgad joonisel.','Kui palju kolmnurki saab joonisel moodustada?'][phr];
-   out.push({type,level,params:{type,level,kind:'triangles',n,rot,phr},question:question+'<div class="shape-row">'+triSvg(n,rot)+'</div>',answer,choices:[answer-1,answer+1,answer+2],explanation:'Loenda kõik suurused ja mõlemad suunad. Väikeste kolmnurkade kõrval kuuluvad arvesse ka mitmest väikesest osast koosnevad kolmnurgad.'});
+   out.push({type,level,params:{type,level,kind:'triangles',n,rot,phr},question:question+'<div class="shape-row">'+triSvg(n,rot)+'</div>',answer,choices:triDistractors(answer,n),explanation:'Loenda kolmnurgad suuruse ja suuna järgi. Arvesse lähevad nii üksikutest väikestest osadest kui ka mitmest osast koosnevad suuremad kolmnurgad.'});
   }
  } else if(type==='cube-net'){
   const asks=['Milline tahk asub märgitud tahu vastas?','Leia tahk, mis jääb märgitud tahu vastasküljele.','Milline number paikneb kuubis märgitud tahuga vastastikku?'];
