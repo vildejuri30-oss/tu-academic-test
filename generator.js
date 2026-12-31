@@ -28,7 +28,7 @@ const svg=(kind,rotation=0,mirror=false,flip=false)=>{
  pent:'<polygon points="50,7 95,39 78,92 22,92 5,39"/>',
  hex:'<polygon points="27,8 73,8 96,50 73,92 27,92 4,50"/>',
  hept:'<polygon points="50,5 88,24 96,66 68,94 29,91 5,58 18,19"/>',
- oct:'<polygon points="30,5 70,5 95,30 95,70 70,95 30,95 5,70 5,30"/>',
+ oct:'<polygon points="32.79,8.35 67.21,8.35 91.65,32.79 91.65,67.21 67.21,91.65 32.79,91.65 8.35,67.21 8.35,32.79"/>',
  arrow:'<path d="M50 5 L91 46 L66 46 L66 94 L34 94 L34 46 L9 46 Z"/>',
  l:'<path d="M20 12 V82 H88"/>',
  asym:'<path d="M12 18 L76 11 L59 43 L91 78 L31 91 Z"/>'
