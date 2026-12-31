@@ -132,11 +132,21 @@ function candidates(type,level){
  }
  const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
 }
-function capacity(type,level){const a=candidates(type,level),s=new Set(a.map(x=>JSON.stringify(x.params)));return {type,level,total:a.length,unique:s.size};}
+function semanticParams(type,params){
+ const semantic={...params};delete semantic.phr;
+ if(type==='numeric-sequence')delete semantic.variant;
+ return semantic;
+}
+function capacity(type,level){
+ const a=candidates(type,level),groups=new Map();
+ for(const x of a){const key=JSON.stringify(semanticParams(type,x.params));groups.set(key,(groups.get(key)||0)+1);}
+ const counts=[...groups.values()];
+ return {type,level,total:a.length,unique:groups.size,semanticTasks:groups.size,promptVariants:a.length-groups.size,maxVariantsPerTask:Math.max(0,...counts.map(n=>n-1))};
+}
 function generate(data,{type,level=1}={}){
  const actualLevel=level===0?1+Math.floor(Math.random()*3):level;
  const all=candidates(type,actualLevel),journal=data.curriculumGeneratorJournal||(data.curriculumGeneratorJournal=[]),used=new Set(journal.flatMap(x=>[x.hash,x.semanticHash].filter(Boolean)));
- const signatures=x=>({paramHash:hash(JSON.stringify(x.params)),semanticHash:hash(JSON.stringify([x.question,String(x.answer),x.choices.map(String).sort()]))});
+ const signatures=x=>({paramHash:hash(JSON.stringify(semanticParams(type,x.params))),semanticHash:hash(JSON.stringify([type,semanticParams(type,x.params),String(x.answer),x.choices.map(String).sort()]))});
  const avail=shuffle(all.filter(x=>{const h=signatures(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
  if(!avail.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
  const raw=avail[0];
