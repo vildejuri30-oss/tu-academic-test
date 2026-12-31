@@ -902,3 +902,26 @@ Validation:
 - Version metadata aligned at v0.4.52. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Caveat: branching count is a structural proxy for net topology, not a psychometrically validated difficulty scale. L3 has fewer distinct net topologies; additional expert review and learner pilot data are still needed to establish whether this progression is appropriately calibrated.
+
+
+## Composite counting progression — v0.4.53
+
+The `composite-counting` family previously used nested dimension ranges, causing exact item reuse across levels. It now has disjoint parameter ranges:
+- L1: rectangular grids 2–4 by 2–4; triangular grids n=2–4.
+- L2: rectangular grids 5–7 by 5–7; triangular grids n=5–8.
+- L3: rectangular grids 8–10 by 8–10; triangular grids n=9–15.
+
+Distractors were changed from generic adjacent values to diagnostic alternatives:
+- Rectangle tasks include the unit-cell count, an off-by-one result, and an overcount based on grid dimensions.
+- Triangle tasks include the small-triangle count, an off-by-one result, and a dimension-based overcount.
+
+Validation:
+- Candidate counts: 90 / 102 / 138 at L1/L2/L3.
+- Complete semantic overlap across level pairs: zero.
+- Independent formula recomputation across every candidate: zero key mismatches.
+- Every candidate has four distinct answer values.
+- Full active-generator regression: 105 pools, 187,673 candidates, zero empty pools, zero answer-option contract failures, zero complete semantic duplicates within pools.
+- Active generator files, service worker, and inline application script pass syntax compilation.
+- Version metadata aligned at v0.4.53. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Caveat: the new progression removes exact repeats and increases grid size/partition count, but much of the added difficulty is quantitative visual load. It is not evidence of psychometric calibration; expert review should confirm the upper levels remain readable on mobile screens.
