@@ -1327,3 +1327,27 @@ Replaced generic feedback with task-specific reasoning across 17 explanation bra
 Validation: 29,424 candidates across 42 M03 pools; all 29,424 passed makeItem construction. Empty pools 0; complete within-pool duplicates 0; four-option contract failures 0; missing/empty/undefined/NaN explanations 0. Generator, inline scripts, Service Worker syntax and version JSON validated. Version v0.4.77. Learner storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
 
 This is deterministic generator validation, not expert pedagogical review or psychometric calibration. CI and real iPhone Safari acceptance are not claimed.
+
+
+## v0.4.78 — targeted feedback for wrong M03 options
+
+Added `M03Generator.explainDistractor(item, selected)` and connected it to the generated-task feedback and saved attempt review:
+- Rotation: detects reverse-direction answers and answers that ignore the starting orientation.
+- Reflection: distinguishes no reflection, a 180° rotation, and reflection across the wrong axis.
+- Counting: detects omission of one component, counting only one polygon, and off-by-one contour counts.
+- Composite rectangle counting: distinguishes counting unit cells from counting all rectangles.
+- Matrix: substitutes generated values into the rule and shows the intermediate results.
+- Sequence and analogy: identifies the violated cycle or incomplete transformation chain.
+- Other M03 families receive a safe fallback tied to the stored task explanation.
+
+Wrong-answer feedback is shown immediately and persisted as `misconceptionFeedback` for later review. Historical attempts remain compatible; absent field means no targeted diagnosis was saved.
+
+Validation:
+- 29,424 candidates across 42 M03 pools.
+- All 29,424 candidates constructed with `makeItem`.
+- All incorrect options across the candidate set passed the non-empty/no-undefined/no-NaN feedback check.
+- Empty pools 0; complete within-pool duplicates 0; four-option contract failures 0.
+- Generator, inline app scripts and Service Worker syntax validated.
+- Version v0.4.78. Learner storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
+
+Coverage is targeted, not a fully validated cognitive diagnosis: some families still use a rule-linked fallback. No expert review, psychometric calibration, CI pass or real iPhone Safari acceptance is claimed.
