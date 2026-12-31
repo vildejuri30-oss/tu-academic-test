@@ -199,27 +199,34 @@ function candidates(type,level=1){
     const targetCity=cities[target],answer=people[assignment.indexOf(targetCity)];
     let clues=null;
     if(level===3){
-     // Five-way assignment: four other person-city matches leave the requested city for elimination.
-     clues=facts.filter(f=>f.is&&f.city!==targetCity);
+     let solutions=perms.map(p=>p.slice()),chosen=[];
+     const available=facts.filter(f=>!(f.is&&f.city===targetCity));
+     while(solutions.length>1){
+      let best=null,bestRemaining=solutions.length;
+      const needNegative=chosen.filter(f=>!f.is).length<2;
+      for(const f of available){if(chosen.includes(f)||(needNegative&&f.is))continue;
+       const next=solutions.filter(p=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city);
+       if(next.length<bestRemaining){best=f;bestRemaining=next.length;}
+      }
+      if(!best)break;
+      chosen.push(best);solutions=solutions.filter(p=>best.is?p[people.indexOf(best.person)]===best.city:p[people.indexOf(best.person)]!==best.city);
+     }
+     if(solutions.length===1&&chosen.filter(f=>!f.is).length>=2)clues=chosen;
     }else{
      const sizes=level===1?[3]:[4];
-     for(const size of sizes){
-      for(const subset of combinations(facts,size)){
-       if(subset.some(f=>f.is&&f.person===answer&&f.city===targetCity))continue;
-       const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));
-       if(solutions.length===1){clues=subset;break;}
-      }
-      if(clues)break;
-     }
+     for(const size of sizes){for(const subset of combinations(facts,size)){
+      if(subset.some(f=>f.is&&f.person===answer&&f.city===targetCity))continue;
+      const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));
+      if(solutions.length===1){clues=subset;break;}
+     }if(clues)break;}
     }
     if(!clues)continue;
     const clueText=clues.map(f=>f.person+(f.is?' elab ':' ei ela ')+f.city+'.');
     const question=['Kõik inimesed elavad eri linnades. Vihjed: '+clueText.join(' ')+' Kes elab linnas '+targetCity+'?','Iga inimene elab eri linnas. Antud vihjete põhjal: '+clueText.join(' ')+' Leia, kes elab linnas '+targetCity+'.','Loe tingimusi: '+clueText.join(' ')+' Millise inimese elukoht on '+targetCity+'?'][phr];
     const solverCount=perms.filter(p=>clues.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city)).length;
-    if(solverCount!==1||clues.some(f=>f.is&&f.person===answer&&f.city===targetCity))continue;
-    const wrong=people.filter(p=>p!==answer);
-    const rotatedWrong=wrong.slice((assignmentIndex+target)%wrong.length).concat(wrong.slice(0,(assignmentIndex+target)%wrong.length));
-    push({assignment,clues,target,phr,solutionCount:solverCount,people,cities},question,answer,rotatedWrong,'Kasuta vihjeid ja tingimust, et iga inimene elab eri linnas. Viienda inimese ja linna korral tuleb sihtlinna elanik leida ülejäänud paaride välistamise teel.');
+    if(solverCount!==1||clues.some(f=>f.is&&f.city===targetCity))continue;
+    const wrong=people.filter(p=>p!==answer),offset=(assignmentIndex+target)%wrong.length;
+    push({assignment,clues,target,phr,solutionCount:solverCount,people,cities},question,answer,wrong.slice(offset).concat(wrong.slice(0,offset)),'Rakenda iga vihjet võimalike paaride välistamiseks. Arvesta, et iga inimene elab eri linnas. Lõpuks peab alles jääma täpselt üks sobiv paigutus; sihtlinna elanik selgub teiste paaride kaudu.');
    }
   }
  }else if(type==='order'){
