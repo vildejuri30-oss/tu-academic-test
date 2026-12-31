@@ -463,3 +463,8 @@ Comparing complete rendered items (prompt + correct answer + distractors) across
 ## Numeric difficulty-band correction — v0.4.32
 
 The five mathematics families that had identical candidate pools at L1–L3 now use disjoint parameter bands by level: percent magnitudes and rates, ratio totals/parts, map scales/distances, average-speed operand ranges, and mixture volumes/concentrations. This removes exact pool identity and reduces accidental repetition across levels. The change is explicitly a numerical-load distinction only; it is not a psychometric calibration or a claim that every L3 item is conceptually harder than every L2 item. Further expert review is required for complexity progression and answer quality.
+
+
+## v0.4.32 post-correction validation
+
+After separating the parameter bands for percent, ratio, scale, average-speed, and mixture, all 35 active families have non-empty candidate pools at L1, L2, and L3. Re-enumeration checked 239,978 candidates: zero empty level pools, zero answer-option contract failures, and zero complete-prompt/option-set answer conflicts. Every family generated successfully at fixed levels 1–3 and mixed level 0. No family now has identical complete candidate pools across all three levels. This verifies pool differentiation and structural consistency; it does not establish psychometric calibration or prove that every individual L3 task is harder than every L2 task.
