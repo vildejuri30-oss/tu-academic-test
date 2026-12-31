@@ -84,3 +84,8 @@ Independent answer-key arithmetic audit (v0.4.36):
 - 118,068 advanced numeric candidates independently recomputed across probability, divisibility, graph, grid-area, matching and ordering families; zero formula mismatches.
 
 Version metadata check: the internal APP_VERSION constant, visible HTML labels, version.json, and service-worker cache identifier are all aligned at v0.4.36.
+
+v0.4.37 logic and analogy QA:
+- Negation tasks now explicitly ask for the exact logical negation; disjoint syllogisms use abstract A/B/C groups to avoid contradictory real-world category assumptions.
+- 584 finite truth-table models checked; zero inference-entailment or negation-equivalence failures.
+- Visual analogies now use only asymmetric figures; 1,152 candidates checked and zero rotation/reflection collisions across tested orientations.
