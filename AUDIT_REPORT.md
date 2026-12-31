@@ -492,7 +492,7 @@ After the wording changes, all three generator modules and the service worker pa
 
 ## M03 visual geometry and symmetry consistency audit — v0.4.34
 
-A targeted cross-check of symmetry answer keys against the actual SVG geometry found two substantive mismatches:
+A targeted cross-check of symmetry answer keys against the actual SVG geometry found three substantive mismatches:
 
 - The shape called a triangle was isosceles in the SVG, while the symmetry family keyed it as having three axes (equilateral). Its vertices are now rendered as an equilateral triangle, making the three-axis answer valid.
 - The heptagon SVG was an irregular seven-sided polygon, but the symmetry family keyed it as a regular heptagon with seven axes. The answer key is now zero axes, matching the actual irregular outline.
