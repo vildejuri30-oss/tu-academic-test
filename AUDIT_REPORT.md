@@ -701,3 +701,25 @@ Fresh validation:
 - `APP_VERSION`, visible HTML labels, `version.json`, and service-worker cache are aligned at v0.4.45. The learner storage key and schema remain unchanged.
 
 This correction removes a direct-answer shortcut. It does not by itself establish psychometric difficulty or guarantee that all clue combinations require equally deep reasoning.
+
+
+## Matching-task level progression and clue leakage — v0.4.46
+
+The v0.4.45 target-specific clue fix removed direct-answer leakage, but a follow-up level audit found that L3 still selected three clues before trying four. Its clue-count distribution was therefore identical to L1 (three clues), despite being labelled the highest level.
+
+Correction:
+- L1 retains four people/four cities with three clues.
+- L2 retains four people/four cities with four clues.
+- L3 now uses five people/five cities and four positive matches for the other four people. The requested person-city pair is not stated; the learner must infer the remaining assignment from the one-to-one condition.
+- L3 answer distractors rotate across all five names so no person is permanently excluded from the visible option set.
+
+Validation:
+- Matching candidates: L1 288, L2 288, L3 1,800 (five assignments × five target cities × three prompt phrasings).
+- All 2,376 matching candidates have unique complete solutions.
+- Direct positive clue for the requested pair: 0.
+- Option-contract failures: 0; all five names appear across the L3 distractor pool.
+- Full active-pool regression: 105 pools, 204,951 candidates, zero empty pools, zero option-contract failures, and zero duplicate complete candidate semantics within a pool.
+- All active generator scripts, service worker, and inline application script pass syntax compilation.
+- `APP_VERSION`, visible HTML labels, `version.json`, and service-worker cache are aligned at v0.4.46; learner data key and schema remain unchanged.
+
+This creates a clearer structural progression in matching-task scope (4×4 → 5×5), not a psychometric calibration. The L3 clue construction is a deduction by elimination and should still receive expert review for exam realism.
