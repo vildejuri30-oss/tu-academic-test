@@ -213,12 +213,24 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksi?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
   }
  } else if(type==='analogy'){
-  const transforms=['rotate-90','mirror-v','mirror-h','fill-dark'];
   const shapes=['l','asym'];
-  const render=(kind,t,angle)=>{let s=svg(kind,(angle+(t==='rotate-90'?90:0))%360,t==='mirror-v',t==='mirror-h');if(t==='fill-dark')s=s.replace('fill="#eaf3ff"','fill="#1264d8"');return s;};
-  for(const transform of transforms)for(const kind of shapes)for(const target of shapes)for(let sourceAngle of [0,90,180,270])for(let targetAngle of [0,90,180,270])for(let ask=0;ask<3;ask++){
+  const transformSets=level===1
+   ?[['rotate-90'],['mirror-v'],['mirror-h'],['fill-dark']]
+   :level===2
+    ?[['rotate-90','fill-dark'],['mirror-v','fill-dark'],['mirror-h','fill-dark'],['rotate-90','mirror-v','fill-dark']]
+    :[['rotate-90','mirror-v','fill-dark'],['rotate-90','mirror-h','fill-dark'],['mirror-v','mirror-h','fill-dark'],['rotate-90','mirror-v','mirror-h','fill-dark']];
+  const code=ops=>ops.join('+');
+  const label=ops=>ops.map(op=>op==='rotate-90'?'pööra 90°':op==='mirror-v'?'peegelda vertikaalselt':op==='mirror-h'?'peegelda horisontaalselt':'muuda täidis tumedaks').join(' ning ');
+  const render=(kind,ops,angle)=>{
+   const has=op=>ops.includes(op);
+   let mark=svg(kind,(angle+(has('rotate-90')?90:0))%360,has('mirror-v'),has('mirror-h'));
+   if(has('fill-dark'))mark=mark.replace('fill="#eaf3ff"','fill="#1264d8"');
+   return mark;
+  };
+  for(let ti=0;ti<transformSets.length;ti++)for(const kind of shapes)for(const target of shapes)for(let sourceAngle of [0,90,180,270])for(let targetAngle of [0,90,180,270])for(let ask=0;ask<3;ask++){
    if(kind===target)continue;
-   out.push({type,level,params:{type,level,transform,kind,target,sourceAngle,targetAngle,ask},question:['Rakenda kujundile C sama teisendus nagu A → B.','Leia kujundi C tulemus, kui A → B näitab teisendusreeglit.','Milline kujutis näitab kujundi C tulemust sama teisenduse rakendamisel?'][ask]+'<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,transform,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer:transform,choices:transforms.filter(x=>x!==transform),explanation:transform==='rotate-90'?'Teisendus on 90° päripäevane pööramine. Rakenda sama pööre kujundile C.':transform==='mirror-v'?'Teisendus on peegeldus vertikaaltelje suhtes.':transform==='mirror-h'?'Teisendus on peegeldus horisontaaltelje suhtes.':'Teisendus muudab kujundi täidise tumedaks, kuju jääb samaks.'});
+   const ops=transformSets[ti],answer=code(ops),choices=transformSets.filter((_,i)=>i!==ti).map(code);
+   out.push({type,level,params:{type,level,transform:answer,kind,target,sourceAngle,targetAngle,ask},question:['Rakenda kujundile C sama teisenduste kombinatsioon nagu A → B.','Leia kujundi C tulemus, kui A → B näitab teisendusreeglit.','Milline kujutis näitab kujundi C tulemuse sama teisenduste kombinatsiooni rakendamisel?'][ask]+'<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,ops,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer,choices,explanation:'A → B reegel: '+label(ops)+'. Rakenda kõik need teisendused kujundile C.'});
   }
  } else if(type==='feature-sequence'){
   const shapes=level===2?['tri','square','diamond','pent','hex','arrow']:['l','asym']; // Rotation-bearing levels require asymmetric silhouettes.
@@ -312,8 +324,11 @@ function optionSvg(raw,value){
   return svg(kind).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][v%4])+'"');
  }
  if(raw.type==='analogy'){
-  const t=String(value),kind=raw.params.target,angle=raw.params.targetAngle;let s=svg(kind,(angle+(t==='rotate-90'?90:0))%360,t==='mirror-v',t==='mirror-h');
-  if(t==='fill-dark')s=s.replace('fill="#eaf3ff"','fill="#1264d8"');return s;
+  const ops=String(value).split('+'),kind=raw.params.target,angle=raw.params.targetAngle;
+  const has=op=>ops.includes(op);
+  let mark=svg(kind,(angle+(has('rotate-90')?90:0))%360,has('mirror-v'),has('mirror-h'));
+  if(has('fill-dark'))mark=mark.replace('fill="#eaf3ff"','fill="#1264d8"');
+  return mark;
  }
  if(raw.type==='rotation')return svg(raw.params.kind,Number(value));
  if(raw.type==='reflection'){
