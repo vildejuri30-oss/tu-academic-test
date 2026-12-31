@@ -1369,3 +1369,26 @@ Wrong-answer feedback appears immediately and is persisted as `misconceptionFeed
 Validation: 29,424 candidates across 42 M03 pools; all 29,424 constructed with `makeItem`; all incorrect options passed non-empty/no-undefined/no-NaN feedback checks. Empty pools 0; complete within-pool duplicates 0; four-option contract failures 0. Generator, inline app scripts and Service Worker syntax validated. Version v0.4.78. Learner storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
 
 Coverage is targeted, not a fully validated cognitive diagnosis: some families still use a rule-linked fallback. No expert review, psychometric calibration, CI pass or real iPhone Safari acceptance is claimed.
+
+
+## v0.4.79 — misconception-specific feedback for curriculum mathematics
+
+Added `TUCurriculumGenerator.explainDistractor(item, selected)` and routed incorrect curriculum answers through it. The explanation is saved in `misconceptionFeedback`, shown immediately after submission, and shown again in error review.
+
+Targeted misconception checks cover:
+- Percent of a number: omitted division by 100, complement percentage, adding percentage points.
+- Reverse percent: returning the known part instead of the whole, complementary percentage.
+- Percent change: reversing increase/decrease, applying the rate twice, ignoring the change.
+- Sequential percent changes: treating sequential changes as one net percentage, assuming cancellation, omitting a step.
+- Ratios: swapping requested parts, stopping at one ratio unit, wrong ratio formula.
+- Scale: cm/mm/m conversion errors and scale interpretation.
+- Motion: adding instead of subtracting relative speed (and vice versa), omitting river current.
+- Average speed: arithmetic mean instead of harmonic mean for equal distances, selecting only one segment speed.
+- Work rate: counting only one worker or confusing duration with hourly work rate.
+- Mixtures: unweighted mean and omission of one solution.
+
+Numeric-sequence families retain a task-linked fallback and are not claimed as misconception-classified.
+
+Validation: 37,866 generated curriculum candidates across 36 type/level pools; all pools non-empty; complete within-pool duplicates 0; four-option distinctness failures 0; incorrect-option feedback empty/undefined/NaN failures 0. Curriculum generator, inline scripts, Service Worker syntax and version JSON validated. Version v0.4.79. Learner storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
+
+This is deterministic mapping from distractor values to likely calculation errors, not a confirmed diagnosis of a learner's mental process. No expert review, psychometric calibration, CI pass or real iPhone Safari acceptance is claimed.
