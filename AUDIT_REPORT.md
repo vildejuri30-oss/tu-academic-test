@@ -523,3 +523,12 @@ Regression validation enumerated 1,230 composite-counting candidates (930 rectan
 ### v0.4.36 full generator regression recheck
 
 After the geometry/category and viewport fixes, all three active generator modules, the service worker, and the inline application script passed syntax compilation. All 105 family/level pools were re-enumerated: 239,978 candidates, zero empty pools, and zero distractor-contract failures. The 360 symmetry candidates and 5,376 odd-one-out candidates passed their targeted semantic checks. The 1,230 composite-counting candidates passed viewport-bound checks. Version metadata, visible HTML labels, and service-worker cache are aligned at v0.4.36; the active HTML does not load the archived language generator. Learner storage key and schema remain unchanged.
+
+
+### Additional M03 folding and cube-net solver regression — v0.4.36
+
+Independent recomputation of the cube-fold orientation model confirmed all 11 valid cube nets. Across 1,980 opposite-face questions, every keyed answer matched the face with the opposite normal vector. Across 3,960 impossible-corner questions, every keyed triple contained an opposite-face pair and none of the three distractor triples did. No answer-key failures were found.
+
+The paper-fold generator was independently checked against its coordinate-reflection rules for vertical, horizontal, two-axis, and diagonal folds. All 2,268 candidates matched the independently recomputed reflected cut coordinates, and every item had four distinct options. No coordinate or option-set failures were found.
+
+These are algorithmic regression checks of the fold models. They do not replace rendering inspection on an actual iPhone screen.
