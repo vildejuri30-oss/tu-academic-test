@@ -592,3 +592,19 @@ This validates probability-option plausibility by range and uniqueness. It does 
 ## Visual analogy response-format consistency — v0.4.39
 
 The third analogy prompt variant previously asked the learner to name the transformation, while the answer choices rendered the resulting transformed figures. The prompt now asks the learner to select the resulting figure, matching the actual visual option format. All three analogy prompt variants now request the same response type.
+
+
+## Nonnegative mathematics distractor audit — v0.4.40
+
+A full scan of mathematical candidate options found impossible negative distractors in otherwise nonnegative motion-distance questions. These arose when the generic distractor fallback subtracted from a correct answer of zero. The same scan also identified a percentage-change distractor based on adding/subtracting percentage points as an absolute amount; for some valid decreases this produced a negative value.
+
+Corrections:
+- Percentage-change distractors now use the opposite-direction change, a doubled percentage change, and the unchanged starting value. These remain meaningful nonnegative comparison errors.
+- The generic numeric fallback clamps generated distractors to zero or above, preventing negative options for nonnegative answer domains.
+
+Regression validation across all 12 mathematics families and L1–L3:
+- 34,368 candidates checked.
+- Zero negative numeric answers or distractors.
+- Zero duplicate numeric option values among four choices.
+
+The scan checks numeric domain plausibility and option uniqueness. It does not establish that each distractor is a high-quality representation of a learner misconception.
