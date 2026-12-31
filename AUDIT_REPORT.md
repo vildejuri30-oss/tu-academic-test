@@ -1030,3 +1030,20 @@ Validation:
 - `APP_VERSION`, visible labels, `version.json` and service-worker cache aligned at v0.4.58. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Limitations: this is a structural level-progression audit, not psychometric calibration. The remaining advanced families still require overlap and construct-validity review. iPhone Safari, expert review and learner pilot testing remain outstanding.
+
+
+## v0.4.59 — divisibility construct and level progression
+
+Redesigned `divisibility` because its previous L1/L2/L3 pools reused GCD/LCM/remainder templates, with L1 recurring in higher levels.
+
+- L1: direct divisibility decisions using rules for 2, 3, 5, 9 and 10.
+- L2: GCD and LCM calculations in direct and practical equal-group / recurring-schedule contexts.
+- L3: combined modular-remainder constraints with a lower bound; the learner must satisfy two congruences simultaneously and select the least admissible integer.
+- Candidate counts: L1 13500; L2 576; L3 5832.
+- Exact rendered semantic overlap across L1/L2, L2/L3 and L1/L3: 0 / 0 / 0.
+- Independent key recomputation: 19908 items; key mismatches: 0.
+- All 27 advanced pools enumerated: 125487 candidates; zero empty pools, zero four-option contract failures, zero within-pool complete duplicates. Cross-level overlap was audited specifically for `divisibility` only.
+- Advanced generator, inline app scripts and service worker syntax compilation passed. This is structural construct progression, not psychometric calibration; expert review and learner pilot testing remain necessary.
+- `APP_VERSION`, visible labels, `version.json` and service-worker cache aligned at v0.4.59. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed by this focused audit.
