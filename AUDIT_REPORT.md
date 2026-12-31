@@ -925,3 +925,24 @@ Validation:
 - Version metadata aligned at v0.4.53. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Caveat: the new progression removes exact repeats and increases grid size/partition count, but much of the added difficulty is quantitative visual load. It is not evidence of psychometric calibration; expert review should confirm the upper levels remain readable on mobile screens.
+
+
+## Paper-fold task redesign — v0.4.54
+
+The previous paper-fold family displayed a sheet with crease lines and a single cut, but its geometry did not consistently represent the folded packet. It also used a shifted-coordinate distractor that could be difficult to interpret. The family now explicitly displays the folded packet and applies the correct reflection model:
+- L1: one vertical fold, one cut; unfolding produces two symmetric cut positions.
+- L2: vertical then horizontal fold, one cut; unfolding produces four symmetric positions.
+- L3: vertical then horizontal fold, two distinct cuts; unfolding produces eight positions.
+
+The folded-state illustration shows the reduced packet region and cut locations. Answer options render the fully unfolded sheet. Distractors represent missing reflected copies, incomplete unfolding, or displaced cut locations.
+
+Validation:
+- Candidate counts: 90 / 96 / 288 at L1/L2/L3.
+- Complete semantic overlap across level pairs: zero.
+- Expected unique cut positions per item: 2 / 4 / 8; checked across all candidates with zero geometry-count mismatches.
+- Every item has exactly four distinct answer values and three distractors.
+- Full active-generator regression: 105 pools, 186,635 candidates, zero empty pools, zero answer-option contract failures, zero complete semantic duplicates within pools.
+- Active generator files, service worker, and inline application script pass syntax compilation.
+- Version metadata aligned at v0.4.54. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Caveat: the fold model is limited to axis-aligned vertical/horizontal half-folds. It does not yet test diagonal or arbitrary-angle folds. Visual QA on a real mobile browser and learner pilot testing remain outstanding.
