@@ -1,6 +1,6 @@
 {
-  "version": "0.4.57",
+  "version": "0.4.58",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.57: underdetermined rotation tasks now use an explicit constant-step rule, asymmetric silhouettes, and evidence-based yes/no keys across three levels."
+  "notes": "v0.4.58: advanced reasoning level pools separated for logic statements and data-graph analysis; L3 adds mean and median."
 }
