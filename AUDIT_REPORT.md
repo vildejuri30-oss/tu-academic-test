@@ -1079,3 +1079,19 @@ Rebuilt `dice-probability` after finding that cumulative coin-toss pools and exp
 - Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.61; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
+
+
+## v0.4.62 — grid-area geometric construct progression
+
+Rebuilt `grid-area`: the previous level split (rectangle vs triangle vs mixed) allowed L3 to reuse the L1/L2 visual construct without adding a coherent combined operation.
+
+- L1: subtract one rectangular cut-out from a rectangular grid.
+- L2: subtract one right-triangular cut-out; area uses base × height / 2.
+- L3: subtract two right-triangular cut-outs at opposite corners; compute both triangle areas and subtract their sum.
+- Candidate counts: 1820 / 1288 / 1820.
+- Exact rendered semantic overlap: 0 across all level pairs.
+- Independent formula/geometry recomputation: 4928 candidates; answer mismatches 0; compound-cut formula mismatches 0.
+- All 27 advanced pools enumerated: 111449 candidates; zero empty pools, four-option contract failures, or within-pool complete duplicates. Cross-level overlap is claimed specifically for `grid-area` only in this pass.
+- Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.62; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
