@@ -1,6 +1,6 @@
 {
-  "version": "0.4.49",
+  "version": "0.4.50",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.49: correct symmetry-axis keys for drawn polygons and fix aggregate side-count formula for multi-shape diagrams; preserve learner data schema."
+  "notes": "v0.4.50: disjoint parameter spaces for matrix, rotation and reflection items across L1-L3; no learner data schema changes."
 }
