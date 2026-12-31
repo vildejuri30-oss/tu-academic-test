@@ -38,6 +38,17 @@ const make=(type,level,params,question,answer,wrong,explanation)=>{
  return {type,level,params,question,answer:a,choices:w.slice(0,3),explanation};
 };
 const permutations=a=>a.length===1?[a]:a.flatMap((v,i)=>permutations(a.filter((_,j)=>j!==i)).map(p=>[v,...p]));
+const minimumConsistentClues=(solutions,facts,accept,required)=>{
+ let remaining=[...solutions],chosen=[];
+ while(!accept(remaining)){
+  let best=null,bestRemaining=remaining.length;
+  for(const fact of facts){if(chosen.includes(fact))continue;const next=remaining.filter(solution=>required(solution,fact));if(next.length<bestRemaining){best=fact;bestRemaining=next.length;}}
+  if(!best||bestRemaining===remaining.length)return null;
+  chosen.push(best);remaining=remaining.filter(solution=>required(solution,best));
+ }
+ for(let i=chosen.length-1;i>=0;i--){const trial=chosen.filter((_,j)=>j!==i),left=solutions.filter(solution=>trial.every(f=>required(solution,f)));if(accept(left))chosen=trial;}
+ return {clues:chosen,solutions:solutions.filter(solution=>chosen.every(f=>required(solution,f)))};
+};
 const CANDIDATE_CACHE=new Map(),HASH_CACHE=new WeakMap();
 function candidates(type,level=1){
  const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
@@ -190,61 +201,35 @@ function candidates(type,level=1){
   }
  }else if(type==='matching'){
   const people=level===3?['Mari','Jaan','Kati','Peeter','Liis']:['Mari','Jaan','Kati','Peeter'];
-  const cities=level===3?['Narva','Tartu','Tallinn','Pärnu','Viljandi']:['Narva','Tartu','Tallinn','Pärnu'];
-  const perms=permutations(cities);
-  const combinations=(items,k,start=0,prefix=[],out=[])=>{if(prefix.length===k){out.push([...prefix]);return out;}for(let i=start;i<=items.length-(k-prefix.length);i++)combinations(items,k,i+1,[...prefix,items[i]],out);return out;};
-  for(let assignmentIndex=0;assignmentIndex<perms.length;assignmentIndex++){
-   const assignment=perms[assignmentIndex],facts=[];for(let i=0;i<people.length;i++)for(let j=0;j<cities.length;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
+  const cities=level===3?['Narva','Tartu','Tallinn','Pärnu','Viljandi']:['Narva','Tartu','Tallinn','Pärnu'],perms=permutations(cities);
+  for(let ai=0;ai<perms.length;ai++){
+   const assignment=perms[ai],facts=[];for(let i=0;i<people.length;i++)for(let j=0;j<cities.length;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
    for(let target=0;target<cities.length;target++)for(let phr=0;phr<3;phr++){
-    const targetCity=cities[target],answer=people[assignment.indexOf(targetCity)];
-    let clues=null;
-    if(level===3){
-     let solutions=perms.map(p=>p.slice()),chosen=[];
-     const available=facts.filter(f=>!(f.is&&f.city===targetCity));
-     while(solutions.length>1){
-      let best=null,bestRemaining=solutions.length;
-      const needNegative=chosen.filter(f=>!f.is).length<2;
-      for(const f of available){if(chosen.includes(f)||(needNegative&&f.is))continue;
-       const next=solutions.filter(p=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city);
-       if(next.length<bestRemaining){best=f;bestRemaining=next.length;}
-      }
-      if(!best)break;
-      chosen.push(best);solutions=solutions.filter(p=>best.is?p[people.indexOf(best.person)]===best.city:p[people.indexOf(best.person)]!==best.city);
-     }
-     if(solutions.length===1&&chosen.filter(f=>!f.is).length>=2)clues=chosen;
-    }else{
-     const sizes=level===1?[3]:[4];
-     for(const size of sizes){for(const subset of combinations(facts,size)){
-      if(subset.some(f=>f.is&&f.person===answer&&f.city===targetCity))continue;
-      const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));
-      if(solutions.length===1){clues=subset;break;}
-     }if(clues)break;}
-    }
-    if(!clues)continue;
+    const targetCity=cities[target],answer=people[assignment.indexOf(targetCity)],available=facts.filter(f=>!(f.is&&f.city===targetCity));
+    const valid=(sol,f)=>f.is?sol[people.indexOf(f.person)]===f.city:sol[people.indexOf(f.person)]!==f.city;
+    const found=minimumConsistentClues(perms,available,sols=>sols.length===1,valid);if(!found)continue;
+    let clues=[...found.clues];
+    if(level===3){const negatives=available.filter(f=>!f.is&&!clues.includes(f));while(clues.filter(f=>!f.is).length<2&&negatives.length)clues.push(negatives.shift());for(let i=clues.length-1;i>=0;i--){const trial=clues.filter((_,j)=>j!==i);if(trial.filter(f=>!f.is).length<2)continue;if(perms.filter(p=>trial.every(f=>valid(p,f))).length===1)clues=trial;}}
+    const solutionCount=perms.filter(p=>clues.every(f=>valid(p,f))).length;if(solutionCount!==1)continue;
     const clueText=clues.map(f=>f.person+(f.is?' elab ':' ei ela ')+f.city+'.');
     const question=['Kõik inimesed elavad eri linnades. Vihjed: '+clueText.join(' ')+' Kes elab linnas '+targetCity+'?','Iga inimene elab eri linnas. Antud vihjete põhjal: '+clueText.join(' ')+' Leia, kes elab linnas '+targetCity+'.','Loe tingimusi: '+clueText.join(' ')+' Millise inimese elukoht on '+targetCity+'?'][phr];
-    const solverCount=perms.filter(p=>clues.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city)).length;
-    if(solverCount!==1||clues.some(f=>f.is&&f.city===targetCity))continue;
-    const wrong=people.filter(p=>p!==answer),offset=(assignmentIndex+target)%wrong.length;
-    push({assignment,clues,target,phr,solutionCount:solverCount,people,cities},question,answer,wrong.slice(offset).concat(wrong.slice(0,offset)),'Rakenda iga vihjet võimalike paaride välistamiseks. Arvesta, et iga inimene elab eri linnas. Lõpuks peab alles jääma täpselt üks sobiv paigutus; sihtlinna elanik selgub teiste paaride kaudu.');
+    const wrong=people.filter(p=>p!==answer),offset=(ai+target)%wrong.length;
+    push({assignment,clues,target,phr,solutionCount,people,cities,minimalClueCount:clues.length,negativeClueCount:clues.filter(f=>!f.is).length},question,answer,wrong.slice(offset).concat(wrong.slice(0,offset)),'Iga vihje piirab võimalikke vastavusi. Otsi paigutust, mis täidab kõik tingimused. Süsteem kontrollib, et alles jääb täpselt üks täielik lahendus; sihtlinna elanikku ei anta vihjena otse.');
    }
   }
  }else if(type==='order'){
   const people=level===1?['Mari','Jaan','Kati','Peeter']:level===2?['Mari','Jaan','Kati','Peeter','Liis']:['Mari','Jaan','Kati','Peeter','Liis','Tõnu'],perms=permutations(people);
   const rankNames={4:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','kõige noorem'],5:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','neljas vanuse järgi','kõige noorem'],6:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','neljas vanuse järgi','viies vanuse järgi','kõige noorem']}[people.length];
-  const treeFor=n=>n===4?[[0,1],[1,2],[2,3]]:n===5?[[0,2],[1,2],[2,3],[2,4]]:[[0,2],[1,2],[2,4],[3,4],[4,5]];
+  const allPairs=[];for(let i=0;i<people.length;i++)for(let j=i+1;j<people.length;j++)allPairs.push([i,j]);
   for(let pi=0;pi<perms.length;pi++)for(let rank=0;rank<people.length;rank++)for(let phr=0;phr<3;phr++){
-   const order=perms[pi],edges=treeFor(people.length),pairs=edges.map(([a,b])=>[order[a],order[b]]);
-   if(level===3){const extra=[0,1,2,3,4].find(i=>!edges.some(([a,b])=>a===i&&b===i+2));if(extra!==undefined)pairs.push([order[extra],order[extra+2]]);}
-   const possible=new Set(perms.filter(p=>pairs.every(([older,younger])=>p.indexOf(older)<p.indexOf(younger))).map(p=>p[rank]));
-   const answer=order[rank];if(possible.size!==1||!possible.has(answer))continue;
-   const clueText=pairs.map(([older,younger])=>older+' on vanem kui '+younger+'.');
-   const wrong=people.filter(p=>p!==answer).slice(0,3);
+   const order=perms[pi],answer=order[rank],facts=allPairs.map(([a,b])=>({older:order[a],younger:order[b]})).filter(f=>f.older===answer||f.younger===answer),valid=(sol,f)=>sol.indexOf(f.older)<sol.indexOf(f.younger);
+   const found=minimumConsistentClues(perms,facts,sols=>new Set(sols.map(p=>p[rank])).size===1,valid);if(!found)continue;
+   const pairs=found.clues.map(f=>[f.older,f.younger]),possible=new Set(found.solutions.map(p=>p[rank]));if(possible.size!==1||!possible.has(answer))continue;
+   const clueText=pairs.map(([older,younger])=>older+' on vanem kui '+younger+'.'),wrong=people.filter(p=>p!==answer).slice(0,3);
    const question=['Vanuste võrdlus: '+clueText.join(' ')+' Kes on '+rankNames[rank]+'?','Antud võrdlused: '+clueText.join(' ')+' Milline inimene on '+rankNames[rank]+'?','Järelda tingimustest: '+clueText.join(' ')+' Leia, kes on '+rankNames[rank]+'.'][phr];
-   push({order,rank,phr,edges:pairs},question,answer,wrong,'Tõlgenda iga võrdlust suunatud seosena: vanem inimene peab olema järjestuses eespool. Kasuta transitiivsust ja kontrolli, milline inimene peab olema küsitud kohal. Mõned ülejäänud kohad võivad jääda määramata; oluline on, et küsitud koht oleks üheselt kindlaks tehtud.');
+   push({order,rank,phr,edges:pairs,minimalClueCount:pairs.length,remainingTargetCandidates:possible.size},question,answer,wrong,'Tõlgenda võrdlusi suunatud seostena. Need määravad küsitud koha, kuid ei esita kogu järjestust ette. Süsteem kontrollib, et küsitud kohal saab olla ainult üks inimene.');
   }
  
-
  }
  const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
 }
