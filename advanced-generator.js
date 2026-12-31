@@ -90,18 +90,25 @@ function candidates(type,level=1){
    }
   }
  }else if(type==='dice-probability'){
-  const choose=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
-  const maxToss=level===1?9:level===2?10:12;
-  for(let n=1;n<=maxToss;n++)for(let heads=0;heads<=n;heads++)for(let phr=0;phr<3;phr++){
-   const answer=frac(choose(n,heads),2**n);
-   const question=['Visatakse '+n+' õiglast münti. Leia tõenäosus saada täpselt '+heads+' kulli.','Kui suur on tõenäosus saada '+n+' mündiviskel täpselt '+heads+' kulli?','Õiglast münti visatakse '+n+' korda. Kui suur on tõenäosus, et kullide arv on '+heads+'?'][phr];
-   push({kind:'coins-exact',n,heads,phr},question,answer,[frac(choose(n,Math.min(n,heads+1)),2**n),frac(1,2**n),frac(choose(n,heads),n)],'Kõik mündivisked on sõltumatud. Täpselt k kulli saamise võimaluste arv on kombinatsioonide arv C(n,k), jagatud 2ⁿ-ga.');
-  }
-  for(const kind of (level===1?['sum-equals']:level===2?['sum-equals','sum-at-least','difference']:['sum-equals','sum-at-least','difference','even-sum']))for(let target=kind==='sum-equals'?2:kind==='sum-at-least'?3:kind==='difference'?0:0;target<=(kind==='sum-equals'?12:kind==='sum-at-least'?12:kind==='difference'?5:0);target++)for(let phr=0;phr<3;phr++){
-   let count=0;for(let x=1;x<=6;x++)for(let y=1;y<=6;y++){if(kind==='sum-equals'&&x+y===target)count++;if(kind==='sum-at-least'&&x+y>=target)count++;if(kind==='difference'&&Math.abs(x-y)===target)count++;if(kind==='even-sum'&&(x+y)%2===0)count++;}
-   const answer=frac(count,36),desc=kind==='sum-equals'?'silmatorke summa '+target:kind==='sum-at-least'?'summa vähemalt '+target:kind==='difference'?'täringute silmade vahe '+target:'paarissumma';
-   const question=['Visatakse kahte tavalist täringut. Leia tõenäosus saada '+desc+'.','Kaht kuuekülgset täringut visatakse korraga. Kui suur on tõenäosus, et tulemused vastavad tingimusele: '+desc+'?','Leia kahe täringu viskel sündmuse tõenäosus: '+desc+'.'][phr];
-   push({kind,target,phr},question,answer,[frac(Math.max(0,count-2),36),frac(Math.min(36,count+2),36),frac(1,6)],'Kahe täringu korral on 36 võrdvõimalikku järjestatud tulemust. Loenda tingimusele vastavad paarid ja jaga 36-ga.');
+  if(level===1){
+   for(const sides of [4,6,8,10,12,20])for(let threshold=1;threshold<sides;threshold++)for(let phr=0;phr<3;phr++){
+    const answer=frac(sides-threshold,sides);
+    const question=['Visatakse üks õiglane '+sides+'-tahuline täring. Leia tõenäosus saada tulemus, mis on suurem kui '+threshold+'.','Kui suur on tõenäosus, et '+sides+'-tahulise täringu tulemus ületab arvu '+threshold+'?','Ühe õiglase '+sides+'-tahulise täringu viskel leia sündmuse X > '+threshold+' tõenäosus.'][phr];
+    push({kind:'one-die-greater-than',sides,threshold,phr},question,answer,[frac(threshold,sides),frac(1,sides),frac(sides-threshold-1,sides)],'Tulemused suuremad kui '+threshold+' on '+(sides-threshold)+'; kõiki võimalikke tulemusi on '+sides+'. Jaga soodsate tulemuste arv kõigi tulemustega.');
+   }
+  }else if(level===2){
+   for(const sides of [4,6,8,10])for(let target=2;target<=2*sides;target++)for(let phr=0;phr<3;phr++){
+    let count=0;for(let a=1;a<=sides;a++)for(let b=1;b<=sides;b++)if(a+b===target)count++;
+    const answer=frac(count,sides*sides);
+    const question=['Visatakse korraga kahte õiglast '+sides+'-tahulist täringut. Leia tõenäosus, et silmade summa on '+target+'.','Kahe '+sides+'-tahulise täringu viskel peab summa olema '+target+'. Kui suur on tõenäosus?','Leia kahe sõltumatu '+sides+'-tahulise täringu korral sündmuse summa = '+target+' tõenäosus.'][phr];
+    push({kind:'two-dice-exact-sum',sides,target,phr},question,answer,[frac(Math.max(0,count-1),sides*sides),frac(Math.min(sides*sides,count+1),sides*sides),frac(1,sides)],'Loenda järjestatud paarid (a,b), mille korral a+b='+target+'. Võimalikke järjestatud paare on '+sides+'²='+sides*sides+'.');
+   }
+  }else{
+   for(const sides of [4,6,8,10,12])for(let rolls=2;rolls<=4;rolls++)for(let phr=0;phr<3;phr++){
+    const answer=frac(sides**rolls-(sides-1)**rolls,sides**rolls);
+    const question=['Õiglast '+sides+'-tahulist täringut visatakse '+rolls+' korda. Leia tõenäosus saada vähemalt üks kord suurim tulemus ('+sides+').','Täringut, mille tahud on 1 kuni '+sides+', visatakse '+rolls+' korda. Kui suur on tõenäosus, et vähemalt ühel viskel tuleb '+sides+'?','Leia vähemalt ühe '+sides+' saamise tõenäosus '+rolls+' sõltumatu viske korral '+sides+'-tahulise täringuga.'][phr];
+    push({kind:'repeated-die-at-least-one-max',sides,rolls,phr},question,answer,[frac((sides-1)**rolls,sides**rolls),frac(rolls,sides),frac(1,sides**rolls)],'Kasuta vastandsündmust: vähemalt üks suurim tulemus = 1 − mitte ühtegi suurimat tulemust. Ühe viske tõenäosus vältida tulemust '+sides+' on ('+(sides-1)+'/'+sides+'); sõltumatute visete korral astenda see '+rolls+'-ga.');
+   }
   }
  }else if(type==='grid-area'){
   const cutTypes=level===1?['rect']:level===2?['triangle']:['rect','triangle'];
