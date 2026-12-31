@@ -1,6 +1,6 @@
 {
-  "version": "0.4.74",
+  "version": "0.4.75",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.74: minimal consistent clues for order and matching, without revealing the full ordering."
+  "notes": "v0.4.75: data graph scale, dual-series comparisons and pie-chart approximate reading."
 }
