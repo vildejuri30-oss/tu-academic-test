@@ -1,6 +1,6 @@
 {
-  "version": "0.4.67",
+  "version": "0.4.68",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.67: order tasks use chain, branching comparison constraints and redundant consistency checks; only uniquely determined queried ranks are emitted."
+  "notes": "v0.4.68: reflection generator expanded with asymmetric silhouettes, diagonal axes and per-level orientation grids."
 }
