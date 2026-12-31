@@ -18,7 +18,7 @@ const ASK={
  'odd-one-out':['Milline kujund erineb teistest?','Leia rühmast sobimatu kujund.','Milline kujund ei kuulu samasse rühma?','Vali kujund, mis rikub ülejäänud rühma reeglit.'],
  'feature-sequence':['Milline kujund jätkab tunnuste muutumise jada?','Vali järgmine kujund tunnuste jadas.','Milline variant sobib mustri jätkuks?']
 };
-const svg=(kind,rotation=0,mirror=false,flip=false)=>{
+const svg=(kind,rotation=0,mirror=false,flip=false,reflectAngle=null)=>{
  const shapes={
  tri:'<polygon points="50,7.7897645 94,84 6,84"/>',
  square:'<rect x="15" y="15" width="70" height="70"/>',
@@ -31,12 +31,17 @@ const svg=(kind,rotation=0,mirror=false,flip=false)=>{
  oct:'<polygon points="32.79,8.35 67.21,8.35 91.65,32.79 91.65,67.21 67.21,91.65 32.79,91.65 8.35,67.21 8.35,32.79"/>',
  arrow:'<path d="M50 5 L91 46 L66 46 L66 94 L34 94 L34 46 L9 46 Z"/>',
  l:'<path d="M20 12 V82 H88"/>',
- asym:'<path d="M12 18 L76 11 L59 43 L91 78 L31 91 Z"/>'
+ asym:'<path d="M12 18 L76 11 L59 43 L91 78 L31 91 Z"/>',
+ asym2:'<path d="M15 14 L80 9 L91 39 L62 53 L77 88 L24 79 L8 47 Z"/>',
+ asym3:'<path d="M18 8 L42 23 L88 17 L71 57 L94 84 L35 91 L11 62 Z"/>',
+ asym4:'<path d="M9 31 L48 8 L74 24 L91 67 L53 92 L25 71 L14 53 Z"/>'
  };
  const body=shapes[kind]||shapes.tri;
- return '<svg viewBox="0 0 100 100" role="img" aria-label="geomeetriline kujund"><g transform="'+(mirror?'translate(100 0) scale(-1 1) ':'')+(flip?'translate(0 100) scale(1 -1) ':'')+'rotate('+rotation+' 50 50)" fill="#eaf3ff" stroke="#1264d8" stroke-width="4" stroke-linejoin="round">'+body+'</g></svg>';
+ const transform=reflectAngle!==null?'translate(50 50) rotate('+reflectAngle+') scale(1 -1) rotate('+(-reflectAngle)+') translate(-50 -50) rotate('+rotation+' 50 50)':(mirror?'translate(100 0) scale(-1 1) ':'')+(flip?'translate(0 100) scale(1 -1) ':'')+'rotate('+rotation+' 50 50)';
+ return '<svg viewBox="0 0 100 100" role="img" aria-label="geomeetriline kujund"><g transform="'+transform+'" fill="#eaf3ff" stroke="#1264d8" stroke-width="4" stroke-linejoin="round">'+body+'</g></svg>';
 };
 const card=(kind,rot=0,mir=false,flip=false)=>'<span class="shape-card">'+svg(kind,rot,mir,flip)+'</span>';
+const reflectionQuestionSvg=(kind,rotation,axisAngle)=>{const r=axisAngle*Math.PI/180,dx=62*Math.cos(r),dy=62*Math.sin(r);return svg(kind,rotation).replace('</svg>','<line x1="'+(50-dx)+'" y1="'+(50-dy)+'" x2="'+(50+dx)+'" y2="'+(50+dy)+'" stroke="#d33" stroke-width="2.5" stroke-dasharray="5 3"/></svg>');};
 const scaleSvg=(markup,scale)=>markup.replace(/<g transform="([^"]*)"/,(match,transform)=>'<g transform="translate(50 50) scale('+scale+') translate(-50 -50) '+transform+'"');
 const featureSvg=(kind,rotation=0,fill=0,scale=1,inner=0)=>{let s=svg(kind,rotation).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][fill%4])+'"');s=scaleSvg(s,scale);if(inner===1)s=s.replace('</g></svg>','<circle cx="50" cy="50" r="6" fill="#d33"/></g></svg>');if(inner===2)s=s.replace('</g></svg>','<path d="M35 50 H65" stroke="#d33" stroke-width="4"/></g></svg>');return s;};
 const polygonSides={tri:3,square:4,diamond:4,pent:5,hex:6,hept:7,oct:8};
@@ -94,11 +99,15 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,kind,start,angle,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,start)+'<span class="arrow-sep">→</span><span class="shape-card question-mark">?</span></div><p class="muted">Pööra kujundit '+angle+'° päripäeva.</p>',answer:String(expected),choices:distractors(expected,[0,45,90,135,180,225,270,315],'rotation').map(Number),explanation:'Päripäevane pööramine liidab algasendile '+angle+'°. Kujundi kuju jääb samaks; muutub ainult selle orientatsioon.'});
   }
  } else if(type==='reflection'){
-  const shapes=['l','asym']; // No reflection axis or half-turn symmetry: all four answer states remain distinct.
-  const orientations=level===1?[0]:level===2?[90]:[180,270];
-  for(const kind of shapes)for(const axis of ['vertical','horizontal'])for(const orientation of orientations)for(let ask=0;ask<asks.length;ask++){
-   const correct=axis==='vertical'?'vertical-mirror':'horizontal-mirror';
-   out.push({type,level,params:{type,level,kind,axis,orientation,ask},question:asks[ask]+' Telg: '+(axis==='vertical'?'vertikaalne':'horisontaalne')+'.<div class="shape-row">'+card(kind,orientation)+'<span class="arrow-sep">│</span><span class="shape-card question-mark">?</span></div>',answer:correct,choices:['same','vertical-mirror','horizontal-mirror','rotation-180'].filter(x=>x!==correct),explanation:'Peegeldamisel paiknevad punktid telje suhtes võrdsel kaugusel teisel pool telge. Peegeldus ei ole pööramine.'});
+  const shapes=['l','asym','asym2','asym3','asym4'];
+  const orientations=level===1?[0,90,180,270]:level===2?Array.from({length:8},(_,i)=>22.5+i*45):Array.from({length:12},(_,i)=>10+i*30);
+  const axes=level===1?[0,90]:[0,45,90,135];
+  const axisName=a=>a===0?'horisontaalne':a===45?'diagonaalne 45°':a===90?'vertikaalne':'diagonaalne 135°';
+  for(let si=0;si<shapes.length;si++)for(let ai=0;ai<axes.length;ai++)for(let oi=0;oi<orientations.length;oi++){
+   const kind=shapes[si],axisAngle=axes[ai],orientation=orientations[oi],ask=(si+ai+oi)%asks.length;
+   const correct='mirror-'+axisAngle,perpendicular=(axisAngle+90)%180;
+   const choices=['same','rotation-180','mirror-'+perpendicular];
+   out.push({type,level,params:{type,level,kind,axisAngle,orientation,ask,shapeIndex:si,orientationStep:level===1?90:level===2?45:30},question:asks[ask]+' Peegeldustelg: '+axisName(axisAngle)+'.<div class="shape-row"><span class="shape-card">'+reflectionQuestionSvg(kind,orientation,axisAngle)+'</span><span class="arrow-sep">│</span><span class="shape-card question-mark">?</span></div>',answer:correct,choices,explanation:'Peegeldustelg on '+axisName(axisAngle)+'. Peegeldamisel jääb iga punkt telje suhtes samale kaugusele, kuid telje vastaspoolele. Algkuju orientatsioon on '+orientation+'°; peegeldus tehakse pärast selle orientatsiooni arvestamist.'});
   }
  } else if(type==='counting'){
   // Parameterized polygon cards, compound cards and line-intersection diagrams.
@@ -376,9 +385,11 @@ function optionSvg(raw,value){
  if(raw.type==='rotation')return svg(raw.params.kind,Number(value));
  if(raw.type==='reflection'){
   if(value==='same')return svg(raw.params.kind,raw.params.orientation);
+  if(value==='rotation-180')return svg(raw.params.kind,(raw.params.orientation+180)%360);
   if(value==='vertical-mirror')return svg(raw.params.kind,raw.params.orientation,true,false);
   if(value==='horizontal-mirror')return svg(raw.params.kind,raw.params.orientation,false,true);
-  return svg(raw.params.kind,(raw.params.orientation+180)%360);
+  if(String(value).startsWith('mirror-'))return svg(raw.params.kind,raw.params.orientation,false,false,Number(String(value).slice(7)));
+  return svg(raw.params.kind,raw.params.orientation);
  }
  if(raw.type==='sequence'||raw.type==='odd-one-out')return svg(value);
  return '';
