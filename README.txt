@@ -91,3 +91,7 @@ v0.4.37 logic and analogy QA:
 - Visual analogies now use only asymmetric figures; 1,152 candidates checked and zero rotation/reflection collisions across tested orientations.
 
 v0.4.37 full regression: all 105 family/level pools re-enumerated (207,551 candidates); zero empty pools and zero answer-option contract failures. The reduced total is intentional after removing symmetric analogy shapes that made transformations ambiguous. All JavaScript syntax and version-alignment checks passed.
+
+v0.4.38 ordering reasoning QA:
+- Ordering clues are now rotated so the displayed comparisons never appear in the final answer order.
+- 15,048 candidates across L1–L3 checked; zero clue-order, answer-key, or option-integrity failures.
