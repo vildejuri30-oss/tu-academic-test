@@ -985,3 +985,28 @@ Validation:
 - Duplicate complete semantics within each level pool: 0.
 
 The conjunction at L3 is a meaningful structural increase in rule complexity, but it is not psychometric calibration. The SVG silhouettes and their visual interpretation still need expert review and real-device validation.
+
+
+## v0.4.57 — underdetermined rotation: evidence sufficiency and rule consistency
+
+The previous family always keyed the answer as “Ei” and stated that the next-step rule was not specified. That made the task trivial: it measured recognition of missing instructions rather than whether the displayed evidence was sufficient. The rotation angle was generated internally but was not part of a defined learner-visible rule.
+
+Redesign:
+- The prompt now explicitly states: every step rotates the same figure by the same angle.
+- An asymmetric silhouette is used so distinct orientations remain visually distinguishable.
+- L1 shows one orientation and no observed transition: the repeated angle cannot be inferred, so the answer is “Ei”.
+- L2 shows two orientations: the single observed transition determines the constant angle, so the next rotation is uniquely determined (90°, 180° or 270°).
+- L3 shows three orientations: if both observed transitions match, the next rotation is determined; if they differ, the stated constant-step rule is contradicted and the answer is “Ei”.
+- The answer pool now includes both “Jah” and “Ei”; explanations state why the evidence is or is not sufficient.
+
+Validation:
+- Candidate counts: L1 24; L2 72; L3 216.
+- Answer distribution: L1 24 “Ei”; L2 72 “Jah”; L3 72 “Jah” and 144 “Ei”.
+- Four distinct answer values (one key + three distractors): 0 contract failures.
+- Duplicate complete semantics within each level: 0.
+- Exact semantic overlap across L1/L2, L2/L3 and L1/L3: 0.
+- Executed generator syntax compilation and enumerated all 42 M03 pools: 28,784 candidates, zero empty pools, zero four-option contract failures, and zero within-pool complete duplicates.
+- The independent check validates the implemented rule model and key logic. It is not psychometric calibration; expert review and learner pilot testing remain necessary.
+- Version labels, APP_VERSION, version.json and service-worker cache are aligned at v0.4.57. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining release gates: the full 35-family cross-generator regression is not rerun by this focused M03 pass; no CI result is inferred. Real iPhone Safari visual/interaction/offline acceptance, expert review and pilot testing remain outstanding.
