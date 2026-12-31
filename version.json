@@ -1,6 +1,6 @@
 {
-  "version": "0.4.60",
+  "version": "0.4.61",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.60: probability progression from single draw to dependent two-draw and three-draw complement events."
+  "notes": "v0.4.61: dice probability progression from one-die threshold events to two-dice sums and repeated-roll complement events."
 }
