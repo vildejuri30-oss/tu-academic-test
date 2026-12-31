@@ -532,3 +532,8 @@ Independent recomputation of the cube-fold orientation model confirmed all 11 va
 The paper-fold generator was independently checked against its coordinate-reflection rules for vertical, horizontal, two-axis, and diagonal folds. All 2,268 candidates matched the independently recomputed reflected cut coordinates, and every item had four distinct options. No coordinate or option-set failures were found.
 
 These are algorithmic regression checks of the fold models. They do not replace rendering inspection on an actual iPhone screen.
+
+
+### Independent arithmetic answer-key audit — v0.4.36
+
+The mathematical generator's answer keys were independently recomputed from each candidate's source parameters across all 12 families and L1–L3: 34,368 candidates checked, zero formula mismatches. The advanced probability/data/logic generator's numeric answer keys were independently recomputed for divisibility, probability, dice/coin probability, grid area, graph reading, matching and ordering: 118,068 candidates checked, zero formula mismatches. Graph-assertion candidates were also checked to ensure the keyed answer is the unique-maximum statement. This confirms arithmetic/key consistency for the tested families; it does not certify the pedagogical quality of every distractor or every verbal syllogism.
