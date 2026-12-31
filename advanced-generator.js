@@ -231,18 +231,19 @@ function candidates(type,level=1){
   }
  }else if(type==='order'){
   const people=level===1?['Mari','Jaan','Kati','Peeter']:level===2?['Mari','Jaan','Kati','Peeter','Liis']:['Mari','Jaan','Kati','Peeter','Liis','Tõnu'],perms=permutations(people);
-  const rankNames={
-   4:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','kõige noorem'],
-   5:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','neljas vanuse järgi','kõige noorem'],
-   6:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','neljas vanuse järgi','viies vanuse järgi','kõige noorem']
-  }[people.length];
-  for(const order of perms)for(let rank=0;rank<people.length;rank++)for(let phr=0;phr<3;phr++){
-   const relations=order.slice(0,-1).map((person,i)=>person+' on vanem kui '+order[i+1]+'.');
-   const offset=1+((rank+phr)%(relations.length-1)),clueText=relations.slice(offset).concat(relations.slice(0,offset));
-   const answer=order[rank],wrong=people.filter(p=>p!==answer);
-   const question=['Vanuse järgi: '+clueText.join(' ')+' Kes on '+rankNames[rank]+'?','On teada, et '+clueText.join(' ')+' Milline inimene on '+rankNames[rank]+'?','Võrdle vanuseid: '+clueText.join(' ')+' Leia, kes on '+rankNames[rank]+'.'][phr];
-   push({order,rank,phr},question,answer,wrong,'Kasuta järjestuse transitiivsust. Võrdlusahel hõlmab kõiki inimesi ja määrab nende vanusejärjestuse üheselt.');
+  const rankNames={4:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','kõige noorem'],5:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','neljas vanuse järgi','kõige noorem'],6:['kõige vanem','teine vanuse järgi','kolmas vanuse järgi','neljas vanuse järgi','viies vanuse järgi','kõige noorem']}[people.length];
+  const treeFor=n=>n===4?[[0,1],[1,2],[2,3]]:n===5?[[0,2],[1,2],[2,3],[2,4]]:[[0,2],[1,2],[2,4],[3,4],[4,5]];
+  for(let pi=0;pi<perms.length;pi++)for(let rank=0;rank<people.length;rank++)for(let phr=0;phr<3;phr++){
+   const order=perms[pi],edges=treeFor(people.length),pairs=edges.map(([a,b])=>[order[a],order[b]]);
+   if(level===3){const extra=[0,1,2,3,4].find(i=>!edges.some(([a,b])=>a===i&&b===i+2));if(extra!==undefined)pairs.push([order[extra],order[extra+2]]);}
+   const possible=new Set(perms.filter(p=>pairs.every(([older,younger])=>p.indexOf(older)<p.indexOf(younger))).map(p=>p[rank]));
+   const answer=order[rank];if(possible.size!==1||!possible.has(answer))continue;
+   const clueText=pairs.map(([older,younger])=>older+' on vanem kui '+younger+'.');
+   const wrong=people.filter(p=>p!==answer).slice(0,3);
+   const question=['Vanuste võrdlus: '+clueText.join(' ')+' Kes on '+rankNames[rank]+'?','Antud võrdlused: '+clueText.join(' ')+' Milline inimene on '+rankNames[rank]+'?','Järelda tingimustest: '+clueText.join(' ')+' Leia, kes on '+rankNames[rank]+'.'][phr];
+   push({order,rank,phr,edges:pairs},question,answer,wrong,'Tõlgenda iga võrdlust suunatud seosena: vanem inimene peab olema järjestuses eespool. Kasuta transitiivsust ja kontrolli, milline inimene peab olema küsitud kohal. Mõned ülejäänud kohad võivad jääda määramata; oluline on, et küsitud koht oleks üheselt kindlaks tehtud.');
   }
+ 
 
  }
  const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
