@@ -443,3 +443,8 @@ The PWA previously hardcoded M01 and M02 as completed and M03 as in progress. Th
 ## Active review queue isolation — v0.4.29
 
 The review screen can retain old attempts from the archived language generator for historical visibility, but those records are not actionable in the current test set. Active pending counts and queue badges now include only the 35 current academic families; archived language-generator records are labelled as archived history and are excluded from active queue totals. Learner history remains intact.
+
+
+## Prompt-answer consistency fixes — v0.4.30
+
+A new audit compared complete prompt renderings across candidate pools and found under-specified or hidden-parameter cases. Corrections: (1) sequence tasks could show the same three initial figures for a 3-shape and 4-shape repeating pattern while assigning different next figures; generation now requires at least one complete pattern cycle to be visible; (2) featureSvg's scaling helper replaced rather than composed with the existing transform, hiding rotation changes; scaling now preserves the original transform; (3) paper-fold prompts always drew a red circle even when the answer encoded a square or triangular cut; the prompt now renders the actual cut shape; (4) one meeting-motion prompt omitted both speeds; they are now included; (5) two probability prompt variants omitted urn composition; red and blue counts are now included. These corrections preserve the existing learner-data key/schema and the 35-family active pool. A fresh complete-item conflict scan is required before merge.
