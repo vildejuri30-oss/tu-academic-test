@@ -501,3 +501,13 @@ A targeted cross-check of symmetry answer keys against the actual SVG geometry f
 Regression check: all 360 L3 symmetry candidates were regenerated; all 10 shape categories map to the corrected expected axis count, with zero answer-key mismatches. The change is limited to SVG geometry and the heptagon symmetry key; the candidate structure and learner-data schema are unchanged.
 
 This is a geometry/answer consistency check for the symmetry family only. Other visual families still require independent rendering and semantic review, including cube-net orientation, paper-fold diagrams, composite counting diagrams, and matrix-rule consistency.
+
+
+## M03 odd-one-out semantic category audit — v0.4.35
+
+A review of the visual feature categories found that the odd-one-out templates contained two classification errors:
+
+- The `diamond` SVG is a rotated square and therefore has right angles. It was incorrectly included among shapes described as having no right angles. It has been removed from that group.
+- The `arrow` SVG has a vertical symmetry axis. It was incorrectly included among shapes described as having no symmetry axes. It has been replaced by the irregular `hept` outline in that group.
+
+Regression validation enumerated 5,376 odd-one-out candidates across L1–L3 and checked the selected odd shape against the relevant feature category (side count, presence of symmetry, right-angle presence, and closed/open status). Zero category inconsistencies were found. This complements the v0.4.34 symmetry geometry corrections. Other M03 families remain subject to visual and semantic review.
