@@ -560,3 +560,8 @@ Regression validation:
 - Rotation, vertical reflection and horizontal reflection signatures compared for both allowed figures at all four source orientations: zero transformation collisions.
 
 These checks validate the formal rules and distinguishability of the generated transformations. They do not replace expert review of language level, distractor quality or exam alignment.
+
+
+### v0.4.37 full active-pool regression recheck
+
+After restricting analogy figures and correcting logic prompts, all three active generator modules, service worker, and inline app script passed JavaScript syntax compilation. All 105 family/level pools were re-enumerated: 207,551 candidates, zero empty pools and zero distractor-contract failures. The lower total versus v0.4.36 is expected: the analogy family now uses only the two asymmetric shapes that make the requested transformations distinguishable. Version metadata, internal app constant, visible labels and service-worker cache are aligned at v0.4.37. The active HTML still does not load the archived language generator; learner storage key and schema remain unchanged.
