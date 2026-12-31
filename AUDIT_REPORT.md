@@ -860,3 +860,24 @@ Limitations:
 - Analogy remains unresolved: its three level pools still share the same task content. A proper redesign must introduce genuinely compositional transformations rather than only changing metadata or superficial parameters.
 - Other families identified in the earlier overlap audit remain to be reviewed individually.
 - Expert review, pilot testing, and real-device iPhone Safari verification remain outstanding.
+
+
+## Analogy transformation progression — v0.4.51
+
+The analogy family previously used the same single-operation transform pool at all three difficulty levels. It now uses explicit compositions:
+- L1: one transformation (90° rotation, vertical reflection, horizontal reflection, or dark fill).
+- L2: two or three coordinated operations, including spatial transformation plus fill.
+- L3: three or four coordinated operations, combining rotation, one or both reflections, and fill.
+
+The prompt shows A → B as the worked transformation and asks the learner to apply the same transformation set to C. Answer choices are transformation compositions and the option renderer applies each composition to the C silhouette.
+
+Validation:
+- 384 candidates at each level.
+- Complete semantic overlap (rendered question, answer, choices) across L1/L2/L3: zero for all three level pairs.
+- Every candidate has exactly four distinct answer values (one key + three distractors).
+- Full active-generator regression: 105 pools, 193,001 candidates, zero empty pools, zero answer-option contract failures, zero duplicate complete candidate semantics within a pool.
+- Active generator files, service worker, and inline application script pass syntax compilation.
+- Version metadata aligned at v0.4.51.
+- Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Caveat: this establishes structural separation and compositional task demands in the generator. It is not empirical evidence of psychometric difficulty ordering. The actual rendered option images still require visual review and pilot testing.
