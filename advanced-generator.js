@@ -128,29 +128,37 @@ function candidates(type,level=1){
    push({sets:s,variant,phr},q,forms.answer,forms.wrong,forms.exp);
   }
  }else if(type==='matching'){
-  const people=['Mari','Jaan','Kati','Peeter'],cities=['Narva','Tartu','Tallinn','Pärnu'],perms=permutations(cities);
+  const people=level===3?['Mari','Jaan','Kati','Peeter','Liis']:['Mari','Jaan','Kati','Peeter'];
+  const cities=level===3?['Narva','Tartu','Tallinn','Pärnu','Viljandi']:['Narva','Tartu','Tallinn','Pärnu'];
+  const perms=permutations(cities);
   const combinations=(items,k,start=0,prefix=[],out=[])=>{if(prefix.length===k){out.push([...prefix]);return out;}for(let i=start;i<=items.length-(k-prefix.length);i++)combinations(items,k,i+1,[...prefix,items[i]],out);return out;};
-  for(const assignment of perms){
-   const facts=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
-   for(let target=0;target<4;target++)for(let phr=0;phr<3;phr++){
-    const targetCity=cities[target],answer=people[assignment.indexOf(targetCity)],wrong=people.filter(p=>p!==answer);
+  for(let assignmentIndex=0;assignmentIndex<perms.length;assignmentIndex++){
+   const assignment=perms[assignmentIndex],facts=[];for(let i=0;i<people.length;i++)for(let j=0;j<cities.length;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
+   for(let target=0;target<cities.length;target++)for(let phr=0;phr<3;phr++){
+    const targetCity=cities[target],answer=people[assignment.indexOf(targetCity)];
     let clues=null;
-    const sizes=level===1?[3]:level===2?[4]:[3,4];
-    for(const size of sizes){
-     for(const subset of combinations(facts,size)){
-      // Never state the requested person-city pair as a positive clue.
-      if(subset.some(f=>f.is&&f.person===answer&&f.city===targetCity))continue;
-      const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));
-      if(solutions.length===1){clues=subset;break;}
+    if(level===3){
+     // Five-way assignment: four other person-city matches leave the requested city for elimination.
+     clues=facts.filter(f=>f.is&&f.city!==targetCity);
+    }else{
+     const sizes=level===1?[3]:[4];
+     for(const size of sizes){
+      for(const subset of combinations(facts,size)){
+       if(subset.some(f=>f.is&&f.person===answer&&f.city===targetCity))continue;
+       const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));
+       if(solutions.length===1){clues=subset;break;}
+      }
+      if(clues)break;
      }
-     if(clues)break;
     }
     if(!clues)continue;
     const clueText=clues.map(f=>f.person+(f.is?' elab ':' ei ela ')+f.city+'.');
-    const question=['Nelja inimese elukohad on erinevad. Vihjed: '+clueText.join(' ')+' Kes elab linnas '+targetCity+'?','Iga inimene elab eri linnas. Antud vihjete põhjal: '+clueText.join(' ')+' Leia, kes elab linnas '+targetCity+'.','Loe tingimusi: '+clueText.join(' ')+' Millise inimese elukoht on '+targetCity+'?'][phr];
+    const question=['Kõik inimesed elavad eri linnades. Vihjed: '+clueText.join(' ')+' Kes elab linnas '+targetCity+'?','Iga inimene elab eri linnas. Antud vihjete põhjal: '+clueText.join(' ')+' Leia, kes elab linnas '+targetCity+'.','Loe tingimusi: '+clueText.join(' ')+' Millise inimese elukoht on '+targetCity+'?'][phr];
     const solverCount=perms.filter(p=>clues.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city)).length;
-    if(solverCount!==1)continue;
-    push({assignment,clues,target,phr,solutionCount:solverCount},question,answer,wrong,'Lahenda vihjed ükshaaval ja arvesta, et igal inimesel on erinev linn. Üks vihje ei ütle otseselt, kes elab küsitud linnas; tingimused määravad vastuse üheselt.');
+    if(solverCount!==1||clues.some(f=>f.is&&f.person===answer&&f.city===targetCity))continue;
+    const wrong=people.filter(p=>p!==answer);
+    const rotatedWrong=wrong.slice((assignmentIndex+target)%wrong.length).concat(wrong.slice(0,(assignmentIndex+target)%wrong.length));
+    push({assignment,clues,target,phr,solutionCount:solverCount,people,cities},question,answer,rotatedWrong,'Kasuta vihjeid ja tingimust, et iga inimene elab eri linnas. Viienda inimese ja linna korral tuleb sihtlinna elanik leida ülejäänud paaride välistamise teel.');
    }
   }
  }else if(type==='order'){
