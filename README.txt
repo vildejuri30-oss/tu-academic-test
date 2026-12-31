@@ -68,3 +68,9 @@ v0.4.34–v0.4.35 visual QA updates
 - Odd-one-out categories corrected: a rotated-square diamond is not treated as a no-right-angle shape, and a symmetric arrow is not treated as an asymmetric shape.
 - Regression checks: 360 symmetry candidates with zero answer-key mismatches; 5,376 odd-one-out candidates with zero feature-category mismatches.
 - Full generator scan: 239,978 candidates across 105 family/level pools; zero empty pools and zero distractor-contract failures. All JavaScript syntax checks passed.
+
+
+v0.4.36 composite-counting rendering fix
+- Rectangular counting diagrams now size their SVG viewport to the generated grid height and rotate around the grid centre.
+- Triangular counting diagrams use a viewport/rotation origin that keeps the largest L3 grids inside the visible area.
+- Bounds regression: 1,230 candidates checked; zero rectangle or rotated-triangle clipping cases.
