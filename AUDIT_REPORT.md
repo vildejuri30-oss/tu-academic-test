@@ -1190,3 +1190,19 @@ Addressed the highest-priority reflection capacity issue. Previously the family 
 - Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.68; learner storage key and schema unchanged.
 
 This expands parameter capacity; it is not evidence of psychometric calibration. Remaining review items in the user's list are not yet implemented.
+
+
+## v0.4.69 — composite symmetry tasks
+
+Rebuilt the symmetry family to remove fake diversity from rotating the same single polygon and repeating phrasing variants.
+
+- Every item now uses a composite figure made from multiple asymmetric polygon components; L1/L2/L3 increase the number of component motifs and structural complexity.
+- The correct number of reflection axes is computed from the actual polygon-edge geometry: all 0–179° candidate axes are tested against the complete edge set. It is not read from a shape-name lookup table.
+- Each level contains all three outcomes (0, 1, and 2 axes), so the answer is not inferable from level alone.
+- 12 construction variants per axis-count target produce 36 tasks per level / 108 total. Variants rotate the complete composition and vary the asymmetric motif; wording variants do not multiply capacity.
+- Per-level candidate counts: 36 / 36 / 36. Axis-count distributions: L1: 0, 1, 2; L2: 0, 1, 2; L3: 0, 1, 2.
+- Geometry-derived key checks: 0 target/count mismatches. Cross-level parameter-semantic overlap: 0 / 0 / 0; exact rendered SVG overlap: 0 / 0 / 0.
+- Full M03 regression: 28908 candidates across 42 pools; empty pools 0, within-pool complete duplicates 0, four-option contract failures 0.
+- Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.69; learner storage key and schema unchanged.
+
+The geometry checker validates reflection symmetry of the generated polygon-edge sets at integer-degree axes. This is a structural generator check, not psychometric calibration or expert review. Remaining findings from the user's audit are not yet implemented.
