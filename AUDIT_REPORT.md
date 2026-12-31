@@ -1255,3 +1255,19 @@ Replaced the answer±1/2 filler strategy for seven high-use curriculum families 
 - Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.72; learner storage key and schema unchanged.
 
 This change replaces generic numerical fillers only for the seven audited families. Other curriculum families still use the legacy fallback pending their own explicit error-model review. Distractor plausibility is a construct-design improvement, not evidence of psychometric calibration.
+
+
+## v0.4.73 — semantic capacity separated from wording variants (audit finding #6)
+
+The curriculum generator previously counted each phrasing variant as a separate capacity unit. Candidate pools retain their authored wording variants for display, but capacity and exhaustion now operate on normalized semantic parameters.
+
+- Added `semanticParams()`: removes `phr` from all families and removes `variant` for `numeric-sequence`, where it is only the prompt wording selector; sequence structure remains represented by kind and mathematical parameters.
+- `capacity()` now exposes `total` (rendered prompts), `unique` / `semanticTasks` (actual parameterized tasks), `promptVariants`, and `maxVariantsPerTask` separately.
+- Generator journal parameter hashes now use normalized semantic parameters, preventing the same mathematical task from being reissued merely under another wording. Semantic hashes also include normalized parameters.
+- Across 36 pools: rendered prompts 37866; semantic tasks 12652; additional wording variants 25214. Thus the raw prompt count is not presented as semantic capacity.
+- Family-level semantic capacities (L1/L2/L3): percent: 20/30/36; reverse-percent: 60/72/96; percent-change: 96/192/192; sequential-percent: 63/160/160; ratio: 30/60/60; scale: 9/15/8; motion: 1732/2868/3668; average-speed: 30/30/42; work: 56/90/90; mixture: 135/252/180; numeric-sequence: 200/280/120; numeric-odd: 665/190/665.
+- All 20 consecutive generated percent tasks had distinct normalized parameter signatures; repeated wording variants did not bypass the journal.
+- Full curriculum-generator regression: 37866 rendered candidates across 36 pools; empty pools 0, within-pool complete duplicates 0, four-option contract failures 0.
+- Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.73; learner storage key and schema unchanged.
+
+Existing journal records retain their historical hashes and are not rewritten; the new normalized signature governs newly issued tasks. The separate semantic-vs-wording distinction does not itself increase the mathematical problem space.
