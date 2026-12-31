@@ -18,6 +18,14 @@ const svgChart=(vals,labels,kind='bar')=>{
  const sectors=vals.map((v,i)=>{const end=angle+v/total*360,rad=a=>a*Math.PI/180,x1=90+70*Math.cos(rad(angle)),y1=90+70*Math.sin(rad(angle)),x2=90+70*Math.cos(rad(end)),y2=90+70*Math.sin(rad(end)),large=end-angle>180?1:0,path='M90 90 L'+x1+' '+y1+' A70 70 0 '+large+' 1 '+x2+' '+y2+' Z';const s='<path d="'+path+'" fill="'+colors[i]+'" stroke="#fff" stroke-width="1"/>';angle=end;return s;}).join('');
  return '<svg viewBox="0 0 280 180" role="img" aria-label="sektordiagramm">'+sectors.replaceAll('cx="90"','cx="80"').replaceAll('cy="90"','cy="90"')+vals.map((v,i)=>'<rect x="170" y="'+(25+i*32)+'" width="10" height="10" fill="'+colors[i]+'"/><text x="185" y="'+(34+i*32)+'" font-size="11">'+labels[i]+': '+v+'</text>').join('')+'</svg>';
 };
+const svgDataChart=(series,labels,{kind='bar',max=10}={})=>{
+ const colors=['#1264d8','#e07828'],y=v=>145-(v/max)*120;
+ if(kind==='pie'){const vals=series[0].values,total=vals.reduce((a,b)=>a+b,0);let angle=-90;const sectors=vals.map((v,i)=>{const end=angle+v/total*360,rad=a=>a*Math.PI/180,x1=90+70*Math.cos(rad(angle)),y1=90+70*Math.sin(rad(angle)),x2=90+70*Math.cos(rad(end)),y2=90+70*Math.sin(rad(end)),large=end-angle>180?1:0,path='M90 90 L'+x1+' '+y1+' A70 70 0 '+large+' 1 '+x2+' '+y2+' Z';angle=end;return '<path d="'+path+'" fill="'+colors[i]+'" stroke="#fff"/>';}).join('');return '<svg viewBox="0 0 300 190" role="img" aria-label="sektordiagramm">'+sectors+vals.map((v,i)=>'<rect x="175" y="'+(35+i*30)+'" width="10" height="10" fill="'+colors[i]+'"/><text x="192" y="'+(44+i*30)+'" font-size="11">'+labels[i]+': '+(v*1000)+' ('+Math.round(v/total*100)+'%)</text>').join('')+'</svg>';}
+ const ticks=[0,Math.round(max/4),Math.round(max/2),Math.round(max*3/4),max],grid=ticks.map(v=>'<path d="M38 '+y(v)+' H300" stroke="#d7e0eb"/><text x="30" y="'+(y(v)+4)+'" text-anchor="end" font-size="9" fill="#66758b">'+v+'</text>').join('');
+ const plots=series.map((ser,si)=>kind==='bar'?ser.values.map((v,i)=>'<rect x="'+(48+i*62+si*18)+'" y="'+y(v)+'" width="15" height="'+(145-y(v))+'" fill="'+colors[si]+'"/>').join():'<polyline points="'+ser.values.map((v,i)=>(58+i*70)+','+y(v)).join(' ')+'" fill="none" stroke="'+colors[si]+'" stroke-width="3"/>'+ser.values.map((v,i)=>'<circle cx="'+(58+i*70)+'" cy="'+y(v)+'" r="4" fill="'+colors[si]+'"/>').join('')).join('');
+ const labs=labels.map((v,i)=>'<text x="'+(58+i*70)+'" y="166" text-anchor="middle" font-size="10">'+v+'</text>').join(''),legend=series.map((v,i)=>'<rect x="'+(42+i*130)+'" y="178" width="9" height="9" fill="'+colors[i]+'"/><text x="'+(55+i*130)+'" y="186" font-size="9">'+v.name+'</text>').join('');
+ return '<svg viewBox="0 0 320 195" role="img" aria-label="andmegraafik"><path d="M38 10 V150 H305" stroke="#66758b" fill="none"/>'+grid+plots+labs+legend+'</svg>';
+};
 const svgGrid=(w,h,cutW,cutH,cutType='rect')=>'<svg viewBox="0 0 180 140" role="img" aria-label="ruudustikuga pindala"><rect x="10" y="10" width="'+(w*10)+'" height="'+(h*10)+'" fill="#9cc5ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:w-1},(_,i)=>'<path d="M'+(20+i*10)+' 10 V'+(10+h*10)+'" stroke="#fff"/>').join('')+Array.from({length:h-1},(_,i)=>'<path d="M10 '+(20+i*10)+' H'+(10+w*10)+'" stroke="#fff"/>').join('')+(cutW&&cutH?(cutType==='triangle'||cutType==='double-triangle'?'<path d="M'+(10+(w-cutW)*10)+' '+(10+h*10)+' L'+(10+w*10)+' '+(10+h*10)+' L'+(10+w*10)+' '+(10+(h-cutH)*10)+' Z" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>':'<rect x="'+(10+(w-cutW)*10)+'" y="'+(10+(h-cutH)*10)+'" width="'+(cutW*10)+'" height="'+(cutH*10)+'" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>')+(cutType==='double-triangle'?'<path d="M10 10 L'+(10+cutW*10)+' 10 L10 '+(10+cutH*10)+' Z" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>':''):'')+'</svg>';
 const make=(type,level,params,question,answer,wrong,explanation)=>{
  const a=String(answer),w=[...new Set(wrong.map(String).filter(x=>x!==a))];
@@ -131,24 +139,21 @@ function candidates(type,level=1){
    }
   }else if(type==='data-graph'){
   const labels=['I','II','III','IV'];
-  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++){
-   const vals=[a,b,cc,d],sorted=[...vals].sort((x,y)=>x-y);
-   if(level===1){
-    const idx=(a+b+cc+d)%4,answer=vals[idx],wrong=[vals[(idx+1)%4],vals[(idx+2)%4],vals[(idx+3)%4]];
-    push({vals,ask:'read-value',idx,chart:'bar'},'Loe tulpdiagrammilt perioodi '+labels[idx]+' väärtus.<div class="shape-row">'+svgChart(vals,labels,'bar')+'</div>',answer,wrong,'Leia horisontaalteljelt periood '+labels[idx]+' ja loe selle tulba kõrgus vertikaalteljelt.');
-   }else if(level===2){
-    for(let idx=0;idx<3;idx++){
-     const delta=vals[idx+1]-vals[idx],answer=delta,wrong=[-delta,delta+2,delta-2];
-     const question='Kui palju muutus väärtus perioodist '+labels[idx]+' perioodini '+labels[idx+1]+'? Arvuta hilisem väärtus miinus varasem väärtus.';
-     push({vals,ask:'consecutive-change',idx,chart:'line'},question+'<div class="shape-row">'+svgChart(vals,labels,'line')+'</div>',answer,wrong,'Leia graafikult perioodide '+labels[idx]+' ja '+labels[idx+1]+' väärtused. Muutus = hilisem väärtus − varasem väärtus. Positiivne tulemus tähendab kasvu, negatiivne langust.');
-    }
-   }else{
-    for(const ask of ['mean','median']){
-     const answer=ask==='mean'?fmt(vals.reduce((sum,v)=>sum+v,0)/4):fmt((sorted[1]+sorted[2])/2);
-     const wrong=ask==='mean'?[fmt(Math.max(...vals)),fmt(Math.min(...vals)),fmt(vals.reduce((sum,v)=>sum+v,0)/3)]:[fmt(sorted[0]),fmt(sorted[3]),fmt((sorted[0]+sorted[2])/2)];
-     const question=ask==='mean'?'Leia nelja perioodi aritmeetiline keskmine väärtus.':'Leia nelja perioodi mediaan.';
-     push({vals,ask,chart:'line'},question+'<div class="shape-row">'+svgChart(vals,labels,'line')+'</div>',answer,wrong,ask==='mean'?'Liida kõik neli väärtust ja jaga summa neljaga.':'Järjesta neli väärtust. Mediaan on kahe keskmise väärtuse aritmeetiline keskmine.');
-    }
+  if(level===1){
+   for(let a=1;a<=9;a++)for(let b=1;b<=9;b++)for(let c=1;c<=9;c++)for(let d=1;d<=9;d++)for(let idx=0;idx<4;idx++){
+    const vals=[a,b,c,d].map(v=>v*10),answer=vals[idx],wrong=[vals[(idx+1)%4],vals[(idx+2)%4],vals[(idx+3)%4]];
+    push({kind:'single-series-read',vals,idx,chart:'bar',scale:10},'Diagrammi teljel on skaala ×10. Leia perioodi '+labels[idx]+' väärtus.'+'<div class="shape-row">'+svgDataChart([{name:'Müük',values:[a,b,c,d]}],labels,{kind:'bar',max:10})+'</div>',answer,wrong,'Loe tulba kõrgus teljelt ja korruta see kümnega. Skaala ×10 tähendab, et üks ühik graafikul vastab kümnele tegelikule ühikule.');
+   }
+  }else if(level===2){
+   for(let a=1;a<=4;a++)for(let b=1;b<=4;b++)for(let c=1;c<=4;c++)for(let d=1;d<=4;d++)for(let e=1;e<=4;e++)for(let f=1;f<=4;f++){
+    const x=[a,b,c,d],y=[e,f,5-e,5-f];if(x.every((v,i)=>v===y[i]))continue;
+    const idx=(a+b+c+d+e+f)%3,dx=x[idx+1]-x[idx],dy=y[idx+1]-y[idx],answer=(dx-dy)*100,wrong=[(dx+dy)*100,(dy-dx)*100,dx*100];
+    push({kind:'two-series-change-difference',x,y,idx,scale:100},'Graafikul on kaks näitajat, skaala ×100. Kui palju erineb sinise joone muutus oranži joone muutusest perioodide '+labels[idx]+' ja '+labels[idx+1]+' vahel?'+'<div class="shape-row">'+svgDataChart([{name:'Sinine',values:x},{name:'Oranž',values:y}],labels,{kind:'line',max:4})+'</div>',answer,wrong,'Arvuta mõlema joone muutus: hilisem väärtus miinus varasem väärtus. Lahuta sinise joone muutusest oranži joone muutus ning korruta tulemus sajaga.');
+   }
+  }else{
+   for(let a=10;a<=40;a+=5)for(let b=10;b<=40;b+=5)for(let c=10;c<=40;c+=5)for(let d=10;d<=40;d+=5){
+    const vals=[a,b,c,d],total=vals.reduce((u,v)=>u+v,0),idx=(a+b+c+d)%4,share=vals[idx]/total*100,answer=Math.round(share/5)*5,wrong=[Math.max(0,answer-10),Math.min(100,answer+10),Math.round(vals[idx]/Math.max(...vals)*100/5)*5];
+    push({kind:'approximate-share',vals,idx,scale:1000,chart:'pie'},'Sektordiagramm näitab nelja perioodi väärtusi skaalal ×1000. Ligikaudu mitu protsenti moodustab periood '+labels[idx]+' kogusummast?'+'<div class="shape-row">'+svgDataChart([{name:'Osakaal',values:vals}],labels,{kind:'pie'})+'</div>',answer,wrong,'Jaga valitud sektori väärtus kõigi sektorite summaga ja korruta sajaga. Ümarda lähima viie protsendipunktini.');
    }
   }
  }else if(type==='graph-assertion'){
