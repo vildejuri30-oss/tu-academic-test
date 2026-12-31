@@ -131,14 +131,14 @@ function candidates(type,level){
   ];
   for(let si=0;si<sets.length;si++)for(let phase=0;phase<sets[si].length;phase++)for(let ask=0;ask<asks.length;ask++)for(let form=0;form<4;form++){
    const p=sets[si];if(3+form<p.length)continue;const seq=Array.from({length:3+form},(_,i)=>p[(i+phase)%p.length]),answer=p[(3+form+phase)%p.length];
-   out.push({type,level,params:{type,level,pattern:p,phase,ask,displayLength:3+form},question:asks[ask]+'<div class="shape-row">'+seq.map(x=>card(x)).join('')+'<span class="shape-card question-mark">?</span></div>',answer,choices:distractors(answer,SHAPES,'sequence'),explanation:'Jadas kordub sama kujundite järjestus. Võrdle järjestikuseid elemente ja jätka korduvat mustrit.'});
+   out.push({type,level,params:{type,level,pattern:p,phase,ask,displayLength:3+form},question:asks[ask]+'<div class="shape-row">'+seq.map(x=>card(x)).join('')+'<span class="shape-card question-mark">?</span></div>',answer,choices:distractors(answer,SHAPES,'sequence'),explanation:'Jada tsükkel on '+p.join(' → ')+'. Nähtud '+seq.length+' elementi läbivad tsükli; järgmine element on '+answer+'.'});
   }
  } else if(type==='rotation'){
   const angles=level===1?[90,180]:level===2?[45,135,225,315]:[30,60,120,150,210,240,300,330];
   const shapes=['l','asym']; // Asymmetric silhouettes keep all 45°/90° rotation states visually distinct.
   for(const kind of shapes)for(const start of [0,90,180,270])for(const angle of angles)for(let ask=0;ask<asks.length;ask++){
    const expected=(start+angle)%360;
-   out.push({type,level,params:{type,level,kind,start,angle,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,start)+'<span class="arrow-sep">→</span><span class="shape-card question-mark">?</span></div><p class="muted">Pööra kujundit '+angle+'° päripäeva.</p>',answer:String(expected),choices:distractors(expected,[0,45,90,135,180,225,270,315],'rotation').map(Number),explanation:'Päripäevane pööramine liidab algasendile '+angle+'°. Kujundi kuju jääb samaks; muutub ainult selle orientatsioon.'});
+   out.push({type,level,params:{type,level,kind,start,angle,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,start)+'<span class="arrow-sep">→</span><span class="shape-card question-mark">?</span></div><p class="muted">Pööra kujundit '+angle+'° päripäeva.</p>',answer:String(expected),choices:distractors(expected,[0,45,90,135,180,225,270,315],'rotation').map(Number),explanation:'Algasend on '+start+'°. Lisa päripäevane pööre '+angle+'°: '+start+'° + '+angle+'° = '+(start+angle)+'°. Täisringi 360° võrra taandades saad '+expected+'°. Kuju ei muutu.'});
   }
  } else if(type==='reflection'){
   const shapes=['l','asym','asym2','asym3','asym4'];
@@ -149,7 +149,7 @@ function candidates(type,level){
    const kind=shapes[si],axisAngle=axes[ai],orientation=orientations[oi],ask=(si+ai+oi)%asks.length;
    const correct='mirror-'+axisAngle,perpendicular=(axisAngle+90)%180;
    const choices=['same','rotation-180','mirror-'+perpendicular];
-   out.push({type,level,params:{type,level,kind,axisAngle,orientation,ask,shapeIndex:si,orientationStep:level===1?90:level===2?45:30},question:asks[ask]+' Peegeldustelg: '+axisName(axisAngle)+'.<div class="shape-row"><span class="shape-card">'+reflectionQuestionSvg(kind,orientation,axisAngle)+'</span><span class="arrow-sep">│</span><span class="shape-card question-mark">?</span></div>',answer:correct,choices,explanation:'Peegeldustelg on '+axisName(axisAngle)+'. Peegeldamisel jääb iga punkt telje suhtes samale kaugusele, kuid telje vastaspoolele. Algkuju orientatsioon on '+orientation+'°; peegeldus tehakse pärast selle orientatsiooni arvestamist.'});
+   out.push({type,level,params:{type,level,kind,axisAngle,orientation,ask,shapeIndex:si,orientationStep:level===1?90:level===2?45:30},question:asks[ask]+' Peegeldustelg: '+axisName(axisAngle)+'.<div class="shape-row"><span class="shape-card">'+reflectionQuestionSvg(kind,orientation,axisAngle)+'</span><span class="arrow-sep">│</span><span class="shape-card question-mark">?</span></div>',answer:correct,choices,explanation:'Telg on '+axisName(axisAngle)+' ('+axisAngle+'°) ja algkuju orientatsioon '+orientation+'°. Peegeldamisel jääb iga punkt teljest sama kaugele, kuid teisele poole. Suunatud orientatsiooni kontrollarvutus: (2 × '+axisAngle+'° − '+orientation+'°) mod 360° = '+((2*axisAngle-orientation+360*4)%360)+'°. Õige teisenduse tunnus on '+correct+'.'});
   }
  } else if(type==='counting'){
   // Parameterized polygon cards, compound cards and line-intersection diagrams.
@@ -157,7 +157,7 @@ function candidates(type,level){
   if(level===1){
    for(const kind of shapeKinds)for(let ask=0;ask<3;ask++)for(let variant=0;variant<12;variant++){
     const n=polygonSides[kind];
-    out.push({type,level,params:{type,level,kind,ask,variant},question:['Mitu külge on kujundil?','Mitu külge kujundil kokku on?','Loenda kujundi kõik küljed.'][ask]+'<div class="shape-row">'+card(kind,variant*30)+'</div>',answer:n,choices:distractors(n,[n-2,n-1,n+1,n+2,n+3],'counting').map(Number),explanation:'Hulknurga külgede ja tippude arv on võrdne. Loenda iga külg või tipp üks kord.'});
+    out.push({type,level,params:{type,level,kind,ask,variant},question:['Mitu külge on kujundil?','Mitu külge kujundil kokku on?','Loenda kujundi kõik küljed.'][ask]+'<div class="shape-row">'+card(kind,variant*30)+'</div>',answer:n,choices:distractors(n,[n-2,n-1,n+1,n+2,n+3],'counting').map(Number),explanation:'Kujund on '+({tri:'kolmnurk',square:'ruut',diamond:'romb',pent:'viisnurk',hex:'kuusnurk',hept:'seitsenurk',oct:'kaheksanurk'}[kind]||kind)+'. Sellel on '+n+' külge ja '+n+' tippu. Iga külg ühendab kaht järjestikust tippu; vastus '+n+'.'});
    }
    const compoundSets=[];
    for(let i=0;i<shapeKinds.length;i++)for(let j=i;j<shapeKinds.length;j++)compoundSets.push([shapeKinds[i],shapeKinds[j]]);
@@ -178,13 +178,13 @@ function candidates(type,level){
     const kinds=Array.from({length:count},(_,i)=>shapeKinds[(a+i*b+relation)%shapeKinds.length]);
     const n=kinds.reduce((s,k)=>s+polygonSides[k],0),askType=ask<3?0:1,phr=ask%3;
     const visual=kinds.map(k=>card(k)).join('');
-    out.push({type,level,params:{type,level,a,b,relation,ask},question:(askType===0?['Mitu eraldi kujundit on kaardil?','Kui palju üksikuid kujundeid on näha?','Loenda kõik eraldi kujundid.'][phr]:['Mitu külge on kõigil kujunditel kokku?','Kui palju külgi on kujunditel kokku?','Liida kõigi kujundite küljed.'][phr])+'<div class="shape-row">'+visual+'</div>',answer:askType===0?count:n,choices:distractors(askType===0?count:n,[askType===0?count-1:n-1,askType===0?count+1:n+1,askType===0?count+2:n+2,askType===0?count+3:n+3],'counting').map(Number),explanation:askType===0?'Loenda eraldi suletud kujundid.':'Liida iga kujundi küljed kokku; ühtegi külge ei jäeta vahele.'});
+    out.push({type,level,params:{type,level,a,b,relation,ask},question:(askType===0?['Mitu eraldi kujundit on kaardil?','Kui palju üksikuid kujundeid on näha?','Loenda kõik eraldi kujundid.'][phr]:['Mitu külge on kõigil kujunditel kokku?','Kui palju külgi on kujunditel kokku?','Liida kõigi kujundite küljed.'][phr])+'<div class="shape-row">'+visual+'</div>',answer:askType===0?count:n,choices:distractors(askType===0?count:n,[askType===0?count-1:n-1,askType===0?count+1:n+1,askType===0?count+2:n+2,askType===0?count+3:n+3],'counting').map(Number),explanation:askType===0?'Kaardil on '+count+' eraldi suletud kujundit. Loenda iga eraldi kontuur üks kord: vastus '+count+'.':'Kujundite külgede arvud on '+kinds.map(k=>polygonSides[k]).join(' + ')+'. Summa: '+kinds.map(k=>polygonSides[k]).join(' + ')+' = '+n+' külge.'});
    }
   } else {
    for(let intersections=1;intersections<=6;intersections++)for(let inner=0;inner<=5;inner++)for(let closed=1;closed<=4;closed++)for(let ask=0;ask<3;ask++){
     const answer=ask===0?intersections:ask===1?inner:closed;
     const lines='<svg viewBox="0 0 220 110" role="img" aria-label="joonte skeem"><g stroke="#1264d8" stroke-width="3" fill="none">'+Array.from({length:intersections},(_,i)=>{const x=18+i*32;return '<path d="M'+(x-8)+' 35 L'+(x+8)+' 67 M'+(x-8)+' 67 L'+(x+8)+' 35"/>';}).join('')+Array.from({length:inner},(_,i)=>'<path d="M'+(12+i*32)+' 12 L'+(28+i*32)+' 12"/>').join('')+'</g><g fill="#eaf3ff" stroke="#1264d8">'+Array.from({length:closed},(_,i)=>'<circle cx="'+(18+i*40)+'" cy="88" r="7"/>').join('')+'</g></svg>';
-    out.push({type,level,params:{type,level,intersections,inner,closed,ask},question:(ask===0?'Mitu lõikepunkti on joonisel?':ask===1?'Mitu sisemist sirglõiku on kujutatud?':'Mitu suletud märgitud elementi on joonisel?')+'<div class="shape-row">'+lines+'</div>',answer,choices:distractors(answer,[answer-2,answer-1,answer+1,answer+2,answer+3],'counting').map(Number),explanation:ask===0?'Loenda ainult joonte tegelikud ristumiskohad.':ask===1?'Loenda sisemised sirglõigud, mitte välispiiri.':'Loenda iga suletud märgitud elementi üks kord.'});
+    out.push({type,level,params:{type,level,intersections,inner,closed,ask},question:(ask===0?'Mitu lõikepunkti on joonisel?':ask===1?'Mitu sisemist sirglõiku on kujutatud?':'Mitu suletud märgitud elementi on joonisel?')+'<div class="shape-row">'+lines+'</div>',answer,choices:distractors(answer,[answer-2,answer-1,answer+1,answer+2,answer+3],'counting').map(Number),explanation:ask===0?'Joonisel on '+intersections+' tegelikku ristumiskohta; iga ristumispaar loetakse ühe punktina. Vastus: '+intersections+'.':ask===1?'Sisemisi eraldi sirglõike on '+inner+'. Ära arvesta välispiiri. Vastus: '+inner+'.':'Märgitud suletud elemente on '+closed+'. Iga ring loetakse üheks elemendiks. Vastus: '+closed+'.'});
    }
   }
  } else if(type==='odd-one-out'){
@@ -220,11 +220,11 @@ function candidates(type,level){
   const triDistractors=(answer,n)=>[n*(n+1)/2,answer-1,answer+n].filter((v,i,a)=>v!==answer&&v>0&&a.indexOf(v)===i).slice(0,3);
   for(let w=ranges.rect[0];w<=ranges.rect[1];w++)for(let h=ranges.rect[0];h<=ranges.rect[1];h++)for(const rot of [0,180])for(let phr=0;phr<3;phr++){
    const answer=w*(w+1)*h*(h+1)/4,question=['Mitu ristkülikut on ruudustikus kokku?','Loenda kõik võimalikud ristkülikud, mille küljed järgivad ruudustiku jooni.','Kui palju erineva suurusega ristkülikuid saab joonisel moodustada?'][phr];
-   out.push({type,level,params:{type,level,kind:'rectangles',w,h,rot,phr},question:question+'<div class="shape-row">'+rectSvg(w,h,rot)+'</div>',answer,choices:rectDistractors(answer,w,h),explanation:'Vali kaks vertikaalset ja kaks horisontaalset piirjoont. Ristkülikute arv on C(w+1,2) × C(h+1,2), ehk w(w+1)h(h+1)/4.'});
+   out.push({type,level,params:{type,level,kind:'rectangles',w,h,rot,phr},question:question+'<div class="shape-row">'+rectSvg(w,h,rot)+'</div>',answer,choices:rectDistractors(answer,w,h),explanation:'Ruudustikus on '+w+' veergu ja '+h+' rida. Vertikaalseid piirjooni on '+(w+1)+', valida saab C('+(w+1)+', 2) = '+(w*(w+1)/2)+'. Horisontaalseid piirjooni on '+(h+1)+', valida saab C('+(h+1)+', 2) = '+(h*(h+1)/2)+'. Korrutis: '+(w*(w+1)/2)+' × '+(h*(h+1)/2)+' = '+answer+' ristkülikut.'});
   }
   for(let n=ranges.tri[0];n<=ranges.tri[1];n++)for(const rot of [0,90,180,270])for(let phr=0;phr<3;phr++){
    const answer=Math.floor(n*(n+2)*(2*n+1)/8),question=['Mitu kolmnurka on jaotatud suure kolmnurga sees?','Loenda kõik väikesed ja suuremad kolmnurgad joonisel.','Kui palju kolmnurki saab joonisel moodustada?'][phr];
-   out.push({type,level,params:{type,level,kind:'triangles',n,rot,phr},question:question+'<div class="shape-row">'+triSvg(n,rot)+'</div>',answer,choices:triDistractors(answer,n),explanation:'Loenda kolmnurgad suuruse ja suuna järgi. Arvesse lähevad nii üksikutest väikestest osadest kui ka mitmest osast koosnevad suuremad kolmnurgad.'});
+   out.push({type,level,params:{type,level,kind:'triangles',n,rot,phr},question:question+'<div class="shape-row">'+triSvg(n,rot)+'</div>',answer,choices:triDistractors(answer,n),explanation:'Kolmnurga jaotuse sammude arv n = '+n+'. Kasuta valemit floor(n(n+2)(2n+1)/8): floor('+n+' × '+(n+2)+' × '+(2*n+1)+' / 8) = '+answer+'. See hõlmab kõiki suurusi, mitte ainult väikseid osi.'});
   }
  } else if(type==='cube-net'){
   const asks=['Milline tahk asub märgitud tahu vastas?','Leia tahk, mis jääb märgitud tahu vastasküljele.','Milline number paikneb kuubis märgitud tahuga vastastikku?'];
@@ -235,7 +235,7 @@ function candidates(type,level){
    const orient=foldCubeNet(cells);
    for(const shift of shifts)for(let target=0;target<6;target++)for(let ask=0;ask<3;ask++){
     const labels=cells.map((_,i)=>String((i+shift)%6+1)),normal=orient[target].n,opposite=orient.findIndex(o=>eq(o.n,neg(normal))),answer=labels[opposite],wrong=labels.filter((v,i)=>i!==opposite).slice(0,3);
-    out.push({type,level,params:{type,level,net,shift,target,ask,cells,labels,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,choices:wrong,explanation:'Voldi võrk mõttes kuubiks. Vastastahkude normaalvektorid on vastassuunalised; ühise serva või nurga kaudu kõrvuti olev tahk ei ole vastastahk.'});
+    out.push({type,level,params:{type,level,net,shift,target,ask,cells,labels,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,choices:wrong,explanation:'Märgitud tahk on '+labels[target]+'. Selle normaalvektor on ['+normal.join(', ')+']; vastastahul on vastassuunaline vektor ['+neg(normal).join(', ')+'], mis kuulub tahule '+answer+'.'});
    }
   }
  } else if(type==='cube-net-validity'){
@@ -247,7 +247,7 @@ function candidates(type,level){
   for(const {cells,net} of nets){const orient=foldCubeNet(cells);for(const shift of shifts){
    const labels=cells.map((_,i)=>String((i+shift)%6+1)),opposites=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(eq(orient[i].n,neg(orient[j].n)))opposites.push([labels[i],labels[j]]);
    const all=triples(labels),invalid=all.filter(t=>opposites.some(pair=>pair.every(v=>t.includes(v)))),valid=all.filter(t=>!invalid.includes(t));
-   for(const triple of invalid)for(let ask=0;ask<3;ask++){const answer=triple.join('/'),wrong=valid.slice(0,3).map(t=>t.join('/'));out.push({type,level,params:{type,level,net,shift,invalid:triple,ask,cells,labels,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,null)+'</div><p class="muted">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>',answer,choices:wrong,explanation:'Kuubi kolmes nähtavas tahus ei saa olla vastastahkude paari. Selles variandis kuuluvad kaks vastastahku samasse kolme tahu kombinatsiooni.'});}
+   for(const triple of invalid)for(let ask=0;ask<3;ask++){const answer=triple.join('/'),wrong=valid.slice(0,3).map(t=>t.join('/'));out.push({type,level,params:{type,level,net,shift,invalid:triple,ask,cells,labels,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,null)+'</div><p class="muted">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>',answer,choices:wrong,explanation:'Kombinatsioon '+triple.join('/')+' sisaldab vastastahkude paari '+opposites.find(pair=>pair.every(v=>triple.includes(v))).join(' ↔ ')+'. Kuubi kolmel nähtaval tahul ei saa vastastahud korraga esineda, seega see variant võimatu.'});}
   }}
  } else if(type==='matrix'){
   const rules=['union','remove','rotation','fill'];
@@ -289,7 +289,7 @@ function candidates(type,level){
    const matrixVals=[a0,b0,ab,c0,d0,cd,ac,bd,null];
    const cells=matrixVals.map((v,idx)=>idx===8?'<div class="matrix-cell question-mark">?</div>':cellHtml(rule,v,kind)).join('');
    const ruleLabel=labels[rule];
-   const explain=rule==='union'?'Igas reas ja veerus liidetakse kahe esimese lahtri osad. Puuduv lahter sisaldab mõlema lähteruudu kõiki osi.':rule==='remove'?'Igas reas ja veerus eemaldatakse kattuvad osad. Alles jäävad ainult need osad, mis esinevad täpselt ühes lähteruudus.':rule==='rotation'?'Pöördenurgad liidetakse nelja asendiga tsüklis: 0°, 90°, 180°, 270°. Kolmanda lahtri nurk saadakse kahe esimese nurkade summana.':'Täidise indeksid liidetakse nelja värvi tsüklis. Kolmanda lahtri täidis saadakse kahe esimese täidise indeksite summana.'
+   const explain=rule==='union'?'Ühendamise reegel: puuduva lahtri väärtus = '+ac+' | '+bd+' = '+answer+'. Binaarselt ühendatakse mõlema lähteruudu märgitud osad.':rule==='remove'?'Erinevuse reegel (XOR): puuduva lahtri väärtus = '+ac+' XOR '+bd+' = '+answer+'. Alles jäävad ainult osad, mis esinevad täpselt ühes lähteruudus.':rule==='rotation'?'Pööramise reegel: veeru väärtused liidetakse moodulis 4. Puuduv lahter = ('+ac+' + '+bd+') mod 4 = '+answer+', ehk '+(answer*90)+'°.':'Täidise reegel: indeksid liidetakse moodulis 4. Puuduv lahter = ('+ac+' + '+bd+') mod 4 = '+answer+'. Värvi indeks on '+answer+'.'
    out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksi?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
   }
  } else if(type==='analogy'){
@@ -310,7 +310,7 @@ function candidates(type,level){
   for(let ti=0;ti<transformSets.length;ti++)for(const kind of shapes)for(const target of shapes)for(let sourceAngle of [0,90,180,270])for(let targetAngle of [0,90,180,270])for(let ask=0;ask<3;ask++){
    if(kind===target)continue;
    const ops=transformSets[ti],answer=code(ops),choices=transformSets.filter((_,i)=>i!==ti).map(code);
-   out.push({type,level,params:{type,level,transform:answer,kind,target,sourceAngle,targetAngle,ask},question:['Rakenda kujundile C sama teisenduste kombinatsioon nagu A → B.','Leia kujundi C tulemus, kui A → B näitab teisendusreeglit.','Milline kujutis näitab kujundi C tulemuse sama teisenduste kombinatsiooni rakendamisel?'][ask]+'<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,ops,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer,choices,explanation:'A → B reegel: '+label(ops)+'. Rakenda kõik need teisendused kujundile C.'});
+   out.push({type,level,params:{type,level,transform:answer,kind,target,sourceAngle,targetAngle,ask},question:['Rakenda kujundile C sama teisenduste kombinatsioon nagu A → B.','Leia kujundi C tulemus, kui A → B näitab teisendusreeglit.','Milline kujutis näitab kujundi C tulemuse sama teisenduste kombinatsiooni rakendamisel?'][ask]+'<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,ops,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer,choices,explanation:'A → B teisendusjada on: '+label(ops)+'. Rakenda sama järjekorras kujundile C (algorientatsioon '+targetAngle+'°). Vali tulemus, kus kõik '+ops.length+' teisendus'+(ops.length===1?' on rakendatud':'ed on rakendatud')+'.'});
   }
  } else if(type==='feature-sequence'){
   const shapes=level===2?['tri','square','diamond','pent','hex','arrow']:['l','asym']; // Rotation-bearing levels require asymmetric silhouettes.
@@ -319,18 +319,18 @@ function candidates(type,level){
     for(let inner=0;inner<3;inner++){
      const seq=[0,1,2,3].map(i=>(start+i*step*90)%360),answer=String((start+4*step)%4*90);
      const distract=['0','90','180','270'].filter(x=>x!==answer);
-     out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0,1,inner)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Kujund pöördub igas sammus sama nurga võrra. Sisemine märk ei muutu; jätka sama pöördenurka.'});
+     out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0,1,inner)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Iga samm pöörab kujundit '+(step*90)+'° päripäeva. Viimane nähtud nurk on '+((start+3*step)%4*90)+'°; järgmine on ('+((start+3*step)%4*90)+'° + '+(step*90)+'°) mod 360° = '+((start+4*step)%4*90)+'°. Sisemine märk jääb samaks.'});
     }
    }else if(level===2){
     const seq=[0,1,2,3].map(i=>(start+i*step)%4),answer='fill:'+((start+4*step)%4);
     const distract=['fill:0','fill:1','fill:2','fill:3'].filter(x=>x!==answer);
-    out.push({type,level,params:{type,level,feature:'fill',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(v=>'<span class="shape-card">'+featureSvg(kind,0,v)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Täidise toon muutub kindlas tsüklis. Jätka sama värvijärjestust.'});
+    out.push({type,level,params:{type,level,feature:'fill',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(v=>'<span class="shape-card">'+featureSvg(kind,0,v)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Täidise indeks suureneb igal sammul '+step+' võrra moodulis 4. Viimane indeks on '+((start+3*step)%4)+'; järgmine ('+((start+3*step)%4)+' + '+step+') mod 4 = '+((start+4*step)%4)+'.'});
    }else{
     for(let inner=0;inner<3;inner++){
      const seq=[0,1,2,3].map(i=>'<span class="shape-card">'+featureSvg(kind,(start+i*step*90)%360,(start+i*step)%3,1,(inner+i)%3)+'</span>').join('');
      const answer=((start+4*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+4)%3);
      const [angleNext,fillNext,innerNext]=answer.split(':').map(Number);const wrong=[((angleNext+90)%360)+':'+fillNext+':'+innerNext,angleNext+':'+((fillNext+1)%4)+':'+innerNext,angleNext+':'+fillNext+':'+((innerNext+1)%3)];
-     out.push({type,level,params:{type,level,feature:'combined',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq+'<b>?</b></div>',answer,choices:wrong,explanation:'Kolm tunnust muutuvad kindla sammuga: pöördenurk, täidis ja sisemine märk. Jätka iga tunnuse tsüklit eraldi.'});
+     out.push({type,level,params:{type,level,feature:'combined',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq+'<b>?</b></div>',answer,choices:wrong,explanation:'Arvuta tunnused eraldi: pöördenurk ('+start+' + 4×'+step+') mod 4 × 90° = '+angleNext+'°; täidis ('+start+' + 4×'+step+') mod 3 = '+fillNext+'; sisemine märk ('+inner+' + 4) mod 3 = '+innerNext+'. Koondvastus: '+answer+'.'});
     }
    }
   }
@@ -363,7 +363,7 @@ function candidates(type,level){
    if(choices.length!==3||new Set([answer,...choices]).size!==4)continue;
    const instruction=fold==='vertical'?'Voldi paber üks kord vertikaalselt pooleks.':'Voldi paber vertikaalselt ja seejärel horisontaalselt pooleks.';
    const countText=markCount===2?'Lõika volditud paberisse kaks eraldi kohta.':'Tee volditud paberisse üks lõige.';
-   out.push({type,level,params:{type,level,fold,marks,cut,ask,markCount},question:asks[ask]+'<div class="shape-row">'+foldedSvg(fold,cut,marks)+'</div><p class="muted">'+instruction+' '+countText+' Punased märgid näitavad lõikekohti volditud pakil.</p>',answer,choices,explanation:fold==='vertical'?'Ühe vertikaalse voldi korral peegeldub iga lõige ühe korra teisele poole voltimisjoont.':markCount===1?'Kahe ristuva voldi korral tekib ühest lõikest neli sümmeetrilist koopiat.':'Kahe ristuva voldi korral tekib kummastki lõikest neli koopiat. Kontrolli, et kõik kaheksa asukohta oleksid olemas.'});
+   out.push({type,level,params:{type,level,fold,marks,cut,ask,markCount},question:asks[ask]+'<div class="shape-row">'+foldedSvg(fold,cut,marks)+'</div><p class="muted">'+instruction+' '+countText+' Punased märgid näitavad lõikekohti volditud pakil.</p>',answer,choices,explanation:fold==='vertical'?'Algne lõige asub koordinaatidel ('+marks.map(p=>p.join(', ')).join(') ja (')+'). Vertikaalne volt peegeldab x-koordinaadi valemiga 120 − x. Lõplikud asukohad: '+points.map(p=>'('+p.join(', ')+')').join(', ')+'. Kokku '+points.length+' asukohta.':markCount===1?'Algne lõige ('+marks[0].join(', ')+') peegeldub vertikaalselt ja horisontaalselt. Neli lõplikku asukohta: '+points.map(p=>'('+p.join(', ')+')').join(', ')+'. Kokku '+points.length+' koopiat.':'Kaks algset lõiget on '+marks.map(p=>'('+p.join(', ')+')').join(' ja ')+'. Iga lõige annab kahe ristuva voldi tõttu neli asukohta. Lõplikud unikaalsed asukohad: '+points.map(p=>'('+p.join(', ')+')').join(', ')+'. Kokku '+points.length+' koopiat.'});
   }
  } else if(type==='symmetry'){
   // Count symmetry axes from the complete polygon-edge geometry of composite figures.
@@ -372,7 +372,7 @@ function candidates(type,level){
    const answer=String(built.axes.length);
    const asks=['Mitu sümmeetriatelge on liitkujundil?','Loenda kogu kujundi peegeldussümmeetria teljed.','Leia liitkujundi kõigi sümmeetriatelgede arv.'];
    const ask=(variant+targetAxes)%asks.length;
-   out.push({type,level,params:{type,level,targetAxes,variant,componentCount:built.polygons.length,rotation:built.rotation,axisAngles:built.axes},question:asks[ask]+'<div class="shape-row"><span class="shape-card">'+built.svg+'</span></div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Kontrolli kogu liitkujundit tervikuna. Peegeldustelg peab viima iga hulknurga serva teise samasuguse serva kohale. Telgede arv selles kujundis on '+answer+'.'});
+   out.push({type,level,params:{type,level,targetAxes,variant,componentCount:built.polygons.length,rotation:built.rotation,axisAngles:built.axes},question:asks[ask]+'<div class="shape-row"><span class="shape-card">'+built.svg+'</span></div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Liitkujund koosneb '+built.polygons.length+' hulknurgast. Kontrollitud telgede suunad (0°–179°): '+(built.axes.length?built.axes.join('°, ')+'°':'ühtegi telge ei leitud')+'. Ainult teljed, mis peegeldavad kogu servade hulka iseendale, loetakse. Kokku '+built.axes.length+' telge.'});
   }
  } else if(type==='underdetermined'){
   // All levels contain insufficient, inferable and contradictory evidence.
