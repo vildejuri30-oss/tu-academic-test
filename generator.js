@@ -37,7 +37,7 @@ const svg=(kind,rotation=0,mirror=false,flip=false)=>{
  return '<svg viewBox="0 0 100 100" role="img" aria-label="geomeetriline kujund"><g transform="'+(mirror?'translate(100 0) scale(-1 1) ':'')+(flip?'translate(0 100) scale(1 -1) ':'')+'rotate('+rotation+' 50 50)" fill="#eaf3ff" stroke="#1264d8" stroke-width="4" stroke-linejoin="round">'+body+'</g></svg>';
 };
 const card=(kind,rot=0,mir=false,flip=false)=>'<span class="shape-card">'+svg(kind,rot,mir,flip)+'</span>';
-const scaleSvg=(markup,scale)=>markup.replace(/<g transform="[^"]*"/,'<g transform="translate(50 50) scale('+scale+') translate(-50 -50)"');
+const scaleSvg=(markup,scale)=>markup.replace(/<g transform="([^"]*)"/,(match,transform)=>'<g transform="translate(50 50) scale('+scale+') translate(-50 -50) '+transform+'"');
 const featureSvg=(kind,rotation=0,fill=0,scale=1,inner=0)=>{let s=svg(kind,rotation).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][fill%4])+'"');s=scaleSvg(s,scale);if(inner===1)s=s.replace('</g></svg>','<circle cx="50" cy="50" r="6" fill="#d33"/></g></svg>');if(inner===2)s=s.replace('</g></svg>','<path d="M35 50 H65" stroke="#d33" stroke-width="4"/></g></svg>');return s;};
 const polygonSides={tri:3,square:4,diamond:4,pent:5,hex:6,hept:7,oct:8};
 const canonical=o=>JSON.stringify(o);
@@ -83,7 +83,7 @@ function candidates(type,level){
    ['tri','square','pent','hex'],['diamond','hept','tri','oct'],['square','pent','hept','diamond'],['hex','oct','tri','square'],['pent','diamond','oct','hept'],['tri','hex','diamond','square']
   ];
   for(let si=0;si<sets.length;si++)for(let phase=0;phase<sets[si].length;phase++)for(let ask=0;ask<asks.length;ask++)for(let form=0;form<4;form++){
-   const p=sets[si],seq=Array.from({length:3+form},(_,i)=>p[(i+phase)%p.length]),answer=p[(3+form+phase)%p.length];
+   const p=sets[si];if(3+form<p.length)continue;const seq=Array.from({length:3+form},(_,i)=>p[(i+phase)%p.length]),answer=p[(3+form+phase)%p.length];
    out.push({type,level,params:{type,level,pattern:p,phase,ask,displayLength:3+form},question:asks[ask]+'<div class="shape-row">'+seq.map(x=>card(x)).join('')+'<span class="shape-card question-mark">?</span></div>',answer,choices:distractors(answer,SHAPES,'sequence'),explanation:'Jadas kordub sama kujundite järjestus. Võrdle järjestikuseid elemente ja jätka korduvat mustrit.'});
   }
  } else if(type==='rotation'){
@@ -255,7 +255,7 @@ function candidates(type,level){
    const choices=[one,wrongA,shifted].filter(v=>v!==answer);
    while(new Set([answer,...choices]).size<4)choices.push(encode(cut,[[Math.max(10,px-5),py],[mirrorX,mirrorY]]));
    const foldLine=fold==='vertical'?'M60 10 V110':fold==='horizontal'?'M10 60 H110':fold==='diagonal'?'M10 10 L110 110':'M60 10 V110 M10 60 H110';
-   const qSvg='<svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/><path d="'+foldLine+'" stroke="#1264d8" stroke-dasharray="4 3" stroke-width="2"/><circle cx="'+px+'" cy="'+py+'" r="5" fill="#d33"/></svg>';
+   const mark=cut==='hole'?'<circle cx="'+px+'" cy="'+py+'" r="5" fill="#d33"/>':cut==='square'?'<rect x="'+(px-5)+'" y="'+(py-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(px-5)+' '+(py+5)+' L'+px+' '+(py-5)+' L'+(px+5)+' '+(py+5)+' Z" fill="#d33"/>';const qSvg='<svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/><path d="'+foldLine+'" stroke="#1264d8" stroke-dasharray="4 3" stroke-width="2"/>'+mark+'</svg>';
    out.push({type,level,params:{type,level,fold,x,y,cut,ask},question:asks[ask]+'<div class="shape-row">'+qSvg+'</div><p class="muted">Voldi jooned on sinise katkendjoonega. Punane märk tähistab lõiget.</p>',answer,choices:choices.slice(0,3),explanation:'Iga voltimisjoon peegeldab lõike teisele poole joont. Kahe voldi korral tekivad lõike sümmeetrilised koopiad mõlemas teljes.'});
   }
  } else if(type==='symmetry'){
