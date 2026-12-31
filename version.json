@@ -1,6 +1,6 @@
 {
-  "version": "0.4.63",
+  "version": "0.4.64",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.63: data graph progression from value lookup to consecutive change and distribution statistics."
+  "notes": "v0.4.64: graph assertion progression from extrema to change comparison and aggregate comparison."
 }
