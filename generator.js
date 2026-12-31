@@ -418,6 +418,50 @@ function makeItem(raw){
  const all=shuffle([answer,...choices]);
  return {type:raw.type,level:raw.level,skill:raw.type,params:raw.params,question:raw.question,answer,options:all.map(v=>({value:v,label:raw.type==='odd-one-out'?['I','II','III','IV'][Number(v)]:(raw.type==='matrix'?'':v),svg:optionSvg(raw,v)})),explanation:raw.explanation,visual:raw.type};
 }
+function explainDistractor(item,selected){
+ const p=item.params||{},value=String(selected),answer=String(item.answer);
+ if(value===answer)return '';
+ if(item.type==='rotation'){
+  const start=Number(p.start),angle=Number(p.angle),reverse=((start-angle)%360+360)%360;
+  if(Number(value)===reverse)return 'Valitud nurk '+value+'° vastab pööramisele vastupäeva. Ülesanne nõuab päripäevast pööret. Liida algasendile '+start+'° juurde '+angle+'° ja taanda tulemus 360° piiresse.';
+  if(Number(value)===angle)return 'Valitud '+value+'° arvestab ainult pöördenurka, kuid jätab algasendi '+start+'° lisamata. Pööra algkuju, mitte nullasendit.';
+  return 'Valitud '+value+'° ei vasta algasendi '+start+'° ja päripäevase pöörde '+angle+'° summale. Liida nurgad ning taanda täisringi võrra.';
+ }
+ if(item.type==='reflection'){
+  if(value==='same')return 'See variant jätab kujundi peegeldamata. Peegeldamisel peab iga punkt liikuma telje teisele poole sama kauguse võrra.';
+  if(value==='rotation-180')return 'See variant pöörab kujundit 180°, kuid pööramine ei ole peegeldamine. Peegeldus peab toimuma märgitud telje suhtes.';
+  if(value.startsWith('mirror-'))return 'Peegeldus on tehtud vale telje suhtes. Kasuta ülesandes märgitud '+p.axisAngle+'° telge, mitte valitud telge '+value.replace('mirror-','')+'°.';
+ }
+ if(item.type==='counting'){
+  const sides=Array.isArray(p.sideCounts)?p.sideCounts.map(Number):[];
+  if(sides.length){
+   const omitted=sides.findIndex(n=>String(sides.reduce((a,b)=>a+b,0)-n)===value);
+   if(omitted>=0)return 'Valitud koguarv '+value+' jätab ühe komponendi arvestamata. Külgede arvud on '+sides.join(' + ')+', seega tuleb kõik komponendid kokku liita.';
+   if(sides.includes(Number(value)))return 'Valitud '+value+' loendab ainult ühe kujundi. Pildil on '+sides.length+' eraldi kontuuri; liida kõik külgede arvud: '+sides.join(' + ')+' = '+answer+'.';
+   return 'Koguarv saadakse iga algse hulknurga külgede liitmisel. Ristumiskohad ei jaga külgi uuteks osadeks. Kontrollsumma: '+sides.join(' + ')+' = '+answer+'.';
+  }
+  const n=Number(answer);
+  if(Number(value)===n-1)return 'Vastus on ühe võrra liiga väike: tõenäoliselt jäi üks külg või tipp vahele. Hulknurgal on külgi ja tippe võrdselt, siin '+n+'.';
+  if(Number(value)===n+1)return 'Vastus on ühe võrra liiga suur: tõenäoliselt loeti mõni külg või tipp kaks korda. Siin on '+n+' külge.';
+  return 'Loenda kogu kontuur üks kord algusest lõpuni. Hulknurgal on sama arv külgi ja tippe; õige koguarv on '+n+'.';
+ }
+ if(item.type==='composite-counting'&&p.kind==='rectangles'){
+  const cells=Number(p.w)*Number(p.h);
+  if(Number(value)===cells)return 'Valitud '+value+' on üksnes ühikrakkude arv ('+p.w+' × '+p.h+'). Ristkülikute leidmiseks tuleb valida kaks vertikaalset ja kaks horisontaalset piirjoont; vastus on '+answer+'.';
+  return 'Ristkülik ei pea olema üks ühikrakk. Vali kaks vertikaalset ja kaks horisontaalset piirjoont; nende valikute korrutis annab '+answer+'.';
+ }
+ if(item.type==='matrix'){
+  const rule=p.rule,apply=(r,a,b)=>r==='union'?(a|b):r==='remove'?(a^b):(a+b)%4;
+  const left=apply(rule,Number(p.a0),Number(p.c0)),right=apply(rule,Number(p.b0),Number(p.d0));
+  return 'Valitud '+value+' ei vasta maatriksi reegli rakendamisele. Reegel '+rule+': vahetulemid on '+left+' ja '+right+'; puuduv lahter arvutatakse väärtuseks '+answer+'.';
+ }
+ if(item.type==='sequence'){
+  const pattern=Array.isArray(p.pattern)?p.pattern:[];
+  return 'Valitud kujund '+value+' ei jätka tsüklit '+pattern.join(' → ')+'. Jätka sama järjestust; järgmine element on '+answer+'.';
+ }
+ if(item.type==='analogy')return 'Valitud tulemus ei rakenda A → B teisenduste täielikku kombinatsiooni kujundile C. Reegel: '+(p.transform||'teisenduste jada')+'. Kontrolli, et ükski teisendus ei jääks vahele.';
+ return 'Valitud variant '+value+' ei vasta ülesande reeglile. Etalonlahendus: '+(item.explanation||'');
+}
 function optionSvg(raw,value){
  if(['odd-one-out','symmetry','underdetermined'].includes(raw.type))return '';
  if(raw.type==='paper-fold'){
@@ -483,5 +527,5 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  return {...item,id,hash:h,correctPosition:pos,options,issuedAt};
 }
 function capacity(type,level){const list=candidates(type,level);return {type,level,raw:list.length,unique:new Set(list.map(x=>hash(canonical(x.params)))).size};}
-window.M03Generator={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates,makeItem};
+window.M03Generator={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates,makeItem,explainDistractor};
 })();
