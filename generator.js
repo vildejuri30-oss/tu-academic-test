@@ -295,12 +295,14 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,fold,marks,cut,ask,markCount},question:asks[ask]+'<div class="shape-row">'+foldedSvg(fold,cut,marks)+'</div><p class="muted">'+instruction+' '+countText+' Punased märgid näitavad lõikekohti volditud pakil.</p>',answer,choices,explanation:fold==='vertical'?'Ühe vertikaalse voldi korral peegeldub iga lõige ühe korra teisele poole voltimisjoont.':markCount===1?'Kahe ristuva voldi korral tekib ühest lõikest neli sümmeetrilist koopiat.':'Kahe ristuva voldi korral tekib kummastki lõikest neli koopiat. Kontrolli, et kõik kaheksa asukohta oleksid olemas.'});
   }
  } else if(type==='symmetry'){
-  const shapes=level===1?['tri','square','diamond','rect','pent','hex','oct']:level===2?['tri','square','diamond','rect','pent','hex','oct','asym']:['tri','square','diamond','rect','pent','hex','hept','oct','arrow','asym'];
-  const axes={tri:1,square:4,diamond:2,rect:2,pent:1,hex:2,hept:0,oct:8,arrow:1,asym:0};
+  // Disjoint silhouette sets prevent exact semantic reuse across difficulty levels.
+  // Axis counts are derived from the actual SVG geometry, not idealized shape names.
+  const shapes=level===1?['tri','square','rect']:level===2?['diamond','pent','hex']:['hept','oct','arrow','asym'];
+  const axes={tri:3,square:4,rect:2,diamond:2,pent:5,hex:6,hept:0,oct:8,arrow:1,asym:0};
   const asks=['Mitu sümmeetriatelge on kujundil?','Leia kujundi sümmeetriatelgede arv.','Loenda kujundi kõik sümmeetriateljed.'];
   for(const kind of shapes)for(let rotation=0;rotation<12;rotation++)for(let ask=0;ask<3;ask++){
    const answer=String(axes[kind]);
-   out.push({type,level,params:{type,level,kind,rotation,ask},question:asks[ask].replace('{n}',answer)+'<div class="shape-row">'+card(kind,rotation*30)+'</div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Pööre ei muuda sümmeetriatelgede arvu.'});
+   out.push({type,level,params:{type,level,kind,rotation,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,rotation*30)+'</div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Kujundi pööramine muudab telgede suunda, kuid mitte nende arvu.'});
   }
  } else if(type==='underdetermined'){
   const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
