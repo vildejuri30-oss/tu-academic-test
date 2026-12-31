@@ -1127,3 +1127,18 @@ Rebuilt `graph-assertion`. The previous generator always used the same maximum-p
 - Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.64; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
+
+
+## v0.4.65 — logic-statements finite-model and wording audit
+
+Audited all six reasoning forms (variants 0–5) and the 20 category-label sets. Two quality defects were corrected:
+- Variant 0 explanation incorrectly claimed that the premises establish the existence of the named categories. They do not; the transitive universal conclusion remains valid even when one or more classes are empty. The explanation now states this explicitly.
+- Variant 2 distractor `Kõik B ei ole C` was linguistically ambiguous between “not all B are C” and “no B are C”. Replaced it with the explicit existential statement “At least one B is not C”.
+
+Finite-model verification for variants 0–3 enumerated every interpretation of three predicates over domains of size 1, 2 and 3 (512? not a pooled random sample; exhaustive per domain). In each non-empty-premise model class exactly the intended conclusion is entailed; no distractor is entailed. Variant 2 correctly has no satisfying model for a one-element domain because its premises require both an A∩B∩C witness and an A\C witness; domains of size 2 and 3 have 2 and 30 satisfying models respectively. Empty-class cases were retained for the universal forms.
+- Exact rendered semantic overlap: 0 across all level pairs. Candidate counts unchanged: 120 / 63 / 63.
+- All 246 rendered logic items have four distinct options.
+- All 27 advanced pools enumerated: 97721 candidates; zero empty pools, four-option contract failures, or within-pool complete duplicates. Cross-level overlap is claimed specifically for `logic-statements` only in this pass.
+- Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.65; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
