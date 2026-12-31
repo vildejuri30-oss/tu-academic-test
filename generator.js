@@ -87,7 +87,7 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,pattern:p,phase,ask,displayLength:3+form},question:asks[ask]+'<div class="shape-row">'+seq.map(x=>card(x)).join('')+'<span class="shape-card question-mark">?</span></div>',answer,choices:distractors(answer,SHAPES,'sequence'),explanation:'Jadas kordub sama kujundite järjestus. Võrdle järjestikuseid elemente ja jätka korduvat mustrit.'});
   }
  } else if(type==='rotation'){
-  const angles=level===1?[90,180]:level===2?[90,180,270]:[45,90,135,180,225,270,315];
+  const angles=level===1?[90,180]:level===2?[45,135,225,315]:[30,60,120,150,210,240,300,330];
   const shapes=['l','asym']; // Asymmetric silhouettes keep all 45°/90° rotation states visually distinct.
   for(const kind of shapes)for(const start of [0,90,180,270])for(const angle of angles)for(let ask=0;ask<asks.length;ask++){
    const expected=(start+angle)%360;
@@ -95,7 +95,8 @@ function candidates(type,level){
   }
  } else if(type==='reflection'){
   const shapes=['l','asym']; // No reflection axis or half-turn symmetry: all four answer states remain distinct.
-  for(const kind of shapes)for(const axis of ['vertical','horizontal'])for(const orientation of [0,90,180,270])for(let ask=0;ask<asks.length;ask++){
+  const orientations=level===1?[0]:level===2?[90]:[180,270];
+  for(const kind of shapes)for(const axis of ['vertical','horizontal'])for(const orientation of orientations)for(let ask=0;ask<asks.length;ask++){
    const correct=axis==='vertical'?'vertical-mirror':'horizontal-mirror';
    out.push({type,level,params:{type,level,kind,axis,orientation,ask},question:asks[ask]+' Telg: '+(axis==='vertical'?'vertikaalne':'horisontaalne')+'.<div class="shape-row">'+card(kind,orientation)+'<span class="arrow-sep">│</span><span class="shape-card question-mark">?</span></div>',answer:correct,choices:['same','vertical-mirror','horizontal-mirror','rotation-180'].filter(x=>x!==correct),explanation:'Peegeldamisel paiknevad punktid telje suhtes võrdsel kaugusel teisel pool telge. Peegeldus ei ole pööramine.'});
   }
@@ -183,9 +184,10 @@ function candidates(type,level){
    return svg(kind).replace('fill="#eaf3ff"','fill="'+fills[v%4]+'"');
   };
   const cellHtml=(rule,v,kind)=>'<div class="matrix-cell shape-card">'+drawCell(rule,v,kind)+'</div>';
+  const componentValues=level===1?[1,2,4,8]:level===2?[3,5,6,9,10,12]:[7,11,13,14,15];
   const opSets=[
-   {rule:'union',values:[1,2,3,4,5,8]},
-   {rule:'remove',values:[1,2,3,4,5,8]},
+   {rule:'union',values:componentValues},
+   {rule:'remove',values:componentValues},
    {rule:'rotation',values:[0,1,2,3]},
    {rule:'fill',values:[0,1,2,3]}
   ];
