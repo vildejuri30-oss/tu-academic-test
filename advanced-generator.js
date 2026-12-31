@@ -90,10 +90,12 @@ function candidates(type,level=1){
  }else if(type==='data-graph'){
   const labels=['I','II','III','IV'];
   const charts=level===1?['bar']:['line'];
-  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++)for(const chart of charts)for(let ask=0;ask<3;ask++){
-   const vals=[a,b,cc,d],idx=(a+b+cc+d)%4,answer=ask===0?vals[idx]:ask===1?Math.max(...vals)-Math.min(...vals):vals.reduce((s,v)=>s+v,0);
-   const question=ask===0?'Kui suur väärtus on '+labels[idx]+' perioodil?':ask===1?'Kui suur on suurima ja väikseima perioodi väärtuse vahe?':'Kui suur on nelja perioodi väärtuste summa?';
-   push({vals,ask,idx,chart},question+'<div class="shape-row">'+svgChart(vals,labels,chart)+'</div>',answer,[ask===0?vals[(idx+1)%4]:answer+2,ask===0?vals[(idx+2)%4]:Math.max(...vals),ask===0?vals[(idx+3)%4]:Math.min(...vals)],'Loe väärtused graafiku telgedelt või sektorite suurusest ning tee ainult küsitud tehe.');
+  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++)for(const chart of charts)for(const ask of (level===3?[3,4]:[0,1,2])){
+   const vals=[a,b,cc,d],idx=(a+b+cc+d)%4,sorted=[...vals].sort((x,y)=>x-y);
+   const answer=ask===0?vals[idx]:ask===1?Math.max(...vals)-Math.min(...vals):ask===2?vals.reduce((sum,v)=>sum+v,0):ask===3?fmt(vals.reduce((sum,v)=>sum+v,0)/4):fmt((sorted[1]+sorted[2])/2);
+   const question=ask===0?'Kui suur väärtus on '+labels[idx]+' perioodil?':ask===1?'Kui suur on suurima ja väikseima perioodi väärtuse vahe?':ask===2?'Kui suur on nelja perioodi väärtuste summa?':ask===3?'Leia nelja perioodi keskmine väärtus.':'Leia nelja perioodi mediaan.';
+   const wrong=ask===0?[vals[(idx+1)%4],vals[(idx+2)%4],vals[(idx+3)%4]]:ask===1?[answer+2,Math.max(...vals),Math.min(...vals)]:ask===2?[answer+2,Math.max(...vals),Math.min(...vals)]:ask===3?[fmt(Math.max(...vals)),fmt(Math.min(...vals)),fmt(vals.reduce((sum,v)=>sum+v,0)/3)]:[fmt(sorted[0]),fmt(sorted[3]),fmt((sorted[0]+sorted[3])/2)];
+   push({vals,ask,idx,chart},question+'<div class="shape-row">'+svgChart(vals,labels,chart)+'</div>',answer,wrong,'Loe kõik neli väärtust graafikult. Keskmise korral liida väärtused ja jaga neljaga; mediaani korral järjestada väärtused ning võtta kahe keskmise aritmeetiline keskmine.');
   }
  }else if(type==='graph-assertion'){
   const labels=['A','B','C','D'];
@@ -113,7 +115,7 @@ function candidates(type,level=1){
    ['haigrud','linnud','selgroogsed'],['porrulaugud','köögiviljad','taimed'],['romaanid','raamatud','teosed'],['jalgrattad','sõidukid','transpordivahendid'],
    ['õed','tervishoiutöötajad','töötajad'],['eurod','rahaühikud','mõõtühikud'],['kuubid','ruumilised kujundid','geomeetrilised objektid'],['vaalad','imetajad','loomad']
   ];
-  const variants=level===1?[0,2,4]:level===2?[0,1,5]:[0,1,2,3,4,5];
+  const variants=level===1?[0,4]:level===2?[1,5]:[2,3];
   for(let s=0;s<sets.length;s++)for(const variant of variants)for(let phr=0;phr<3;phr++){
    const [a,b,c]=sets[s];
    const forms=[
