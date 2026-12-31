@@ -49,10 +49,15 @@ Level differentiation
 - The five previously identical mathematics pools (`percent`, `ratio`, `scale`, `average-speed`, `mixture`) now use separate parameter bands at L1, L2, and L3. This provides different numerical loads but is not psychometric calibration and does not by itself prove a full conceptual difficulty progression.
 
 Validation boundaries
-- Exhaustive structural scan: 253,064 candidate items across all 35 families and three levels passed four-option uniqueness and single-key checks.
+- Latest exhaustive structural scan: 239,978 candidate items across all 35 families and three levels passed four-option uniqueness and single-key checks (v0.4.32).
 - Structural and arithmetic regression checks do not replace expert review of reasoning validity, task wording, semantic uniqueness, SVG rendering, or real-device acceptance.
 - The app is a preparation tool, not an official TÜ question bank or an official exam simulation.
 
 Deployment
 Upload the app-shell files to the repository root on GitHub Pages (HTTPS).
 Never upload exported learner JSON backups to this public repository.
+
+
+Prompt audit update — v0.4.33
+- Catch-up motion prompts now explicitly state same-direction travel and that the faster mover starts behind, matching the relative-speed formula.
+- Corrected one Estonian probability-question wording error.
