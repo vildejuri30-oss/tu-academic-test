@@ -829,3 +829,34 @@ Remediation required before claiming level calibration:
 4. Conduct expert content review and pilot testing; code-level checks alone cannot establish empirical difficulty.
 
 No application source or version metadata was changed for this finding. The app remains v0.4.49; this entry records an audit limitation rather than presenting an unvalidated quick patch as a fix.
+
+
+## Cross-level overlap remediation — v0.4.50
+
+The initial overlap finding was remediated for three spatial families without changing the learner-data schema:
+
+- Matrix union/remove tasks now use disjoint component-mask bands by level: L1 single-component masks, L2 two-component masks, L3 three/four-component masks.
+- Matrix fill tasks use disjoint shape sets by level.
+- Matrix rotation tasks use different asymmetric silhouettes by level.
+- Standalone rotation tasks use disjoint angle sets across levels.
+- Reflection tasks use disjoint starting orientations across levels.
+
+Semantic comparison of complete rendered prompt, answer, and sorted choices now reports:
+- Matrix: L1/L2 = 0, L2/L3 = 0, L1/L3 = 0 (3,042 / 9,738 / 5,586 candidates).
+- Rotation: 0 / 0 / 0 (64 / 128 / 256 candidates).
+- Reflection: 0 / 0 / 0 (16 / 16 / 32 candidates).
+
+Full regression across all three active generators:
+- 105 pools, 193,001 candidates.
+- Zero empty pools.
+- Zero four-option contract failures.
+- Zero duplicate complete candidate semantics within a pool.
+- Active generator files, service worker, and inline application script pass syntax compilation.
+- `APP_VERSION`, `version.json`, visible HTML labels, and service-worker cache are aligned at v0.4.50.
+- Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Limitations:
+- This patch removes exact cross-level item reuse in matrix, rotation, and reflection; it does not by itself prove a psychometrically valid monotonic difficulty progression.
+- Analogy remains unresolved: its three level pools still share the same task content. A proper redesign must introduce genuinely compositional transformations rather than only changing metadata or superficial parameters.
+- Other families identified in the earlier overlap audit remain to be reviewed individually.
+- Expert review, pilot testing, and real-device iPhone Safari verification remain outstanding.
