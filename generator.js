@@ -264,22 +264,35 @@ function candidates(type,level){
    }
   }
  } else if(type==='paper-fold'){
-  const folds=level===1?['vertical','horizontal']:level===2?['vertical','horizontal','vertical-horizontal']:['vertical','horizontal','vertical-horizontal','diagonal'];
   const asks=['Milline kujutis tekib pärast paberi täielikku lahtivoltimist?','Vali õige lahtivolditud paber.','Kuhu jäävad lõiked, kui paber uuesti lahti teha?'];
   const encode=(cut,points)=>cut+'|'+points.map(p=>p.join(',')).sort().join(';');
-  const paper=(cut,points)=>'<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':cut==='square'?'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(x-5)+' '+(y+5)+' L'+x+' '+(y-5)+' L'+(x+5)+' '+(y+5)+' Z" fill="#d33"/>').join('')+'</svg>';
-  for(const fold of folds)for(let x=1;x<=(fold==='horizontal'||fold==='diagonal'?8:4);x++)for(let y=1;y<=(fold==='vertical'||fold==='diagonal'?8:4);y++)for(const cut of ['hole','square'])for(let ask=0;ask<3;ask++){
-   const px=10+x*10,py=10+y*10,mirrorX=120-px,mirrorY=120-py;if(fold==='diagonal'&&x<=y)continue;if(fold==='vertical-horizontal'&&(x===5||y===5))continue;
-   let points=fold==='vertical'?[[px,py],[mirrorX,py]]:fold==='horizontal'?[[px,py],[px,mirrorY]]:fold==='diagonal'?[[px,py],[py,px]]:[[px,py],[mirrorX,py],[px,mirrorY],[mirrorX,mirrorY]];
-   const answer=encode(cut,points);
-   const one=encode(cut,[[px,py]]);
-   const wrongA=encode(cut,fold==='vertical'?[[px,py],[px,mirrorY]]:fold==='horizontal'?[[px,py],[mirrorX,py]]:fold==='diagonal'?[[px,py],[mirrorX,py]]:[[px,py],[mirrorX,py],[px,mirrorY]]);
-   const shifted=encode(cut,points.map(([xx,yy])=>[Math.min(110,xx+5),yy]));
-   const choices=[one,wrongA,shifted].filter(v=>v!==answer);
-   while(new Set([answer,...choices]).size<4)choices.push(encode(cut,[[Math.max(10,px-5),py],[mirrorX,mirrorY]]));
-   const foldLine=fold==='vertical'?'M60 10 V110':fold==='horizontal'?'M10 60 H110':fold==='diagonal'?'M10 10 L110 110':'M60 10 V110 M10 60 H110';
-   const mark=cut==='hole'?'<circle cx="'+px+'" cy="'+py+'" r="5" fill="#d33"/>':cut==='square'?'<rect x="'+(px-5)+'" y="'+(py-5)+'" width="10" height="10" fill="#d33"/>':'<path d="M'+(px-5)+' '+(py+5)+' L'+px+' '+(py-5)+' L'+(px+5)+' '+(py+5)+' Z" fill="#d33"/>';const qSvg='<svg viewBox="0 0 120 120"><rect x="10" y="10" width="100" height="100" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/><path d="'+foldLine+'" stroke="#1264d8" stroke-dasharray="4 3" stroke-width="2"/>'+mark+'</svg>';
-   out.push({type,level,params:{type,level,fold,x,y,cut,ask},question:asks[ask]+'<div class="shape-row">'+qSvg+'</div><p class="muted">Voldi jooned on sinise katkendjoonega. Punane märk tähistab lõiget.</p>',answer,choices:choices.slice(0,3),explanation:'Iga voltimisjoon peegeldab lõike teisele poole joont. Kahe voldi korral tekivad lõike sümmeetrilised koopiad mõlemas teljes.'});
+  const uniquePoints=points=>[...new Map(points.map(p=>[p.join(','),p])).values()];
+  const unfold=(fold,marks)=>{
+   const points=[];
+   for(const [x,y] of marks){
+    if(fold==='vertical')points.push([x,y],[120-x,y]);
+    else if(fold==='vertical-horizontal')points.push([x,y],[120-x,y],[x,120-y],[120-x,120-y]);
+   }
+   return uniquePoints(points).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+  };
+  const cutSvg=(cut,x,y)=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>';
+  const foldedSvg=(fold,cut,marks)=>'<svg viewBox="0 0 120 120" role="img" aria-label="kokkuvolditud paber"><rect x="10" y="10" width="'+(fold==='vertical'?50:50)+'" height="'+(fold==='vertical'?100:50)+'" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/>'+(fold==='vertical-horizontal'?'<path d="M10 60 H60" stroke="#1264d8" stroke-dasharray="4 3"/>':'')+marks.map(([x,y])=>cutSvg(cut,x,y)).join('')+'</svg>';
+  const unfoldedSvg=(cut,points)=>'<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cutSvg(cut,x,y)).join('')+'</svg>';
+  const config=level===1?{fold:'vertical',xs:[20,30,40,50],ys:[20,40,60,80,100],markCount:1}:level===2?{fold:'vertical-horizontal',xs:[20,30,40,50],ys:[20,30,40,50],markCount:1}:{fold:'vertical-horizontal',xs:[20,30,40,50],ys:[20,30,40,50],markCount:2};
+  const {fold,xs,ys,markCount}=config;
+  for(let xi=0;xi<xs.length;xi++)for(let yi=0;yi<ys.length;yi++)for(let variant=0;variant<(markCount===1?1:Math.min(3,xs.length-1));variant++)for(const cut of ['hole','square'])for(let ask=0;ask<3;ask++){
+   const marks=[[xs[xi],ys[yi]]];
+   if(markCount===2){const x2=xs[(xi+variant+1)%xs.length],y2=ys[(yi+variant+2)%ys.length];if(x2===marks[0][0]&&y2===marks[0][1])continue;marks.push([x2,y2]);}
+   const points=unfold(fold,marks),answer=encode(cut,points);
+   const one=encode(cut,marks),wrongAxis=encode(cut,unfold('vertical',marks)),missing=encode(cut,points.slice(0,-1));
+   const shifted=encode(cut,unfold(fold,marks.map(([x,y])=>[Math.min(50,x+10),y])));
+   const pool=[one,wrongAxis,missing,shifted].filter(v=>v!==answer);
+   const choices=[...new Set(pool)].slice(0,3);
+   while(choices.length<3){const dx=choices.length+1,alt=encode(cut,unfold(fold,marks.map(([x,y])=>[Math.max(20,x-dx*5),y])));if(alt!==answer&&!choices.includes(alt))choices.push(alt);else break;}
+   if(choices.length!==3||new Set([answer,...choices]).size!==4)continue;
+   const instruction=fold==='vertical'?'Voldi paber üks kord vertikaalselt pooleks.':'Voldi paber vertikaalselt ja seejärel horisontaalselt pooleks.';
+   const countText=markCount===2?'Lõika volditud paberisse kaks eraldi kohta.':'Tee volditud paberisse üks lõige.';
+   out.push({type,level,params:{type,level,fold,marks,cut,ask,markCount},question:asks[ask]+'<div class="shape-row">'+foldedSvg(fold,cut,marks)+'</div><p class="muted">'+instruction+' '+countText+' Punased märgid näitavad lõikekohti volditud pakil.</p>',answer,choices,explanation:fold==='vertical'?'Ühe vertikaalse voldi korral peegeldub iga lõige ühe korra teisele poole voltimisjoont.':markCount===1?'Kahe ristuva voldi korral tekib ühest lõikest neli sümmeetrilist koopiat.':'Kahe ristuva voldi korral tekib kummastki lõikest neli koopiat. Kontrolli, et kõik kaheksa asukohta oleksid olemas.'});
   }
  } else if(type==='symmetry'){
   const shapes=level===1?['tri','square','diamond','rect','pent','hex','oct']:level===2?['tri','square','diamond','rect','pent','hex','oct','asym']:['tri','square','diamond','rect','pent','hex','hept','oct','arrow','asym'];
