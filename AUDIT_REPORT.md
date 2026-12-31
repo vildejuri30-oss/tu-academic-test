@@ -615,3 +615,18 @@ The scan checks numeric domain plausibility and option uniqueness. It does not e
 A visual-semantic review found that the matrix rotation rule used the vertically symmetric arrow silhouette. Its 0° and 180° states render identically, as do its 90° and 270° states. The generator encoded four distinct rotation indices, but the learner could not distinguish all four answer states from the diagram. The rotation matrix now uses the asymmetric L-shaped figure, whose quarter-turn states are visually distinguishable.
 
 Validation scope: source-level correction confirmed in the matrix shape selector. A full generated-item/rendered-SVG collision scan and real-device visual acceptance remain required before release. No answer-generation arithmetic, active family list, learner-data key, or schema was changed.
+
+
+## Data-graph chart-reading validity — v0.4.42
+
+A review found that data-graph and graph-assertion items printed every plotted value directly beside bars/points and in the pie-chart legend. This bypassed graph-reading skills: learners could answer by copying labels without reading a scale. The pie-chart mode also asked for exact raw values without a clearly useful scale.
+
+Changes:
+- Bar and line charts now use a visible vertical axis with labelled 0, 2, 4, 6, 8, 10 ticks and grid lines.
+- Numeric labels were removed from individual bars and points; learners must read the plotted position against the axis.
+- The upper difficulty levels now use line charts instead of raw-value-labelled pie charts, keeping exact-value, range and sum questions interpretable on a common scale.
+
+Validation:
+- SVG coordinate mapping uses the same fixed 0–10 scale for both chart types; values 2–10 map consistently to grid positions.
+- All generated data values remain within the displayed scale.
+- This fixes answer leakage in chart presentation; visual legibility on actual iPhone Safari remains a separate release check.
