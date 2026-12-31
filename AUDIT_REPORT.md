@@ -1142,3 +1142,19 @@ Finite-model verification for variants 0–3 enumerated every interpretation of 
 - Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.65; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
+
+
+## v0.4.66 — matching uniqueness and clue-leakage audit
+
+The previous L3 matching generator supplied four positive assignments for the other four people. That made the target a trivial leftover rather than a genuine deduction. Reworked L3 to use five people/five cities and a mixed set of exclusion/assignment clues, requiring at least two explicit negative clues and never stating the target person's target-city pair.
+
+- L1: four-way assignment, exactly 3 clues; every candidate has exactly one valid permutation.
+- L2: four-way assignment, exactly 4 clues; every candidate has exactly one valid permutation.
+- L3: five-way assignment, 3–6 clues; at least 2 exclusion clues, no direct target assignment, exactly one valid permutation.
+- Candidate counts: 288 / 288 / 1800.
+- Independent exhaustive permutation solver: 2376 candidates checked; solution-count/answer mismatches 0.
+- Exact rendered semantic overlap: 0 across all level pairs; every item has four distinct answer options.
+- All 27 advanced pools enumerated: 97721 candidates; zero empty pools, four-option contract failures, or within-pool complete duplicates. Cross-level overlap is claimed specifically for `matching` only in this pass.
+- Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.66; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
