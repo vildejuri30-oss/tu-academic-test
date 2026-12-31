@@ -796,3 +796,36 @@ Validation:
 - Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 This audit corrects the key-to-rendered-geometry mismatch. It does not substitute for visual review on iPhone Safari or external expert review of task quality.
+
+
+## Cross-level semantic overlap audit — v0.4.49 (finding; remediation pending)
+
+A comparison of complete generated items (question markup, answer, and sorted answer choices) across L1/L2/L3 found that several families reuse identical items across levels. This is a curriculum-validity issue: different level labels do not establish increasing cognitive demand.
+
+Measured overlap counts (L1↔L2, L2↔L3, L1↔L3):
+- rotation: 64 / 96 / 64
+- reflection: 64 / 64 / 64
+- odd-one-out: 0 / 1,536 / 1,152
+- composite-counting: 210 / 366 / 174
+- cube-net: 198 / 594 / 198
+- cube-net-validity: 396 / 1,188 / 396
+- matrix: 9,180 / 9,858 / 9,180
+- analogy: 384 / 384 / 384
+- paper-fold: 384 / 480 / 384
+- symmetry: 252 / 288 / 252
+- underdetermined: 228 / 342 / 228
+
+No cross-level overlap was found in feature-sequence or sequence in this comparison. The overlap metric deliberately compares rendered question content, correct answer, and answer choices, while excluding level metadata and internal parameter labels.
+
+Important interpretation:
+- A nonzero overlap does not by itself prove that every repeated item is invalid; some skill families may intentionally reuse a rule at different difficulty levels.
+- However, complete overlap of the entire analogy pool, the reflection pool, and all L1 matrix candidates in higher levels is strong evidence that the present level labels do not consistently represent a controlled difficulty progression.
+- Do not claim psychometric calibration or validated L1/L2/L3 progression on the basis of pool sizes or formula checks.
+
+Remediation required before claiming level calibration:
+1. Define explicit cognitive-demand specifications for L1, L2, and L3 per family (e.g. number of simultaneous rules, transformation composition, distractor proximity, number of relevant visual elements, and reasoning steps).
+2. Generate level-specific parameter spaces from those specifications, not merely larger candidate pools.
+3. Re-run semantic overlap checks and document intentional exceptions.
+4. Conduct expert content review and pilot testing; code-level checks alone cannot establish empirical difficulty.
+
+No application source or version metadata was changed for this finding. The app remains v0.4.49; this entry records an audit limitation rather than presenting an unvalidated quick patch as a fix.
