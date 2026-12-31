@@ -362,27 +362,39 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,targetAxes,variant,componentCount:built.polygons.length,rotation:built.rotation,axisAngles:built.axes},question:asks[ask]+'<div class="shape-row"><span class="shape-card">'+built.svg+'</span></div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Kontrolli kogu liitkujundit tervikuna. Peegeldustelg peab viima iga hulknurga serva teise samasuguse serva kohale. Telgede arv selles kujundis on '+answer+'.'});
   }
  } else if(type==='underdetermined'){
-  // Explicit model: every step applies the same rotation. The task measures
-  // whether the observed sequence contains enough transitions to infer it.
+  // All levels contain insufficient, inferable and contradictory evidence.
+  // Difficulty comes from the angle vocabulary and number of possible cases,
+  // never from a fixed answer associated with a level.
   const asks=['Kas järgmise pöördenurga saab reegli järgi üheselt määrata?','Kas esitatud kujundite põhjal saab kindlalt leida järgmise pöörde?','Kas informatsiooni piisab ühe järgmise asendi määramiseks?'];
-  const deltas=[90,180,270], starts=[0,45,90,135,180,225,270,315], kind='asym';
-  for(let startIndex=0;startIndex<starts.length;startIndex++)for(let deltaIndex=0;deltaIndex<deltas.length;deltaIndex++)for(let ask=0;ask<asks.length;ask++){
-   const start=starts[startIndex],delta=deltas[deltaIndex],angle=i=>(start+i*delta)%360;
-   if(level===1){
-    out.push({type,level,params:{type,level,kind,visible:1,start,delta,ask,observedDeltas:[]},question:asks[ask]+'<p>Igal sammul pööratakse kujundit sama nurga võrra.</p><div class="shape-row">'+card(kind,angle(0))+'<b>?</b></div>',answer:'Ei',choices:['Jah, 90°','Jah, 180°','Jah, 270°'],explanation:'Näha on ainult algasend. Ükski samm pole veel toimunud, seega ei saa valida, kas korduv pöördenurk on 90°, 180° või 270°.'});
-   }else if(level===2){
-    out.push({type,level,params:{type,level,kind,visible:2,start,delta,ask,observedDeltas:[delta]},question:asks[ask]+'<p>Igal sammul pööratakse kujundit sama nurga võrra.</p><div class="shape-row">'+card(kind,angle(0))+card(kind,angle(1))+'<b>?</b></div>',answer:'Jah, '+delta+'°',choices:['Ei',...deltas.filter(x=>x!==delta).map(x=>'Jah, '+x+'°')],explanation:'Kahe järjestikuse asendi vahe annab pöördenurga. Kuna reegel ütleb, et igal sammul kasutatakse sama nurka, on järgmine asend üheselt määratud.'});
-   }else{
-    for(const secondDelta of deltas){
-     const consistent=secondDelta===delta, answer=consistent?'Jah, '+delta+'°':'Ei';
-     const seq=card(kind,angle(0))+card(kind,angle(1))+card(kind,(angle(1)+secondDelta)%360);
-     const choices=consistent?['Ei',...deltas.filter(x=>x!==delta).map(x=>'Jah, '+x+'°')]:deltas.map(x=>'Jah, '+x+'°');
-     out.push({type,level,params:{type,level,kind,visible:3,start,delta,secondDelta,ask,observedDeltas:[delta,secondDelta]},question:asks[ask]+'<p>Igal sammul pööratakse kujundit sama nurga võrra.</p><div class="shape-row">'+seq+'<b>?</b></div>',answer,choices,explanation:consistent?'Mõlema nähtava sammu pöördenurk on sama. Reegel on kooskõlaline ja järgmine pööre on sama nurga võrra.':'Kahe nähtava sammu pöördenurgad erinevad. See ei vasta tingimusele, et igal sammul kasutatakse sama nurka, mistõttu üht järgmist asendit määrata ei saa.'});
-    }
-   }
+  const angleSets={1:[90,180],2:[60,120],3:[45,135,225,315]};
+  const deltas=angleSets[level],starts=level===1?[0,45,90,135]:level===2?[15,75,135,195]:[10,55,100,145,190,235,280,325],kind='asym';
+  const distractorAngles=[45,60,90,120,135,180,225,240,270,315];
+  const push=(start,delta,secondDelta,visible,ask)=>{
+   const angle=i=>(start+i*delta)%360;
+   const answer=visible===1||visible===3&&secondDelta!==delta?'Ei':'Jah, '+delta+'°';
+   const observed=visible===1?[]:visible===2?[delta]:[delta,secondDelta];
+   const sequence=Array.from({length:visible},(_,i)=>card(kind,angle(i))).join('');
+   const wrongAngles=distractorAngles.filter(x=>x!==delta),offset=(start+ask*3+visible)%wrongAngles.length;
+   const threeWrong=[0,1,2].map(i=>'Jah, '+wrongAngles[(offset+i)%wrongAngles.length]+'°');
+   const choices=answer==='Ei'?threeWrong:['Ei',...threeWrong.slice(0,2)];
+   const explanation=visible===1
+    ?'Näha on ainult algasend. Ühtegi pöördesammu pole vaadeldud; sama reegliga sobib mitu võimalikku pöördenurka, seega vastus ei ole määratav.'
+    :visible===2
+    ?'Üks pöördesamm on vaadeldud. Selle nurk on '+delta+'°. Tingimus ütleb, et igal sammul kasutatakse sama nurka, seega järgmine pööre on üheselt määratud.'
+    :secondDelta===delta
+    ?'Mõlema vaadeldud sammu nurk on '+delta+'°. Need sobivad konstantse pöördenurga reegliga, seega järgmine pööre on üheselt määratud.'
+    :'Vaadeldud pöördenurgad on '+delta+'° ja '+secondDelta+'°. Need erinevad, mistõttu andmed ei vasta konstantse pöördenurga reeglile ja üht järgmist asendit ei saa selle reegli põhjal määrata.';
+   out.push({type,level,params:{type,level,kind,caseType:visible===1?'insufficient':visible===2?'inferable':secondDelta===delta?'consistent':'contradictory',visible,start,delta,secondDelta:secondDelta??null,ask,observedDeltas:observed,availableDeltas:deltas},question:asks[ask]+'<p>Igal sammul pööratakse kujundit sama nurga võrra.</p><div class="shape-row">'+sequence+'<b>?</b></div>',answer,choices,explanation});
+  };
+  for(let si=0;si<starts.length;si++)for(let di=0;di<deltas.length;di++)for(let ask=0;ask<asks.length;ask++){
+   const start=starts[si],delta=deltas[di];
+   push(start,delta,null,1,ask);
+   push(start,delta,null,2,ask);
+   const other=deltas[(di+1)%deltas.length];
+   push(start,delta,other,3,ask);
+   if(level===3)push(start,delta,delta,3,(ask+1)%asks.length);
   }
-
-
+ 
  }
  const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].map(String).sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
 }
