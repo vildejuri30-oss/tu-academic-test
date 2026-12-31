@@ -120,13 +120,25 @@ function candidates(type,level=1){
    }
   }else if(type==='data-graph'){
   const labels=['I','II','III','IV'];
-  const charts=level===1?['bar']:['line'];
-  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++)for(const chart of charts)for(const ask of (level===3?[3,4]:[0,1,2])){
-   const vals=[a,b,cc,d],idx=(a+b+cc+d)%4,sorted=[...vals].sort((x,y)=>x-y);
-   const answer=ask===0?vals[idx]:ask===1?Math.max(...vals)-Math.min(...vals):ask===2?vals.reduce((sum,v)=>sum+v,0):ask===3?fmt(vals.reduce((sum,v)=>sum+v,0)/4):fmt((sorted[1]+sorted[2])/2);
-   const question=ask===0?'Kui suur väärtus on '+labels[idx]+' perioodil?':ask===1?'Kui suur on suurima ja väikseima perioodi väärtuse vahe?':ask===2?'Kui suur on nelja perioodi väärtuste summa?':ask===3?'Leia nelja perioodi keskmine väärtus.':'Leia nelja perioodi mediaan.';
-   const wrong=ask===0?[vals[(idx+1)%4],vals[(idx+2)%4],vals[(idx+3)%4]]:ask===1?[answer+2,Math.max(...vals),Math.min(...vals)]:ask===2?[answer+2,Math.max(...vals),Math.min(...vals)]:ask===3?[fmt(Math.max(...vals)),fmt(Math.min(...vals)),fmt(vals.reduce((sum,v)=>sum+v,0)/3)]:[fmt(sorted[0]),fmt(sorted[3]),fmt((sorted[0]+sorted[3])/2)];
-   push({vals,ask,idx,chart},question+'<div class="shape-row">'+svgChart(vals,labels,chart)+'</div>',answer,wrong,'Loe kõik neli väärtust graafikult. Keskmise korral liida väärtused ja jaga neljaga; mediaani korral järjestada väärtused ning võtta kahe keskmise aritmeetiline keskmine.');
+  for(let a=2;a<=10;a++)for(let b=2;b<=10;b++)for(let cc=2;cc<=10;cc++)for(let d=2;d<=10;d++){
+   const vals=[a,b,cc,d],sorted=[...vals].sort((x,y)=>x-y);
+   if(level===1){
+    const idx=(a+b+cc+d)%4,answer=vals[idx],wrong=[vals[(idx+1)%4],vals[(idx+2)%4],vals[(idx+3)%4]];
+    push({vals,ask:'read-value',idx,chart:'bar'},'Loe tulpdiagrammilt perioodi '+labels[idx]+' väärtus.<div class="shape-row">'+svgChart(vals,labels,'bar')+'</div>',answer,wrong,'Leia horisontaalteljelt periood '+labels[idx]+' ja loe selle tulba kõrgus vertikaalteljelt.');
+   }else if(level===2){
+    for(let idx=0;idx<3;idx++){
+     const delta=vals[idx+1]-vals[idx],answer=delta,wrong=[-delta,delta+2,delta-2];
+     const question='Kui palju muutus väärtus perioodist '+labels[idx]+' perioodini '+labels[idx+1]+'? Arvuta hilisem väärtus miinus varasem väärtus.';
+     push({vals,ask:'consecutive-change',idx,chart:'line'},question+'<div class="shape-row">'+svgChart(vals,labels,'line')+'</div>',answer,wrong,'Leia graafikult perioodide '+labels[idx]+' ja '+labels[idx+1]+' väärtused. Muutus = hilisem väärtus − varasem väärtus. Positiivne tulemus tähendab kasvu, negatiivne langust.');
+    }
+   }else{
+    for(const ask of ['mean','median']){
+     const answer=ask==='mean'?fmt(vals.reduce((sum,v)=>sum+v,0)/4):fmt((sorted[1]+sorted[2])/2);
+     const wrong=ask==='mean'?[fmt(Math.max(...vals)),fmt(Math.min(...vals)),fmt(vals.reduce((sum,v)=>sum+v,0)/3)]:[fmt(sorted[0]),fmt(sorted[3]),fmt((sorted[0]+sorted[2])/2)];
+     const question=ask==='mean'?'Leia nelja perioodi aritmeetiline keskmine väärtus.':'Leia nelja perioodi mediaan.';
+     push({vals,ask,chart:'line'},question+'<div class="shape-row">'+svgChart(vals,labels,'line')+'</div>',answer,wrong,ask==='mean'?'Liida kõik neli väärtust ja jaga summa neljaga.':'Järjesta neli väärtust. Mediaan on kahe keskmise väärtuse aritmeetiline keskmine.');
+    }
+   }
   }
  }else if(type==='graph-assertion'){
   const labels=['A','B','C','D'];
