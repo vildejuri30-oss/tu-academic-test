@@ -26,7 +26,7 @@ const make=(type,level,params,question,answer,wrong,explanation)=>{
  const a=String(answer),out=[...new Set(wrong.map(String).filter(x=>x!==a))];
  let step=1;
  while(out.length<3&&step<20){const n=numericValue(a);let candidate;
-  if(Number.isFinite(n))candidate=fmt(n+(step%2?1:-1)*Math.ceil(step/2));
+  if(Number.isFinite(n))candidate=fmt(Math.max(0,n+(step%2?1:-1)*Math.ceil(step/2)));
   else candidate='Variant '+step;
   if(candidate!==a&&!out.includes(candidate))out.push(candidate);step++;
  }
