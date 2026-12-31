@@ -1,6 +1,6 @@
 {
-  "version": "0.4.46",
+  "version": "0.4.47",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.46: expand level-3 matching tasks to five people and cities; preserve unique solutions and learner data schema."
+  "notes": "v0.4.47: enforce single-valid-answer syllogism distractors under finite-model semantics; preserve learner data schema."
 }
