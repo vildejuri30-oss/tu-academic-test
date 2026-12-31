@@ -212,7 +212,7 @@ function candidates(type,level){
   }
  } else if(type==='analogy'){
   const transforms=['rotate-90','mirror-v','mirror-h','fill-dark'];
-  const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
+  const shapes=['l','asym'];
   const render=(kind,t,angle)=>{let s=svg(kind,(angle+(t==='rotate-90'?90:0))%360,t==='mirror-v',t==='mirror-h');if(t==='fill-dark')s=s.replace('fill="#eaf3ff"','fill="#1264d8"');return s;};
   for(const transform of transforms)for(const kind of shapes)for(const target of shapes)for(let sourceAngle of [0,90,180,270])for(let targetAngle of [0,90,180,270])for(let ask=0;ask<3;ask++){
    if(kind===target)continue;
