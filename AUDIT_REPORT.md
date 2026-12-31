@@ -1047,3 +1047,19 @@ Redesigned `divisibility` because its previous L1/L2/L3 pools reused GCD/LCM/rem
 - `APP_VERSION`, visible labels, `version.json` and service-worker cache aligned at v0.4.59. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed by this focused audit.
+
+
+## v0.4.60 — probability event-structure progression
+
+Redesigned `probability` after detecting cross-level reuse. Levels now represent distinct probability constructs rather than repeating single-draw and two-draw templates.
+
+- L1: one draw, direct favorable-outcomes / total-outcomes probability.
+- L2: two sequential draws without replacement; multiply conditional probabilities for two red outcomes.
+- L3: three draws without replacement; probability of at least one red, solved with the complement event (all three blue) and combinations.
+- Candidate counts: L1 432; L2 270; L3 270.
+- Exact rendered semantic overlap: 0 across L1/L2, L2/L3 and L1/L3.
+- Independent formula recomputation: 972 candidates; key mismatches: 0.
+- All 27 advanced pools enumerated: 125631 candidates; zero empty pools, four-option contract failures, and within-pool complete duplicates. Cross-level overlap is claimed specifically for `probability` only in this pass.
+- Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.60; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed by this focused audit. Structural progression is not psychometric calibration.
