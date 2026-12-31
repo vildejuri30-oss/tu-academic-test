@@ -1158,3 +1158,18 @@ The previous L3 matching generator supplied four positive assignments for the ot
 - Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.66; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
+
+
+## v0.4.67 — order transitivity and constraint-graph progression
+
+The previous generator exposed a complete adjacent comparison chain at every level; clue order was shuffled, but the reasoning structure remained a directly reconstructable total chain. Rebuilt the family around comparison-graph topology and only emits items where the queried rank is uniquely determined.
+- L1: four people, three-edge chain; infer the full order by transitivity.
+- L2: five people, four-edge branching comparison tree; only uniquely determined queried ranks are retained (other ranks may remain ambiguous).
+- L3: six people, branching comparisons plus a redundant long-range consistency relation; only uniquely determined queried ranks are retained.
+- Candidate counts: 288 / 360 / 4320.
+- Independent exhaustive permutation solver: 4968 emitted candidates checked; queried-rank ambiguity/answer mismatches 0. In 4680 items, more than one full order remains possible, but the requested rank is identical in every satisfying order by design.
+- Exact rendered semantic overlap: 0 across all level pairs; every item has four distinct answer options.
+- All 27 advanced pools enumerated: 87641 candidates; zero empty pools, four-option contract failures, or within-pool complete duplicates. Cross-level overlap is claimed specifically for `order` only in this pass.
+- Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.67; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
