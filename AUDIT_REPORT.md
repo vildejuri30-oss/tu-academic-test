@@ -572,3 +572,23 @@ After restricting analogy figures and correcting logic prompts, all three active
 The ordering family previously presented every adjacent comparison in the exact same order as the final ranking (for example, first person older than second, second older than third, and so on). Although the comparisons logically determined the answer, their presentation disclosed the complete order and reduced the task to reading rather than reasoning. The comparisons are now rotated into a different order for every candidate, and the offset is guaranteed nonzero so the clue list is never shown in the answer sequence.
 
 Regression validation checked all 15,048 ordering candidates across L1–L3: zero clue-order construction failures, zero cases displaying the comparisons in answer order, and zero answer/option integrity failures. Difficulty still increases primarily through the number of people (4/5/6); this is not psychometric calibration.
+
+
+## Probability distractor validity audit — v0.4.39
+
+A value-range scan of the probability families found that some generated distractors were mathematically impossible as probabilities. Examples included ratios such as red/blue counts greater than 1 and a coin-probability distractor derived by dividing a combination count by the number of tosses, also producing values above 1. Such options are implausible and can reveal the correct answer without solving the task.
+
+The advanced generator now filters probability distractors to the closed interval [0,1], compares their numeric values rather than their fraction strings, and fills missing options from bounded alternative fractions. The fix applies to both probability and dice-probability families.
+
+Regression validation across L1–L3:
+- 1,653 probability items checked.
+- Zero answer/distractor values outside [0,1].
+- Zero numeric-value duplicates among the four options.
+- Zero distractor shortages.
+- Full active-pool scan: 105 pools, 207,551 candidates, zero empty pools and zero answer-option contract failures.
+
+This validates probability-option plausibility by range and uniqueness. It does not prove that each distractor represents a distinct misconception or is optimally calibrated.
+
+## Visual analogy response-format consistency — v0.4.39
+
+The third analogy prompt variant previously asked the learner to name the transformation, while the answer choices rendered the resulting transformed figures. The prompt now asks the learner to select the resulting figure, matching the actual visual option format. All three analogy prompt variants now request the same response type.
