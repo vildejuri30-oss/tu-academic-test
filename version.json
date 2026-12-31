@@ -1,6 +1,6 @@
 {
-  "version": "0.4.29",
-  "build": "2026-12-30",
+  "version": "0.4.30",
+  "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.29: Active review queue counts and queue badges now exclude archived language-generator records. Current active pool remains 35 families; learner data schema unchanged."
+  "notes": "v0.4.30: Fixed under-specified prompts and visual-parameter omissions in sequence, feature-sequence, paper-fold, motion and probability families. Learner data schema and active family count unchanged."
 }
