@@ -1,6 +1,6 @@
 {
-  "version": "0.4.40",
+  "version": "0.4.41",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.40: remove impossible negative distractors from percentage-change and other nonnegative mathematics tasks. No learner-data schema change."
+  "notes": "v0.4.41: use an asymmetric figure for matrix rotation so all four orientations are visually distinguishable. No learner-data schema change."
 }
