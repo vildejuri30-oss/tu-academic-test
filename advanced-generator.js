@@ -142,13 +142,29 @@ function candidates(type,level=1){
   }
  }else if(type==='graph-assertion'){
   const labels=['A','B','C','D'];
-  const charts=level===1?['bar']:['line'];
-  for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)for(let cc=2;cc<=9;cc++)for(let d=2;d<=9;d++)for(const chart of charts)for(let phr=0;phr<3;phr++){
-   const vals=[a,b,cc,d],max=Math.max(...vals),min=Math.min(...vals),sum=vals.reduce((s,v)=>s+v,0),trueIdx=vals.indexOf(max),minIdx=vals.indexOf(min);if(new Set(vals).size!==4)continue;
-   const statements=['Suurim väärtus oli perioodil '+labels[trueIdx]+'.','Väikseim väärtus oli perioodil '+labels[(minIdx+1)%4]+'.','Nelja perioodi summa oli '+(sum+1)+'.','Perioodide A ja B väärtuste vahe oli '+Math.abs(a-b+1)+'.'];
-   const correct=statements[0],wrong=[statements[1],statements[2],statements[3]];
-   const q=['Milline väide on graafiku põhjal õige?','Vali ainus väide, mida andmed kinnitavad.','Milline järeldus vastab esitatud andmetele?'][phr];
-   push({vals,phr,chart},q+'<div class="shape-row">'+svgChart(vals,labels,chart)+'</div>',correct,wrong,'Võrdle väidet graafiku täpsete väärtustega. Graafikul on ainult üks periood, mille väärtus on suurim.');
+  const chart=level===1?'bar':'line';
+  for(let a=2;a<=9;a++)for(let b=2;b<=9;b++)for(let cc=2;cc<=9;cc++)for(let d=2;d<=9;d++){
+   const vals=[a,b,cc,d];if(new Set(vals).size!==4)continue;
+   if(level===1){
+    const maxIdx=vals.indexOf(Math.max(...vals));
+    const claims=vals.map((v,i)=>'Suurim väärtus oli perioodil '+labels[i]+'.');
+    const correct=claims[maxIdx],wrong=claims.filter((v,i)=>i!==maxIdx);
+    for(let phr=0;phr<3;phr++)push({vals,construct:'maximum-period',phr,chart},['Milline väide on graafiku põhjal õige?','Vali ainus andmetega kooskõlas olev väide.','Milline järeldus on graafikult kontrollitav ja õige?'][phr]+'<div class="shape-row">'+svgChart(vals,labels,chart)+'</div>',correct,wrong,'Võrdle kõigi nelja perioodi väärtusi. Suurim arv määrab perioodi, mille tulp või punkt asub kõige kõrgemal.');
+   }else if(level===2){
+    const changes=[vals[1]-vals[0],vals[2]-vals[1],vals[3]-vals[2]],magnitudes=changes.map(Math.abs),maxChange=Math.max(...magnitudes);
+    if(magnitudes.filter(v=>v===maxChange).length!==1)continue;
+    const idx=magnitudes.indexOf(maxChange),pairs=['A ja B','B ja C','C ja D'];
+    const claims=pairs.map(p=>'Suurim absoluutne muutus toimus perioodide '+p+' vahel.');
+    const correct=claims[idx],wrong=claims.filter((v,i)=>i!==idx);
+    wrong.push('Kõik kolm järjestikust muutust olid sama suurusega.');
+    for(let phr=0;phr<3;phr++)push({vals,construct:'largest-consecutive-change',idx,phr,chart},['Milline väide kirjeldab graafiku muutusi õigesti?','Leia graafikult perioodidevaheliste muutuste kohta õige väide.','Milline väide on järjestikuste perioodide muutuste võrdlemisel õige?'][phr]+'<div class="shape-row">'+svgChart(vals,labels,chart)+'</div>',correct,wrong,'Arvuta järjestikuste perioodide muutused B−A, C−B ja D−C. Võrdle muutuste absoluutväärtusi ning leia suurim.');
+   }else{
+    const left=a+b,right=cc+d,relation=left>right?'suurem':left<right?'väiksem':'võrdne';
+    const claims=['suurem','väiksem','võrdne'].map(r=>'Perioodide A ja B väärtuste summa on perioodide C ja D summast '+r+'.');
+    const correct=claims[['suurem','väiksem','võrdne'].indexOf(relation)],wrong=claims.filter(v=>v!==correct);
+    wrong.push('Perioodide A ja B väärtuste summa on '+(left+1)+'.');
+    for(let phr=0;phr<3;phr++)push({vals,construct:'compare-pair-sums',relation,phr,chart},['Milline võrdlus graafiku andmete põhjal kehtib?','Võrdle perioodide A+B ja C+D koondväärtusi. Vali õige väide.','Milline väide kahe perioodipaari summade kohta on tõene?'][phr]+'<div class="shape-row">'+svgChart(vals,labels,chart)+'</div>',correct,wrong,'Liida eraldi perioodide A ja B väärtused ning perioodide C ja D väärtused. Võrdle saadud summasid.');
+   }
   }
  }else if(type==='logic-statements'){
   const sets=[
