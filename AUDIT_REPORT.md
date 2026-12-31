@@ -1111,3 +1111,19 @@ Rebuilt `data-graph`: the previous L1/L2 pools both asked value lookup, range an
 - Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.63; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
+
+
+## v0.4.64 — graph-assertion uniqueness and analytical progression
+
+Rebuilt `graph-assertion`. The previous generator always used the same maximum-period claim as its correct answer and constructed distractors by offsetting values; it did not provide a level-specific analytical progression.
+
+- L1: identify which of four periods has the unique maximum value; the four options name the candidate maximum period.
+- L2: identify the adjacent period pair with the uniquely largest absolute change. Ambiguous ties are excluded from the candidate pool; the fourth distractor asserts all changes are equal.
+- L3: compare the sum of periods A+B with C+D; distractors represent the other two comparisons and an incorrect numeric sum.
+- Candidate counts: 5040 / 4434 / 5040.
+- Exact rendered semantic overlap: 0 across all level pairs.
+- Independent truth-condition checks across 14514 candidates: exactly one supported answer per item; semantic/option errors 0.
+- All 27 advanced pools enumerated: 97721 candidates; zero empty pools, four-option contract failures, or within-pool complete duplicates. Cross-level overlap is claimed specifically for `graph-assertion` only in this pass.
+- Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.64; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
