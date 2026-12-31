@@ -946,3 +946,25 @@ Validation:
 - Version metadata aligned at v0.4.54. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Caveat: the fold model is limited to axis-aligned vertical/horizontal half-folds. It does not yet test diagonal or arbitrary-angle folds. Visual QA on a real mobile browser and learner pilot testing remain outstanding.
+
+
+## Symmetry geometry keys and level separation — v0.4.55
+
+A fresh geometry review found that the previous symmetry key map did not match the actual SVG silhouettes:
+- The rendered triangle is equilateral (3 axes), not isosceles (1).
+- The rendered pentagon is regular (5 axes), not single-axis (1).
+- The rendered hexagon is regular (6 axes), not two-axis (2).
+- Square (4), rectangle (2), rhombus/diamond (2), irregular heptagon (0), regular octagon (8), vertical arrow (1), and irregular polygon (0) retain their geometry-derived counts.
+
+Corrections:
+- Updated the answer-key map to match the rendered SVG geometry.
+- Split the pools into disjoint silhouette sets: L1 triangle/square/rectangle; L2 diamond/pentagon/hexagon; L3 heptagon/octagon/arrow/irregular polygon. This removes exact complete-item reuse between levels.
+- Kept 12 display orientations and three prompt phrasings per silhouette. Rotation changes axis orientation, not axis count.
+
+Structural validation:
+- Expected candidate counts: L1 108, L2 108, L3 144.
+- Expected answer keys by silhouette: tri 3; square 4; rect 2; diamond 2; pent 5; hex 6; hept 0; oct 8; arrow 1; asym 0.
+- Complete semantic overlap across L1/L2, L2/L3, and L1/L3: 0 by construction because the silhouette sets are disjoint.
+- Learner storage key and schema remain unchanged.
+
+Limitations: this is a geometry/key correction and level-pool separation, not psychometric calibration. The visual appearance and legibility of the rotated SVGs still require real-device review; empirical difficulty ordering requires expert review and learner pilot data.
