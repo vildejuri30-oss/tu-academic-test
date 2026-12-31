@@ -1,6 +1,6 @@
 {
-  "version": "0.4.41",
+  "version": "0.4.42",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.41: use an asymmetric figure for matrix rotation so all four orientations are visually distinguishable. No learner-data schema change."
+  "notes": "v0.4.42: remove answer-value leakage from graph visuals and add explicit numeric axes for bar and line chart reading. No learner-data schema change."
 }
