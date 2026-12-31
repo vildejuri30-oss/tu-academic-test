@@ -881,3 +881,24 @@ Validation:
 - Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Caveat: this establishes structural separation and compositional task demands in the generator. It is not empirical evidence of psychometric difficulty ordering. The actual rendered option images still require visual review and pilot testing.
+
+
+## Cube-net progression and validity audit — v0.4.52
+
+The `cube-net` and `cube-net-validity` families previously used nested pools: every L1 item also appeared at L2/L3, and every L2 item appeared at L3. The pools are now separated by the branching topology of the unfolded net:
+- L1: nets with zero branching cells (4 net topologies).
+- L2: nets with exactly one branching cell (5 net topologies).
+- L3: nets with two or more branching cells (2 net topologies).
+
+Label shifts are also level-specific: L1 uses shift 0; L2 uses shifts 1, 3, 5; L3 uses all six shifts. The validity-family diagram no longer highlights an unrelated face.
+
+Validation:
+- `cube-net`: 72 / 324 / 108 candidates at L1/L2/L3; zero complete semantic overlaps between any level pair.
+- `cube-net-validity`: 144 / 648 / 216 candidates; zero complete semantic overlaps between any level pair.
+- Independent orientation recomputation: 504 marked-face opposite-face questions, zero key errors.
+- Independent opposite-pair validation: 1,008 impossible/possible triple tasks, zero incorrect keys or distractors.
+- Full active-generator regression: 105 pools, 188,573 candidates, zero empty pools, zero four-option contract failures, zero complete semantic duplicates within pools.
+- Active generator files, service worker, and inline application script pass syntax compilation.
+- Version metadata aligned at v0.4.52. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Caveat: branching count is a structural proxy for net topology, not a psychometrically validated difficulty scale. L3 has fewer distinct net topologies; additional expert review and learner pilot data are still needed to establish whether this progression is appropriately calibrated.
