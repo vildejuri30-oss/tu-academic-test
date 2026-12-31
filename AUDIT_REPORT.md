@@ -473,3 +473,13 @@ After separating the parameter bands for percent, ratio, scale, average-speed, a
 ## Final mixed-generation smoke test — v0.4.32
 
 Five sequential mixed-mode tasks were generated for each of the 35 active families (175 tasks total). Every task had four distinct options, a valid keyed answer position, an actual recorded level from L1–L3, and no repeated semantic hash within its five-task family batch. All 175 passed. The inline application script, all three active generator modules, and service worker pass JavaScript syntax compilation; HTML IDs are unique; the active app shell does not load or cache the retired language generator; localStorage key and schema version remain unchanged.
+
+
+## Expert prompt audit — v0.4.33
+
+A targeted semantic review of motion and probability prompts found two wording defects that could weaken test validity:
+
+- In the catch-up motion family, two of the three prompt phrasings supplied the initial distance and both speeds but did not explicitly state that the movers travel in the same direction or that the faster mover starts behind. The generator's solution formula assumes exactly those conditions. All three catch-up phrasings now state the direction and starting arrangement explicitly; the arithmetic and answer key are unchanged.
+- One exact-coin-probability prompt used the ungrammatical Estonian wording “Mitu tõenäosus”. It now asks “Kui suur on tõenäosus”. The mathematical task and answer are unchanged.
+
+This is a focused manual prompt audit, not a complete native-speaker review or proof of difficulty calibration. The next audit pass must continue across all remaining families, especially verbal assumptions, diagram-to-answer correspondence, and distractor plausibility.
