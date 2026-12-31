@@ -1284,3 +1284,16 @@ Rebuilt `order` and `matching` around a shared consistency solver that selects c
 - Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.74; learner storage key and schema unchanged.
 
 The solver greedily selects a clue that most reduces valid solutions, then removes redundant clues. Sets are irredundant under single-clue removal; global minimum-cardinality is not claimed. Structural validation is not psychometric calibration.
+
+
+## v0.4.75 — data-graph coverage expansion (audit finding #8)
+
+Rebuilt the three data-graph levels around distinct reading and analysis constructs:
+- L1: four-period bar chart, axis scale ×10, direct value reading. Candidate count 26244.
+- L2: two simultaneous line series, scale ×100; compare the change in one series with the change in the other between adjacent periods. Candidate count 4080.
+- L3: pie chart with four categories and scale ×1000; estimate one category's percentage share, rounded to the nearest 5 percentage points. Legend shows scaled quantities and approximate shares. Candidate count 2401.
+- Independently recomputed answer keys: mismatch count 0 at all levels.
+- Full advanced-generator regression: 91080 candidates across 27 pools; empty pools 0, within-pool complete duplicates 0, four-option contract failures 0.
+- Generator, inline app scripts and Service Worker syntax compilation passed. Version v0.4.75; learner storage key and schema unchanged.
+
+The expanded chart families are structurally differentiated; this is not psychometric calibration. Approximate pie-chart answers are explicitly rounded to 5 percentage points.
