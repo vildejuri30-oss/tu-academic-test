@@ -453,3 +453,8 @@ A new audit compared complete prompt renderings across candidate pools and found
 ## Cross-level semantic duplicate protection — v0.4.31
 
 A complete-item scan found that mathematically or visually identical tasks could occur in more than one difficulty level. M03 already records a semantic hash; the mathematics and advanced-reasoning journals now also record an additive semantic hash of prompt, correct answer, and sorted distractors, and generation excludes both prior parameter hashes and prior semantic hashes across levels. Existing journal entries remain compatible because the existing `hash` field is unchanged; the new `semanticHash` field is additive. Probability phrasing now consistently includes red/blue counts in every variant. Learner-data key and schema remain unchanged.
+
+
+## Difficulty-level coverage audit — v0.4.31 (open blocker)
+
+Comparing complete rendered items (prompt + correct answer + distractors) across L1, L2 and L3 found five mathematics families with identical candidate pools at all three levels: `percent` (441 unique items per level), `ratio` (576), `scale` (192), `average-speed` (246), and `mixture` (3,420). Their `level` metadata currently changes while the actual item pool does not. These families therefore do not provide a defensible L1→L2→L3 progression and must not be represented as difficulty-calibrated. This is an open release blocker. The next correction must introduce genuinely distinct complexity bands or explicitly restrict those families to one supported level; it must not merely relabel identical candidates. Other families also have partial overlaps between levels; overlap alone is not a defect if the higher-level pool adds genuinely more complex tasks, but each family requires a separate complexity review.
