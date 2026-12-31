@@ -1,6 +1,6 @@
 {
-  "version": "0.4.76",
+  "version": "0.4.77",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.76: overlapping compound polygons added to introductory counting tasks."
+  "notes": "v0.4.77: M03 explanations now show task-specific values and calculation steps."
 }
