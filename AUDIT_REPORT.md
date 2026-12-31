@@ -608,3 +608,10 @@ Regression validation across all 12 mathematics families and L1–L3:
 - Zero duplicate numeric option values among four choices.
 
 The scan checks numeric domain plausibility and option uniqueness. It does not establish that each distractor is a high-quality representation of a learner misconception.
+
+
+## Matrix rotation visual-uniqueness audit — v0.4.41
+
+A visual-semantic review found that the matrix rotation rule used the vertically symmetric arrow silhouette. Its 0° and 180° states render identically, as do its 90° and 270° states. The generator encoded four distinct rotation indices, but the learner could not distinguish all four answer states from the diagram. The rotation matrix now uses the asymmetric L-shaped figure, whose quarter-turn states are visually distinguishable.
+
+Validation scope: source-level correction confirmed in the matrix shape selector. A full generated-item/rendered-SVG collision scan and real-device visual acceptance remain required before release. No answer-generation arithmetic, active family list, learner-data key, or schema was changed.
