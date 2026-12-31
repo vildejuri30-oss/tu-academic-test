@@ -126,7 +126,7 @@ function candidates(type,level){
   const criteria=['sides','symmetry','right-angles','closed'];
   const groups={
    sides:{common:['square','diamond','rect','para'],out:['tri','pent','hex','hept','oct']},
-   symmetry:{common:['tri','square','diamond','hex','oct'],out:['asym','l','arrow','para']},
+   symmetry:{common:['tri','square','diamond','hex','oct'],out:['asym','l','hept','para']},
    'right-angles':{common:['tri','pent','hex','asym'],out:['square','rect','l']},
    closed:{common:['tri','square','diamond','pent','hex','oct'],out:['l']}
   };
