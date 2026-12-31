@@ -1297,3 +1297,16 @@ Rebuilt the three data-graph levels around distinct reading and analysis constru
 - Generator, inline app scripts and Service Worker syntax compilation passed. Version v0.4.75; learner storage key and schema unchanged.
 
 The expanded chart families are structurally differentiated; this is not psychometric calibration. Approximate pie-chart answers are explicitly rounded to 5 percentage points.
+
+ 
+## v0.4.76 — overlapping compound figures in introductory counting (audit finding #9)
+
+Expanded M03 `counting` L1 beyond isolated polygon cards:
+- Retained 252 single-polygon prompt variants.
+- Added 112 compound configurations: 28 two-polygon combinations and 84 three-polygon combinations. Three prompt phrasings per configuration add 336 rendered candidates.
+- The component polygons overlap visually. The question asks for the sum of their original side counts; intersection points do not split original sides. Explanations name each component and show the arithmetic sum.
+- Compound candidates: 336; independently recomputed side-sum mismatches 0; malformed/duplicate answer options 0.
+- Full M03 regression: 29424 candidates across 42 pools; empty pools 0, within-pool complete duplicates 0, four-option contract failures 0.
+- Generator, inline app scripts and Service Worker syntax compilation passed. Version v0.4.76; learner storage key and schema unchanged.
+
+This expands L1 from isolated shape recognition to basic decomposition and additive counting. It does not claim psychometric calibration.
