@@ -260,7 +260,7 @@ function candidates(type,level){
   }
  } else if(type==='symmetry'){
   const shapes=level===1?['tri','square','diamond','rect','pent','hex','oct']:level===2?['tri','square','diamond','rect','pent','hex','oct','asym']:['tri','square','diamond','rect','pent','hex','hept','oct','arrow','asym'];
-  const axes={tri:3,square:4,diamond:2,rect:2,pent:5,hex:6,hept:7,oct:8,arrow:1,asym:0};
+  const axes={tri:3,square:4,diamond:2,rect:2,pent:5,hex:6,hept:0,oct:8,arrow:1,asym:0};
   const asks=['Mitu sümmeetriatelge on kujundil?','Leia kujundi sümmeetriatelgede arv.','Loenda kujundi kõik sümmeetriateljed.'];
   for(const kind of shapes)for(let rotation=0;rotation<12;rotation++)for(let ask=0;ask<3;ask++){
    const answer=String(axes[kind]);
