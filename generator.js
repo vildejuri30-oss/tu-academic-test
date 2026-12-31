@@ -74,6 +74,48 @@ const cubeNetSvg=(cells,labels,target)=>{
  const minX=Math.min(...cells.map(p=>p[0])),minY=Math.min(...cells.map(p=>p[1])),maxX=Math.max(...cells.map(p=>p[0])),maxY=Math.max(...cells.map(p=>p[1])),size=34,pad=8;
  return '<svg viewBox="0 0 '+((maxX-minX+1)*size+pad*2)+' '+((maxY-minY+1)*size+pad*2)+'" role="img" aria-label="kuubi lahtivõte">'+cells.map(([x,y],i)=>'<rect x="'+(pad+(x-minX)*size)+'" y="'+(pad+(y-minY)*size)+'" width="'+size+'" height="'+size+'" fill="'+(i===target?'#ffd9d2':'#eaf3ff')+'" stroke="#1264d8" stroke-width="2"/><text x="'+(pad+(x-minX)*size+size/2)+'" y="'+(pad+(y-minY)*size+size/2+5)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#17243a">'+labels[i]+'</text>').join('')+'</svg>';
 };
+const symmetryPolygon=(axisCount,variant,level)=>{
+ const reflectPoly=(pts,axis)=>pts.map(([x,y])=>axis==='h'?[x,100-y]:axis==='v'?[100-x,y]:[100-x,100-y]);
+ const shift=(pts,dx,dy)=>pts.map(([x,y])=>[x+dx,y+dy]);
+ const motifs=[],bases=[
+  [[-9,-12],[4,-15],[12,-3],[6,10],[-8,7]],
+  [[-11,-8],[1,-16],[13,-6],[8,11],[-6,14]],
+  [[-8,-14],[8,-10],[13,3],[2,13],[-12,5]]
+ ];
+ for(let m=0;m<level;m++){
+  const base=bases[(variant+m)%bases.length];
+  const cx=axisCount===2?27+(m%2)*4:axisCount===1?35+(m%2)*25:24+m*19;
+  const cy=axisCount===1?24+m*3:axisCount===2?27+(m%2)*4:27+m*17;
+  const pts=shift(base,cx,cy);
+  if(axisCount===0){motifs.push(pts);continue;}
+  if(axisCount===1){motifs.push(pts,reflectPoly(pts,'h'));continue;}
+  motifs.push(pts,reflectPoly(pts,'h'),reflectPoly(pts,'v'),reflectPoly(pts,'hv'));
+ }
+ if(axisCount===0&&level>1){
+  motifs.push([[68,61],[77,65],[73,77],[62,73]]);
+  if(level===3)motifs.push([[19,70],[27,66],[31,78],[21,83]]);
+ }
+ const rotation=(Math.floor(variant/3)%4)*45,rad=rotation*Math.PI/180;
+ const rotate=([x,y])=>{const dx=x-50,dy=y-50;return [50+Math.cos(rad)*dx-Math.sin(rad)*dy,50+Math.sin(rad)*dx+Math.cos(rad)*dy];};
+ const rotated=motifs.map(poly=>poly.map(rotate));
+ const edges=polys=>polys.flatMap(poly=>poly.map((p,i)=>[p,poly[(i+1)%poly.length]]));
+ const keyPoint=p=>p.map(v=>Math.round(v*1000)/1000).join(',');
+ const keyEdge=e=>[keyPoint(e[0]),keyPoint(e[1])].sort().join('|');
+ const original=new Set(edges(rotated).map(keyEdge));
+ const hasAxis=angle=>{
+  const r=angle*Math.PI/180,c=Math.cos(2*r),s=Math.sin(2*r);
+  const mapped=edges(rotated).map(([p,q])=>{
+   const f=z=>{const x=z[0]-50,y=z[1]-50;return [50+c*x+s*y,50+s*x-c*y];};
+   return [f(p),f(q)];
+  });
+  const transformed=new Set(mapped.map(keyEdge));
+  return transformed.size===original.size&&[...original].every(k=>transformed.has(k));
+ };
+ const axes=[];for(let a=0;a<180;a++)if(hasAxis(a))axes.push(a);
+ const paths=rotated.map(poly=>'<polygon points="'+poly.map(p=>p.join(',')).join(' ')+'"/>').join('');
+ const svgText='<svg viewBox="0 0 100 100" role="img" aria-label="liitkujund"><g fill="#eaf3ff" stroke="#1264d8" stroke-width="2.4" stroke-linejoin="round">'+paths+'</g></svg>';
+ return {axes,svg:svgText,polygons:rotated,rotation};
+};
 const CANDIDATE_CACHE=new Map(),POOL_CACHE=new Map(),TASK_HASH_CACHE=new WeakMap();
 function candidates(type,level){
  const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
@@ -311,14 +353,13 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,fold,marks,cut,ask,markCount},question:asks[ask]+'<div class="shape-row">'+foldedSvg(fold,cut,marks)+'</div><p class="muted">'+instruction+' '+countText+' Punased märgid näitavad lõikekohti volditud pakil.</p>',answer,choices,explanation:fold==='vertical'?'Ühe vertikaalse voldi korral peegeldub iga lõige ühe korra teisele poole voltimisjoont.':markCount===1?'Kahe ristuva voldi korral tekib ühest lõikest neli sümmeetrilist koopiat.':'Kahe ristuva voldi korral tekib kummastki lõikest neli koopiat. Kontrolli, et kõik kaheksa asukohta oleksid olemas.'});
   }
  } else if(type==='symmetry'){
-  // Disjoint silhouette sets prevent exact semantic reuse across difficulty levels.
-  // Axis counts are derived from the actual SVG geometry, not idealized shape names.
-  const shapes=level===1?['tri','square','rect']:level===2?['diamond','pent','hex']:['hept','oct','arrow','asym'];
-  const axes={tri:3,square:4,rect:2,diamond:2,pent:5,hex:6,hept:0,oct:8,arrow:1,asym:0};
-  const asks=['Mitu sümmeetriatelge on kujundil?','Leia kujundi sümmeetriatelgede arv.','Loenda kujundi kõik sümmeetriateljed.'];
-  for(const kind of shapes)for(let rotation=0;rotation<12;rotation++)for(let ask=0;ask<3;ask++){
-   const answer=String(axes[kind]);
-   out.push({type,level,params:{type,level,kind,rotation,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,rotation*30)+'</div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Kujundi pööramine muudab telgede suunda, kuid mitte nende arvu.'});
+  // Count symmetry axes from the complete polygon-edge geometry of composite figures.
+  for(let targetAxes=0;targetAxes<=2;targetAxes++)for(let variant=0;variant<12;variant++){
+   const built=symmetryPolygon(targetAxes,variant,level);
+   const answer=String(built.axes.length);
+   const asks=['Mitu sümmeetriatelge on liitkujundil?','Loenda kogu kujundi peegeldussümmeetria teljed.','Leia liitkujundi kõigi sümmeetriatelgede arv.'];
+   const ask=(variant+targetAxes)%asks.length;
+   out.push({type,level,params:{type,level,targetAxes,variant,componentCount:built.polygons.length,rotation:built.rotation,axisAngles:built.axes},question:asks[ask]+'<div class="shape-row"><span class="shape-card">'+built.svg+'</span></div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Kontrolli kogu liitkujundit tervikuna. Peegeldustelg peab viima iga hulknurga serva teise samasuguse serva kohale. Telgede arv selles kujundis on '+answer+'.'});
   }
  } else if(type==='underdetermined'){
   // Explicit model: every step applies the same rotation. The task measures
