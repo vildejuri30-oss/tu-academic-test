@@ -1,6 +1,6 @@
 {
-  "version": "0.4.55",
+  "version": "0.4.56",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.55: symmetry answer keys corrected to rendered geometry; level pools use disjoint silhouettes with no exact cross-level item reuse."
+  "notes": "v0.4.56: odd-one-out levels redesigned with a two-attribute composite rule at L3; level pools have zero exact semantic overlap."
 }
