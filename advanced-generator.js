@@ -143,7 +143,7 @@ function candidates(type,level=1){
   }[people.length];
   for(const order of perms)for(let rank=0;rank<people.length;rank++)for(let phr=0;phr<3;phr++){
    const relations=order.slice(0,-1).map((person,i)=>person+' on vanem kui '+order[i+1]+'.');
-   const offset=(rank+phr)%relations.length,clueText=relations.slice(offset).concat(relations.slice(0,offset));
+   const offset=1+((rank+phr)%(relations.length-1)),clueText=relations.slice(offset).concat(relations.slice(0,offset));
    const answer=order[rank],wrong=people.filter(p=>p!==answer);
    const question=['Vanuse järgi: '+clueText.join(' ')+' Kes on '+rankNames[rank]+'?','On teada, et '+clueText.join(' ')+' Milline inimene on '+rankNames[rank]+'?','Võrdle vanuseid: '+clueText.join(' ')+' Leia, kes on '+rankNames[rank]+'.'][phr];
    push({order,rank,phr},question,answer,wrong,'Kasuta järjestuse transitiivsust. Võrdlusahel hõlmab kõiki inimesi ja määrab nende vanusejärjestuse üheselt.');
