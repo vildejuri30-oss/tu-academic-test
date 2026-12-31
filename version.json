@@ -1,6 +1,6 @@
 {
-  "version": "0.4.37",
+  "version": "0.4.38",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.37: clarify exact-negation logic prompts, abstract disjoint syllogisms, and remove visual analogy transformation collisions. No learner-data schema change."
+  "notes": "v0.4.38: shuffle ordering-reasoning clues so they no longer disclose the complete answer order. No learner-data schema change."
 }
