@@ -1,6 +1,6 @@
 {
-  "version": "0.4.61",
+  "version": "0.4.62",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.61: dice probability progression from one-die threshold events to two-dice sums and repeated-roll complement events."
+  "notes": "v0.4.62: grid-area progression from rectangle subtraction to one and two triangular cuts."
 }
