@@ -127,7 +127,7 @@ function candidates(type,level){
   const groups={
    sides:{common:['square','diamond','rect','para'],out:['tri','pent','hex','hept','oct']},
    symmetry:{common:['tri','square','diamond','hex','oct'],out:['asym','l','arrow','para']},
-   'right-angles':{common:['tri','diamond','pent','hex','asym'],out:['square','rect','l']},
+   'right-angles':{common:['tri','pent','hex','asym'],out:['square','rect','l']},
    closed:{common:['tri','square','diamond','pent','hex','oct'],out:['l']}
   };
   const prompts={sides:'külgede arv',symmetry:'sümmeetria', 'right-angles':'täisnurkade olemasolu',closed:'suletus'};
