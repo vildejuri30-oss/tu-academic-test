@@ -1173,3 +1173,20 @@ The previous generator exposed a complete adjacent comparison chain at every lev
 - Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.67; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
+
+
+## v0.4.68 — reflection parameter-space expansion
+
+Addressed the highest-priority reflection capacity issue. Previously the family used only two silhouettes and bound the starting orientation to the difficulty level, yielding a very small pool.
+
+- Expanded from 2 to 5 asymmetric silhouettes (added 3 distinct irregular polygon shapes).
+- Starting orientation is now a parameter at every level: L1 uses 90° increments; L2 uses 45° increments on a half-step offset grid; L3 uses 30° increments on a separate offset grid. Offset grids keep semantic tasks disjoint across levels.
+- Reflection axes: L1 horizontal/vertical; L2/L3 horizontal, vertical and both diagonal axes (0°, 45°, 90°, 135°).
+- The axis is drawn directly on the source diagram. Reflection output options use a general-angle reflection transform, not only horizontal/vertical flips.
+- Wording rotates across items but does not multiply semantic capacity.
+- Candidate counts: 40 / 160 / 240; 440 semantic tasks total.
+- Exact semantic overlap across levels: 0. Four visual answer options verified distinct for every reflection item; all question diagrams contain the axis marker.
+- Full M03 generator regression: 29160 candidates across 42 pools; empty pools 0, within-pool complete duplicates 0, four-option contract failures 0.
+- Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.68; learner storage key and schema unchanged.
+
+This expands parameter capacity; it is not evidence of psychometric calibration. Remaining review items in the user's list are not yet implemented.
