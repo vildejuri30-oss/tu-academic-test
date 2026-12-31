@@ -1,6 +1,6 @@
 {
-  "version": "0.4.48",
+  "version": "0.4.49",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.48: correct heptagon side-count key and make underdetermined rotation questions/answers semantically consistent; preserve learner data schema."
+  "notes": "v0.4.49: correct symmetry-axis keys for drawn polygons and fix aggregate side-count formula for multi-shape diagrams; preserve learner data schema."
 }
