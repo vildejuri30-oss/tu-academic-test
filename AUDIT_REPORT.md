@@ -458,3 +458,8 @@ A complete-item scan found that mathematically or visually identical tasks could
 ## Difficulty-level coverage audit — v0.4.31 (open blocker)
 
 Comparing complete rendered items (prompt + correct answer + distractors) across L1, L2 and L3 found five mathematics families with identical candidate pools at all three levels: `percent` (441 unique items per level), `ratio` (576), `scale` (192), `average-speed` (246), and `mixture` (3,420). Their `level` metadata currently changes while the actual item pool does not. These families therefore do not provide a defensible L1→L2→L3 progression and must not be represented as difficulty-calibrated. This is an open release blocker. The next correction must introduce genuinely distinct complexity bands or explicitly restrict those families to one supported level; it must not merely relabel identical candidates. Other families also have partial overlaps between levels; overlap alone is not a defect if the higher-level pool adds genuinely more complex tasks, but each family requires a separate complexity review.
+
+
+## Numeric difficulty-band correction — v0.4.32
+
+The five mathematics families that had identical candidate pools at L1–L3 now use disjoint parameter bands by level: percent magnitudes and rates, ratio totals/parts, map scales/distances, average-speed operand ranges, and mixture volumes/concentrations. This removes exact pool identity and reduces accidental repetition across levels. The change is explicitly a numerical-load distinction only; it is not a psychometric calibration or a claim that every L3 item is conceptually harder than every L2 item. Further expert review is required for complexity progression and answer quality.
