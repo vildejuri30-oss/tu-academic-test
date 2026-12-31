@@ -24,11 +24,27 @@ const Q={
 const numericValue=v=>{const s=String(v);if(s.includes('/')){const [n,d]=s.split('/').map(Number);return n/d;}return Number(s);};
 const make=(type,level,params,question,answer,wrong,explanation)=>{
  const a=String(answer),out=[...new Set(wrong.map(String).filter(x=>x!==a))];
- let step=1;
- while(out.length<3&&step<20){const n=numericValue(a);let candidate;
-  if(Number.isFinite(n))candidate=fmt(Math.max(0,n+(step%2?1:-1)*Math.ceil(step/2)));
-  else candidate='Variant '+step;
-  if(candidate!==a&&!out.includes(candidate))out.push(candidate);step++;
+ const n=Number(params.n),p=Number(params.p),q=Number(params.q),sign=Number(params.sign)||1;
+ const derived=()=>{
+  if(type==='percent')return [fmt(n*p),fmt(n*(100-p)/100),fmt(n*(p+5)/100),fmt(n+p),fmt(n*p/1000)];
+  if(type==='percent-change')return [fmt(n*(1-sign*p/100)),fmt(n*(1+sign*2*p/100)),fmt(n),fmt(n+sign*p),fmt(n*(1+sign*p/10000))];
+  if(type==='sequential-percent')return [fmt(n),fmt(n*(1+(p-q)/100)),fmt(n*(1+(p+q)/100)),fmt(n*(1+p/100)),fmt(n*(1-q/100))];
+  if(type==='ratio')return [fmt(params.n*params.b/(params.a+params.b)),fmt(params.n/(params.a+params.b)),fmt(params.n*params.a/params.b),fmt(params.n*params.a/(params.a+params.b+1))];
+  if(type==='average-speed')return [fmt((params.a+params.b)/2),fmt(Math.min(params.a,params.b)),fmt(Math.max(params.a,params.b)),fmt(params.a*params.b/(params.a+params.b)),fmt(2*params.a*params.b/(params.a+params.b+1))];
+  if(type==='mixture')return [fmt((params.ca+params.cb)/2),fmt(params.ca),fmt(params.cb),fmt((params.va*params.cb+params.vb*params.ca)/(params.va+params.vb)),fmt(params.ca+(params.cb-params.ca)/3)];
+  if(type==='motion'){
+   const {mode,a,b,t,d}=params;
+   if(mode==='meeting')return [fmt(d+(a+b)*t),fmt(d-(a-b)*t),fmt(d),fmt(Math.abs(d-(a+b)*t))];
+   if(mode==='catch-up')return [fmt(d+(a-b)*t),fmt(d-(a+b)*t),fmt(d),fmt(Math.abs(d-(a-b)*t))];
+   if(mode==='river-down')return [fmt(d/(a-b)),fmt(d/a+b),fmt(d/(a+b)*2),fmt(d/a)];
+   if(mode==='river-up')return [fmt(d/(a+b)),fmt(d/a-b),fmt(d/(a-b)*2),fmt(d/a)];
+  }
+  return [];
+ };
+ for(const candidate of derived().map(String)){if(out.length>=3)break;if(candidate!==a&&!out.includes(candidate))out.push(candidate);}
+ // Other families retain the legacy fallback until their own error-model audit.
+ if(!['percent','percent-change','sequential-percent','ratio','average-speed','mixture','motion'].includes(type)){
+  let step=1;while(out.length<3&&step<20){const v=numericValue(a),candidate=Number.isFinite(v)?fmt(Math.max(0,v+(step%2?1:-1)*Math.ceil(step/2))):'Variant '+step;if(candidate!==a&&!out.includes(candidate))out.push(candidate);step++;}
  }
  return {type,level,params,question,answer:a,choices:out.slice(0,3),explanation};
 };
