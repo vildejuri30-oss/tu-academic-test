@@ -89,3 +89,5 @@ v0.4.37 logic and analogy QA:
 - Negation tasks now explicitly ask for the exact logical negation; disjoint syllogisms use abstract A/B/C groups to avoid contradictory real-world category assumptions.
 - 584 finite truth-table models checked; zero inference-entailment or negation-equivalence failures.
 - Visual analogies now use only asymmetric figures; 1,152 candidates checked and zero rotation/reflection collisions across tested orientations.
+
+v0.4.37 full regression: all 105 family/level pools re-enumerated (207,551 candidates); zero empty pools and zero answer-option contract failures. The reduced total is intentional after removing symmetric analogy shapes that made transformations ambiguous. All JavaScript syntax and version-alignment checks passed.
