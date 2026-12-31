@@ -1,6 +1,6 @@
 {
-  "version": "0.4.32",
+  "version": "0.4.33",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.32: Partitioned numeric parameter bands by level in percent, ratio, scale, average-speed, and mixture families so L1–L3 no longer expose identical candidate pools. This is a preliminary numerical-complexity distinction, not psychometric calibration."
+  "notes": "v0.4.33: clarify all catch-up motion prompt assumptions to match the relative-speed solution; correct one Estonian probability prompt wording. No learner-data schema change."
 }
