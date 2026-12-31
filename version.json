@@ -1,6 +1,6 @@
 {
-  "version": "0.4.78",
+  "version": "0.4.79",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.78: targeted wrong-answer feedback for M03 distractors."
+  "notes": "v0.4.79: misconception-specific feedback for curriculum mathematics distractors."
 }
