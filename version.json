@@ -1,6 +1,6 @@
 {
-  "version": "0.4.35",
+  "version": "0.4.36",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.35: correct odd-one-out feature categories (right angles and symmetry) after SVG geometry review. No learner-data schema change."
+  "notes": "v0.4.36: fix SVG viewport sizing and rotation origins for large composite-counting diagrams. No learner-data schema change."
 }
