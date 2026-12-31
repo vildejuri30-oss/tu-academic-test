@@ -312,12 +312,24 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,kind,rotation,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,rotation*30)+'</div>',answer,choices:distractors(answer,['0','1','2','3','4','5','6','8'],'symmetry'),explanation:'Sümmeetriatelg jagab kujundi kaheks teineteise peegelpildiks. Kujundi pööramine muudab telgede suunda, kuid mitte nende arvu.'});
   }
  } else if(type==='underdetermined'){
-  const shapes=level===1?['tri','square','diamond','pent']:level===2?['tri','square','diamond','pent','hex','arrow']:SHAPES;
-  const asks=['Kas järgmise kujundi pöördenurka saab esitatud info põhjal üheselt määrata?','Kas nähtud järjestus määrab järgmise pöördenurga kindlalt?','Kas antud kujundite põhjal on võimalik valida ainult üks järgmine pöördenurk?'];
-  for(const kind of shapes)for(let visible=1;visible<=2;visible++)for(let rule=0;rule<4;rule++)for(let start=0;start<4;start++)for(let ask=0;ask<3;ask++){
-   const angle=(i)=>rule===0?start*90:rule===1?(start+i*90)%360:rule===2?(start+i*180)%360:(start+(i%2)*90)%360;
-   const seq=Array.from({length:visible},(_,i)=>card(kind,angle(i))).join('');
-   out.push({type,level,params:{type,level,kind,visible,rule,start,ask},question:asks[ask]+'<div class="shape-row">'+seq+'<b>?</b></div><p class="muted">Järgmise sammu reegel ei ole eraldi määratud.</p>',answer:'Ei',choices:['Jah, 90°','Jah, 180°','Jah, 270°'],explanation:'Ühe või kahe nähtava elemendi põhjal sobib rohkem kui üks pööramisreegel. Seetõttu ei saa järgmist pöördenurka üheselt määrata.'});
+  // Explicit model: every step applies the same rotation. The task measures
+  // whether the observed sequence contains enough transitions to infer it.
+  const asks=['Kas järgmise pöördenurga saab reegli järgi üheselt määrata?','Kas esitatud kujundite põhjal saab kindlalt leida järgmise pöörde?','Kas informatsiooni piisab ühe järgmise asendi määramiseks?'];
+  const deltas=[90,180,270], starts=[0,45,90,135,180,225,270,315], kind='asym';
+  for(let startIndex=0;startIndex<starts.length;startIndex++)for(let deltaIndex=0;deltaIndex<deltas.length;deltaIndex++)for(let ask=0;ask<asks.length;ask++){
+   const start=starts[startIndex],delta=deltas[deltaIndex],angle=i=>(start+i*delta)%360;
+   if(level===1){
+    out.push({type,level,params:{type,level,kind,visible:1,start,delta,ask,observedDeltas:[]},question:asks[ask]+'<p>Igal sammul pööratakse kujundit sama nurga võrra.</p><div class="shape-row">'+card(kind,angle(0))+'<b>?</b></div>',answer:'Ei',choices:['Jah, 90°','Jah, 180°','Jah, 270°'],explanation:'Näha on ainult algasend. Ükski samm pole veel toimunud, seega ei saa valida, kas korduv pöördenurk on 90°, 180° või 270°.'});
+   }else if(level===2){
+    out.push({type,level,params:{type,level,kind,visible:2,start,delta,ask,observedDeltas:[delta]},question:asks[ask]+'<p>Igal sammul pööratakse kujundit sama nurga võrra.</p><div class="shape-row">'+card(kind,angle(0))+card(kind,angle(1))+'<b>?</b></div>',answer:'Jah, '+delta+'°',choices:['Ei',...deltas.filter(x=>x!==delta).map(x=>'Jah, '+x+'°')],explanation:'Kahe järjestikuse asendi vahe annab pöördenurga. Kuna reegel ütleb, et igal sammul kasutatakse sama nurka, on järgmine asend üheselt määratud.'});
+   }else{
+    for(const secondDelta of deltas){
+     const consistent=secondDelta===delta, answer=consistent?'Jah, '+delta+'°':'Ei';
+     const seq=card(kind,angle(0))+card(kind,angle(1))+card(kind,(angle(1)+secondDelta)%360);
+     const choices=consistent?['Ei',...deltas.filter(x=>x!==delta).map(x=>'Jah, '+x+'°')]:deltas.map(x=>'Jah, '+x+'°');
+     out.push({type,level,params:{type,level,kind,visible:3,start,delta,secondDelta,ask,observedDeltas:[delta,secondDelta]},question:asks[ask]+'<p>Igal sammul pööratakse kujundit sama nurga võrra.</p><div class="shape-row">'+seq+'<b>?</b></div>',answer,choices,explanation:consistent?'Mõlema nähtava sammu pöördenurk on sama. Reegel on kooskõlaline ja järgmine pööre on sama nurga võrra.':'Kahe nähtava sammu pöördenurgad erinevad. See ei vasta tingimusele, et igal sammul kasutatakse sama nurka, mistõttu üht järgmist asendit määrata ei saa.'});
+    }
+   }
   }
 
 
