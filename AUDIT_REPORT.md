@@ -1223,3 +1223,17 @@ Previously the family encoded answer by level: L1 always returned "Ei" and L2 al
 - Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.70; learner storage key and schema unchanged.
 
 The family still uses a rotation-sequence construct; the update removes answer-by-level leakage but is not psychometric calibration. Remaining audit findings are not yet implemented.
+
+
+## v0.4.71 — fractional numeric outcomes in curriculum generators
+
+Removed integer-only candidate rejection from the targeted numeric families. Valid non-integer answers are now retained and formatted to two decimal places where needed.
+
+- Families updated: percent, percent-change, sequential-percent, ratio, river travel-time cases in motion, average-speed, and mixture.
+- Candidate counts by level (L1 / L2 / L3): percent 60/90/108; percent-change 288/576/576; sequential-percent 189/480/480; ratio 90/180/180; motion 5196/8604/11004; average-speed 90/90/126; mixture 405/756/540.
+- Decimal-answer candidates in the targeted families, summed over all levels: 3285.
+- Independent formula recomputation passed for 7704 generated candidates across the seven target families; mismatches 0.
+- Full curriculum-generator regression: 37866 candidates across 36 pools; empty pools 0, within-pool complete duplicates 0, four-option contract failures 0.
+- Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.71; learner storage key and schema unchanged.
+
+Decimal formatting is limited to two decimal places for numeric outcomes. This expands valid parameter coverage; it is not psychometric calibration. The generic fallback distractor behavior is a separate audit item and remains for the next step.
