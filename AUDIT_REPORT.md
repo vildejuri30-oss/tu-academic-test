@@ -488,3 +488,16 @@ This is a focused manual prompt audit, not a complete native-speaker review or p
 ### v0.4.33 regression recheck
 
 After the wording changes, all three generator modules and the service worker passed JavaScript syntax compilation; the inline application script also passed compilation. All 105 family/level pools (35 families × three levels) were re-enumerated: 239,978 candidates, zero empty pools, and zero distractor-contract failures (exactly three distinct distractors, none equal to the keyed answer). All 3,408 catch-up motion candidates explicitly state same-direction travel and that the faster mover starts behind. The version metadata, visible HTML version labels, and service-worker cache identifier are aligned at v0.4.33. This recheck is structural and targeted; it is not a full expert or device acceptance review.
+
+
+## M03 visual geometry and symmetry consistency audit — v0.4.34
+
+A targeted cross-check of symmetry answer keys against the actual SVG geometry found two substantive mismatches:
+
+- The shape called a triangle was isosceles in the SVG, while the symmetry family keyed it as having three axes (equilateral). Its vertices are now rendered as an equilateral triangle, making the three-axis answer valid.
+- The heptagon SVG was an irregular seven-sided polygon, but the symmetry family keyed it as a regular heptagon with seven axes. The answer key is now zero axes, matching the actual irregular outline.
+- The octagon outline was a square with clipped corners, which did not have the eight axes claimed by the key. Its SVG is now a regular octagon with eight axes.
+
+Regression check: all 360 L3 symmetry candidates were regenerated; all 10 shape categories map to the corrected expected axis count, with zero answer-key mismatches. The change is limited to SVG geometry and the heptagon symmetry key; the candidate structure and learner-data schema are unchanged.
+
+This is a geometry/answer consistency check for the symmetry family only. Other visual families still require independent rendering and semantic review, including cube-net orientation, paper-fold diagrams, composite counting diagrams, and matrix-rule consistency.
