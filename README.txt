@@ -1,4 +1,4 @@
-TÜ Academic Test — PWA v0.4.31
+TÜ Academic Test — PWA v0.4.32
 
 Current active test scope
 - 35 parametric academic test families:
@@ -45,8 +45,8 @@ Prompt integrity corrections
 Cross-level duplicate protection
 - Mathematics and advanced-reasoning generators now record an additive semantic hash of the rendered prompt, keyed answer, and sorted distractors. Previously issued semantic items are excluded across levels as well as by parameter hash. Existing parameter hashes and learner history remain compatible.
 
-Known open blocker
-- Five mathematics families (`percent`, `ratio`, `scale`, `average-speed`, `mixture`) currently expose identical candidate pools at L1–L3. Difficulty labels are not trustworthy for these families until the pools are differentiated or supported levels are explicitly restricted.
+Level differentiation
+- The five previously identical mathematics pools (`percent`, `ratio`, `scale`, `average-speed`, `mixture`) now use separate parameter bands at L1, L2, and L3. This provides different numerical loads but is not psychometric calibration and does not by itself prove a full conceptual difficulty progression.
 
 Validation boundaries
 - Exhaustive structural scan: 253,064 candidate items across all 35 families and three levels passed four-option uniqueness and single-key checks.
