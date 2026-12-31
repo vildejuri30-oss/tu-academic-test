@@ -20,7 +20,7 @@ const ASK={
 };
 const svg=(kind,rotation=0,mirror=false,flip=false)=>{
  const shapes={
- tri:'<polygon points="50,8 94,84 6,84"/>',
+ tri:'<polygon points="50,7.7897645 94,84 6,84"/>',
  square:'<rect x="15" y="15" width="70" height="70"/>',
  rect:'<rect x="8" y="25" width="84" height="50"/>',
  para:'<polygon points="22,20 88,20 72,80 6,80"/>',
