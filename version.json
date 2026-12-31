@@ -1,6 +1,6 @@
 {
-  "version": "0.4.43",
+  "version": "0.4.44",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.43: restrict rotation/reflection-bearing visual tasks to asymmetric silhouettes; restore version-label consistency; rerun syntax, candidate-pool and spatial semantic checks. No learner-data schema change."
+  "notes": "v0.4.44: restrict rotation/reflection-bearing visual tasks to asymmetric silhouettes; restore version-label consistency; rerun syntax, candidate-pool and spatial semantic checks. No learner-data schema change."
 }
