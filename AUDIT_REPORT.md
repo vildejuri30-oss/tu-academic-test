@@ -1271,3 +1271,16 @@ The curriculum generator previously counted each phrasing variant as a separate 
 - Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.73; learner storage key and schema unchanged.
 
 Existing journal records retain their historical hashes and are not rewritten; the new normalized signature governs newly issued tasks. The separate semantic-vs-wording distinction does not itself increase the mathematical problem space.
+
+
+## v0.4.74 — minimal-clue reasoning for order and matching (audit finding #7)
+
+Rebuilt `order` and `matching` around a shared consistency solver that selects clues until the requested inference is unique, then removes redundant clues.
+
+- `order`: clues compare the requested person only against the other people. The asked-for rank is uniquely determined, while the relative order of all other people remains unresolved. Candidate counts L1/L2/L3: 288/1800/12960. Clue counts: 3-3/4-4/5-5. Unique full-order solutions: 0 at every level.
+- `matching`: all levels use the solver to find a consistent clue set with one complete assignment; redundant clues are removed. L3 retains at least two negative (exclusion) clues. Candidate counts L1/L2/L3: 288/288/1800; clue ranges: 3-3/3-3/5-6; L3 negative-clue minimum: 2.
+- Independent re-solving: zero non-unique or incorrect targets across all 17424 generated candidates.
+- Full advanced-generator regression: 97721 candidates across 27 pools; empty pools 0, within-pool complete duplicates 0, four-option contract failures 0.
+- Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.74; learner storage key and schema unchanged.
+
+The solver greedily selects a clue that most reduces valid solutions, then removes redundant clues. Sets are irredundant under single-clue removal; global minimum-cardinality is not claimed. Structural validation is not psychometric calibration.
