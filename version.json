@@ -1,6 +1,6 @@
 {
-  "version": "0.4.66",
+  "version": "0.4.67",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.66: matching progression audit; L3 now uses mixed exclusion and assignment clues without revealing the target pair."
+  "notes": "v0.4.67: order tasks use chain, branching comparison constraints and redundant consistency checks; only uniquely determined queried ranks are emitted."
 }
