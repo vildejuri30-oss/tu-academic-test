@@ -27,7 +27,7 @@ const make=(type,level,params,question,answer,wrong,explanation)=>{
   const unique=[];for(const v of w)if(valid(v)&&!unique.some(x=>Math.abs(valueOf(x)-valueOf(v))<1e-12))unique.push(v);
   w.splice(0,w.length,...unique);
   const [num,den]=a.split('/').map(Number);
-  const fallbacks=[frac(Math.max(0,num-1),den),frac(Math.min(den,num+1),den),frac(num,den+1),frac(Math.max(0,den-num),den),frac(1,Math.max(2,den)),frac(num,den*2),frac(Math.max(0,num-1),den+1),frac(Math.min(den,num+1),den+1)];
+  const fallbacks=[frac(Math.max(0,num-1),den),frac(Math.min(den,num+1),den),frac(num,den+1),frac(Math.max(0,den-num),den),frac(1,Math.max(2,den)),frac(num,den*2),frac(Math.max(0,num-1),den+1),frac(Math.min(den,num+1),den+1),frac(1,3),frac(2,3),frac(1,4),frac(3,4),frac(1,5),frac(2,5)];
   for(const v of fallbacks)if(valid(v)&&Math.abs(valueOf(v)-valueOf(a))>1e-12&&!w.some(x=>Math.abs(valueOf(x)-valueOf(v))<1e-12)&&w.length<3)w.push(v);
  }else{
   let n=1;
