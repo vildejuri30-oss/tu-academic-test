@@ -1,6 +1,6 @@
 {
-  "version": "0.4.73",
+  "version": "0.4.74",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.73: distinguish semantic task capacity from wording variants and prevent repeat variants."
+  "notes": "v0.4.74: minimal consistent clues for order and matching, without revealing the full ordering."
 }
