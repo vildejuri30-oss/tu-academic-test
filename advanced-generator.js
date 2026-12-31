@@ -54,7 +54,7 @@ function candidates(type,level=1){
   }
   if(level===3)for(let r=1;r<=6;r++)for(let b=1;b<=6;b++)for(let phr=0;phr<3;phr++){
    const total=r+b,none=frac(b*(b-1),total*(total-1)),ans=frac(total*(total-1)-b*(b-1),total*(total-1));
-   push({r,b,kind:'at-least-one',phr},['Kotis on '+r+' punast ja '+b+' sinist kuuli. Kaks kuuli võetakse ilma tagasipanekuta. Leia tõenäosus, et vähemalt üks on punane.','Leia vähemalt ühe punase kuuli saamise tõenäosus kahe võtmise korral ilma tagasipanekuta, kui kotis on '+r+' punast ja '+b+' sinist kuuli.','Kaks kuuli valitakse järjest. Kui suur on tõenäosus, et vähemalt üks neist on punane?'][phr],ans,[none,frac(r*(r-1),total*(total-1)),frac(r,total)],'Kasuta vastandsündmust: vähemalt üks punane = 1 − mõlemad sinised.');
+   push({r,b,kind:'at-least-one',phr},['Kotis on '+r+' punast ja '+b+' sinist kuuli. Kaks kuuli võetakse ilma tagasipanekuta. Leia tõenäosus, et vähemalt üks on punane.','Leia vähemalt ühe punase kuuli saamise tõenäosus kahe võtmise korral ilma tagasipanekuta, kui kotis on '+r+' punast ja '+b+' sinist kuuli.','Kaks kuuli valitakse järjest. Kui kotis on '+r+' punast ja '+b+' sinist kuuli, kui suur on tõenäosus, et vähemalt üks neist on punane?'][phr],ans,[none,frac(r*(r-1),total*(total-1)),frac(r,total)],'Kasuta vastandsündmust: vähemalt üks punane = 1 − mõlemad sinised.');
   }
  }else if(type==='dice-probability'){
   const choose=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
@@ -153,14 +153,15 @@ function candidates(type,level=1){
 }
 function generate(data,{type,level=1}={}){
  const actualLevel=level===0?1+Math.floor(Math.random()*3):level;
- const all=candidates(type,actualLevel),journal=data.advancedGeneratorJournal||(data.advancedGeneratorJournal=[]),used=new Set(journal.map(x=>x.hash));
- const available=shuffle(all.filter(x=>{let h=HASH_CACHE.get(x);if(!h){h=hash(JSON.stringify(x.params));HASH_CACHE.set(x,h);}return !used.has(h);}));
+ const all=candidates(type,actualLevel),journal=data.advancedGeneratorJournal||(data.advancedGeneratorJournal=[]),used=new Set(journal.flatMap(x=>[x.hash,x.semanticHash].filter(Boolean)));
+ const signatures=x=>({paramHash:hash(JSON.stringify(x.params)),semanticHash:hash(JSON.stringify([x.question,String(x.answer),x.choices.map(String).sort()]))});
+ const available=shuffle(all.filter(x=>{const h=signatures(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
  if(!available.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
- const raw=available[0],h=hash(JSON.stringify(raw.params)),values=shuffle([raw.answer,...raw.choices]);
+ const raw=available[0],{paramHash:h,semanticHash}=signatures(raw),values=shuffle([raw.answer,...raw.choices]);
  const state=data.advancedPositionState||(data.advancedPositionState={bag:[],counts:[0,0,0,0]});
  if(!state.bag.length)state.bag=shuffle([0,1,2,3]);
  const pos=state.bag.pop(),answer=String(raw.answer),options=values.filter(x=>String(x)!==answer);options.splice(pos,0,answer);
- state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,type,level:raw.level,issuedAt:new Date().toISOString()});
+ state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,semanticHash,type,level:raw.level,issuedAt:new Date().toISOString()});
  return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
