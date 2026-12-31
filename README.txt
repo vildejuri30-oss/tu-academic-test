@@ -74,3 +74,7 @@ v0.4.36 composite-counting rendering fix
 - Rectangular counting diagrams now size their SVG viewport to the generated grid height and rotate around the grid centre.
 - Triangular counting diagrams use a viewport/rotation origin that keeps the largest L3 grids inside the visible area.
 - Bounds regression: 1,230 candidates checked; zero rectangle or rotated-triangle clipping cases.
+
+Additional visual-logic solver regression (v0.4.36):
+- 11 valid cube nets independently recomputed; 1,980 opposite-face tasks and 3,960 impossible-corner tasks passed answer/distractor validation.
+- 2,268 paper-fold tasks independently recomputed across vertical, horizontal, double, and diagonal folds; zero coordinate or option-set failures.
