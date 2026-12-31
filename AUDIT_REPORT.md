@@ -1206,3 +1206,20 @@ Rebuilt the symmetry family to remove fake diversity from rotating the same sing
 - Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.69; learner storage key and schema unchanged.
 
 The geometry checker validates reflection symmetry of the generated polygon-edge sets at integer-degree axes. This is a structural generator check, not psychometric calibration or expert review. Remaining findings from the user's audit are not yet implemented.
+
+
+## v0.4.70 — underdetermined answer-pattern leakage removed
+
+Previously the family encoded answer by level: L1 always returned "Ei" and L2 always returned "Jah". The generator now mixes evidence states within every level.
+
+- Every level contains insufficient evidence (one visible orientation), inferable evidence (one observed transition under the stated constant-step rule), and contradictory evidence (two observed transitions with different angles).
+- L3 also includes consistent two-transition cases.
+- Angle vocabularies are level-specific: L1 90°/180°; L2 60°/120°; L3 45°/135°/225°/315°. This retains a level progression while ensuring the answer is not determined by the level.
+- Candidate counts: 68 / 64 / 360.
+- Answer distribution (Ei / inferable yes): 44 / 24; 40 / 24; 168 / 192.
+- Within-level case counts: insufficient=20, inferable=24, contradictory=24; insufficient=16, inferable=24, contradictory=24; insufficient=72, inferable=96, contradictory=96, consistent=96.
+- Cross-level semantic overlap: 0 / 0 / 0. All candidates have exactly three unique distractors and four distinct total answer values.
+- Full M03 regression: 29088 candidates across 42 pools; empty pools 0, within-pool complete duplicates 0, option-contract failures 0.
+- Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.70; learner storage key and schema unchanged.
+
+The family still uses a rotation-sequence construct; the update removes answer-by-level leakage but is not psychometric calibration. Remaining audit findings are not yet implemented.
