@@ -1,6 +1,6 @@
 {
-  "version": "0.4.64",
+  "version": "0.4.65",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.64: graph assertion progression from extrema to change comparison and aggregate comparison."
+  "notes": "v0.4.65: finite-model audit of categorical syllogisms, explicit existential distractor wording, and empty-class-safe explanations."
 }
