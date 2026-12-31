@@ -468,3 +468,8 @@ The five mathematics families that had identical candidate pools at L1–L3 now 
 ## v0.4.32 post-correction validation
 
 After separating the parameter bands for percent, ratio, scale, average-speed, and mixture, all 35 active families have non-empty candidate pools at L1, L2, and L3. Re-enumeration checked 239,978 candidates: zero empty level pools, zero answer-option contract failures, and zero complete-prompt/option-set answer conflicts. Every family generated successfully at fixed levels 1–3 and mixed level 0. No family now has identical complete candidate pools across all three levels. This verifies pool differentiation and structural consistency; it does not establish psychometric calibration or prove that every individual L3 task is harder than every L2 task.
+
+
+## Final mixed-generation smoke test — v0.4.32
+
+Five sequential mixed-mode tasks were generated for each of the 35 active families (175 tasks total). Every task had four distinct options, a valid keyed answer position, an actual recorded level from L1–L3, and no repeated semantic hash within its five-task family batch. All 175 passed. The inline application script, all three active generator modules, and service worker pass JavaScript syntax compilation; HTML IDs are unique; the active app shell does not load or cache the retired language generator; localStorage key and schema version remain unchanged.
