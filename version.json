@@ -1,6 +1,6 @@
 {
-  "version": "0.4.77",
+  "version": "0.4.78",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.77: M03 explanations now show task-specific values and calculation steps."
+  "notes": "v0.4.78: targeted wrong-answer feedback for M03 distractors."
 }
