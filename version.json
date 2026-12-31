@@ -1,6 +1,6 @@
 {
-  "version": "0.4.52",
+  "version": "0.4.53",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.52: cube-net families separated by fold-topology branching; cross-level overlap removed and validity options independently checked."
+  "notes": "v0.4.53: composite-counting levels use disjoint grid-size ranges and more diagnostic distractors; formulas and full generator regression verified."
 }
