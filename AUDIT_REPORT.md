@@ -968,3 +968,20 @@ Structural validation:
 - Learner storage key and schema remain unchanged.
 
 Limitations: this is a geometry/key correction and level-pool separation, not psychometric calibration. The visual appearance and legibility of the rotated SVGs still require real-device review; empirical difficulty ordering requires expert review and learner pilot data.
+
+
+## v0.4.56 — odd-one-out cognitive progression
+
+The prior odd-one-out pools reused the same criteria at L1/L2/L3, so several complete tasks repeated across levels. L3 also did not introduce a higher-order rule. The family now has a distinct criterion allocation:
+- L1: single-feature classification by side count or open/closed status.
+- L2: single-feature classification by reflection symmetry or right-angle presence.
+- L3: a two-condition conjunction — the matching group must be both a quadrilateral and reflection-symmetric. This requires checking two properties rather than one.
+
+Validation:
+- Candidate counts: L1 1,152; L2 1,536; L3 96.
+- Every candidate's designated odd item belongs to the criterion's out-group; all three remaining items belong to the common group: 0 violations.
+- Exact cross-level semantic overlap: 0 for L1/L2, L2/L3 and L1/L3.
+- Four distinct answer options and one keyed position per item: 0 contract failures.
+- Duplicate complete semantics within each level pool: 0.
+
+The conjunction at L3 is a meaningful structural increase in rule complexity, but it is not psychometric calibration. The SVG silhouettes and their visual interpretation still need expert review and real-device validation.
