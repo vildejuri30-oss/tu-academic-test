@@ -723,3 +723,28 @@ Validation:
 - `APP_VERSION`, visible HTML labels, `version.json`, and service-worker cache are aligned at v0.4.46; learner data key and schema remain unchanged.
 
 This creates a clearer structural progression in matching-task scope (4×4 → 5×5), not a psychometric calibration. The L3 clue construction is a deduction by elimination and should still receive expert review for exam realism.
+
+
+## Single-valid-answer audit for syllogism distractors — v0.4.47
+
+A finite-model audit of the six logic-statement forms found that some distractors could also be true under valid premises. The answer key was sound, but the multiple-choice item did not always have exactly one defensible answer. This was especially visible with empty-set/vacuous-truth cases and with the existential syllogism.
+
+Corrections:
+- Transitive inclusion and disjointness forms now use distractors that contradict the premises directly.
+- The existential inclusion form explicitly includes a non-inclusion witness, so the distractor claiming that all A belong to C is necessarily false while the valid conclusion remains that some A belong to C.
+- Disjointness distractors use existential claims contradicted by the stated premises, avoiding conclusions that become vacuously true when a category is empty.
+- Exact-negation forms retain their formal complements.
+
+Formal validation over all subsets of a three-element domain:
+- Variants 0–3: 286 premise-satisfying model cases across the four forms; zero answer counterexamples and zero cases where any distractor was true.
+- Exact-negation forms: zero failures of the complement identity across all tested A/B subsets.
+- Generated option sets: zero duplicate or answer-collision failures.
+
+Full active-pool regression:
+- 105 family/level pools; 204,951 candidates.
+- Zero empty pools, zero four-option contract failures, and zero duplicate complete candidate semantics within a pool.
+- Active generator scripts, service worker, and inline application script pass syntax compilation.
+- App version metadata aligned at v0.4.47.
+- Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged; archived language generator is not loaded by the active app.
+
+The formal check establishes single-answer validity for the tested finite-model semantics. It does not assess natural-language ambiguity, curriculum alignment, or psychometric difficulty.
