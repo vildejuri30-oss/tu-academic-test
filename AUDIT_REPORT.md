@@ -565,3 +565,10 @@ These checks validate the formal rules and distinguishability of the generated t
 ### v0.4.37 full active-pool regression recheck
 
 After restricting analogy figures and correcting logic prompts, all three active generator modules, service worker, and inline app script passed JavaScript syntax compilation. All 105 family/level pools were re-enumerated: 207,551 candidates, zero empty pools and zero distractor-contract failures. The lower total versus v0.4.36 is expected: the analogy family now uses only the two asymmetric shapes that make the requested transformations distinguishable. Version metadata, internal app constant, visible labels and service-worker cache are aligned at v0.4.37. The active HTML still does not load the archived language generator; learner storage key and schema remain unchanged.
+
+
+## Ordering-reasoning clue presentation audit — v0.4.38
+
+The ordering family previously presented every adjacent comparison in the exact same order as the final ranking (for example, first person older than second, second older than third, and so on). Although the comparisons logically determined the answer, their presentation disclosed the complete order and reduced the task to reading rather than reasoning. The comparisons are now rotated into a different order for every candidate, and the offset is guaranteed nonzero so the clue list is never shown in the answer sequence.
+
+Regression validation checked all 15,048 ordering candidates across L1–L3: zero clue-order construction failures, zero cases displaying the comparisons in answer order, and zero answer/option integrity failures. Difficulty still increases primarily through the number of people (4/5/6); this is not psychometric calibration.
