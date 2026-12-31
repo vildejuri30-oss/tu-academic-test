@@ -82,3 +82,5 @@ Additional visual-logic solver regression (v0.4.36):
 Independent answer-key arithmetic audit (v0.4.36):
 - 34,368 mathematics candidates independently recomputed across all 12 families and three levels; zero formula mismatches.
 - 118,068 advanced numeric candidates independently recomputed across probability, divisibility, graph, grid-area, matching and ordering families; zero formula mismatches.
+
+Version metadata check: the internal APP_VERSION constant, visible HTML labels, version.json, and service-worker cache identifier are all aligned at v0.4.36.
