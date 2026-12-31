@@ -37,8 +37,8 @@ function candidates(type,level){
  const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[]; const push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='percent'){
-  const ns=[80,100,120,150,160,200,240,250,300,400,500,600,800,900,1200,1500];
-  const ps=[5,10,12.5,20,25,30,40,50,60,75];
+  const ns=level===1?[80,100,200,400]:level===2?[120,160,240,300,600,800]:[150,250,500,900,1200,1500];
+  const ps=level===1?[5,10,20,25,50]:level===2?[12.5,30,40,60,75]:[12,18,24,35,45,65];
   for(let n of ns)for(let p of ps)for(let phr=0;phr<3;phr++){const ans=n*p/100;if(!Number.isInteger(ans))continue;push({n,p,phr},Q.percent[phr].replace('{n}',n).replace('{p}',p),fmt(ans),[fmt(n*(p+5)/100),fmt(n*(100-p)/100),fmt(n+p)],'Protsendi leidmiseks korruta arv protsendimääraga ja jaga sajaga.');}
  } else if(type==='reverse-percent'){
   for(let base of (level===1?[80,100,120,160,200,240,300,400,500,600]:[80,100,120,160,200,240,300,400,500,600,800,1000]))for(let p of (level===3?[5,10,20,25,30,40,50,75]:[10,20,25,40,50,75]))for(let phr=0;phr<3;phr++){const v=base*p/100;push({base,p,phr},Q.reverse[phr].replaceAll('{p}',p).replaceAll('{v}',fmt(v)),base,[fmt(v*100/(p+10)),fmt(v*100/(100-p)),fmt(v*100/p* (p/100))],'Jagatud osa tuleb jagada protsendimääraga kümnendmurruna.');}
@@ -47,9 +47,11 @@ function candidates(type,level){
  } else if(type==='sequential-percent'){
   for(let n of (level===1?[100,200,300,400,500,600,700]:[100,200,300,400,500,600,800,1000,1200,1600]))for(let p of (level===1?[10,20,50]:[10,20,25,50]))for(let q of (level===1?[10,20,50]:[10,20,25,50]))for(let phr=0;phr<3;phr++){const v=n*(1+p/100)*(1-q/100);if(!Number.isInteger(v))continue;push({n,p,q,phr},Q.sequential[phr].replaceAll('{n}',n).replaceAll('{p}',p).replaceAll('{q}',q),fmt(v),[fmt(n),fmt(n*(1+(p-q)/100)),fmt(n*(1+p/100+q/100))],'Järjestikused muutused arvutatakse alati eelnevalt saadud väärtusest.');}
  } else if(type==='ratio'){
-  for(let n of [60,72,80,90,100,120,144,150,180,200,240,300])for(let a of [1,2,3,4,5,6])for(let b of [1,2,3,4,5,6])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=n*a/(a+b);if(!Number.isInteger(v))continue;push({n,a,b,phr},Q.ratio[phr].replaceAll('{n}',n).replaceAll('{a}',a).replaceAll('{b}',b),v,[n*b/(a+b),n/(a+b),n*a/b],'Jaga kogus suhte osade summaga ja korruta esimese suhtearvuga.');}
+  const totals=level===1?[60,72,80,90,100]:level===2?[120,144,150,180,200]:[240,300,360,420,480];const parts=level===1?[1,2,3]:level===2?[2,3,4,5]:[3,4,5,6];
+  for(let n of totals)for(let a of parts)for(let b of parts)for(let phr=0;phr<3;phr++){if(a===b)continue;const v=n*a/(a+b);if(!Number.isInteger(v))continue;push({n,a,b,phr},Q.ratio[phr].replaceAll('{n}',n).replaceAll('{a}',a).replaceAll('{b}',b),v,[n*b/(a+b),n/(a+b),n*a/b],'Jaga kogus suhte osade summaga ja korruta esimese suhtearvuga.');}
  } else if(type==='scale'){
-  for(let s of [1000,2000,2500,5000,10000,20000,25000,50000])for(let d of [1,2,3,4,5,6,8,10])for(let phr=0;phr<3;phr++){const v=d*s/100;push({s,d,phr},Q.scale[phr].replaceAll('{s}',s).replaceAll('{d}',d),fmt(v),[fmt(d*s/10),fmt(d*s/1000),fmt(d*s/100*10)],'Mõõtkava 1:s tähendab, et 1 cm joonisel vastab s cm tegelikkuses; teisenda sentimeetrid meetriteks.');}
+  const scales=level===1?[1000,2000,2500]:level===2?[5000,10000,20000]:[25000,50000];const distances=level===1?[1,2,3]:level===2?[2,3,4,5,6]:[5,6,8,10];
+  for(let s of scales)for(let d of distances)for(let phr=0;phr<3;phr++){const v=d*s/100;push({s,d,phr},Q.scale[phr].replaceAll('{s}',s).replaceAll('{d}',d),fmt(v),[fmt(d*s/10),fmt(d*s/1000),fmt(d*s/100*10)],'Mõõtkava 1:s tähendab, et 1 cm joonisel vastab s cm tegelikkuses; teisenda sentimeetrid meetriteks.');}
  } else if(type==='motion'){
   const modes=level===1?['meeting']:level===2?['meeting','catch-up']:['meeting','catch-up','river-down','river-up'];
   for(const mode of modes)for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [30,40,50,60,80,100,120,150])for(let phr=0;phr<3;phr++){
@@ -60,11 +62,13 @@ function candidates(type,level){
    push({mode,a,b,t,d,phr},question,fmt(answer),[fmt(answer+1),fmt(Math.max(0,answer-1)),fmt(answer+Math.max(2,b))],'Kohtumisel liida kiirused; jälitamisel lahuta kiirused. Jõe pärivoolu korral liida voolu kiirus ja vastuvoolu korral lahuta see paadi kiirusest.');
   }
  } else if(type==='average-speed'){
-  for(let a of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let b of [12,15,20,24,30,36,40,45,48,50,60,72,80,90,100,120,150,180,200])for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);if(!Number.isInteger(v))continue;push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
+  const speeds=level===1?[12,15,20,24,30,36]:level===2?[40,45,48,50,60,72]:[80,90,100,120,150,180,200];
+  for(let a of speeds)for(let b of speeds)for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);if(!Number.isInteger(v))continue;push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
  } else if(type==='work'){
   for(let a of (level===1?[2,3,4,5,6,8,10,12]:[2,3,4,5,6,8,10,12,15,20]))for(let b of (level===1?[2,3,4,5,6,8,10,12]:[2,3,4,5,6,8,10,12,15,20]))for(let phr=0;phr<3;phr++){if(a===b)continue;const v=frac(a+b,a*b);push({a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[frac(1,a),frac(1,b),frac(a*b,a+b)],'Ühise töö korral liidetakse ühe tunni tööosad: 1/a + 1/b.');}
  } else if(type==='mixture'){
-  for(let va=1;va<=8;va++)for(let vb=1;vb<=8;vb++)for(let ca=5;ca<=50;ca+=5)for(let cb=ca+5;cb<=60;cb+=5)for(let phr=0;phr<3;phr++){
+  const volumes=level===1?[1,2,3]:level===2?[4,5,6]:[7,8];const concentrations=level===1?[5,10,15,20,25,30]:level===2?[10,15,20,25,30,35,40,45]:[15,20,25,30,35,40,45,50,55,60];
+  for(let va of volumes)for(let vb of volumes)for(let ca of concentrations)for(let cb of concentrations)for(let phr=0;phr<3;phr++){if(cb<=ca)continue;
    const answer=(va*ca+vb*cb)/(va+vb);if(!Number.isInteger(answer))continue;
    const question=['Segatakse '+va+' l '+ca+'% lahust ja '+vb+' l '+cb+'% lahust. Leia saadud segu kontsentratsioon.','Kaks lahust kontsentratsioonidega '+ca+'% ja '+cb+'% segatakse vahekorras '+va+':'+vb+'. Kui suur on segu kontsentratsioon?','Segu valmistatakse '+va+' liitrist '+ca+'% lahusest ja '+vb+' liitrist '+cb+'% lahusest. Arvuta lõplik protsent.'][phr];
    push({va,vb,ca,cb,phr},question,answer,[Math.round((ca+cb)/2),ca,cb],'Segu sisaldusaine kogus liidetakse: (maht₁ × kontsentratsioon₁ + maht₂ × kontsentratsioon₂) / kogumaht.');
