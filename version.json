@@ -1,6 +1,6 @@
 {
-  "version": "0.4.65",
+  "version": "0.4.66",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.65: finite-model audit of categorical syllogisms, explicit existential distractor wording, and empty-class-safe explanations."
+  "notes": "v0.4.66: matching progression audit; L3 now uses mixed exclusion and assignment clues without revealing the target pair."
 }
