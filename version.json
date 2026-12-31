@@ -1,6 +1,6 @@
 {
-  "version": "0.4.75",
+  "version": "0.4.76",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.75: data graph scale, dual-series comparisons and pie-chart approximate reading."
+  "notes": "v0.4.76: overlapping compound polygons added to introductory counting tasks."
 }
