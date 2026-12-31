@@ -511,3 +511,10 @@ A review of the visual feature categories found that the odd-one-out templates c
 - The `arrow` SVG has a vertical symmetry axis. It was incorrectly included among shapes described as having no symmetry axes. It has been replaced by the irregular `hept` outline in that group.
 
 Regression validation enumerated 5,376 odd-one-out candidates across L1–L3 and checked the selected odd shape against the relevant feature category (side count, presence of symmetry, right-angle presence, and closed/open status). Zero category inconsistencies were found. This complements the v0.4.34 symmetry geometry corrections. Other M03 families remain subject to visual and semantic review.
+
+
+## Composite-counting SVG viewport audit — v0.4.36
+
+A viewport-bound check found that the largest L3 rectangular grids could extend below the fixed 120-unit SVG viewport. The 180° rotation was also performed around a fixed point rather than the actual grid centre. The rectangular diagram now sizes its viewport from grid height and rotates around its own centre. The triangular-grid diagram now uses a square viewport and a centred rotation origin so the largest L3 grid remains visible at all four rotations.
+
+Regression validation enumerated 1,230 composite-counting candidates (930 rectangular-grid and 300 triangular-grid items). All rectangle bounds and all rotated triangle vertices remain inside their SVG viewports; zero clipping-bound failures were found. This verifies geometric bounds, not a full visual review on iPhone Safari.
