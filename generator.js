@@ -20,7 +20,7 @@ const ASK={
 };
 const svg=(kind,rotation=0,mirror=false,flip=false)=>{
  const shapes={
- tri:'<polygon points="50,9 92,88 8,88"/>',
+ tri:'<polygon points="50,8 94,84 6,84"/>',
  square:'<rect x="15" y="15" width="70" height="70"/>',
  rect:'<rect x="8" y="25" width="84" height="50"/>',
  para:'<polygon points="22,20 88,20 72,80 6,80"/>',
@@ -39,7 +39,7 @@ const svg=(kind,rotation=0,mirror=false,flip=false)=>{
 const card=(kind,rot=0,mir=false,flip=false)=>'<span class="shape-card">'+svg(kind,rot,mir,flip)+'</span>';
 const scaleSvg=(markup,scale)=>markup.replace(/<g transform="([^"]*)"/,(match,transform)=>'<g transform="translate(50 50) scale('+scale+') translate(-50 -50) '+transform+'"');
 const featureSvg=(kind,rotation=0,fill=0,scale=1,inner=0)=>{let s=svg(kind,rotation).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][fill%4])+'"');s=scaleSvg(s,scale);if(inner===1)s=s.replace('</g></svg>','<circle cx="50" cy="50" r="6" fill="#d33"/></g></svg>');if(inner===2)s=s.replace('</g></svg>','<path d="M35 50 H65" stroke="#d33" stroke-width="4"/></g></svg>');return s;};
-const polygonSides={tri:3,square:4,diamond:4,pent:5,hex:6,hept:7,oct:8};
+const polygonSides={tri:3,square:4,diamond:4,pent:5,hex:6,hept:0,oct:8};
 const canonical=o=>JSON.stringify(o);
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0');};
 const distractors=(answer,values,kind)=>{
