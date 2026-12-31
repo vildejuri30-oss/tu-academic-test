@@ -61,7 +61,7 @@ function candidates(type,level=1){
   const maxToss=level===1?9:level===2?10:12;
   for(let n=1;n<=maxToss;n++)for(let heads=0;heads<=n;heads++)for(let phr=0;phr<3;phr++){
    const answer=frac(choose(n,heads),2**n);
-   const question=['Visatakse '+n+' õiglast münti. Leia tõenäosus saada täpselt '+heads+' kulli.','Mitu tõenäosus on saada '+n+' mündiviskel täpselt '+heads+' kulli?','Õiglast münti visatakse '+n+' korda. Kui suur on tõenäosus, et kullide arv on '+heads+'?'][phr];
+   const question=['Visatakse '+n+' õiglast münti. Leia tõenäosus saada täpselt '+heads+' kulli.','Kui suur on tõenäosus saada '+n+' mündiviskel täpselt '+heads+' kulli?','Õiglast münti visatakse '+n+' korda. Kui suur on tõenäosus, et kullide arv on '+heads+'?'][phr];
    push({kind:'coins-exact',n,heads,phr},question,answer,[frac(choose(n,Math.min(n,heads+1)),2**n),frac(1,2**n),frac(choose(n,heads),n)],'Kõik mündivisked on sõltumatud. Täpselt k kulli saamise võimaluste arv on kombinatsioonide arv C(n,k), jagatud 2ⁿ-ga.');
   }
   for(const kind of (level===1?['sum-equals']:level===2?['sum-equals','sum-at-least','difference']:['sum-equals','sum-at-least','difference','even-sum']))for(let target=kind==='sum-equals'?2:kind==='sum-at-least'?3:kind==='difference'?0:0;target<=(kind==='sum-equals'?12:kind==='sum-at-least'?12:kind==='difference'?5:0);target++)for(let phr=0;phr<3;phr++){
