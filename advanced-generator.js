@@ -69,14 +69,25 @@ function candidates(type,level=1){
    }
   }
  }else if(type==='probability'){
-  for(let red=1;red<=8;red++)for(let blue=1;blue<=8;blue++)for(let draw=1;draw<=2;draw++)for(let phr=0;phr<3;phr++){if(level===1&&draw!==1)continue;if(level===2&&draw!==2)continue;
-   const total=red+blue;if(draw===1){const ans=frac(red,total);push({red,blue,draw,phr},['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Mis on tõenäosus võtta juhuslikult punane kuul?','Leia punase kuuli võtmise tõenäosus, kui kokku on '+red+' punast ja '+blue+' sinist kuuli.','Kotis on '+total+' kuuli, neist '+red+' punast. Leia punase kuuli tõenäosus.'][phr],ans,[frac(blue,total),frac(red,blue),frac(1,total)],'Tõenäosus = sobivate tulemuste arv / kõigi võrdvõimalike tulemuste arv.');}
-   else{const ans=frac(red*(red-1),total*(total-1));if(red<2)continue;push({red,blue,draw,phr},['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Leia tõenäosus võtta kaks punast kuuli järjest ilma tagasipanekuta.','Kaks kuuli võetakse järjest tagasi panemata. Kui kotis on '+red+' punast ja '+blue+' sinist kuuli, mis on tõenäosus, et mõlemad on punased?','Leia kahe punase kuuli järjestikuse võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.'][phr],ans,[frac(red*red,total*total),frac(red,total),frac((red-1),total-1)],'Ilma tagasipanekuta muutub teise võtmise nimetaja ja soodsa tulemuse arv.');
-  }
-  }
-  if(level===3)for(let r=1;r<=6;r++)for(let b=1;b<=6;b++)for(let phr=0;phr<3;phr++){
-   const total=r+b,none=frac(b*(b-1),total*(total-1)),ans=frac(total*(total-1)-b*(b-1),total*(total-1));
-   push({r,b,kind:'at-least-one',phr},['Kotis on '+r+' punast ja '+b+' sinist kuuli. Kaks kuuli võetakse ilma tagasipanekuta. Leia tõenäosus, et vähemalt üks on punane.','Leia vähemalt ühe punase kuuli saamise tõenäosus kahe võtmise korral ilma tagasipanekuta, kui kotis on '+r+' punast ja '+b+' sinist kuuli.','Kaks kuuli valitakse järjest. Kui kotis on '+r+' punast ja '+b+' sinist kuuli, kui suur on tõenäosus, et vähemalt üks neist on punane?'][phr],ans,[none,frac(r*(r-1),total*(total-1)),frac(r,total)],'Kasuta vastandsündmust: vähemalt üks punane = 1 − mõlemad sinised.');
+  if(level===1){
+   for(let red=1;red<=12;red++)for(let blue=1;blue<=12;blue++)for(let phr=0;phr<3;phr++){
+    const total=red+blue,answer=frac(red,total);
+    const question=['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Mis on tõenäosus võtta juhuslikult punane kuul?','Leia punase kuuli võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.','Kotis on kokku '+total+' kuuli, neist '+red+' punast. Leia punase kuuli tõenäosus.'][phr];
+    push({kind:'single-draw',red,blue,phr},question,answer,[frac(blue,total),frac(1,total),frac(red,blue)],'Ühe juhusliku võtmise korral on tõenäosus sobivate kuulide arv jagatud kõigi kuulide arvuga.');
+   }
+  }else if(level===2){
+   for(let red=2;red<=10;red++)for(let blue=1;blue<=10;blue++)for(let phr=0;phr<3;phr++){
+    const total=red+blue,answer=frac(red*(red-1),total*(total-1));
+    const question=['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Leia tõenäosus võtta kaks punast kuuli järjest ilma tagasipanekuta.','Kaks kuuli võetakse järjest tagasi panemata. Kui kotis on '+red+' punast ja '+blue+' sinist kuuli, mis on tõenäosus, et mõlemad on punased?','Leia kahe punase kuuli järjestikuse võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.'][phr];
+    push({kind:'two-red-no-replacement',red,blue,phr},question,answer,[frac(red*red,total*total),frac(red,total),frac((red-1),total-1)],'Esimese punase kuuli tõenäosus on r/N. Kuna kuuli tagasi ei panda, on teise punase tõenäosus (r−1)/(N−1). Korruta need tõenäosused.');
+   }
+  }else{
+   const choose=(n,k)=>{if(k<0||k>n)return 0;let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
+   for(let red=1;red<=10;red++)for(let blue=2;blue<=10;blue++)if(red+blue>=3)for(let phr=0;phr<3;phr++){
+    const total=red+blue,all=choose(total,3),none=choose(blue,3),answer=frac(all-none,all);
+    const question=['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Võetakse korraga kolm kuuli. Leia tõenäosus, et vähemalt üks kuul on punane.','Kolm kuuli valitakse kotist ilma tagasipanekuta. Kui kotis on '+red+' punast ja '+blue+' sinist kuuli, leia vähemalt ühe punase kuuli saamise tõenäosus.','Kotis on '+red+' punast ja '+blue+' sinist kuuli. Kolm kuuli võetakse tagasi panemata. Kui suur on tõenäosus, et valikus leidub vähemalt üks punane kuul?'][phr];
+    push({kind:'three-draw-at-least-one-red',red,blue,phr},question,answer,[frac(none,all),frac(choose(red,3),all),frac(red,total)],'Kasuta vastandsündmust. P(vähemalt üks punane) = 1 − P(kõik kolm on sinised). Kõigi kolmikute arv on C(N,3), ainult sinistest koosnevate kolmikute arv C(b,3).');
+   }
   }
  }else if(type==='dice-probability'){
   const choose=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
