@@ -1095,3 +1095,19 @@ Rebuilt `grid-area`: the previous level split (rectangle vs triangle vs mixed) a
 - Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.62; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
+
+
+## v0.4.63 — data-graph analytical construct progression
+
+Rebuilt `data-graph`: the previous L1/L2 pools both asked value lookup, range and total; merely changing bar/line rendering did not establish a distinct skill. L3 already used mean/median but shared the line-chart presentation.
+
+- L1: read one specified period's value from a bar chart.
+- L2: calculate signed change between consecutive periods from a line chart (later value minus earlier value); positive and negative changes are both possible.
+- L3: calculate the arithmetic mean or median of four plotted values.
+- Candidate counts: 6561 / 19683 / 13122.
+- Exact rendered semantic overlap: 0 across all level pairs.
+- Independent recomputation of all 39366 answer keys: 0 mismatches.
+- All 27 advanced pools enumerated: 98327 candidates; zero empty pools, four-option contract failures, or within-pool complete duplicates. Cross-level overlap is claimed specifically for `data-graph` only in this pass.
+- Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.63; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
