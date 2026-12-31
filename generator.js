@@ -124,21 +124,28 @@ function candidates(type,level){
    }
   }
  } else if(type==='odd-one-out'){
-  const criteria=['sides','symmetry','right-angles','closed'];
   const groups={
    sides:{common:['square','diamond','rect','para'],out:['tri','pent','hex','hept','oct']},
    symmetry:{common:['tri','square','diamond','hex','oct'],out:['asym','l','hept','para']},
    'right-angles':{common:['tri','pent','hex','asym'],out:['square','rect','l']},
+   composite:{common:['square','diamond','rect'],out:['tri','pent','hex','hept','oct','asym']},
    closed:{common:['tri','square','diamond','pent','hex','oct'],out:['l']}
   };
-  const prompts={sides:'külgede arv',symmetry:'sümmeetria', 'right-angles':'täisnurkade olemasolu',closed:'suletus'};
-  const levelCriteria=level===1?['sides','closed']:level===2?['symmetry','right-angles']:criteria;
+  const prompts={sides:'külgede arv',symmetry:'peegelsümmeetria', 'right-angles':'täisnurkade olemasolu',closed:'suletus'};
+  const levelCriteria=level===1?['sides','closed']:level===2?['symmetry','right-angles']:['composite'];
   for(const criterion of levelCriteria)for(let variant=0;variant<12;variant++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<4;rotation++){
-   const g=groups[criterion],odd=g.out[variant%g.out.length],common=[...g.common];
+   const group=groups[criterion],odd=group.out[variant%group.out.length],common=[...group.common];
    const chosen=[common[(variant+0)%common.length],common[(variant+1)%common.length],common[(variant+2)%common.length]];
    const arr=[...chosen];arr.splice(oddIndex,0,odd);
    const answer=String(oddIndex),labels=['I','II','III','IV'];
-   out.push({type,level,params:{type,level,criterion,variant,oddIndex,ask,rotation,arr},question:asks[ask]+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div><p class="muted">Leia kujund, mille '+prompts[criterion]+' erineb ülejäänutest.</p>',answer,choices:['0','1','2','3'].filter(x=>x!==answer),explanation:criterion==='sides'?'Kolmel kujundil on sama arv külgi. Erandiks on valitud kujund, mille külgede arv on erinev.':criterion==='symmetry'?'Kolm kujundit on sümmeetrilised, üks ei vasta sellele tunnusele.':criterion==='right-angles'?'Kolmel kujundil puuduvad täisnurgad; ühel kujundil on täisnurk.':'Kolm kujundit on suletud, üks kujund on avatud.'});
+   const prompt=criterion==='composite'
+    ?'Leia kujund, mis ei vasta mõlemale tingimusele: kujund on nelinurk ja tal on peegelsümmeetria.'
+    :asks[ask]+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div><p class="muted">Leia kujund, mille '+prompts[criterion]+' erineb ülejäänutest.</p>';
+   const question=criterion==='composite'?prompt+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div>':prompt;
+   const explanation=criterion==='composite'
+    ?'Kontrolli kahte tingimust eraldi: kujund peab olema nelinurk ning sellel peab olema vähemalt üks peegelsümmeetriatelg. Kolm kujundit vastavad mõlemale tingimusele; üks ei vasta.'
+    :criterion==='sides'?'Kolmel kujundil on sama arv külgi. Erandiks on valitud kujund, mille külgede arv on erinev.':criterion==='symmetry'?'Kolmel kujundil on vähemalt üks peegelsümmeetriatelg; ühel seda pole.':criterion==='right-angles'?'Kolmel kujundil puuduvad täisnurgad; ühel kujundil on täisnurk.':'Kolm kujundit on suletud, üks kujund on avatud.';
+   out.push({type,level,params:{type,level,criterion,variant,oddIndex,ask,rotation,arr},question,answer,choices:['0','1','2','3'].filter(x=>x!==answer),explanation});
   }
 
  } else if(type==='composite-counting'){
