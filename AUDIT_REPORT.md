@@ -748,3 +748,28 @@ Full active-pool regression:
 - Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged; archived language generator is not loaded by the active app.
 
 The formal check establishes single-answer validity for the tested finite-model semantics. It does not assess natural-language ambiguity, curriculum alignment, or psychometric difficulty.
+
+
+## Spatial counting and underdetermined-question semantics — v0.4.48
+
+A targeted spatial-generator review found two defects:
+
+1. The heptagon was correctly drawn as a seven-sided polygon but `polygonSides.hept` was set to 0. This corrupted side-count questions and any aggregate side totals that included a heptagon.
+2. The underdetermined family asked whether the next figure was uniquely determined, but its correct answer was the English token `undetermined` while the distractors were numeric angles. The answer set did not match the yes/no question.
+
+Corrections:
+- Set the heptagon side count to 7.
+- Reframed all three underdetermined prompts specifically around whether the next rotation angle can be uniquely determined.
+- The keyed answer is now `Ei` (No), with three affirmative angle claims as distractors: 90°, 180°, and 270°.
+
+Validation:
+- All 36 L1 heptagon counting candidates now key to 7.
+- All 1,254 underdetermined candidates have the expected Estonian yes/no key, three angle-based distractors, and a prompt that explicitly asks about the next rotation.
+- Composite rectangle-counting: 930 candidates; zero formula/key mismatches.
+- Composite triangle-counting: 300 candidates; zero formula/key mismatches.
+- Full active-pool regression: 105 pools, 204,951 candidates, zero empty pools, zero four-option contract failures, and zero duplicate complete candidate semantics within a pool.
+- All active JavaScript modules, service worker, and inline application script pass syntax compilation.
+- `APP_VERSION`, visible HTML labels, `version.json`, and service-worker cache are aligned at v0.4.48.
+- Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged; archived language generator is not loaded by the active app.
+
+These checks validate the corrected answer semantics and the two composite-count formulas at the generated-parameter level. Visual legibility and user comprehension still require real-device and expert review.
