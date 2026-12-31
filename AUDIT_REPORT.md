@@ -542,3 +542,21 @@ The mathematical generator's answer keys were independently recomputed from each
 ### App-version constant consistency — v0.4.36
 
 A final release-metadata sweep found that the internal `APP_VERSION` constant in the inline app script had remained at 0.4.32 while the visible labels, service-worker cache and version.json had advanced. The internal constant is now aligned to 0.4.36. This is required because the app's update/version comparison logic reads the internal constant; changing only visible labels would leave update detection inconsistent.
+
+
+## Logical reasoning and visual analogy semantic audit — v0.4.37
+
+Two task-design defects were found and corrected:
+
+- The logical-statement generator reused generic inference wording for variants that ask for the exact negation of a universal or existential statement. Those prompts now explicitly ask for the logically exact negation.
+- Two disjoint-class syllogism templates were populated with real-world category names whose everyday meanings could contradict the premises (for example, nested natural categories paired with an artificial disjointness claim). These two templates now use abstract A/B/C groups, leaving the formal inference structure intact without importing contradictory world knowledge.
+- The visual analogy generator previously used symmetric shapes such as squares, regular polygons and arrows. For those figures, distinct transformations can produce identical or equivalent visual outputs, making the requested transformation underdetermined. The generator now uses only the asymmetric L-shaped and irregular polygon figures for this task family.
+
+Regression validation:
+- 549 deduplicated logic-statement candidates generated across L1–L3.
+- 584 finite truth-table models (domain sizes 1–3) checked for the four inference forms: zero entailment counterexamples.
+- Exact-negation equivalence checked for both negation forms across the same models: zero failures.
+- 1,152 visual analogy candidates generated across L1–L3.
+- Rotation, vertical reflection and horizontal reflection signatures compared for both allowed figures at all four source orientations: zero transformation collisions.
+
+These checks validate the formal rules and distinguishability of the generated transformations. They do not replace expert review of language level, distractor quality or exam alignment.
