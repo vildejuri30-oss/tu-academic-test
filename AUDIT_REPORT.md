@@ -773,3 +773,26 @@ Validation:
 - Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged; archived language generator is not loaded by the active app.
 
 These checks validate the corrected answer semantics and the two composite-count formulas at the generated-parameter level. Visual legibility and user comprehension still require real-device and expert review.
+
+
+## Symmetry geometry and aggregate side-count audit — v0.4.49
+
+A geometry-level review found that several symmetry answer keys described regular polygons, while the actual SVG silhouettes were not regular:
+- The triangle is isosceles, so it has 1 reflection axis, not 3.
+- The pentagon is symmetric about one axis, not regular with 5 axes.
+- The drawn hexagon has horizontal and vertical reflection axes (2), not 6.
+
+The symmetry key map now reflects the rendered silhouettes: triangle 1, square 4, diamond 2, rectangle 2, pentagon 1, hexagon 2, heptagon 0, octagon 8, arrow 1, irregular polygon 0.
+
+A separate level-2 counting audit found that the prompt asks for the sum of all polygon sides, but the four-shape case subtracted 2 from the total without any shared-edge geometry in the diagram. The answer now uses the direct sum of the sides of all displayed shapes.
+
+Validation:
+- 900 generated symmetry items across L1–L3: zero answer-key mismatches against the rendered shape definitions.
+- 441 level-2 aggregate side-count items: zero formula/key mismatches against the displayed polygon list.
+- 1,980 cube-net candidates across L1–L3: all labels remain six distinct face identifiers.
+- Full active-pool regression: 105 pools, 204,951 candidates, zero empty pools, zero four-option contract failures, and zero duplicate complete candidate semantics within a pool.
+- All active JavaScript modules, service worker, and inline application script pass syntax compilation.
+- `APP_VERSION`, visible HTML labels, `version.json`, and service-worker cache are aligned at v0.4.49.
+- Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+This audit corrects the key-to-rendered-geometry mismatch. It does not substitute for visual review on iPhone Safari or external expert review of task quality.
