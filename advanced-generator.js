@@ -43,18 +43,30 @@ function candidates(type,level=1){
  const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[],push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='divisibility'){
-  const nums=level===1?[12,15,18,20,24,30]:level===2?[12,15,18,20,24,30,36,40,42,48,54,60]:[12,15,18,20,24,30,36,40,42,48,54,60,72,84,90,96,108,120,126,144,150,180,210,240,270,300];
-  for(let a of nums)for(let b of [2,3,4,5,6,8,9,10,12])for(let phr=0;phr<3;phr++){
-   const answer=lcm(a,b),question=['Kaks bussi väljuvad samast peatusest iga '+a+' ja '+b+' minuti järel. Mitme minuti pärast väljuvad nad koos?','Leia arvude '+a+' ja '+b+' vähim ühiskordne.','Milline on väikseim arv, mis jagub nii '+a+' kui ka '+b+'-ga?'][phr];
-   push({kind:'lcm',a,b,phr},question,answer,[a*b,gcd(a,b),answer+a],'Vähim ühiskordne on väikseim positiivne arv, mis jagub mõlema arvuga.');
-  }
-  for(let a of (level===1?[24,30,36,40,48,54]:level===2?[24,30,36,40,48,54,60,72,84,90,96,108,120]:[24,30,36,40,48,54,60,72,84,90,96,108,120,144,180,210,240,270,300]))for(let b of [2,3,4,5,6,8,9,10,12])for(let phr=0;phr<3;phr++){
-   const answer=gcd(a,b),question=['Leia arvude '+a+' ja '+b+' suurim ühistegur.','Millise suurima võrdse rühma saab moodustada '+a+' ja '+b+' esemest nii, et midagi üle ei jää?','Leia suurim arv, mis jagab nii '+a+' kui ka '+b+' ilma jäägita.'][phr];
-   push({kind:'gcd',a,b,phr},question,answer,[lcm(a,b),a+b,Math.min(a,b)],'Suurim ühistegur jagab mõlemad arvud jäägita.');
-  }
-  for(let n=2;n<=12;n++)for(let r=1;r<n;r++)for(let k=1;k<=8;k++)for(let phr=0;phr<3;phr++){
-   const value=n*k+r,question=['Mis jääk tekib, kui '+value+' jagada '+n+'-ga?','Leia arvu '+value+' jagamisel arvuga '+n+' saadav jääk.','Kui '+value+' eset jagada '+n+' kaupa, mitu eset jääb üle?'][phr];
-   push({kind:'remainder',n,r,k,phr},question,r,[(r+1)%n,(n-r)%n,n],'Jääk on väiksem kui jagaja ning vastab arvule, mis jääb pärast täisrühmade moodustamist üle.');
+  if(level===1){
+   const divisors=[2,3,5,9,10];
+   for(let n=100;n<=999;n++)for(const d of divisors)for(let phr=0;phr<3;phr++){
+    const divisible=n%d===0,answer=divisible?'Jah':'Ei';
+    const question=['Kas arv '+n+' jagub arvuga '+d+'?','Otsusta, kas '+n+' jagub '+d+'-ga ilma jäägita.','Kas arvu '+n+' saab jagada '+d+'-ga nii, et jääk on 0?'][phr];
+    const wrong=divisible?['Ei','Ainult siis, kui arv on paaris','Seda ei saa määrata']:['Jah','Ainult siis, kui arv lõpeb nulliga','Seda ei saa määrata'];
+    push({kind:'divisibility-test',n,d,phr},question,answer,wrong,'Kontrolli jaguvuse tunnust: 2-ga jagub paarisarv; 5-ga lõpeb arv 0 või 5-ga; 10-ga lõpeb 0-ga; 3-ga jagub, kui numbrite summa jagub 3-ga; 9-ga kehtib sama tunnus arvuga 9.');
+   }
+  }else if(level===2){
+   const pairs=[];for(let a=12;a<=72;a+=6)for(let b=4;b<=36;b+=4)if(a!==b)pairs.push([a,b]);
+   for(const [a,b] of pairs)for(const kind of ['gcd','lcm'])for(let phr=0;phr<3;phr++){
+    const answer=kind==='gcd'?gcd(a,b):lcm(a,b);
+    const question=kind==='gcd'?['Leia arvude '+a+' ja '+b+' suurim ühistegur.','Kahe nöörijupi pikkus on '+a+' cm ja '+b+' cm. Leia pikim võimalik võrdse pikkusega tükk, millega mõlemad saab jäägita jaotada.','Millise suurima pikkusega võrdseteks osadeks saab '+a+' cm ja '+b+' cm lõigata ilma jäägita?'][phr]:['Leia arvude '+a+' ja '+b+' vähim ühiskordne.','Kaks bussi väljuvad samast peatusest iga '+a+' ja '+b+' minuti järel. Mitme minuti pärast väljuvad nad taas koos?','Milline on väikseim positiivne arv, mis jagub nii '+a+' kui ka '+b+'-ga?'][phr];
+    const wrong=kind==='gcd'?[a+b,lcm(a,b),Math.max(a,b)]:[a*b,gcd(a,b),answer+Math.min(a,b)];
+    push({kind,a,b,phr},question,answer,wrong,kind==='gcd'?'Suurim ühistegur on suurim arv, mis jagab mõlemad arvud jäägita.':'Vähim ühiskordne on väikseim positiivne arv, mis jagub mõlema arvuga.');
+   }
+  }else{
+   const moduli=[3,4,5,7,8,9],coprime=(a,b)=>gcd(a,b)===1;
+   for(const m of moduli)for(const n of moduli)if(m!==n&&coprime(m,n))for(let r=1;r<m;r++)for(let s=1;s<n;s++)for(const floor of [20,40,60])for(let phr=0;phr<3;phr++){
+    const period=m*n;let answer=null;for(let x=floor;x<floor+period;x++)if(x%m===r&&x%n===s){answer=x;break;}
+    if(answer===null)continue;
+    const question=['Leia väikseim arv, mis on vähemalt '+floor+', jagamisel '+m+'-ga annab jäägi '+r+' ja jagamisel '+n+'-ga jäägi '+s+'.','Arv on vähemalt '+floor+'. Selle jagamisel '+m+'-ga jääb üle '+r+' ja jagamisel '+n+'-ga jääb üle '+s+'. Leia vähim võimalik arv.','Leia vähim täisarv x ≥ '+floor+', mille korral x mod '+m+' = '+r+' ja x mod '+n+' = '+s+'.'][phr];
+    push({kind:'combined-remainder',m,n,r,s,floor,phr},question,answer,[answer+1,answer+2,answer+3],'Otsi arv, mis täidab mõlemad jäägitingimused korraga. Kuna jagajad on ühistegurita, kordub lahendite muster perioodiga '+period+'. Vali tingimustele vastavatest arvudest vähim, mis ei ole väiksem kui '+floor+'.');
+   }
   }
  }else if(type==='probability'){
   for(let red=1;red<=8;red++)for(let blue=1;blue<=8;blue++)for(let draw=1;draw<=2;draw++)for(let phr=0;phr<3;phr++){if(level===1&&draw!==1)continue;if(level===2&&draw!==2)continue;
