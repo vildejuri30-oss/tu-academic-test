@@ -1,6 +1,6 @@
 {
-  "version": "0.4.69",
+  "version": "0.4.70",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.69: symmetry family rebuilt with composite polygon figures and geometry-derived reflection axes."
+  "notes": "v0.4.70: underdetermined answer distribution mixed across all levels with insufficient, inferable and contradictory evidence."
 }
