@@ -159,6 +159,19 @@ function candidates(type,level){
     const n=polygonSides[kind];
     out.push({type,level,params:{type,level,kind,ask,variant},question:['Mitu külge on kujundil?','Mitu külge kujundil kokku on?','Loenda kujundi kõik küljed.'][ask]+'<div class="shape-row">'+card(kind,variant*30)+'</div>',answer:n,choices:distractors(n,[n-2,n-1,n+1,n+2,n+3],'counting').map(Number),explanation:'Hulknurga külgede ja tippude arv on võrdne. Loenda iga külg või tipp üks kord.'});
    }
+   const compoundSets=[];
+   for(let i=0;i<shapeKinds.length;i++)for(let j=i;j<shapeKinds.length;j++)compoundSets.push([shapeKinds[i],shapeKinds[j]]);
+   for(let i=0;i<shapeKinds.length;i++)for(let j=i;j<shapeKinds.length;j++)for(let k=j;k<shapeKinds.length;k++)compoundSets.push([shapeKinds[i],shapeKinds[j],shapeKinds[k]]);
+   for(let ci=0;ci<compoundSets.length;ci++)for(let phr=0;phr<3;phr++){
+    const kinds=compoundSets[ci],sideCounts=kinds.map(k=>polygonSides[k]),answer=sideCounts.reduce((sum,n)=>sum+n,0);
+    const xs=kinds.length===2?[18,82]:[8,66,124],fills=['#eaf3ff','#b8d5fa','#f5d6a5'];
+    const pieces=kinds.map((kind,i)=>svg(kind,(ci+i)%4*15).replace('fill="#eaf3ff"','fill="'+fills[i]+'"').replace('<svg viewBox="0 0 100 100"','<svg x="'+xs[i]+'" y="8" width="116" height="116" viewBox="0 0 100 100"')).join('');
+    const diagram='<svg viewBox="0 0 250 132" role="img" aria-label="Kattuvad hulknurgad">'+pieces+'</svg>';
+    const wrong=distractors(answer,[answer-sideCounts[sideCounts.length-1],answer+sideCounts[0],answer-1,answer+1,answer+2],'counting').map(Number);
+    const names=kinds.map((kind,i)=>kind+': '+sideCounts[i]+' külge');
+    const question=['Mitu külge on kõigil kujunditel kokku?','Liida kattuvate hulknurkade algsete külgede arv. Mitu külge on kokku?','Loenda iga hulknurga küljed eraldi ja leia koguarv.'][phr];
+    out.push({type,level,params:{type,level,kind:'overlapping-compound',components:kinds,sideCounts,phr},question:question+'<div class="shape-row">'+diagram+'</div><p class="muted">Ristumiskohad ei jaga algseid külgi uuteks külgedeks.</p>',answer,choices:wrong,explanation:'Loenda iga kontuur eraldi: '+names.join(' + ')+'. Külgede koguarv = '+sideCounts.join(' + ')+' = '+answer+'. Ristumiskohad ei muuda hulknurkade algsete külgede arvu.'});
+   }
   } else if(level===2){
    for(let a=0;a<shapeKinds.length;a++)for(let b=0;b<shapeKinds.length;b++)for(let relation=0;relation<3;relation++)for(let ask=0;ask<6;ask++){
     const count=relation===0?2:relation===1?3:4;
