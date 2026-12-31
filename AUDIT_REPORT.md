@@ -483,3 +483,8 @@ A targeted semantic review of motion and probability prompts found two wording d
 - One exact-coin-probability prompt used the ungrammatical Estonian wording “Mitu tõenäosus”. It now asks “Kui suur on tõenäosus”. The mathematical task and answer are unchanged.
 
 This is a focused manual prompt audit, not a complete native-speaker review or proof of difficulty calibration. The next audit pass must continue across all remaining families, especially verbal assumptions, diagram-to-answer correspondence, and distractor plausibility.
+
+
+### v0.4.33 regression recheck
+
+After the wording changes, all three generator modules and the service worker passed JavaScript syntax compilation; the inline application script also passed compilation. All 105 family/level pools (35 families × three levels) were re-enumerated: 239,978 candidates, zero empty pools, and zero distractor-contract failures (exactly three distinct distractors, none equal to the keyed answer). All 3,408 catch-up motion candidates explicitly state same-direction travel and that the faster mover starts behind. The version metadata, visible HTML version labels, and service-worker cache identifier are aligned at v0.4.33. This recheck is structural and targeted; it is not a full expert or device acceptance review.
