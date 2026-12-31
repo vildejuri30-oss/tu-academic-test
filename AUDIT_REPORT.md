@@ -630,3 +630,32 @@ Validation:
 - SVG coordinate mapping uses the same fixed 0–10 scale for both chart types; values 2–10 map consistently to grid positions.
 - All generated data values remain within the displayed scale.
 - This fixes answer leakage in chart presentation; visual legibility on actual iPhone Safari remains a separate release check.
+
+
+## Visual transformation validity and fresh regression — v0.4.43
+
+A new rendered-geometry audit found that the rotation and reflection families still admitted symmetric source figures. Different encoded answers could therefore produce visually equivalent outcomes (for example, a square under quarter-turns, or a figure whose reflection axis is itself a symmetry axis). This was a task-validity defect not covered by the earlier option-count checks.
+
+Corrections in `generator.js`:
+- Rotation tasks now use only the asymmetric L-shaped and irregular silhouettes at all levels.
+- Reflection tasks now use only those two silhouettes, avoiding built-in reflection axes and half-turn symmetry.
+- Rotation-bearing feature-sequence levels use the same asymmetric silhouettes. The fill-only level retains its broader shape set because it does not ask the learner to distinguish rotations.
+
+Fresh validation after the correction:
+- All 35 active families × 3 levels = 105 candidate pools were regenerated: 204,195 candidates total, zero empty pools, zero four-option contract failures, and zero duplicate complete candidate semantics within a pool.
+- All active JavaScript files (`generator.js`, `curriculum-generator.js`, `advanced-generator.js`, `sw.js`) and the inline application script passed syntax compilation.
+- Rotation keys: zero failures across all generated rotation candidates.
+- Reflection keys and option sets: zero failures across all generated reflection candidates.
+- Feature-sequence keys: zero failures across all generated feature-sequence candidates.
+- Paper-fold coordinates and four-option uniqueness: zero failures across all 2,268 candidates.
+- Matrix arithmetic and option uniqueness: zero failures across all 30,252 candidates.
+- Odd-one-out feature classification and keyed position: zero failures across all 5,376 candidates.
+- Independent point-set geometry checks: both allowed silhouettes produce eight distinct 45° rotation states and four distinct reflection answer states at each of the four source orientations.
+
+### Version consistency correction — v0.4.43
+
+The post-v0.4.42 source audit found stale visible version labels in `index.html`: the page title/header/footer still displayed v0.4.40, the settings label displayed 0.4.32, while the internal constant had already advanced. This could mislead users and interfere with update diagnostics.
+
+The title, header, settings label, footer, internal `APP_VERSION`, `version.json`, and service-worker cache identifier are now aligned at v0.4.43. The localStorage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` remain unchanged.
+
+Limitations: these are code-level and algorithmic regressions. Real iPhone Safari acceptance, native-speaker review, expert assessment of distractor quality, and psychometric difficulty calibration remain open release gates.
