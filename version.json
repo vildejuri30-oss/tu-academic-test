@@ -1,6 +1,6 @@
 {
-  "version": "0.4.62",
+  "version": "0.4.63",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.62: grid-area progression from rectangle subtraction to one and two triangular cuts."
+  "notes": "v0.4.63: data graph progression from value lookup to consecutive change and distribution statistics."
 }
