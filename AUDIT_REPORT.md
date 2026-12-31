@@ -1310,3 +1310,20 @@ Expanded M03 `counting` L1 beyond isolated polygon cards:
 - Generator, inline app scripts and Service Worker syntax compilation passed. Version v0.4.76; learner storage key and schema unchanged.
 
 This expands L1 from isolated shape recognition to basic decomposition and additive counting. It does not claim psychometric calibration.
+
+
+## v0.4.77 — parameterized M03 explanations (audit finding #10)
+
+Replaced generic feedback with task-specific reasoning across 17 explanation branches:
+- Sequence, rotation and reflection: actual pattern, starting angle, rotation, mirror axis and computed result.
+- Counting: polygon name and side count; compound component sums; actual intersection/segment/element counts.
+- Composite counting: grid dimensions substituted into the rectangle formula; subdivision count substituted into the triangle formula.
+- Cube nets: marked face, opposite face and opposing normals; invalid triples identify the forbidden opposite-face pair.
+- Matrix: generated values substituted into the exact operation (bitwise union, XOR, or modulo-4 arithmetic).
+- Analogy and feature sequences: concrete transformation set and next feature state.
+- Paper folding: original cut coordinates and unfolded unique coordinates.
+- Symmetry: component count and detected axis angles.
+
+Validation: 29,424 candidates across 42 M03 pools; all 29,424 passed makeItem construction. Empty pools 0; complete within-pool duplicates 0; four-option contract failures 0; missing/empty/undefined/NaN explanations 0. Generator, inline scripts, Service Worker syntax and version JSON validated. Version v0.4.77. Learner storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
+
+This is deterministic generator validation, not expert pedagogical review or psychometric calibration. CI and real iPhone Safari acceptance are not claimed.
