@@ -1,6 +1,6 @@
 {
-  "version": "0.4.50",
+  "version": "0.4.51",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.50: disjoint parameter spaces for matrix, rotation and reflection items across L1-L3; no learner data schema changes."
+  "notes": "v0.4.51: analogy generator now uses single, double and triple transformation compositions by level; learner data schema unchanged."
 }
