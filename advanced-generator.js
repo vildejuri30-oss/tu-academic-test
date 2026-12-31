@@ -21,9 +21,19 @@ const svgChart=(vals,labels,kind='bar')=>{
 const svgGrid=(w,h,cutW,cutH,cutType='rect')=>'<svg viewBox="0 0 180 140" role="img" aria-label="ruudustikuga pindala"><rect x="10" y="10" width="'+(w*10)+'" height="'+(h*10)+'" fill="#9cc5ff" stroke="#1264d8" stroke-width="2"/>'+Array.from({length:w-1},(_,i)=>'<path d="M'+(20+i*10)+' 10 V'+(10+h*10)+'" stroke="#fff"/>').join('')+Array.from({length:h-1},(_,i)=>'<path d="M10 '+(20+i*10)+' H'+(10+w*10)+'" stroke="#fff"/>').join('')+(cutW&&cutH?(cutType==='triangle'?'<path d="M'+(10+(w-cutW)*10)+' '+(10+h*10)+' L'+(10+w*10)+' '+(10+h*10)+' L'+(10+w*10)+' '+(10+(h-cutH)*10)+' Z" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>':'<rect x="'+(10+(w-cutW)*10)+'" y="'+(10+(h-cutH)*10)+'" width="'+(cutW*10)+'" height="'+(cutH*10)+'" fill="#fff" stroke="#1264d8" stroke-dasharray="3 2"/>'):'')+'</svg>';
 const make=(type,level,params,question,answer,wrong,explanation)=>{
  const a=String(answer),w=[...new Set(wrong.map(String).filter(x=>x!==a))];
- let n=1;
- if(a.includes('/')){const [num,den]=a.split('/').map(Number);const fallbacks=[frac(num+1,den),frac(Math.max(0,num-1),den),frac(num,den+1),frac(Math.max(0,den-num),den)];for(const v of fallbacks)if(v!==a&&!w.includes(v)&&w.length<3)w.push(v);}
- else while(w.length<3&&n<20){const v=String(Number(a)+n);if(v!==a&&!w.includes(v))w.push(v);n++;}
+ if(type==='probability'||type==='dice-probability'){
+  const valueOf=v=>{const parts=String(v).split('/').map(Number);return parts.length===2?parts[0]/parts[1]:Number(v);};
+  const valid=v=>Number.isFinite(valueOf(v))&&valueOf(v)>=0&&valueOf(v)<=1;
+  const unique=[];for(const v of w)if(valid(v)&&!unique.some(x=>Math.abs(valueOf(x)-valueOf(v))<1e-12))unique.push(v);
+  w.splice(0,w.length,...unique);
+  const [num,den]=a.split('/').map(Number);
+  const fallbacks=[frac(Math.max(0,num-1),den),frac(Math.min(den,num+1),den),frac(num,den+1),frac(Math.max(0,den-num),den),frac(1,Math.max(2,den)),frac(num,den*2),frac(Math.max(0,num-1),den+1),frac(Math.min(den,num+1),den+1)];
+  for(const v of fallbacks)if(valid(v)&&Math.abs(valueOf(v)-valueOf(a))>1e-12&&!w.some(x=>Math.abs(valueOf(x)-valueOf(v))<1e-12)&&w.length<3)w.push(v);
+ }else{
+  let n=1;
+  if(a.includes('/')){const [num,den]=a.split('/').map(Number);const fallbacks=[frac(num+1,den),frac(Math.max(0,num-1),den),frac(num,den+1),frac(Math.max(0,den-num),den)];for(const v of fallbacks)if(v!==a&&!w.includes(v)&&w.length<3)w.push(v);}
+  else while(w.length<3&&n<20){const v=String(Number(a)+n);if(v!==a&&!w.includes(v))w.push(v);n++;}
+ }
  if(w.length<3)throw Error('DISTRACTOR_SHORTAGE:'+type);
  return {type,level,params,question,answer:a,choices:w.slice(0,3),explanation};
 };
