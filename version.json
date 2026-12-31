@@ -1,6 +1,6 @@
 {
-  "version": "0.4.70",
+  "version": "0.4.71",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.70: underdetermined answer distribution mixed across all levels with insufficient, inferable and contradictory evidence."
+  "notes": "v0.4.71: allow valid decimal outcomes in percentage, ratio, motion, average-speed and mixture curriculum pools."
 }
