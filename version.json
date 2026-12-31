@@ -1,6 +1,6 @@
 {
-  "version": "0.4.58",
+  "version": "0.4.59",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.58: advanced reasoning level pools separated for logic statements and data-graph analysis; L3 adds mean and median."
+  "notes": "v0.4.59: divisibility progression from divisibility rules to GCD/LCM applications and combined remainder constraints."
 }
