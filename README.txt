@@ -78,3 +78,7 @@ v0.4.36 composite-counting rendering fix
 Additional visual-logic solver regression (v0.4.36):
 - 11 valid cube nets independently recomputed; 1,980 opposite-face tasks and 3,960 impossible-corner tasks passed answer/distractor validation.
 - 2,268 paper-fold tasks independently recomputed across vertical, horizontal, double, and diagonal folds; zero coordinate or option-set failures.
+
+Independent answer-key arithmetic audit (v0.4.36):
+- 34,368 mathematics candidates independently recomputed across all 12 families and three levels; zero formula mismatches.
+- 118,068 advanced numeric candidates independently recomputed across probability, divisibility, graph, grid-area, matching and ordering families; zero formula mismatches.
