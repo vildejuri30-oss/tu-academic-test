@@ -678,3 +678,26 @@ Fresh v0.4.44 regression:
 - `index.html`, `version.json`, service-worker cache, and internal `APP_VERSION` are aligned at v0.4.44.
 
 This intentionally reduces paper-fold visual variety in exchange for physically correct transformations. Triangle cuts can be reintroduced only with orientation-aware encoding and rendering. iPhone Safari acceptance remains outstanding.
+
+
+## Matching-task answer-leakage audit — v0.4.45
+
+A targeted review found that the matching generator selected one clue set per city assignment and reused it for all four questions. In 426 of 864 generated items, the clue set directly stated the requested person-city pair. The formal solution was unique, but the question could be answered by copying a clue instead of solving the matching problem.
+
+Correction:
+- Clue selection now occurs separately for each requested city.
+- The selected clue set must uniquely determine the complete assignment.
+- A positive clue stating the exact requested person-city pair is prohibited.
+- Existing difficulty-specific clue counts are retained (L1: 3 clues; L2: 4; L3: 3 or 4).
+
+Fresh validation:
+- All 864 matching candidates were regenerated and checked.
+- Direct positive answer clues: 0.
+- Non-unique solution sets: 0.
+- Four-option contract failures: 0.
+- Across the full active pool: 105 family/level pools, 203,439 candidates, zero empty pools, zero option-contract failures, and zero duplicate complete candidate semantics within a pool.
+- Probability families: 1,653 candidates, zero values outside [0,1], zero numeric duplicates.
+- All active JavaScript modules, service worker, and inline application script passed syntax compilation.
+- `APP_VERSION`, visible HTML labels, `version.json`, and service-worker cache are aligned at v0.4.45. The learner storage key and schema remain unchanged.
+
+This correction removes a direct-answer shortcut. It does not by itself establish psychometric difficulty or guarantee that all clue combinations require equally deep reasoning.
