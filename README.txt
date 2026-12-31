@@ -1,4 +1,4 @@
-TÜ Academic Test — PWA v0.4.30
+TÜ Academic Test — PWA v0.4.31
 
 Current active test scope
 - 35 parametric academic test families:
@@ -41,6 +41,9 @@ Prompt integrity corrections
 - Paper-fold prompts display the actual cut geometry (circle, square, or triangle).
 - Motion meeting prompts always state both speeds.
 - Probability prompts always state the red/blue counts needed to solve the event.
+
+Cross-level duplicate protection
+- Mathematics and advanced-reasoning generators now record an additive semantic hash of the rendered prompt, keyed answer, and sorted distractors. Previously issued semantic items are excluded across levels as well as by parameter hash. Existing parameter hashes and learner history remain compatible.
 
 Validation boundaries
 - Exhaustive structural scan: 253,064 candidate items across all 35 families and three levels passed four-option uniqueness and single-key checks.
