@@ -1010,3 +1010,23 @@ Validation:
 - Version labels, APP_VERSION, version.json and service-worker cache are aligned at v0.4.57. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining release gates: the full 35-family cross-generator regression is not rerun by this focused M03 pass; no CI result is inferred. Real iPhone Safari visual/interaction/offline acceptance, expert review and pilot testing remain outstanding.
+
+
+## v0.4.58 — advanced logic and data-graph level progression
+
+Audit found exact cross-level reuse in two advanced families:
+- `logic-statements`: L1/L2 shared 60 complete items; L2/L3 shared 123; L1/L3 shared 180.
+- `data-graph`: L2 and L3 were identical across all 19,683 complete items. L1/L2 were separated only by chart rendering.
+
+Corrections:
+- `logic-statements` now allocates disjoint reasoning forms: L1 uses universal transitivity and negating a universal statement; L2 uses class exclusion and negating an existential statement; L3 uses particular-existence inference and nested class exclusion.
+- `data-graph` L1 retains direct bar-chart reading; L2 uses line-chart reading, range and total; L3 now asks for arithmetic mean and median from the four plotted values. L3 no longer repeats L2's question templates.
+
+Validation:
+- `logic-statements` candidates: 120 / 63 / 63; exact semantic overlap across all level pairs: 0.
+- `data-graph` candidates: 19,683 / 19,683 / 13,122; exact semantic overlap across all level pairs: 0.
+- All 27 advanced-generator pools enumerated: 119,409 candidates; zero empty pools, zero four-option contract failures, zero complete duplicates within pools.
+- The generator's option contracts and semantic uniqueness were checked exhaustively. Formula review confirms mean = sum/4 and median = average of the two middle sorted values.
+- `APP_VERSION`, visible labels, `version.json` and service-worker cache aligned at v0.4.58. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Limitations: this is a structural level-progression audit, not psychometric calibration. The remaining advanced families still require overlap and construct-validity review. iPhone Safari, expert review and learner pilot testing remain outstanding.
