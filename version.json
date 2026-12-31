@@ -1,6 +1,6 @@
 {
-  "version": "0.4.45",
+  "version": "0.4.46",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.45: prevent direct-answer leakage in matching reasoning clues; preserve unique solutions and learner data schema."
+  "notes": "v0.4.46: expand level-3 matching tasks to five people and cities; preserve unique solutions and learner data schema."
 }
