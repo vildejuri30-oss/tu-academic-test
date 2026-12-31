@@ -132,16 +132,25 @@ function candidates(type,level=1){
   const combinations=(items,k,start=0,prefix=[],out=[])=>{if(prefix.length===k){out.push([...prefix]);return out;}for(let i=start;i<=items.length-(k-prefix.length);i++)combinations(items,k,i+1,[...prefix,items[i]],out);return out;};
   for(const assignment of perms){
    const facts=[];for(let i=0;i<4;i++)for(let j=0;j<4;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
-   let clues=null;
-   for(const size of (level===1?[3]:level===2?[4]:[3,4])){for(const subset of combinations(facts,size)){const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));if(solutions.length===1){clues=subset;break;}}if(clues)break;}
-   if(!clues)continue;
-   const clueText=clues.map(f=>f.person+(f.is?' elab ':' ei ela ')+f.city+'.');
    for(let target=0;target<4;target++)for(let phr=0;phr<3;phr++){
-    const answer=people[assignment.indexOf(cities[target])],wrong=people.filter(p=>p!==answer);
-    const question=['Nelja inimese elukohad on erinevad. Vihjed: '+clueText.join(' ')+' Kes elab linnas '+cities[target]+'?','Iga inimene elab eri linnas. Antud vihjete põhjal: '+clueText.join(' ')+' Leia, kes elab linnas '+cities[target]+'.','Loe tingimusi: '+clueText.join(' ')+' Millise inimese elukoht on '+cities[target]+'?'][phr];
+    const targetCity=cities[target],answer=people[assignment.indexOf(targetCity)],wrong=people.filter(p=>p!==answer);
+    let clues=null;
+    const sizes=level===1?[3]:level===2?[4]:[3,4];
+    for(const size of sizes){
+     for(const subset of combinations(facts,size)){
+      // Never state the requested person-city pair as a positive clue.
+      if(subset.some(f=>f.is&&f.person===answer&&f.city===targetCity))continue;
+      const solutions=perms.filter(p=>subset.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city));
+      if(solutions.length===1){clues=subset;break;}
+     }
+     if(clues)break;
+    }
+    if(!clues)continue;
+    const clueText=clues.map(f=>f.person+(f.is?' elab ':' ei ela ')+f.city+'.');
+    const question=['Nelja inimese elukohad on erinevad. Vihjed: '+clueText.join(' ')+' Kes elab linnas '+targetCity+'?','Iga inimene elab eri linnas. Antud vihjete põhjal: '+clueText.join(' ')+' Leia, kes elab linnas '+targetCity+'.','Loe tingimusi: '+clueText.join(' ')+' Millise inimese elukoht on '+targetCity+'?'][phr];
     const solverCount=perms.filter(p=>clues.every(f=>f.is?p[people.indexOf(f.person)]===f.city:p[people.indexOf(f.person)]!==f.city)).length;
     if(solverCount!==1)continue;
-    push({assignment,clues,target,phr,solutionCount:solverCount},question,answer,wrong,'Lahenda vihjed ükshaaval ja arvesta, et igal inimesel on erinev linn. Sisemine kontrollija kinnitas, et tingimustele vastab täpselt üks jaotus.');
+    push({assignment,clues,target,phr,solutionCount:solverCount},question,answer,wrong,'Lahenda vihjed ükshaaval ja arvesta, et igal inimesel on erinev linn. Üks vihje ei ütle otseselt, kes elab küsitud linnas; tingimused määravad vastuse üheselt.');
    }
   }
  }else if(type==='order'){
