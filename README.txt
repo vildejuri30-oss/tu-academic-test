@@ -45,6 +45,9 @@ Prompt integrity corrections
 Cross-level duplicate protection
 - Mathematics and advanced-reasoning generators now record an additive semantic hash of the rendered prompt, keyed answer, and sorted distractors. Previously issued semantic items are excluded across levels as well as by parameter hash. Existing parameter hashes and learner history remain compatible.
 
+Known open blocker
+- Five mathematics families (`percent`, `ratio`, `scale`, `average-speed`, `mixture`) currently expose identical candidate pools at L1–L3. Difficulty labels are not trustworthy for these families until the pools are differentiated or supported levels are explicitly restricted.
+
 Validation boundaries
 - Exhaustive structural scan: 253,064 candidate items across all 35 families and three levels passed four-option uniqueness and single-key checks.
 - Structural and arithmetic regression checks do not replace expert review of reasoning validity, task wording, semantic uniqueness, SVG rendering, or real-device acceptance.
