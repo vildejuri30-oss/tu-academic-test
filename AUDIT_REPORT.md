@@ -1025,7 +1025,7 @@ Corrections:
 Validation:
 - `logic-statements` candidates: 120 / 63 / 63; exact semantic overlap across all level pairs: 0.
 - `data-graph` candidates: 19,683 / 19,683 / 13,122; exact semantic overlap across all level pairs: 0.
-- All 27 advanced-generator pools enumerated: 119,409 candidates; zero empty pools, zero four-option contract failures, zero complete duplicates within pools.
+- All 27 advanced-generator pools enumerated: 112,545 candidates; zero empty pools, zero four-option contract failures, zero complete duplicates within pools.
 - The generator's option contracts and semantic uniqueness were checked exhaustively. Formula review confirms mean = sum/4 and median = average of the two middle sorted values.
 - `APP_VERSION`, visible labels, `version.json` and service-worker cache aligned at v0.4.58. Learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
