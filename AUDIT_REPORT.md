@@ -1237,3 +1237,21 @@ Removed integer-only candidate rejection from the targeted numeric families. Val
 - Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.71; learner storage key and schema unchanged.
 
 Decimal formatting is limited to two decimal places for numeric outcomes. This expands valid parameter coverage; it is not psychometric calibration. The generic fallback distractor behavior is a separate audit item and remains for the next step.
+
+
+## v0.4.72 — misconception-based distractors for quantitative families
+
+Replaced the answer±1/2 filler strategy for seven high-use curriculum families with distractors derived from common incorrect operations.
+
+- Percent: omitted division by 100, complement instead of requested percentage, percentage-point addition, and rate perturbation.
+- Percent change: reversed direction, doubled rate, unchanged base, and adding percentage points as units.
+- Sequential percent: ignoring one/both stages, combining rates additively, or applying a single stage only.
+- Ratio: selecting the other share, taking one unit-part only, or dividing by the wrong ratio component.
+- Average speed: arithmetic mean, endpoint speeds, omitted factor 2, and denominator perturbation.
+- Mixture: unweighted mean, selecting an ingredient concentration, reversing volume weights, and partial interpolation.
+- Motion: wrong relative-speed operation, reversed sign, ignored elapsed time, omitted/duplicated factor, or missing parentheses in river-speed calculations.
+- Targeted families: 30108 candidates across 21 pools; all have exactly three unique numeric distractors plus the correct answer. Invalid/duplicate option sets: 0.
+- Full curriculum-generator regression: 37866 candidates across 36 pools; empty pools 0, within-pool complete duplicates 0, four-option contract failures 0.
+- Generator, inline app scripts and Service Worker syntax compilation passed. Version metadata aligned at v0.4.72; learner storage key and schema unchanged.
+
+This change replaces generic numerical fillers only for the seven audited families. Other curriculum families still use the legacy fallback pending their own explicit error-model review. Distractor plausibility is a construct-design improvement, not evidence of psychometric calibration.
