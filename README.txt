@@ -100,3 +100,7 @@ v0.4.39 probability/analogy QA:
 - Probability options are restricted to [0,1] and checked for distinct numeric values; 1,653 probability items passed with zero range violations, duplicate numeric options, or distractor shortages.
 - Visual analogy prompt wording now matches the image-based answer choices.
 - Full active-pool regression: 105 pools, 207,551 candidates; zero empty pools or answer-option contract failures.
+
+v0.4.40 mathematics distractor QA:
+- Percentage-change distractors now use plausible nonnegative alternatives; generic numeric fallback no longer creates negative options for nonnegative answers.
+- 34,368 math candidates checked; zero negative numeric options and zero numeric-equivalent option duplicates.
