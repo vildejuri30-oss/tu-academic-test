@@ -1,6 +1,6 @@
 {
-  "version": "0.4.59",
+  "version": "0.4.60",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.59: divisibility progression from divisibility rules to GCD/LCM applications and combined remainder constraints."
+  "notes": "v0.4.60: probability progression from single draw to dependent two-draw and three-draw complement events."
 }
