@@ -537,3 +537,8 @@ These are algorithmic regression checks of the fold models. They do not replace 
 ### Independent arithmetic answer-key audit — v0.4.36
 
 The mathematical generator's answer keys were independently recomputed from each candidate's source parameters across all 12 families and L1–L3: 34,368 candidates checked, zero formula mismatches. The advanced probability/data/logic generator's numeric answer keys were independently recomputed for divisibility, probability, dice/coin probability, grid area, graph reading, matching and ordering: 118,068 candidates checked, zero formula mismatches. Graph-assertion candidates were also checked to ensure the keyed answer is the unique-maximum statement. This confirms arithmetic/key consistency for the tested families; it does not certify the pedagogical quality of every distractor or every verbal syllogism.
+
+
+### App-version constant consistency — v0.4.36
+
+A final release-metadata sweep found that the internal `APP_VERSION` constant in the inline app script had remained at 0.4.32 while the visible labels, service-worker cache and version.json had advanced. The internal constant is now aligned to 0.4.36. This is required because the app's update/version comparison logic reads the internal constant; changing only visible labels would leave update detection inconsistent.
