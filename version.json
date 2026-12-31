@@ -1,6 +1,6 @@
 {
-  "version": "0.4.30",
+  "version": "0.4.31",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.30: Fixed under-specified prompts and visual-parameter omissions in sequence, feature-sequence, paper-fold, motion and probability families. Learner data schema and active family count unchanged."
+  "notes": "v0.4.31: Prevent semantically identical math and advanced-reasoning items from reappearing across difficulty levels using additive semantic hashes in existing journals. Complete probability prompt now includes urn composition. Existing data schema/key unchanged."
 }
