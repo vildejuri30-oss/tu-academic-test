@@ -1063,3 +1063,19 @@ Redesigned `probability` after detecting cross-level reuse. Levels now represent
 - Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.60; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
 
 Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed by this focused audit. Structural progression is not psychometric calibration.
+
+
+## v0.4.61 — dice probability event and sample-space progression
+
+Rebuilt `dice-probability` after finding that cumulative coin-toss pools and expanding target ranges did not establish distinct level constructs.
+
+- L1: one die; direct threshold event (result greater than a stated value), with sample space varying by die size.
+- L2: two independent dice; count ordered pairs whose sum equals a target.
+- L3: repeated independent rolls; probability of at least one maximum face, solved using the complement event and exponentiation.
+- Candidate counts: L1 162; L2 156; L3 45.
+- Exact rendered semantic overlap: 0 across all level pairs.
+- Independent formula recomputation: 363 candidates; key mismatches: 0.
+- All 27 advanced pools enumerated: 125169 candidates; zero empty pools, four-option contract failures, and within-pool complete duplicates. Cross-level overlap is claimed specifically for `dice-probability` only in this pass.
+- Advanced generator, inline app scripts and service worker syntax compilation passed. Version metadata aligned at v0.4.61; learner storage key `tu-academic-test-data-v1` and schema version 1 remain unchanged.
+
+Remaining gates: full 105-pool cross-generator regression, CI, real iPhone Safari acceptance, expert review and pilot testing are not claimed. Structural progression is not psychometric calibration.
