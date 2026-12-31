@@ -1,6 +1,6 @@
 {
-  "version": "0.4.56",
+  "version": "0.4.57",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.56: odd-one-out levels redesigned with a two-attribute composite rule at L3; level pools have zero exact semantic overlap."
+  "notes": "v0.4.57: underdetermined rotation tasks now use an explicit constant-step rule, asymmetric silhouettes, and evidence-based yes/no keys across three levels."
 }
