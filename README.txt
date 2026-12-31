@@ -95,3 +95,8 @@ v0.4.37 full regression: all 105 family/level pools re-enumerated (207,551 candi
 v0.4.38 ordering reasoning QA:
 - Ordering clues are now rotated so the displayed comparisons never appear in the final answer order.
 - 15,048 candidates across L1–L3 checked; zero clue-order, answer-key, or option-integrity failures.
+
+v0.4.39 probability/analogy QA:
+- Probability options are restricted to [0,1] and checked for distinct numeric values; 1,653 probability items passed with zero range violations, duplicate numeric options, or distractor shortages.
+- Visual analogy prompt wording now matches the image-based answer choices.
+- Full active-pool regression: 105 pools, 207,551 candidates; zero empty pools or answer-option contract failures.
