@@ -112,6 +112,15 @@ const matrixSemantics=matrixLevels.map((pool,idx)=>{
 const matrixOverlaps=[[0,1],[0,2],[1,2]].map(([i,j])=>[...matrixSemantics[i].keys].filter(key=>matrixSemantics[j].keys.has(key)).length);
 assert.deepStrictEqual(matrixOverlaps,[0,0,0],'matrix levels must have zero exact semantic overlap');
 assert(matrixSemantics.every(x=>x.count>0));
+// Terminology regression checks: Sõnaveeb-backed mathematics and statistics terms.
+const reversePercentPool=TUCurriculumGenerator.candidates('reverse-percent',1);
+assert(reversePercentPool.length>0,'reverse-percent terminology pool must exist');
+assert(reversePercentPool.every(item=>!/\\balgarv\\b/i.test(item.question+' '+item.explanation)),'reverse-percent must not call the initial whole value algarv (prime number)');
+assert(reversePercentPool.every(item=>/algväärtus|tervik/i.test(item.question)),'reverse-percent must use algväärtus or tervik');
+const matrixTerminology=[1,2,3].flatMap(level=>M03Generator.candidates('matrix',level));
+assert(matrixTerminology.every(item=>!/[А-Яа-яЁё]/.test(item.explanation)),'matrix feedback must stay in Estonian');
+assert(matrixTerminology.every(item=>item.ruleChoices.includes(item.params.rule)),'every matrix rule must be selectable in Prediction Gate');
+assert(matrixTerminology.every(item=>!item.question.includes('täiendab maatriksi?')),'matrix question must use the correct partitive maatriksit');
 const executableSource=moduleSource.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,'');
 const forbidden=/\b(?:localStorage|document|window|generatorJournal|curriculumGeneratorJournal|advancedGeneratorJournal)\b/;
 const hasForbidden=forbidden.test(executableSource);
