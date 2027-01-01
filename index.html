@@ -146,7 +146,7 @@ function ensureGeneratorData(d){d.attempts=d.attempts||[];d.generatorJournal=d.g
 let genItems=[],genIndex=0,genSessionType='mixed',genSessionLevel=1,genSessionCount=5,genSessionCompleted=0;
 const MIXED_BLOCKS={
  data:['data-graph','graph-assertion',...TUDataPackageA.TYPES],
- math:[...TUCurriculumGenerator.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
+ math:[...TUCurriculumGenerator.TYPES,...TUAlgebraPackageB.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
  figures:[...M03Generator.TYPES]
 };
 const MIXED_WEIGHTS={data:2,math:3,figures:2};
@@ -171,7 +171,7 @@ function makeGeneratorItem(d,type,level,mixedBlock){
   const pool=MIXED_BLOCKS[mixedBlock];if(!pool||!pool.length)throw new Error('Неизвестный блок смешанного режима: '+mixedBlock);
   const chosen=pool[Math.floor(Math.random()*pool.length)];
   const retryItem=retry(chosen);if(retryItem)return retryItem;
-  return M03Generator.TYPES.includes(chosen)?M03Generator.generate(d,{type:chosen,level}):TUCurriculumGenerator.TYPES.includes(chosen)?TUCurriculumGenerator.generate(d,{type:chosen,level}):TUDataPackageA.TYPES.includes(chosen)?TUDataPackageA.generate(d,{type:chosen,level}):TUAdvancedGenerator.generate(d,{type:chosen,level});
+  return M03Generator.TYPES.includes(chosen)?M03Generator.generate(d,{type:chosen,level}):TUCurriculumGenerator.TYPES.includes(chosen)?TUCurriculumGenerator.generate(d,{type:chosen,level}):TUAlgebraPackageB.TYPES.includes(chosen)?TUAlgebraPackageB.generate(d,{type:chosen,level}):TUDataPackageA.TYPES.includes(chosen)?TUDataPackageA.generate(d,{type:chosen,level}):TUAdvancedGenerator.generate(d,{type:chosen,level});
  }
  const retryItem=retry(type);if(retryItem)return retryItem;if(TUCurriculumGenerator.TYPES.includes(type))return TUCurriculumGenerator.generate(d,{type,level});if(TUDataPackageA.TYPES.includes(type))return TUDataPackageA.generate(d,{type,level});if(TUAlgebraPackageB.TYPES.includes(type))return TUAlgebraPackageB.generate(d,{type,level});if(TUAdvancedGenerator.TYPES.includes(type))return TUAdvancedGenerator.generate(d,{type,level});if(M03Generator.TYPES.includes(type))return M03Generator.generate(d,{type,level});throw new Error('Неизвестный тип академического задания: '+type);
 }
