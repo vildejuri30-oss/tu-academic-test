@@ -93,7 +93,7 @@ document.getElementById('exportErrorBank').onclick=()=>{const d=ensureGeneratorD
 function renderReview(){
  const d=getData(),all=Array.isArray(d.attempts)?d.attempts:[],active=activeGeneratorTypeSet();
  const errors=all.filter(a=>!a.correct||a.conceptError).sort((a,b)=>String(a.answeredAt).localeCompare(String(b.answeredAt)));
- const pending=TUErrorBank.pending(d.errorBank).filter(x=>active.has(x.task.type)).length+Object.entries(d.generatorErrors||{}).reduce((n,[type,e])=>n+(active.has(type)&&e&&Array.isArray(e.pending)?e.pending.length:0),0)+Object.entries(d.generatorConceptErrors||{}).reduce((n,[type,e])=>n+(active.has(type)&&e&&Array.isArray(e.pending)?e.pending.length:0),0);
+ const canonical=TUErrorBank.pending(d.errorBank).filter(x=>active.has(x.task.type)),canonicalHashes=new Set(canonical.flatMap(x=>[x.semanticHash,x.task.parameterHash])),legacyCount=Object.entries(d.generatorErrors||{}).reduce((n,[type,e])=>n+(active.has(type)&&e&&Array.isArray(e.pending)?e.pending.filter(x=>!canonicalHashes.has(x.hash)).length:0),0)+Object.entries(d.generatorConceptErrors||{}).reduce((n,[type,e])=>n+(active.has(type)&&e&&Array.isArray(e.pending)?e.pending.filter(x=>!canonicalHashes.has(x.hash)).length:0),0),pending=canonical.length+legacyCount;
  const concepts=errors.filter(a=>a.conceptError).length;
  document.getElementById('reviewErrorCount').textContent=errors.length;
  document.getElementById('reviewPendingCount').textContent=pending;
