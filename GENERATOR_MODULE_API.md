@@ -26,7 +26,7 @@ The current browser provider files expose globals. That is a legacy provider pac
 ### `create(providers, options?)`
 
 - `providers`: object of provider adapters. Each provider must expose `TYPES: string[]` and `candidates(type, level): Candidate[]`. The M03 provider may additionally expose pure `makeItem(candidate)` to render its SVG options.
-- `options.random`: optional zero-argument function returning a number in [0,1). Defaults to `Math.random`; deterministic tests can inject a seeded PRNG.
+- `options.random`: optional zero-argument function returning a number in [0,1). Defaults to `Math.random`; it controls candidate selection and adapter option ordering. Provider-side rendering may use its own random source.
 - Duplicate family names are rejected during registry construction.
 
 ### `generate(type, level)`
@@ -43,14 +43,14 @@ Returns a JSON-serializable object:
 | `explanation` | string | Explanation |
 | `parameters` | object | Deep-copied generation parameters |
 | `hashes.parameter` | string | FNV-1a hash of canonical type/level/parameters |
-| `hashes.semantic` | string | FNV-1a hash of type/level/parameters/answer/sorted option values |
+| `hashes.semantic` | string | FNV-1a hash of type/level/semantic parameters/answer/sorted option values; wording-only selectors are excluded |
 | `metadata` | object | Skill, visual type and provider family |
 
 Errors are explicit: `UNKNOWN_GENERATOR_TYPE`, `INVALID_LEVEL`, `EMPTY_PARAMETER_SPACE`, `INVALID_OPTION_CONTRACT`, `DUPLICATE_GENERATOR_TYPE`.
 
 ## Host responsibilities
 
-The module is intentionally stateless. Each call may return a candidate already returned by a previous call. To prevent repeats, the host must retain `hashes.semantic` (and optionally `hashes.parameter`) and decide whether to accept, reject or request another candidate. No journal is created or mutated inside this module.
+The module is intentionally stateless. The parameter hash includes all parameters. The semantic hash excludes wording-only selectors (`phr`, `phrase`, `wording`, `formulation`, `askText`) but preserves the rest of the parameters and answer/options. Each call may return a candidate already returned by a previous call. To prevent repeats, the host must retain `hashes.semantic` (and optionally `hashes.parameter`) and decide whether to accept, reject or request another candidate. No journal is created or mutated inside this module.
 
 ## Compatibility and current boundaries
 
