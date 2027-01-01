@@ -612,7 +612,7 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  const id='m03-'+h+'-'+(journal.length+1),issuedAt=new Date().toISOString();
  journal.push({hash:h,paramHash,semanticHash,type:raw.type,level:raw.level,params:raw.params,id,issuedAt});
  const difficulty=difficultyRanks(pool).findIndex(row=>row.item===raw);
- return {...item,id,hash:h,correctPosition:pos,options,issuedAt,difficulty:{score:difficultyRanks(pool)[difficulty]?.score??50,rank:difficulty+1,total:pool.length}};
+ return {...item,id,hash:h,semanticHash,paramHash,correctPosition:pos,options,issuedAt,difficulty:{score:difficultyRanks(pool)[difficulty]?.score??50,rank:difficulty+1,total:pool.length}};
 }
 function capacity(type,level){const list=candidates(type,level);return {type,level,raw:list.length,unique:new Set(list.map(x=>hash(canonical(x.params)))).size};}
 const providerApi={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates,makeItem,explainDistractor,difficultyFeatures,difficultyRanks};
