@@ -1,6 +1,6 @@
 {
-  "version": "0.4.108",
+  "version": "0.4.109",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.108: Wave 3 algebra package B adds four algebra families, 1,500 semantic tasks per level and 4,500 per family, integrated into mixed mode and generator API. CI, final acceptance and exhaustion audits passed on the feature branch; storage schema unchanged."
+  "notes": "v0.4.109: dice-probability L3 now tests a two-event intersection over ordered pairs from two fair dice; independent exhaustive checks verify keys and zero cross-level semantic overlap. 44-family acceptance and exhaustion audit passed on the preceding code head; metadata/cache version updated, storage schema unchanged."
 }
