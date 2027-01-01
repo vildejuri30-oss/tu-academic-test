@@ -1,4 +1,12 @@
 TÜ Academic Test — branch status (2027-01-01)
+Application version: v0.4.112 (Wave 3 algebra package C validation pending)
+Active target: 56 families — 15 visual/spatial, 12 core mathematics, 9 advanced logic/data, 4 data package A, 4 algebra package B, 4 data package B, 4 data package C, 4 algebra package C.
+New algebra package C: quadratic-equation, powers-roots, compound-interest, age-system. Existing linear-equations and fraction-operations remain active in algebra package B.
+No merge to main or production publication. Storage key tu-academic-test-data-v1 and schema v1 unchanged. Manual iPhone Safari acceptance and psychometric calibration are not claimed.
+
+---
+
+TÜ Academic Test — branch status (2027-01-01)
 Application version: v0.4.111 (Wave 3 data package C validation pending)
 Active target: 52 families — 15 visual/spatial, 12 core mathematics, 9 advanced logic/data, 4 data package A, 4 data package B, 4 data package C, 4 algebra package B.
 New package C: conditional-share, table-missing, index-numbers, map-reading. Each targets 4,500 semantic tasks across three levels and is integrated into the provider API and mixed data block.
