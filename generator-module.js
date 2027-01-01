@@ -83,7 +83,7 @@
     type,level,question:String(raw.question),options:optionsList,
     correctAnswer:answer,explanation:String(raw.explanation||''),parameters:params,
     hashes:{parameter:parameterHash,semantic:semanticHash},
-    difficulty:(()=>{const row=ranked.find(x=>x.item===raw);return {score:row?row.score:50,rank:row?row.index+1:1,total:pool.length,features:row?row.features:null};})(),
+    difficulty:(()=>{const row=ranked.find(x=>x.item===raw);return {score:row?row.score:50,rank:row?ranked.indexOf(row)+1:1,total:pool.length,features:row?row.features:null};})(),
     metadata:{skill:String(raw.skill||type),visual:String(raw.visual||type),provider:provider===providers.m03?'m03':provider===providers.math?'math':'advanced'}
    };
   };
