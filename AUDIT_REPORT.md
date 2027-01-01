@@ -1748,3 +1748,16 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Added the four families to the official data block, mixed mode, final acceptance and exhaustion audit.
 - This package expands the active family target from 44 to 48. CI validation is pending on the current head.
 - Storage key `tu-academic-test-data-v1` and schema v1 unchanged.
+
+
+## Wave 3 — v0.4.111 data package C (validation pending)
+
+- Added `conditional-share`: 2×2 contingency tables, within-row vs within-column shares and percentage-point comparisons.
+- Added `table-missing`: restore missing values, derive percentages and calculate a mean after reconstruction.
+- Added `index-numbers`: base-year index 100, index-to-value, value-to-index and index-point changes.
+- Added `map-reading`: scale-based straight-line distance, compass direction and grid rectangle area.
+- SVG tables, index charts and grid maps are generated from the same parameters used by answer calculations.
+- Added family-level tests for 1,500 tasks per level, answer recomputation, SVG/data correspondence, option uniqueness and cross-level overlap.
+- Integrated four families into the data block, mixed mode, portable provider API, final acceptance and exhaustion audit. Active target is now 52 families.
+- CI and the 52-family final acceptance/exhaustion audit are pending.
+- Storage key `tu-academic-test-data-v1` and schema v1 unchanged.
