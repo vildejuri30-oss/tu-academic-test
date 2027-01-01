@@ -1,6 +1,6 @@
 {
-  "version": "0.4.105",
+  "version": "0.4.106",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.105: cache per-pool difficulty ranking during generation; avoids recomputing the full ranking three times per issued task and allows the 36-family final acceptance audit to complete efficiently."
+  "notes": "v0.4.106: Wave 3 data package A adds truncated-axis, dual-axis, percent-point and scale-claim parametric families; integrated into mixed mode and modular API. New families excluded from D0."
 }
