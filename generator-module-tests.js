@@ -130,4 +130,23 @@ assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journ
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
 
 for(const type of TUDataPackageA.TYPES)for(let level=1;level<=3;level++){const pool=TUDataPackageA.candidates(type,level);assert(pool.length>=1500,type+' level '+level+' must have at least 1,500 candidates');const keys=new Set(pool.map(x=>JSON.stringify([x.type,x.params,x.answer,x.choices.slice().sort()])));assert.strictEqual(keys.size,pool.length,type+' level '+level+' semantic candidates must be unique');for(const item of pool){assert.strictEqual(item.choices.length,3);assert.strictEqual(new Set([item.answer,...item.choices]).size,4);assert.ok(item.question.includes('<svg'));}}
+// dice-probability: independent formula check and cross-level semantic separation.
+{
+ const levels=[1,2,3].map(level=>TUAdvancedGenerator.candidates('dice-probability',level));
+ const semantic=q=>{const p={...q.params};delete p.phr;return JSON.stringify([q.type,p]);};
+ const sets=levels.map(pool=>new Set(pool.map(semantic)));
+ for(let l=0;l<3;l++){
+  assert(levels[l].length>0,'dice probability level '+(l+1)+' must not be empty');
+  assert.strictEqual(sets[l].size,levels[l].length/3,'three wording variants per semantic task');
+  for(const q of levels[l]){
+   assert.strictEqual(q.choices.length,3);
+   assert.strictEqual(new Set([q.answer,...q.choices]).size,4);
+   const p=q.params,v=q.answer.split('/').map(Number),actual=v[0]/v[1];
+   if(l===0)assert(Math.abs(actual-(p.sides-p.threshold)/p.sides)<1e-12);
+   if(l===1){let n=0;for(let a=1;a<=p.sides;a++)for(let b=1;b<=p.sides;b++)if(a+b===p.target)n++;assert(Math.abs(actual-n/(p.sides*p.sides))<1e-12);}
+   if(l===2){let n=0;for(let a=1;a<=p.sides;a++)for(let b=1;b<=p.sides;b++)if((a+b)%p.divisor===0&&(a>=p.threshold||b>=p.threshold))n++;assert(Math.abs(actual-n/(p.sides*p.sides))<1e-12);assert.strictEqual(p.kind,'two-dice-intersection');}
+  }
+ }
+ for(const [a,b] of [[0,1],[0,2],[1,2]])assert.strictEqual([...sets[a]].filter(x=>sets[b].has(x)).length,0,'dice probability cross-level overlap must be zero');
+}
 console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:5,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps, matrixAudit:matrixSemantics.map(({level,count,rules})=>({level,count,rules})), matrixCrossLevelOverlap:matrixOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
