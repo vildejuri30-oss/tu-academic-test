@@ -91,9 +91,10 @@ function semanticKey(group,type,raw){
 function capacity(){
  const rows=[];let rawTotal=0,semanticTotal=0;
  for(const group of groups){const api=group.api();for(const type of group.types()){
-  const raw=[],semantic=[];
-  for(const level of [1,2,3]){const pool=api.candidates(type,level),keys=new Set(pool.map(x=>semanticKey(group.name,type,x)));raw.push(pool.length);semantic.push(keys.size);rawTotal+=pool.length;semanticTotal+=keys.size;}
-  rows.push({group:group.name,type,raw,semantic,total:semantic.reduce((a,b)=>a+b,0)});
+  const raw=[],semantic=[],allKeys=new Set();
+  for(const level of [1,2,3]){const pool=api.candidates(type,level),keys=new Set(pool.map(x=>semanticKey(group.name,type,x)));raw.push(pool.length);semantic.push(keys.size);for(const k of keys)allKeys.add(k);rawTotal+=pool.length;}
+  const uniqueAllLevels=allKeys.size,crossLevelOverlap=semantic.reduce((a,b)=>a+b,0)-uniqueAllLevels;semanticTotal+=uniqueAllLevels;
+  rows.push({group:group.name,type,raw,semantic,uniqueAllLevels,crossLevelOverlap});
  }}
  assert(rows.length===35,'Expected exactly 35 active generator families; found '+rows.length);
  return {rows,rawTotal,semanticTotal};
@@ -130,7 +131,7 @@ function run(){
  try{
   $('status').textContent='Running exhaustive enumeration…';
   const cap=capacity(),visual=visualAudit(),report={generatedAt:new Date().toISOString(),branch:'feature/attempt-review-statistics',activeFamilies:cap.rows.length,rawCandidates:cap.rawTotal,semanticTasks:cap.semanticTotal,capacities:cap.rows,visual};
-  $('capacity').innerHTML='<p><b>'+cap.semanticTotal.toLocaleString()+'</b> semantic tasks from '+cap.rawTotal.toLocaleString()+' raw candidates.</p><table><thead><tr><th>Family</th><th>L1 raw/semantic</th><th>L2 raw/semantic</th><th>L3 raw/semantic</th><th>Semantic total</th></tr></thead><tbody>'+cap.rows.map(r=>'<tr><td>'+r.group+' / '+r.type+'</td>'+r.raw.map((n,i)=>'<td>'+n+' / '+r.semantic[i]+'</td>').join('')+'<td>'+r.total+'</td></tr>').join('')+'</tbody></table>';
+  $('capacity').innerHTML='<p><b>'+cap.semanticTotal.toLocaleString()+'</b> semantic tasks from '+cap.rawTotal.toLocaleString()+' raw candidates.</p><table><thead><tr><th>Family</th><th>L1 raw/semantic</th><th>L2 raw/semantic</th><th>L3 raw/semantic</th><th>Unique all levels / cross-level overlap</th></tr></thead><tbody>'+cap.rows.map(r=>'<tr><td>'+r.group+' / '+r.type+'</td>'+r.raw.map((n,i)=>'<td>'+n+' / '+r.semantic[i]+'</td>').join('')+'<td>'+r.total+'</td></tr>').join('')+'</tbody></table>';
   $('visual').innerHTML='<p>Reflection: '+visual.reflection.checked+' / '+visual.reflection.space+' checked; defects '+visual.reflection.defects+'; visual option collisions '+visual.reflection.optionCollisions+'.</p><p>Symmetry: '+visual.symmetry.checked+' / '+visual.symmetry.space+' checked; defects '+visual.symmetry.defects+'. Axis search: all integer angles 0°–179° for every rendered figure.</p>';
   $('json').textContent=JSON.stringify(report,null,2);
   const fails=visual.reflection.defects+visual.symmetry.defects;
