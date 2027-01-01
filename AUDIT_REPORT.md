@@ -1725,3 +1725,14 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Exhaustion simulation: 44/44 families passed the 4,500-task / 30-day target; no exhaustion; mixed stream 4,500/4,500 unique.
 - No changes to `tu-academic-test-data-v1` or `minimumDataSchema: 1`.
 - Structural capacity and progression checks do not establish psychometric calibration, external exam equivalence or empirically validated difficulty. No manual iPhone Safari acceptance is claimed.
+
+
+## Wave 3 — v0.4.109 dice probability construct audit
+
+- Replaced the previous L3 repeated-maximum-roll task with a two-event intersection over ordered pairs from two fair dice: the sum must be divisible by a selected divisor AND at least one die must meet a selected threshold.
+- Progression now separates L1 one-die threshold counting, L2 exact-sum counting over ordered two-die outcomes, and L3 a conjunction/intersection of two events.
+- Added independent enumeration tests for every generated L1/L2/L3 item, four-option uniqueness and exact cross-level semantic overlap checks.
+- Dedicated tests passed in CI workflow #53188858694 on code head `265581f09720a22498224c43d966cdc43081992f`; all workflow steps succeeded.
+- Full final acceptance and exhaustion audits on that head: 44/44 families passed; mixed capacity 707,815; 4,500/4,500 unique mixed tasks issued; no family exhaustion at 4,500 tasks per 30 days.
+- App and service-worker metadata advanced to v0.4.109 after that CI run; a new CI run is required to validate the metadata-updated head.
+- Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. No psychometric calibration or iPhone Safari acceptance is claimed.
