@@ -24,6 +24,8 @@ const svg=(kind,rotation=0,mirror=false,flip=false,reflectAngle=null)=>{
  square:'<rect x="15" y="15" width="70" height="70"/>',
  rect:'<rect x="8" y="25" width="84" height="50"/>',
  para:'<polygon points="22,20 88,20 72,80 6,80"/>',
+ kite:'<polygon points="50,8 91,50 50,92 25,50"/>',
+ trapezoid:'<polygon points="25,15 75,15 94,85 6,85"/>',
  diamond:'<polygon points="50,7 91,50 50,93 9,50"/>',
  pent:'<polygon points="50,7 95,39 78,92 22,92 5,39"/>',
  hex:'<polygon points="27,8 73,8 96,50 73,92 27,92 4,50"/>',
@@ -230,14 +232,15 @@ function candidates(type,level){
    sides:{common:['square','diamond','rect','para'],out:['tri','pent','hex','hept','oct']},
    symmetry:{common:['tri','square','diamond','hex','oct'],out:['asym','l','hept','para']},
    'right-angles':{common:['tri','pent','hex','asym'],out:['square','rect','l']},
-   composite:{common:['square','diamond','rect'],out:['tri','pent','hex','hept','oct','asym']},
+   composite:{common:['square','diamond','rect','para','kite','trapezoid'],out:['tri','pent','hex','hept','oct','asym','l','arrow']},
    closed:{common:['tri','square','diamond','pent','hex','oct'],out:['l']}
   };
   const prompts={sides:'külgede arv',symmetry:'peegelsümmeetria', 'right-angles':'täisnurkade olemasolu',closed:'suletus'};
   const levelCriteria=level===1?['sides','closed']:level===2?['symmetry','right-angles']:['composite'];
-  for(const criterion of levelCriteria)for(let variant=0;variant<12;variant++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<4;rotation++){
+  for(const criterion of levelCriteria)for(let variant=0;variant<(criterion==='composite'?60:12);variant++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<4;rotation++){
    const group=groups[criterion],odd=group.out[variant%group.out.length],common=[...group.common];
-   const chosen=[common[(variant+0)%common.length],common[(variant+1)%common.length],common[(variant+2)%common.length]];
+   const combos=[];for(let a=0;a<common.length;a++)for(let b=a+1;b<common.length;b++)for(let d=b+1;d<common.length;d++)combos.push([common[a],common[b],common[d]]);
+   const chosen=criterion==='composite'?combos[Math.floor(variant/group.out.length)%combos.length]:[common[(variant+0)%common.length],common[(variant+1)%common.length],common[(variant+2)%common.length]];
    const arr=[...chosen];arr.splice(oddIndex,0,odd);
    const answer=String(oddIndex),labels=['I','II','III','IV'];
    const prompt=criterion==='composite'
