@@ -89,20 +89,20 @@ function candidates(type,level=1){
   }
  }else if(type==='probability'){
   if(level===1){
-   for(let red=1;red<=12;red++)for(let blue=1;blue<=12;blue++)for(let phr=0;phr<3;phr++){
+   for(let red=1;red<=80;red++)for(let blue=1;blue<=80;blue++)for(let phr=0;phr<3;phr++){
     const total=red+blue,answer=frac(red,total);
     const question=['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Mis on tõenäosus võtta juhuslikult punane kuul?','Leia punase kuuli võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.','Kotis on kokku '+total+' kuuli, neist '+red+' punast. Leia punase kuuli tõenäosus.'][phr];
     push({kind:'single-draw',red,blue,phr},question,answer,[frac(blue,total),frac(1,total),frac(red,blue)],'Ühe juhusliku võtmise korral on tõenäosus sobivate kuulide arv jagatud kõigi kuulide arvuga.');
    }
   }else if(level===2){
-   for(let red=2;red<=10;red++)for(let blue=1;blue<=10;blue++)for(let phr=0;phr<3;phr++){
+   for(let red=2;red<=60;red++)for(let blue=1;blue<=60;blue++)for(let phr=0;phr<3;phr++){
     const total=red+blue,answer=frac(red*(red-1),total*(total-1));
     const question=['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Leia tõenäosus võtta kaks punast kuuli järjest ilma tagasipanekuta.','Kaks kuuli võetakse järjest tagasi panemata. Kui kotis on '+red+' punast ja '+blue+' sinist kuuli, mis on tõenäosus, et mõlemad on punased?','Leia kahe punase kuuli järjestikuse võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.'][phr];
     push({kind:'two-red-no-replacement',red,blue,phr},question,answer,[frac(red*red,total*total),frac(red,total),frac((red-1),total-1)],'Esimese punase kuuli tõenäosus on r/N. Kuna kuuli tagasi ei panda, on teise punase tõenäosus (r−1)/(N−1). Korruta need tõenäosused.');
    }
   }else{
    const choose=(n,k)=>{if(k<0||k>n)return 0;let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
-   for(let red=1;red<=10;red++)for(let blue=2;blue<=10;blue++)if(red+blue>=3)for(let phr=0;phr<3;phr++){
+   for(let red=1;red<=60;red++)for(let blue=2;blue<=60;blue++)if(red+blue>=3)for(let phr=0;phr<3;phr++){
     const total=red+blue,all=choose(total,3),none=choose(blue,3),answer=frac(all-none,all);
     const question=['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Võetakse korraga kolm kuuli. Leia tõenäosus, et vähemalt üks kuul on punane.','Kolm kuuli valitakse kotist ilma tagasipanekuta. Kui kotis on '+red+' punast ja '+blue+' sinist kuuli, leia vähemalt ühe punase kuuli saamise tõenäosus.','Kotis on '+red+' punast ja '+blue+' sinist kuuli. Kolm kuuli võetakse tagasi panemata. Kui suur on tõenäosus, et valikus leidub vähemalt üks punane kuul?'][phr];
     push({kind:'three-draw-at-least-one-red',red,blue,phr},question,answer,[frac(none,all),frac(choose(red,3),all),frac(red,total)],'Kasuta vastandsündmust. P(vähemalt üks punane) = 1 − P(kõik kolm on sinised). Kõigi kolmikute arv on C(N,3), ainult sinistest koosnevate kolmikute arv C(b,3).');
@@ -110,20 +110,20 @@ function candidates(type,level=1){
   }
  }else if(type==='dice-probability'){
   if(level===1){
-   for(const sides of [4,6,8,10,12,20])for(let threshold=1;threshold<sides;threshold++)for(let phr=0;phr<3;phr++){
+   for(let sides=4;sides<=100;sides+=2)for(let threshold=1;threshold<sides;threshold++)for(let phr=0;phr<3;phr++){
     const answer=frac(sides-threshold,sides);
     const question=['Visatakse üks õiglane '+sides+'-tahuline täring. Leia tõenäosus saada tulemus, mis on suurem kui '+threshold+'.','Kui suur on tõenäosus, et '+sides+'-tahulise täringu tulemus ületab arvu '+threshold+'?','Ühe õiglase '+sides+'-tahulise täringu viskel leia sündmuse X > '+threshold+' tõenäosus.'][phr];
     push({kind:'one-die-greater-than',sides,threshold,phr},question,answer,[frac(threshold,sides),frac(1,sides),frac(sides-threshold-1,sides)],'Tulemused suuremad kui '+threshold+' on '+(sides-threshold)+'; kõiki võimalikke tulemusi on '+sides+'. Jaga soodsate tulemuste arv kõigi tulemustega.');
    }
   }else if(level===2){
-   for(const sides of [4,6,8,10])for(let target=2;target<=2*sides;target++)for(let phr=0;phr<3;phr++){
+   for(let sides=4;sides<=30;sides+=2)for(let target=2;target<=2*sides;target++)for(let phr=0;phr<3;phr++){
     let count=0;for(let a=1;a<=sides;a++)for(let b=1;b<=sides;b++)if(a+b===target)count++;
     const answer=frac(count,sides*sides);
     const question=['Visatakse korraga kahte õiglast '+sides+'-tahulist täringut. Leia tõenäosus, et silmade summa on '+target+'.','Kahe '+sides+'-tahulise täringu viskel peab summa olema '+target+'. Kui suur on tõenäosus?','Leia kahe sõltumatu '+sides+'-tahulise täringu korral sündmuse summa = '+target+' tõenäosus.'][phr];
     push({kind:'two-dice-exact-sum',sides,target,phr},question,answer,[frac(Math.max(0,count-1),sides*sides),frac(Math.min(sides*sides,count+1),sides*sides),frac(1,sides)],'Loenda järjestatud paarid (a,b), mille korral a+b='+target+'. Võimalikke järjestatud paare on '+sides+'²='+sides*sides+'.');
    }
   }else{
-   for(const sides of [4,6,8,10,12])for(let rolls=2;rolls<=4;rolls++)for(let phr=0;phr<3;phr++){
+   for(let sides=4;sides<=80;sides+=2)for(let rolls=2;rolls<=4;rolls++)for(let phr=0;phr<3;phr++){
     const answer=frac(sides**rolls-(sides-1)**rolls,sides**rolls);
     const question=['Õiglast '+sides+'-tahulist täringut visatakse '+rolls+' korda. Leia tõenäosus saada vähemalt üks kord suurim tulemus ('+sides+').','Täringut, mille tahud on 1 kuni '+sides+', visatakse '+rolls+' korda. Kui suur on tõenäosus, et vähemalt ühel viskel tuleb '+sides+'?','Leia vähemalt ühe '+sides+' saamise tõenäosus '+rolls+' sõltumatu viske korral '+sides+'-tahulise täringuga.'][phr];
     push({kind:'repeated-die-at-least-one-max',sides,rolls,phr},question,answer,[frac((sides-1)**rolls,sides**rolls),frac(rolls,sides),frac(1,sides**rolls)],'Kasuta vastandsündmust: vähemalt üks suurim tulemus = 1 − mitte ühtegi suurimat tulemust. Ühe viske tõenäosus vältida tulemust '+sides+' on ('+(sides-1)+'/'+sides+'); sõltumatute visete korral astenda see '+rolls+'-ga.');
