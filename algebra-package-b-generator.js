@@ -18,7 +18,7 @@ function candidates(type,level){
  let rows=[];
  if(type==='fraction-operations'){
   if(level===1){
-   for(let b=2;b<=11;b++)for(let a=1;a<b;a++)for(let m=1;m<=Math.floor(500/(b*(b-1)));m++)for(let n=1;n<=30&&rows.length<500;n++){const whole=b*n,ans=a*n;rows.push({p:{kind:'fraction-of-whole',a,b,whole},expr:a+'/'+b+' of '+whole,ans,wrong:[whole/a,whole-ans,ans+a]});}
+   for(let b=2;b<=16&&rows.length<500;b++)for(let a=1;a<b&&rows.length<500;a++)for(let n=1;n<=30&&rows.length<500;n++){const whole=b*n,ans=a*n;rows.push({p:{kind:'fraction-of-whole',a,b,whole},expr:a+'/'+b+' of '+whole,ans,wrong:[whole/a,whole-ans,ans+a]});}
   }else if(level===2){
    for(let b=2;b<=11;b++)for(let a=1;a<b;a++)for(let n=1;n<=30&&rows.length<500;n++){const part=a*n,ans=b*n;rows.push({p:{kind:'recover-whole',a,b,part},expr:a+'/'+b+' of a number is '+part+'. Find the number',ans,wrong:[part/a,part*b,ans-a]});}
   }else{
