@@ -23,6 +23,11 @@ on:
       - "generator.js"
       - "curriculum-generator.js"
       - "advanced-generator.js"
+      - "index.html"
+      - "mixed-mode-tests.js"
+      - "diagnostic-d0.js"
+      - "diagnostic-d0.json"
+      - "diagnostic-d0-tests.js"
       - ".github/workflows/generator-module-tests.yml"
 jobs:
   contract:
