@@ -83,7 +83,7 @@ function candidates(type,level){
    }
   }
  } else if(type==='sequential-percent'){
-  const bases=Array.from({length:40},(_,i)=>100+i*20);
+  const bases=Array.from({length:60},(_,i)=>100+i*20);
   if(level===1){
    for(const n of bases)for(const p of [5,10,20,25])for(const q of [5,10,20,25])for(let phr=0;phr<3;phr++){
     const first=n*(1+p/100),result=first*(1+q/100);
