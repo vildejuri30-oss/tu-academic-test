@@ -545,6 +545,24 @@ function optionSvg(raw,value){
  return '';
 }
 function make(type,level){const all=candidates(type,level);if(!all.length)throw new Error('EMPTY_PARAMETER_SPACE');return makeItem(pick(all));}
+function difficultyFeatures(item){
+ const p=item.params||{},nums=[];
+ const walk=(v,k='')=>{if(typeof v==='number'&&Number.isFinite(v)&&!/(?:level|ask|phr|phase|index|variant|seed|start|orientation|angle|axis|rotation|fill|inner|shapeIndex|orientationStep)/i.test(k))nums.push(Math.abs(v));else if(Array.isArray(v))v.forEach(x=>walk(x,k));else if(v&&typeof v==='object')Object.entries(v).forEach(([key,value])=>walk(value,key));};
+ walk(p);
+ const magnitude=nums.length?nums.reduce((s,n)=>s+Math.log1p(n),0)/nums.length:0;
+ const answer=Number(item.answer),choices=(item.choices||[]).map(Number).filter(Number.isFinite);
+ const gaps=choices.filter(v=>Number.isFinite(answer)&&v!==answer).map(v=>Math.abs(v-answer)/(1+Math.abs(answer)));
+ const proximity=gaps.length?1/(1+Math.min(...gaps)):0.5;
+ const steps=Math.max(1,Number(p.steps)||0,Array.isArray(p.chain)?p.chain.length:0,Array.isArray(p.pattern)?Math.max(1,p.pattern.length-1):0,Array.isArray(p.components)?p.components.length:0);
+ return {magnitude,proximity,steps,raw:0.35*magnitude+0.35*proximity+0.30*steps};
+}
+function difficultyRanks(pool){
+ const rows=pool.map((item,index)=>({item,index,features:difficultyFeatures(item)}));
+ const values=rows.map(x=>x.features.raw),lo=Math.min(...values),hi=Math.max(...values);
+ rows.forEach(x=>{x.score=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);});
+ rows.sort((a,b)=>a.score-b.score||a.index-b.index);
+ return rows;
+}
 function generate(data,{type=null,level=1,mixed=false}={}){
  const journal=data.generatorJournal||(data.generatorJournal=[]);
  const used=new Set(journal.flatMap(x=>[x.hash,x.paramHash,x.semanticHash].filter(Boolean)));
@@ -553,6 +571,7 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  if(type&&data.generatorConceptErrors&&data.generatorConceptErrors[type]&&data.generatorConceptErrors[type].pending&&data.generatorConceptErrors[type].pending.length){const target=data.generatorConceptErrors[type].pending[0].expectedRule;const focused=pool.filter(x=>(x.rule||x.params.rule||x.params.transform)===target);if(focused.length)pool=focused;}
  const hashes=x=>{let h=TASK_HASH_CACHE.get(x);if(!h){h={paramHash:hash(canonical(x.params)),semanticHash:hash(canonical({question:x.question,answer:String(x.answer),choices:x.choices.map(String).sort()}))};TASK_HASH_CACHE.set(x,h);}return h;};
  const available=shuffle(pool.filter(x=>{const h=hashes(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
+ const difficultyOrder=difficultyRanks(pool);const rankByItem=new Map(difficultyOrder.map((row,index)=>[row.item,index]));available.sort((a,b)=>rankByItem.get(a)-rankByItem.get(b));
  if(!available.length)throw new Error('PARAMETER_SPACE_EXHAUSTED');
  const raw=available[0],item=makeItem(raw),{paramHash,semanticHash}=hashes(raw),h=semanticHash;
  const state=data.generatorPositionState||(data.generatorPositionState={bag:[],counts:[0,0,0,0]});
@@ -564,7 +583,8 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  const options=[...others];options.splice(pos,0,correct);state.counts[pos]=(state.counts[pos]||0)+1;
  const id='m03-'+h+'-'+(journal.length+1),issuedAt=new Date().toISOString();
  journal.push({hash:h,paramHash,semanticHash,type:raw.type,level:raw.level,params:raw.params,id,issuedAt});
- return {...item,id,hash:h,correctPosition:pos,options,issuedAt};
+ const difficulty=difficultyRanks(pool).findIndex(row=>row.item===raw);
+ return {...item,id,hash:h,correctPosition:pos,options,issuedAt,difficulty:{score:pool.length>1?Math.round(difficulty/(pool.length-1)*100):50,rank:difficulty+1,total:pool.length}};
 }
 function capacity(type,level){const list=candidates(type,level);return {type,level,raw:list.length,unique:new Set(list.map(x=>hash(canonical(x.params)))).size};}
 const providerApi={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates,makeItem,explainDistractor};
