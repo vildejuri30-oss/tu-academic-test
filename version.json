@@ -1,6 +1,6 @@
 {
-  "version": "0.4.96",
+  "version": "0.4.97",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.96: fixed D0 diagnostic set and separate result tracking; 36 families, 36 unique semantic hashes, balanced 12/12/12 levels, reserved hashes excluded from training generation. Storage schema remains v1."
+  "notes": "v0.4.97: D0 diagnostic set uses uniform four-option answer cards for every family; reserved from training issuance; separate diagnostic attempts."
 }
