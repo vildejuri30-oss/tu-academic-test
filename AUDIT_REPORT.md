@@ -1711,3 +1711,17 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Exhaustion simulation: 40/40 families support 4,500 unique tasks (30 × 150); mixed capacity 690,004; mixed unique stream 4,500/4,500; no `PARAMETER_SPACE_EXHAUSTED`.
 - The new data package remains excluded from the fixed D0 diagnostic. No change to `tu-academic-test-data-v1` or `minimumDataSchema: 1`.
 - These are structural, semantic-capacity and contract checks; they do not establish psychometric calibration, external exam equivalence, or a validated difficulty scale. No iPhone Safari manual acceptance is claimed.
+
+
+## Wave 3 — Algebra package B (v0.4.108)
+- Added four algebra families: `fraction-operations`, `linear-equations`, `power-laws`, `linear-inequalities`.
+- Each family has 1,500 unique semantic tasks at each of three levels (4,500 per family); wording variants are not counted as separate semantic tasks.
+- Level progression is based on mathematical construct: fraction-of-whole → recover-whole → nested fractions; one-step → two-step → variables on both sides; direct arithmetic with powers → product rule → power-of-power plus quotient; single strict bound → scaled inclusive bound → compound interval.
+- Added family-specific misconception feedback and routed it into the app's existing wrong-answer remediation path.
+- Integrated into direct family selection, mixed practice, provider API, service-worker cache, CI tests, final acceptance and exhaustion audit. Active family count: 44.
+- Dedicated tests verify 1,500 semantic tasks per level, zero cross-level semantic overlap, 4 distinct answer choices, independently recomputed answers, generated answer positions and remediation feedback.
+- CI workflow run #53186270730: PASS on head `77dbd080eb70f3e8428cc8718f124b7d5046afe9`. Data package, algebra package, generator module, mixed mode, D0, error bank, final acceptance and exhaustion checks all passed.
+- Final acceptance: 44/44 families passed; mixed capacity 708,004; 4,500/4,500 unique mixed tasks issued.
+- Exhaustion simulation: 44/44 families passed the 4,500-task / 30-day target; no exhaustion; mixed stream 4,500/4,500 unique.
+- No changes to `tu-academic-test-data-v1` or `minimumDataSchema: 1`.
+- Structural capacity and progression checks do not establish psychometric calibration, external exam equivalence or empirically validated difficulty. No manual iPhone Safari acceptance is claimed.
