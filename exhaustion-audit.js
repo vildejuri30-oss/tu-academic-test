@@ -9,7 +9,7 @@ for(const provider of providers)for(const type of provider.TYPES){
  const items=[1,2,3].flatMap(level=>provider.candidates(type,level));
  const signature=item=>{
   const params={...(item.params||{})};
-  for(const key of ['ask','phr','phrase','wording','formulation','askText'])delete params[key];
+  for(const key of ['ask','phr','phrase','wording','formulation','askText','level'])delete params[key];
   if(type==='numeric-sequence')delete params.variant;
   return JSON.stringify([type,params,String(item.answer),item.choices.map(String).sort()]);
  };
