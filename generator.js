@@ -82,46 +82,51 @@ const cubeNetSvg=(cells,labels,target)=>{
  return '<svg viewBox="0 0 '+((maxX-minX+1)*size+pad*2)+' '+((maxY-minY+1)*size+pad*2)+'" role="img" aria-label="kuubi lahtivõte">'+cells.map(([x,y],i)=>'<rect x="'+(pad+(x-minX)*size)+'" y="'+(pad+(y-minY)*size)+'" width="'+size+'" height="'+size+'" fill="'+(i===target?'#ffd9d2':'#eaf3ff')+'" stroke="#1264d8" stroke-width="2"/><text x="'+(pad+(x-minX)*size+size/2)+'" y="'+(pad+(y-minY)*size+size/2+5)+'" text-anchor="middle" font-size="16" font-weight="700" fill="#17243a">'+labels[i]+'</text>').join('')+'</svg>';
 };
 const symmetryPolygon=(axisCount,variant,level)=>{
- const reflectPoly=(pts,axis)=>pts.map(([x,y])=>axis==='h'?[x,100-y]:axis==='v'?[100-x,y]:[100-x,100-y]);
- const shift=(pts,dx,dy)=>pts.map(([x,y])=>[x+dx,y+dy]);
- const motifs=[],bases=[
-  [[-9,-12],[4,-15],[12,-3],[6,10],[-8,7]],
-  [[-11,-8],[1,-16],[13,-6],[8,11],[-6,14]],
-  [[-8,-14],[8,-10],[13,3],[2,13],[-12,5]]
+ const bases=[
+  [[14,12],[32,9],[39,21],[29,34],[12,30]],
+  [[11,18],[25,8],[38,16],[34,29],[18,37],[8,29]],
+  [[17,9],[36,14],[31,25],[40,36],[19,33],[9,22]],
+  [[10,13],[27,8],[39,19],[33,31],[21,38],[7,28]],
+  [[13,10],[22,16],[38,12],[35,27],[24,36],[9,31]],
+  [[8,20],[19,9],[34,13],[40,25],[27,37],[12,33]],
+  [[15,8],[34,11],[39,28],[26,35],[11,29],[7,17]],
+  [[9,14],[24,8],[37,17],[32,30],[17,38],[6,27]],
+  [[12,9],[31,13],[39,23],[28,38],[15,32],[7,20]],
+  [[16,11],[35,8],[38,22],[30,34],[13,37],[7,25]],
+  [[9,17],[22,8],[38,14],[35,31],[19,36],[8,28]],
+  [[14,8],[29,15],[40,20],[32,35],[18,33],[7,22]]
  ];
- for(let m=0;m<level;m++){
-  const base=bases[(variant+m)%bases.length];
-  const cx=axisCount===2?27+(m%2)*4:axisCount===1?35+(m%2)*25:24+m*19;
-  const cy=axisCount===1?24+m*3:axisCount===2?27+(m%2)*4:27+m*17;
-  const pts=shift(base,cx,cy);
-  if(axisCount===0){motifs.push(pts);continue;}
-  if(axisCount===1){motifs.push(pts,reflectPoly(pts,'h'));continue;}
-  motifs.push(pts,reflectPoly(pts,'h'),reflectPoly(pts,'v'),reflectPoly(pts,'hv'));
+ const base=bases[variant%bases.length],morph=Math.floor(variant/bases.length);
+ const motif=base.map(([x,y],i)=>[
+  x+((((morph+1)*(i+3)*7)%9)-4)*0.55,
+  y+((((morph+2)*(i+5)*5)%11)-5)*0.45
+ ]);
+ const reflect=(pts,axis)=>pts.map(([x,y])=>axis==='h'?[x,100-y]:[100-x,y]);
+ const polygons=[];
+ if(axisCount===0){
+  polygons.push(motif);
+ }else if(axisCount===1){
+  polygons.push(motif,reflect(motif,'h'));
+ }else{
+  polygons.push(motif,reflect(motif,'h'),reflect(motif,'v'),reflect(reflect(motif,'h'),'v'));
  }
- if(axisCount===0&&level>1){
-  motifs.push([[68,61],[77,65],[73,77],[62,73]]);
-  if(level===3)motifs.push([[19,70],[27,66],[31,78],[21,83]]);
- }
- const rotation=(Math.floor(variant/3)%4)*45,rad=rotation*Math.PI/180;
- const rotate=([x,y])=>{const dx=x-50,dy=y-50;return [50+Math.cos(rad)*dx-Math.sin(rad)*dy,50+Math.sin(rad)*dx+Math.cos(rad)*dy];};
- const rotated=motifs.map(poly=>poly.map(rotate));
  const edges=polys=>polys.flatMap(poly=>poly.map((p,i)=>[p,poly[(i+1)%poly.length]]));
- const keyPoint=p=>p.map(v=>Math.round(v*1000)/1000).join(',');
- const keyEdge=e=>[keyPoint(e[0]),keyPoint(e[1])].sort().join('|');
- const original=new Set(edges(rotated).map(keyEdge));
+ const pointKey=p=>p.map(v=>Math.round(v*1000)/1000).join(',');
+ const edgeKey=e=>[pointKey(e[0]),pointKey(e[1])].sort().join('|');
+ const original=new Set(edges(polygons).map(edgeKey));
  const hasAxis=angle=>{
-  const r=angle*Math.PI/180,c=Math.cos(2*r),s=Math.sin(2*r);
-  const mapped=edges(rotated).map(([p,q])=>{
-   const f=z=>{const x=z[0]-50,y=z[1]-50;return [50+c*x+s*y,50+s*x-c*y];};
+  const r=angle*Math.PI/180,co=Math.cos(2*r),si=Math.sin(2*r);
+  const mapped=edges(polygons).map(([p,q])=>{
+   const f=z=>{const x=z[0]-50,y=z[1]-50;return [50+co*x+si*y,50+si*x-co*y];};
    return [f(p),f(q)];
   });
-  const transformed=new Set(mapped.map(keyEdge));
+  const transformed=new Set(mapped.map(edgeKey));
   return transformed.size===original.size&&[...original].every(k=>transformed.has(k));
  };
  const axes=[];for(let a=0;a<180;a++)if(hasAxis(a))axes.push(a);
- const paths=rotated.map(poly=>'<polygon points="'+poly.map(p=>p.join(',')).join(' ')+'"/>').join('');
+ const paths=polygons.map(poly=>'<polygon points="'+poly.map(p=>p.join(',')).join(' ')+'"/>').join('');
  const svgText='<svg viewBox="0 0 100 100" role="img" aria-label="liitkujund"><g fill="#eaf3ff" stroke="#1264d8" stroke-width="2.4" stroke-linejoin="round">'+paths+'</g></svg>';
- return {axes,svg:svgText,polygons:rotated,rotation};
+ return {axes,svg:svgText,polygons,rotation:0};
 };
 const CANDIDATE_CACHE=new Map(),POOL_CACHE=new Map(),TASK_HASH_CACHE=new WeakMap();
 function candidates(type,level){
@@ -374,8 +379,8 @@ function candidates(type,level){
   }
  } else if(type==='symmetry'){
   // Count symmetry axes from the complete polygon-edge geometry of composite figures.
-  for(let targetAxes=0;targetAxes<=2;targetAxes++)for(let variant=0;variant<12;variant++){
-   const built=symmetryPolygon(targetAxes,variant,level);
+  for(let targetAxes=0;targetAxes<=2;targetAxes++)for(let localVariant=0;localVariant<40;localVariant++){
+   const variant=(level-1)*40+localVariant,built=symmetryPolygon(targetAxes,variant,level);
    const answer=String(built.axes.length);
    const asks=['Mitu sümmeetriatelge on liitkujundil?','Loenda kogu kujundi peegeldussümmeetria teljed.','Leia liitkujundi kõigi sümmeetriatelgede arv.'];
    const ask=(variant+targetAxes)%asks.length;
