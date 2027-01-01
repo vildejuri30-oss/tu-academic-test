@@ -51,7 +51,7 @@
    if(rawOptions.length!==4||unique.size!==4||!unique.has(answer))throw new Error('INVALID_OPTION_CONTRACT:'+type);
    const optionsList=shuffle(rawOptions,random);
    const params=raw.params&&typeof raw.params==='object'?JSON.parse(JSON.stringify(raw.params)):{};
-   const semanticPayload={type,level,params,answer,choices:rawOptions.map(o=>o.value).sort()};
+   const semanticParams={...params};\n  for(const key of ['phr','phrase','wording','formulation','askText'])delete semanticParams[key];\n  const semanticPayload={type,level,params:semanticParams,answer,choices:rawOptions.map(o=>o.value).sort()};
    const parameterHash=hash({type,level,params});
    const semanticHash=hash(semanticPayload);
    return {
