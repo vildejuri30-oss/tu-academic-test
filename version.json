@@ -1,6 +1,6 @@
 {
-  "version": "0.4.80",
-  "build": "2026-12-31",
+  "version": "0.4.81",
+  "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.80: misconception-specific feedback for advanced probability, divisibility, graph and logic generators."
+  "notes": "v0.4.81: motion reasoning progression separated by construct across levels."
 }
