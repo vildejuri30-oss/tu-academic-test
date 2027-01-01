@@ -124,7 +124,7 @@ function candidates(type,level){
  } else if(type==='work'){
   const times=[2,3,4,5,6,8,10,12,15,20];
   if(level===1){
-   for(const a of times)for(const b of times)for(let phr=0;phr<3;phr++){if(a===b)continue;const rate=1/a+1/b;push({kind:'combined-rate',a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),fmt(rate),[fmt(1/a),fmt(1/b),fmt(1/(a+b))],'Ühise töö tunnitöö = A tunnitöö + B tunnitöö = 1/'+a+' + 1/'+b+' = '+fmt(rate)+'.');}
+   for(const a of times)for(const b of times)for(let phr=0;phr<3;phr++){if(a===b)continue;const rate=1/a+1/b;push({kind:'combined-rate',a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),frac(a+b,a*b),[frac(1,a),frac(1,b),frac(1,a+b)],'Ühise töö tunnitöö = A tunnitöö + B tunnitöö = 1/'+a+' + 1/'+b+' = '+fmt(rate)+'.');}
   } else if(level===2){
    for(const a of times)for(const b of times)for(const t of [1,2,3])for(let phr=0;phr<3;phr++){
     if(a===b||t>=a)continue;const remaining=1-t/a,rate=1/a+1/b,joinTime=remaining/rate,total=t+joinTime;
