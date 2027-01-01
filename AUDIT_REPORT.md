@@ -1431,3 +1431,6 @@ Motion pool counts after correction: L1 5,196; L2 3,408; L3 2,400. Exact rendere
 The other six families remain flagged for follow-up remediation; this commit does not claim the whole curriculum has clean cross-level separation. This is structural construct progression, not psychometric calibration.
 
 Version v0.4.81. Storage key `tu-academic-test-data-v1` and schema `minimumDataSchema: 1` unchanged.
+
+### v0.4.81 regression count correction
+After separating motion constructs, the latest 105-pool regression contains **144,570** candidates (not 158,370; that was the pre-change count). Empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. The earlier 158,370 figure remains the baseline count before the motion pool was reduced.
