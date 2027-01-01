@@ -10,6 +10,8 @@ on:
       - "generator.js"
       - "curriculum-generator.js"
       - "advanced-generator.js"
+      - "index.html"
+      - "mixed-mode-tests.js"
       - ".github/workflows/generator-module-tests.yml"
   pull_request:
     paths:
@@ -28,4 +30,5 @@ jobs:
         with:
           node-version: 22
       - run: node generator-module-tests.js
+      - run: node mixed-mode-tests.js
       - run: node exhaustion-audit.js
