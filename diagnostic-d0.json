@@ -1,0 +1,1599 @@
+{
+  "version": "D0-1.0",
+  "fixed": true,
+  "trainingExcluded": true,
+  "createdFrom": "reserved generator candidates",
+  "taskCount": 36,
+  "blocks": {
+    "data": 2,
+    "math": 19,
+    "figures": 15
+  },
+  "levelCounts": {
+    "1": 12,
+    "2": 12,
+    "3": 12
+  },
+  "tasks": [
+    {
+      "id": "D0-sequence",
+      "provider": "m03",
+      "block": "figures",
+      "family": "sequence",
+      "level": 1,
+      "question": "Milline kujund jätkab jada?<div class=\"shape-row\"><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"15\" width=\"70\" height=\"70\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M50 5 L91 46 L66 46 L66 94 L34 94 L34 46 L9 46 Z\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"15\" width=\"70\" height=\"70\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M50 5 L91 46 L66 46 L66 94 L34 94 L34 46 L9 46 Z\"/></g></svg></span><span class=\"shape-card question-mark\">?</span></div>",
+      "options": [
+        {
+          "value": "square",
+          "label": "square"
+        },
+        {
+          "value": "tri",
+          "label": "tri"
+        },
+        {
+          "value": "diamond",
+          "label": "diamond"
+        },
+        {
+          "value": "rect",
+          "label": "rect"
+        }
+      ],
+      "answer": "square",
+      "explanation": "Jada tsükkel on arrow → square. Nähtud 4 elementi läbivad tsükli; järgmine element on square.",
+      "params": {
+        "type": "sequence",
+        "level": 1,
+        "pattern": [
+          "arrow",
+          "square"
+        ],
+        "phase": 1,
+        "ask": 0,
+        "displayLength": 4
+      },
+      "semanticHash": "72f06144",
+      "paramHash": "1c348060"
+    },
+    {
+      "id": "D0-rotation",
+      "provider": "m03",
+      "block": "figures",
+      "family": "rotation",
+      "level": 2,
+      "question": "Vali kujundi õige pööratud asend.<div class=\"shape-row\"><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(45 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"14,12 83,7 69,31 94,58 58,91 39,67 7,82\"/></g></svg></span><span class=\"arrow-sep\">→</span><span class=\"shape-card question-mark\">?</span></div><p class=\"muted\">Pööra kujundit 202.5° päripäeva.</p>",
+      "options": [
+        {
+          "value": "247.5",
+          "label": "247.5"
+        },
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "45",
+          "label": "45"
+        },
+        {
+          "value": "90",
+          "label": "90"
+        }
+      ],
+      "answer": "247.5",
+      "explanation": "Algasend on 45°. Lisa päripäevane pööre 202.5°: 45° + 202.5° = 247.5°. Täisringi 360° võrra taandades saad 247.5°. Kuju ei muutu.",
+      "params": {
+        "type": "rotation",
+        "level": 2,
+        "kind": "asym5",
+        "start": 45,
+        "angle": 202.5,
+        "ask": 1
+      },
+      "semanticHash": "258157b3",
+      "paramHash": "e27d11b7"
+    },
+    {
+      "id": "D0-reflection",
+      "provider": "m03",
+      "block": "figures",
+      "family": "reflection",
+      "level": 3,
+      "question": "Milline kujutis on antud kujundi peegelpilt? Peegeldustelg: diagonaalne 135°.<div class=\"shape-row\"><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(93.75 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"14,12 83,7 69,31 94,58 58,91 39,67 7,82\"/></g><line x1=\"-3.6935750346352023\" y1=\"19.000000000000004\" x2=\"103.6935750346352\" y2=\"81\" stroke=\"#d33\" stroke-width=\"2.5\" stroke-dasharray=\"5 3\"/></svg></span><span class=\"arrow-sep\">│</span><span class=\"shape-card question-mark\">?</span></div>",
+      "options": [
+        {
+          "value": "mirror-30",
+          "label": "mirror-30"
+        },
+        {
+          "value": "same",
+          "label": "same"
+        },
+        {
+          "value": "rotation-180",
+          "label": "rotation-180"
+        },
+        {
+          "value": "mirror-120",
+          "label": "mirror-120"
+        }
+      ],
+      "answer": "mirror-30",
+      "explanation": "Telg on diagonaalne 135° (30°) ja algkuju orientatsioon 93.75°. Peegeldamisel jääb iga punkt teljest sama kaugele, kuid teisele poole. Suunatud orientatsiooni kontrollarvutus: (2 × 30° − 93.75°) mod 360° = 326.25°. Õige teisenduse tunnus on mirror-30.",
+      "params": {
+        "type": "reflection",
+        "level": 3,
+        "kind": "asym5",
+        "axisAngle": 30,
+        "orientation": 93.75,
+        "ask": 0,
+        "shapeIndex": 5,
+        "orientationStep": 30
+      },
+      "semanticHash": "2e66b286",
+      "paramHash": "ae864519"
+    },
+    {
+      "id": "D0-reverse-transformation",
+      "provider": "m03",
+      "block": "figures",
+      "family": "reverse-transformation",
+      "level": 1,
+      "question": "Antud kujund läbis järgmised teisendused: 1. pööra 135° päripäeva. Lõppasend on 180°. Leia algasend enne kõiki teisendusi.<div class=\"shape-row\"><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(180 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"14,12 83,7 69,31 94,58 58,91 39,67 7,82\"/></g></svg></span><span class=\"arrow-sep\">←</span><span class=\"shape-card question-mark\">?</span></div>",
+      "options": [
+        {
+          "value": "45",
+          "label": "45"
+        },
+        {
+          "value": "90",
+          "label": "90"
+        },
+        {
+          "value": "135",
+          "label": "135"
+        },
+        {
+          "value": "180",
+          "label": "180"
+        }
+      ],
+      "answer": "45",
+      "explanation": "Lahenda ahel tagurpidi. Lõppasend 180°. Pööra iga pööramine vastassuunas ja peegeldus on iseenda pöördteisendus. Tagurpidi arvutus taastab algasendi 45°.",
+      "params": {
+        "type": "reverse-transformation",
+        "level": 1,
+        "kind": "asym5",
+        "initial": 45,
+        "final": 180,
+        "chain": [
+          {
+            "kind": "rotate",
+            "value": 135
+          }
+        ],
+        "chainCode": [
+          2
+        ]
+      },
+      "semanticHash": "722f841f",
+      "paramHash": "655762e7"
+    },
+    {
+      "id": "D0-counting",
+      "provider": "m03",
+      "block": "figures",
+      "family": "counting",
+      "level": 2,
+      "question": "Mitu eraldi kujundit on näidatud?<div class=\"shape-row\"><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"50,7 95,39 78,92 22,92 5,39\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"27,8 73,8 96,50 73,92 27,92 4,50\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"15\" width=\"70\" height=\"70\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"50,7.7897645 94,84 6,84\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"50,5 88,24 96,66 68,94 29,91 5,58 18,19\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"50,7 91,50 50,93 9,50\"/></g></svg></span></div>",
+      "options": [
+        {
+          "value": "6",
+          "label": "6"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        },
+        {
+          "value": "7",
+          "label": "7"
+        }
+      ],
+      "answer": "6",
+      "explanation": "Iga eraldi suletud kontuur on üks kujund. Neid on 6.",
+      "params": {
+        "type": "counting",
+        "level": 2,
+        "kind": "six-shape-composition",
+        "components": [
+          "pent",
+          "hex",
+          "square",
+          "tri",
+          "hept",
+          "diamond"
+        ],
+        "askType": 0
+      },
+      "semanticHash": "d90aa3aa",
+      "paramHash": "ab464191"
+    },
+    {
+      "id": "D0-odd-one-out",
+      "provider": "m03",
+      "block": "figures",
+      "family": "odd-one-out",
+      "level": 3,
+      "question": "Leia kujund, mis ei vasta mõlemale tingimusele: kujund on nelinurk ja tal on peegelsümmeetria.<div class=\"shape-row\"><div><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(180 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><rect x=\"15\" y=\"15\" width=\"70\" height=\"70\"/></g></svg></span><small>I</small></div><div><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(180 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"50,7 91,50 50,93 9,50\"/></g></svg></span><small>II</small></div><div><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(180 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"25,15 75,15 94,85 6,85\"/></g></svg></span><small>III</small></div><div><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(180 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"50,7 95,39 78,92 22,92 5,39\"/></g></svg></span><small>IV</small></div></div>",
+      "options": [
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "answer": "3",
+      "explanation": "Kontrolli kahte tingimust eraldi: kujund peab olema nelinurk ning sellel peab olema vähemalt üks peegelsümmeetriatelg. Kolm kujundit vastavad mõlemale tingimusele; üks ei vasta.",
+      "params": {
+        "type": "odd-one-out",
+        "level": 3,
+        "criterion": "composite",
+        "variant": 25,
+        "oddIndex": 3,
+        "ask": 3,
+        "rotation": 2,
+        "arr": [
+          "square",
+          "diamond",
+          "trapezoid",
+          "pent"
+        ]
+      },
+      "semanticHash": "0dfaba08",
+      "paramHash": "c8471980"
+    },
+    {
+      "id": "D0-composite-counting",
+      "provider": "m03",
+      "block": "figures",
+      "family": "composite-counting",
+      "level": 1,
+      "question": "Kui palju erineva suurusega ristkülikuid saab joonisel moodustada?<div class=\"shape-row\"><svg viewBox=\"0 0 292 114\"><g transform=\"rotate(180 146 57)\"><rect x=\"20\" y=\"15\" width=\"252\" height=\"84\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><path d=\"M32 15 V99\" stroke=\"#1264d8\"/><path d=\"M44 15 V99\" stroke=\"#1264d8\"/><path d=\"M56 15 V99\" stroke=\"#1264d8\"/><path d=\"M68 15 V99\" stroke=\"#1264d8\"/><path d=\"M80 15 V99\" stroke=\"#1264d8\"/><path d=\"M92 15 V99\" stroke=\"#1264d8\"/><path d=\"M104 15 V99\" stroke=\"#1264d8\"/><path d=\"M116 15 V99\" stroke=\"#1264d8\"/><path d=\"M128 15 V99\" stroke=\"#1264d8\"/><path d=\"M140 15 V99\" stroke=\"#1264d8\"/><path d=\"M152 15 V99\" stroke=\"#1264d8\"/><path d=\"M164 15 V99\" stroke=\"#1264d8\"/><path d=\"M176 15 V99\" stroke=\"#1264d8\"/><path d=\"M188 15 V99\" stroke=\"#1264d8\"/><path d=\"M200 15 V99\" stroke=\"#1264d8\"/><path d=\"M212 15 V99\" stroke=\"#1264d8\"/><path d=\"M224 15 V99\" stroke=\"#1264d8\"/><path d=\"M236 15 V99\" stroke=\"#1264d8\"/><path d=\"M248 15 V99\" stroke=\"#1264d8\"/><path d=\"M260 15 V99\" stroke=\"#1264d8\"/><path d=\"M20 27 H272\" stroke=\"#1264d8\"/><path d=\"M20 39 H272\" stroke=\"#1264d8\"/><path d=\"M20 51 H272\" stroke=\"#1264d8\"/><path d=\"M20 63 H272\" stroke=\"#1264d8\"/><path d=\"M20 75 H272\" stroke=\"#1264d8\"/><path d=\"M20 87 H272\" stroke=\"#1264d8\"/></g></svg></div>",
+      "options": [
+        {
+          "value": "6468",
+          "label": "6468"
+        },
+        {
+          "value": "147",
+          "label": "147"
+        },
+        {
+          "value": "6467",
+          "label": "6467"
+        },
+        {
+          "value": "6496",
+          "label": "6496"
+        }
+      ],
+      "answer": "6468",
+      "explanation": "Ruudustikus on 21 veergu ja 7 rida. Vertikaalseid piirjooni on 22, valida saab C(22, 2) = 231. Horisontaalseid piirjooni on 8, valida saab C(8, 2) = 28. Korrutis: 231 × 28 = 6468 ristkülikut.",
+      "params": {
+        "type": "composite-counting",
+        "level": 1,
+        "kind": "rectangles",
+        "w": 21,
+        "h": 7,
+        "rot": 180,
+        "phr": 2
+      },
+      "semanticHash": "9ef4f780",
+      "paramHash": "26ac3bf6"
+    },
+    {
+      "id": "D0-cube-net",
+      "provider": "m03",
+      "block": "figures",
+      "family": "cube-net",
+      "level": 2,
+      "question": "Leia tahk, mis jääb märgitud tahu vastasküljele.<div class=\"shape-row\"><svg viewBox=\"0 0 152 118\" role=\"img\" aria-label=\"kuubi lahtivõte\"><rect x=\"8\" y=\"8\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"25\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">4</text><rect x=\"8\" y=\"42\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"25\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">3</text><rect x=\"42\" y=\"42\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"59\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">2</text><rect x=\"76\" y=\"42\" width=\"34\" height=\"34\" fill=\"#ffd9d2\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"93\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">5</text><rect x=\"110\" y=\"42\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"127\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">6</text><rect x=\"42\" y=\"76\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"59\" y=\"98\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">1</text></svg></div><p class=\"muted\">Roosa tahk on märgitud tahk.</p>",
+      "options": [
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        }
+      ],
+      "answer": "3",
+      "explanation": "Märgitud tahk on 5. Selle normaalvektor on [0, -1, 0]; vastastahul on vastassuunaline vektor [0, 1, 0], mis kuulub tahule 3.",
+      "params": {
+        "type": "cube-net",
+        "level": 2,
+        "net": 6,
+        "labels": [
+          "4",
+          "3",
+          "2",
+          "5",
+          "6",
+          "1"
+        ],
+        "target": 3,
+        "ask": 1,
+        "cells": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "branchCount": 1
+      },
+      "semanticHash": "35b64d48",
+      "paramHash": "48d99e77"
+    },
+    {
+      "id": "D0-cube-net-validity",
+      "provider": "m03",
+      "block": "figures",
+      "family": "cube-net-validity",
+      "level": 3,
+      "question": "Millist kuubivarianti ei saa antud lahtivõttest kokku panna?<div class=\"shape-row\"><svg viewBox=\"0 0 118 152\" role=\"img\" aria-label=\"kuubi lahtivõte\"><rect x=\"42\" y=\"8\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"59\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">3</text><rect x=\"8\" y=\"42\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"25\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">4</text><rect x=\"42\" y=\"42\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"59\" y=\"64\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">6</text><rect x=\"42\" y=\"76\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"59\" y=\"98\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">2</text><rect x=\"76\" y=\"76\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"93\" y=\"98\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">5</text><rect x=\"42\" y=\"110\" width=\"34\" height=\"34\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><text x=\"59\" y=\"132\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#17243a\">1</text></svg></div><p class=\"muted\">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>",
+      "options": [
+        {
+          "value": "4/6/1",
+          "label": "4/6/1"
+        },
+        {
+          "value": "3/4/6",
+          "label": "3/4/6"
+        },
+        {
+          "value": "3/4/1",
+          "label": "3/4/1"
+        },
+        {
+          "value": "3/6/5",
+          "label": "3/6/5"
+        }
+      ],
+      "answer": "4/6/1",
+      "explanation": "Kombinatsioon 4/6/1 sisaldab vastastahkude paari 6 ↔ 1. Kuubi kolmel nähtaval tahul ei saa vastastahud korraga esineda, seega see variant võimatu.",
+      "params": {
+        "type": "cube-net-validity",
+        "level": 3,
+        "net": 5,
+        "labels": [
+          "3",
+          "4",
+          "6",
+          "2",
+          "5",
+          "1"
+        ],
+        "invalid": [
+          "4",
+          "6",
+          "1"
+        ],
+        "ask": 0,
+        "cells": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "branchCount": 2
+      },
+      "semanticHash": "f3866665",
+      "paramHash": "ae1a7d66"
+    },
+    {
+      "id": "D0-matrix",
+      "provider": "m03",
+      "block": "figures",
+      "family": "matrix",
+      "level": 1,
+      "question": "Milline kujund täiendab maatriksi?<div class=\"matrix-grid\"><div class=\"matrix-cell shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(90 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M20 12 V82 H88\"/></g></svg></div><div class=\"matrix-cell shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(270 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M20 12 V82 H88\"/></g></svg></div><div class=\"matrix-cell shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M20 12 V82 H88\"/></g></svg></div><div class=\"matrix-cell shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(90 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M20 12 V82 H88\"/></g></svg></div><div class=\"matrix-cell shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(270 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M20 12 V82 H88\"/></g></svg></div><div class=\"matrix-cell shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M20 12 V82 H88\"/></g></svg></div><div class=\"matrix-cell shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(180 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M20 12 V82 H88\"/></g></svg></div><div class=\"matrix-cell shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(180 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M20 12 V82 H88\"/></g></svg></div><div class=\"matrix-cell question-mark\">?</div></div>",
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "0",
+      "explanation": "Pööramise reegel: veeru väärtused liidetakse moodulis 4. Puuduv lahter = (2 + 2) mod 4 = 0, ehk 0°.",
+      "params": {
+        "type": "matrix",
+        "level": 1,
+        "rule": "rotation",
+        "kind": "l",
+        "a0": 1,
+        "b0": 3,
+        "c0": 1,
+        "d0": 3,
+        "ask": 0
+      },
+      "semanticHash": "7a11df0c",
+      "paramHash": "16b33d8a"
+    },
+    {
+      "id": "D0-analogy",
+      "provider": "m03",
+      "block": "figures",
+      "family": "analogy",
+      "level": 2,
+      "question": "Leia kujundi C tulemus, kui A → B näitab teisendusreeglit.<div class=\"shape-row\"><div>A<span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"9,16 63,8 49,36 91,47 74,91 43,72 18,94 26,51\"/></g></svg></span></div><span>→</span><div>B<svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"translate(100 0) scale(-1 1) rotate(0 50 50)\" fill=\"#1264d8\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"9,16 63,8 49,36 91,47 74,91 43,72 18,94 26,51\"/></g></svg></div><span class=\"arrow-sep\">|</span><div>C<span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"21,6 55,18 88,9 72,43 96,69 54,87 30,65 5,79\"/></g></svg></span></div><span>→</span><div>?</div></div>",
+      "options": [
+        {
+          "value": "mirror-v+fill-dark",
+          "label": "mirror-v+fill-dark"
+        },
+        {
+          "value": "rotate-90+fill-dark",
+          "label": "rotate-90+fill-dark"
+        },
+        {
+          "value": "mirror-h+fill-dark",
+          "label": "mirror-h+fill-dark"
+        },
+        {
+          "value": "rotate-90+mirror-v+fill-dark",
+          "label": "rotate-90+mirror-v+fill-dark"
+        }
+      ],
+      "answer": "mirror-v+fill-dark",
+      "explanation": "A → B teisendusjada on: peegelda vertikaalselt ning muuda täidis tumedaks. Rakenda sama järjekorras kujundile C (algorientatsioon 0°). Vali tulemus, kus kõik 2 teisendused on rakendatud.",
+      "params": {
+        "type": "analogy",
+        "level": 2,
+        "transform": "mirror-v+fill-dark",
+        "kind": "asym8",
+        "target": "asym7",
+        "sourceAngle": 0,
+        "targetAngle": 0,
+        "ask": 1
+      },
+      "semanticHash": "d25cd0d9",
+      "paramHash": "97adcad9"
+    },
+    {
+      "id": "D0-feature-sequence",
+      "provider": "m03",
+      "block": "figures",
+      "family": "feature-sequence",
+      "level": 3,
+      "question": "Milline variant sobib mustri jätkuks?<div class=\"shape-row\"><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"translate(50 50) scale(1) translate(-50 -50) rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"14,12 83,7 69,31 94,58 58,91 39,67 7,82\"/><path d=\"M50 25 V75\" stroke=\"#d33\" stroke-width=\"4\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"translate(50 50) scale(1) translate(-50 -50) rotate(180 50 50)\" fill=\"#1264d8\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"14,12 83,7 69,31 94,58 58,91 39,67 7,82\"/><path d=\"M25 50 H75\" stroke=\"#d33\" stroke-width=\"4\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"translate(50 50) scale(1) translate(-50 -50) rotate(0 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"14,12 83,7 69,31 94,58 58,91 39,67 7,82\"/><rect x=\"42\" y=\"42\" width=\"16\" height=\"16\" fill=\"#d33\"/></g></svg></span><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"translate(50 50) scale(1) translate(-50 -50) rotate(180 50 50)\" fill=\"#1264d8\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><polygon points=\"14,12 83,7 69,31 94,58 58,91 39,67 7,82\"/><circle cx=\"50\" cy=\"30\" r=\"5\" fill=\"#d33\"/></g></svg></span><b>?</b></div>",
+      "options": [
+        {
+          "value": "0:2:13",
+          "label": "0:2:13"
+        },
+        {
+          "value": "90:2:13",
+          "label": "90:2:13"
+        },
+        {
+          "value": "0:3:13",
+          "label": "0:3:13"
+        },
+        {
+          "value": "0:2:2",
+          "label": "0:2:2"
+        }
+      ],
+      "answer": "0:2:13",
+      "explanation": "Arvuta tunnused eraldi: pöördenurk (0 + 4×2) mod 4 × 90° = 0°; täidis (0 + 4×2) mod 3 = 2; sisemine märk (9 + 4) mod 3 = 13. Koondvastus: 0:2:13.",
+      "params": {
+        "type": "feature-sequence",
+        "level": 3,
+        "feature": "combined",
+        "kind": "asym5",
+        "start": 0,
+        "step": 2,
+        "inner": 9,
+        "ask": 2
+      },
+      "semanticHash": "072c9eed",
+      "paramHash": "3949fe2e"
+    },
+    {
+      "id": "D0-paper-fold",
+      "provider": "m03",
+      "block": "figures",
+      "family": "paper-fold",
+      "level": 1,
+      "question": "Milline kujutis tekib pärast paberi täielikku lahtivoltimist?<div class=\"shape-row\"><svg viewBox=\"0 0 120 120\" role=\"img\" aria-label=\"kokkuvolditud paber\"><rect x=\"10\" y=\"10\" width=\"50\" height=\"100\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><circle cx=\"29.45\" cy=\"21.8\" r=\"5\" fill=\"#d33\"/></svg></div><p class=\"muted\">Voldi paber üks kord vertikaalselt pooleks. Tee volditud paberisse üks lõige. Punased märgid näitavad lõikekohti volditud pakil.</p>",
+      "options": [
+        {
+          "value": "hole|29.45,21.8;90.55,21.8",
+          "label": "hole|29.45,21.8;90.55,21.8"
+        },
+        {
+          "value": "hole|29.45,21.8",
+          "label": "hole|29.45,21.8"
+        },
+        {
+          "value": "hole|39.45,21.8;80.55,21.8",
+          "label": "hole|39.45,21.8;80.55,21.8"
+        },
+        {
+          "value": "hole|100,21.8;20,21.8",
+          "label": "hole|100,21.8;20,21.8"
+        }
+      ],
+      "answer": "hole|29.45,21.8;90.55,21.8",
+      "explanation": "Algne lõige asub koordinaatidel (29.45, 21.8). Vertikaalne volt peegeldab x-koordinaadi valemiga 120 − x. Lõplikud asukohad: (29.45, 21.8), (90.55, 21.8). Kokku 2 asukohta.",
+      "params": {
+        "type": "paper-fold",
+        "level": 1,
+        "fold": "vertical",
+        "marks": [
+          [
+            29.45,
+            21.8
+          ]
+        ],
+        "cut": "hole",
+        "ask": 0,
+        "markCount": 1
+      },
+      "semanticHash": "136ed8f1",
+      "paramHash": "35153fd4"
+    },
+    {
+      "id": "D0-symmetry",
+      "provider": "m03",
+      "block": "figures",
+      "family": "symmetry",
+      "level": 2,
+      "question": "Loenda kogu kujundi peegeldussümmeetria teljed.<div class=\"shape-row\"><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"liitkujund\"><g fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"2.4\" stroke-linejoin=\"round\"><polygon points=\"9.45,10.75 27,5.75 39.55,16.75 34.1,28.75 22.65,35.75 9.2,25.75\"/><polygon points=\"9.45,89.25 27,94.25 39.55,83.25 34.1,71.25 22.65,64.25 9.2,74.25\"/></g></svg></span></div>",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "3",
+          "label": "3"
+        }
+      ],
+      "answer": "1",
+      "explanation": "Liitkujund koosneb 2 hulknurgast. Kontrollitud telgede suunad (0°–179°): 0°. Ainult teljed, mis peegeldavad kogu servade hulka iseendale, loetakse. Kokku 1 telge.",
+      "params": {
+        "type": "symmetry",
+        "level": 2,
+        "targetAxes": 1,
+        "variant": 903,
+        "componentCount": 2,
+        "rotation": 0,
+        "axisAngles": [
+          0
+        ]
+      },
+      "semanticHash": "e80e9773",
+      "paramHash": "98afc4a0"
+    },
+    {
+      "id": "D0-underdetermined",
+      "provider": "m03",
+      "block": "figures",
+      "family": "underdetermined",
+      "level": 3,
+      "question": "Kas järgmise pöördenurga saab reegli järgi üheselt määrata?<p>Igal sammul pööratakse kujundit sama nurga võrra.</p><div class=\"shape-row\"><span class=\"shape-card\"><svg viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"geomeetriline kujund\"><g transform=\"rotate(154 50 50)\" fill=\"#eaf3ff\" stroke=\"#1264d8\" stroke-width=\"4\" stroke-linejoin=\"round\"><path d=\"M12 18 L76 11 L59 43 L91 78 L31 91 Z\"/></g></svg></span><b>?</b></div>",
+      "options": [
+        {
+          "value": "Ei",
+          "label": "Ei"
+        },
+        {
+          "value": "Jah, 90°",
+          "label": "Jah, 90°"
+        },
+        {
+          "value": "Jah, 135°",
+          "label": "Jah, 135°"
+        },
+        {
+          "value": "Jah, 180°",
+          "label": "Jah, 180°"
+        }
+      ],
+      "answer": "Ei",
+      "explanation": "Näha on ainult algasend. Ühtegi pöördesammu pole vaadeldud; sama reegliga sobib mitu võimalikku pöördenurka, seega vastus ei ole määratav.",
+      "params": {
+        "type": "underdetermined",
+        "level": 3,
+        "kind": "asym",
+        "caseType": "insufficient",
+        "visible": 1,
+        "start": 154,
+        "delta": 120,
+        "secondDelta": null,
+        "ask": 0,
+        "observedDeltas": [],
+        "availableDeltas": [
+          15,
+          30,
+          45,
+          60,
+          75,
+          90,
+          105,
+          120,
+          135,
+          150,
+          165,
+          180
+        ]
+      },
+      "semanticHash": "62aa7da3",
+      "paramHash": "194d0097"
+    },
+    {
+      "id": "D0-percent",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "percent",
+      "level": 1,
+      "question": "Kui suur on 13% arvust 270?",
+      "options": [
+        {
+          "value": "35.1",
+          "label": "35.1"
+        },
+        {
+          "value": "48.6",
+          "label": "48.6"
+        },
+        {
+          "value": "234.9",
+          "label": "234.9"
+        },
+        {
+          "value": "283",
+          "label": "283"
+        }
+      ],
+      "answer": "35.1",
+      "explanation": "Protsendi leidmiseks korruta arv protsendimääraga ja jaga sajaga.",
+      "params": {
+        "n": 270,
+        "p": 13,
+        "phr": 0
+      },
+      "semanticHash": "27ca3257",
+      "paramHash": "60933c1a"
+    },
+    {
+      "id": "D0-reverse-percent",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "reverse-percent",
+      "level": 2,
+      "question": "Pärast 18% allahindlust maksab ese 631.4 eurot. Leia hind enne allahindlust.",
+      "options": [
+        {
+          "value": "770",
+          "label": "770"
+        },
+        {
+          "value": "535.08",
+          "label": "535.08"
+        },
+        {
+          "value": "517.75",
+          "label": "517.75"
+        },
+        {
+          "value": "631.4",
+          "label": "631.4"
+        }
+      ],
+      "answer": "770",
+      "explanation": "Pärast muutust: lõppväärtus = algväärtus × 0.82. Seega algväärtus = 631.4 ÷ 0.82.",
+      "params": {
+        "kind": "single-change-reverse",
+        "original": 770,
+        "p": 18,
+        "sign": -1,
+        "final": 631.4000000000001,
+        "phr": 0
+      },
+      "semanticHash": "42cf8415",
+      "paramHash": "79f6fd55"
+    },
+    {
+      "id": "D0-percent-change",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "percent-change",
+      "level": 3,
+      "question": "Väärtus muutus 270-lt 305.1-le. Mitu protsenti see suurenes?",
+      "options": [
+        {
+          "value": "13",
+          "label": "13"
+        },
+        {
+          "value": "26",
+          "label": "26"
+        },
+        {
+          "value": "6.5",
+          "label": "6.5"
+        },
+        {
+          "value": "11.5",
+          "label": "11.5"
+        }
+      ],
+      "answer": "13",
+      "explanation": "Protsendimäär = muutuse suurus ÷ algväärtus × 100 = (35.1 ÷ 270) × 100.",
+      "params": {
+        "kind": "recover-rate",
+        "n": 270,
+        "p": 13,
+        "sign": 1,
+        "phr": 0,
+        "result": 305.09999999999997
+      },
+      "semanticHash": "5e912bdf",
+      "paramHash": "4acc96a5"
+    },
+    {
+      "id": "D0-sequential-percent",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "sequential-percent",
+      "level": 1,
+      "question": "Summa 600 kasvas järjest 25% ja 5%. Arvuta lõplik summa.",
+      "options": [
+        {
+          "value": "787.5",
+          "label": "787.5"
+        },
+        {
+          "value": "780",
+          "label": "780"
+        },
+        {
+          "value": "750",
+          "label": "750"
+        },
+        {
+          "value": "630",
+          "label": "630"
+        }
+      ],
+      "answer": "787.5",
+      "explanation": "Esimene tulemus = 600 × 1.25 = 750. Teine tõus rakendub sellele summale: 750 × 1.05 = 787.5.",
+      "params": {
+        "kind": "two-increases",
+        "n": 600,
+        "p": 25,
+        "q": 5,
+        "phr": 2
+      },
+      "semanticHash": "4494ae98",
+      "paramHash": "ac422dbc"
+    },
+    {
+      "id": "D0-ratio",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "ratio",
+      "level": 2,
+      "question": "Jaga 342 suurune summa suhtes 6:1. Kui suur on esimene osa?",
+      "options": [
+        {
+          "value": "293.14285714285717",
+          "label": "293.14285714285717"
+        },
+        {
+          "value": "48.857142857142854",
+          "label": "48.857142857142854"
+        },
+        {
+          "value": "2052",
+          "label": "2052"
+        },
+        {
+          "value": "48.86",
+          "label": "48.86"
+        }
+      ],
+      "answer": "293.14285714285717",
+      "explanation": "Jaga kogus suhte osade summaga ja korruta esimese suhtearvuga.",
+      "params": {
+        "n": 342,
+        "a": 6,
+        "b": 1,
+        "phr": 0
+      },
+      "semanticHash": "4128056b",
+      "paramHash": "2548ae76"
+    },
+    {
+      "id": "D0-scale",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "scale",
+      "level": 3,
+      "question": "Kaardil on vahemaa 46 cm. Mõõtkava on 1:73000. Leia tegelik vahemaa meetrites.",
+      "options": [
+        {
+          "value": "33580",
+          "label": "33580"
+        },
+        {
+          "value": "335800",
+          "label": "335800"
+        },
+        {
+          "value": "3358",
+          "label": "3358"
+        },
+        {
+          "value": "33581",
+          "label": "33581"
+        }
+      ],
+      "answer": "33580",
+      "explanation": "Mõõtkava 1:s tähendab, et 1 cm joonisel vastab s cm tegelikkuses; teisenda sentimeetrid meetriteks.",
+      "params": {
+        "s": 73000,
+        "d": 46,
+        "phr": 0
+      },
+      "semanticHash": "90099929",
+      "paramHash": "311a3d02"
+    },
+    {
+      "id": "D0-motion",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "motion",
+      "level": 1,
+      "question": "Kaks liikujat alustavad 150 km kauguselt ja liiguvad teineteisele vastu kiirustega 6 ja 3 km/h. Leia vahemaa 1 tunni pärast.",
+      "options": [
+        {
+          "value": "141",
+          "label": "141"
+        },
+        {
+          "value": "159",
+          "label": "159"
+        },
+        {
+          "value": "147",
+          "label": "147"
+        },
+        {
+          "value": "150",
+          "label": "150"
+        }
+      ],
+      "answer": "141",
+      "explanation": "Kohtumisel liida kiirused; jälitamisel lahuta kiirused. Jõe pärivoolu korral liida voolu kiirus ja vastuvoolu korral lahuta see paadi kiirusest.",
+      "params": {
+        "mode": "meeting",
+        "a": 6,
+        "b": 3,
+        "t": 1,
+        "d": 150,
+        "phr": 1
+      },
+      "semanticHash": "1fa2a97b",
+      "paramHash": "c1e3b046"
+    },
+    {
+      "id": "D0-average-speed",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "average-speed",
+      "level": 2,
+      "question": "Leia keskmine kiirus kogu teel, kui võrdse pikkusega osad läbiti kiirustega 67 ja 57 km/h.",
+      "options": [
+        {
+          "value": "61.596774193548384",
+          "label": "61.596774193548384"
+        },
+        {
+          "value": "62",
+          "label": "62"
+        },
+        {
+          "value": "57",
+          "label": "57"
+        },
+        {
+          "value": "67",
+          "label": "67"
+        }
+      ],
+      "answer": "61.596774193548384",
+      "explanation": "Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.",
+      "params": {
+        "a": 67,
+        "b": 57,
+        "phr": 2
+      },
+      "semanticHash": "90aa7567",
+      "paramHash": "4792a8cb"
+    },
+    {
+      "id": "D0-work",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "work",
+      "level": 3,
+      "question": "Kaks töötajat alustavad koos. Pärast 1 tundi lahkub A ning B lõpetab ülejäänud töö üksi. Nende individuaalsed tööajad on vastavalt 32 ja 54 tundi. Leia koguaeg.",
+      "options": [
+        {
+          "value": "52.31",
+          "label": "52.31"
+        },
+        {
+          "value": "31.41",
+          "label": "31.41"
+        },
+        {
+          "value": "51.31",
+          "label": "51.31"
+        },
+        {
+          "value": "21.09",
+          "label": "21.09"
+        }
+      ],
+      "answer": "52.31",
+      "explanation": "Koos 1 tunniga tehtud töö = 1 × (1/32 + 1/54) = 0.05. Alles jääb 0.95. B üksi vajab 0.95 ÷ (1/54) = 51.31 tundi. Kokku 52.31 tundi.",
+      "params": {
+        "kind": "together-then-solo",
+        "a": 32,
+        "b": 54,
+        "t": 1,
+        "phr": 1
+      },
+      "semanticHash": "e78e2074",
+      "paramHash": "31d2698f"
+    },
+    {
+      "id": "D0-mixture",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "mixture",
+      "level": 1,
+      "question": "Kaks lahust kontsentratsioonidega 14% ja 38% segatakse vahekorras 3:4. Kui suur on segu kontsentratsioon?",
+      "options": [
+        {
+          "value": "27.714285714285715",
+          "label": "27.714285714285715"
+        },
+        {
+          "value": "26",
+          "label": "26"
+        },
+        {
+          "value": "14",
+          "label": "14"
+        },
+        {
+          "value": "38",
+          "label": "38"
+        }
+      ],
+      "answer": "27.714285714285715",
+      "explanation": "Segu sisaldusaine kogus liidetakse: (maht₁ × kontsentratsioon₁ + maht₂ × kontsentratsioon₂) / kogumaht.",
+      "params": {
+        "va": 3,
+        "vb": 4,
+        "ca": 14,
+        "cb": 38,
+        "phr": 1
+      },
+      "semanticHash": "4a3d8c3a",
+      "paramHash": "f8755afe"
+    },
+    {
+      "id": "D0-numeric-sequence",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "numeric-sequence",
+      "level": 2,
+      "question": "Leia arvjada järgmine liige: 87, 89, 90, 92, 93, …",
+      "options": [
+        {
+          "value": "95",
+          "label": "95"
+        },
+        {
+          "value": "97",
+          "label": "97"
+        },
+        {
+          "value": "94",
+          "label": "94"
+        },
+        {
+          "value": "96",
+          "label": "96"
+        }
+      ],
+      "answer": "95",
+      "explanation": "Jada sisaldab kahte vahelduvat sammu.",
+      "params": {
+        "kind": "alternating",
+        "start": 87,
+        "step": 2,
+        "variant": 0,
+        "arr": [
+          87,
+          89,
+          90,
+          92,
+          93
+        ]
+      },
+      "semanticHash": "914d02f0",
+      "paramHash": "3a5bb38f"
+    },
+    {
+      "id": "D0-numeric-odd",
+      "provider": "curriculum",
+      "block": "math",
+      "family": "numeric-odd",
+      "level": 3,
+      "question": "Milline arv ei sobi arvjada reegliga? Jada: 44, 56, 80, 116, 188.",
+      "options": [
+        {
+          "value": "188",
+          "label": "188"
+        },
+        {
+          "value": "44",
+          "label": "44"
+        },
+        {
+          "value": "56",
+          "label": "56"
+        },
+        {
+          "value": "80",
+          "label": "80"
+        }
+      ],
+      "answer": "188",
+      "explanation": "Leia jada reegel ülejäänud liikmete põhjal. Üks arv ei järgi sama reeglit.",
+      "params": {
+        "kind": "growing-difference",
+        "start": 44,
+        "step": 12,
+        "oddIndex": 4,
+        "original": 164,
+        "outlier": 188,
+        "phr": 0
+      },
+      "semanticHash": "dd592a58",
+      "paramHash": "240e5dc1"
+    },
+    {
+      "id": "D0-divisibility",
+      "provider": "advanced",
+      "block": "math",
+      "family": "divisibility",
+      "level": 1,
+      "question": "Kas arv 487 jagub arvuga 2?",
+      "options": [
+        {
+          "value": "Ei",
+          "label": "Ei"
+        },
+        {
+          "value": "Jah",
+          "label": "Jah"
+        },
+        {
+          "value": "Ainult siis, kui arv lõpeb nulliga",
+          "label": "Ainult siis, kui arv lõpeb nulliga"
+        },
+        {
+          "value": "Seda ei saa määrata",
+          "label": "Seda ei saa määrata"
+        }
+      ],
+      "answer": "Ei",
+      "explanation": "Kontrolli jaguvuse tunnust: 2-ga jagub paarisarv; 5-ga lõpeb arv 0 või 5-ga; 10-ga lõpeb 0-ga; 3-ga jagub, kui numbrite summa jagub 3-ga; 9-ga kehtib sama tunnus arvuga 9.",
+      "params": {
+        "kind": "divisibility-test",
+        "n": 487,
+        "d": 2,
+        "phr": 0
+      },
+      "semanticHash": "dcaa9015",
+      "paramHash": "46952f8c"
+    },
+    {
+      "id": "D0-probability",
+      "provider": "advanced",
+      "block": "math",
+      "family": "probability",
+      "level": 2,
+      "question": "Kotis on 27 punast ja 23 sinist kuuli. Leia tõenäosus võtta kaks punast kuuli järjest ilma tagasipanekuta.",
+      "options": [
+        {
+          "value": "351/1225",
+          "label": "351/1225"
+        },
+        {
+          "value": "729/2500",
+          "label": "729/2500"
+        },
+        {
+          "value": "27/50",
+          "label": "27/50"
+        },
+        {
+          "value": "26/49",
+          "label": "26/49"
+        }
+      ],
+      "answer": "351/1225",
+      "explanation": "Esimese punase kuuli tõenäosus on r/N. Kuna kuuli tagasi ei panda, on teise punase tõenäosus (r−1)/(N−1). Korruta need tõenäosused.",
+      "params": {
+        "kind": "two-red-no-replacement",
+        "red": 27,
+        "blue": 23,
+        "phr": 0
+      },
+      "semanticHash": "800d5596",
+      "paramHash": "487ced0b"
+    },
+    {
+      "id": "D0-dice-probability",
+      "provider": "advanced",
+      "block": "math",
+      "family": "dice-probability",
+      "level": 3,
+      "question": "Leia vähemalt ühe 88 saamise tõenäosus 3 sõltumatu viske korral 88-tahulise täringuga.",
+      "options": [
+        {
+          "value": "22969/681472",
+          "label": "22969/681472"
+        },
+        {
+          "value": "658503/681472",
+          "label": "658503/681472"
+        },
+        {
+          "value": "3/88",
+          "label": "3/88"
+        },
+        {
+          "value": "1/681472",
+          "label": "1/681472"
+        }
+      ],
+      "answer": "22969/681472",
+      "explanation": "Kasuta vastandsündmust: vähemalt üks suurim tulemus = 1 − mitte ühtegi suurimat tulemust. Ühe viske tõenäosus vältida tulemust 88 on (87/88); sõltumatute visete korral astenda see 3-ga.",
+      "params": {
+        "kind": "repeated-die-at-least-one-max",
+        "sides": 88,
+        "rolls": 3,
+        "phr": 2
+      },
+      "semanticHash": "8e4359b1",
+      "paramHash": "f1dc038d"
+    },
+    {
+      "id": "D0-grid-area",
+      "provider": "advanced",
+      "block": "math",
+      "family": "grid-area",
+      "level": 1,
+      "question": "Eemalda ristkülikukujuline valge osa ja leia sinise piirkonna pindala.<div class=\"shape-row\"><svg viewBox=\"0 0 180 140\" role=\"img\" aria-label=\"ruudustikuga pindala\"><rect x=\"10\" y=\"10\" width=\"90\" height=\"90\" fill=\"#9cc5ff\" stroke=\"#1264d8\" stroke-width=\"2\"/><path d=\"M20 10 V100\" stroke=\"#fff\"/><path d=\"M30 10 V100\" stroke=\"#fff\"/><path d=\"M40 10 V100\" stroke=\"#fff\"/><path d=\"M50 10 V100\" stroke=\"#fff\"/><path d=\"M60 10 V100\" stroke=\"#fff\"/><path d=\"M70 10 V100\" stroke=\"#fff\"/><path d=\"M80 10 V100\" stroke=\"#fff\"/><path d=\"M90 10 V100\" stroke=\"#fff\"/><path d=\"M10 20 H100\" stroke=\"#fff\"/><path d=\"M10 30 H100\" stroke=\"#fff\"/><path d=\"M10 40 H100\" stroke=\"#fff\"/><path d=\"M10 50 H100\" stroke=\"#fff\"/><path d=\"M10 60 H100\" stroke=\"#fff\"/><path d=\"M10 70 H100\" stroke=\"#fff\"/><path d=\"M10 80 H100\" stroke=\"#fff\"/><path d=\"M10 90 H100\" stroke=\"#fff\"/><rect x=\"80\" y=\"40\" width=\"20\" height=\"60\" fill=\"#fff\" stroke=\"#1264d8\" stroke-dasharray=\"3 2\"/></svg></div>",
+      "options": [
+        {
+          "value": "69",
+          "label": "69"
+        },
+        {
+          "value": "81",
+          "label": "81"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        },
+        {
+          "value": "57",
+          "label": "57"
+        }
+      ],
+      "answer": "69",
+      "explanation": "L1: lahuta ristküliku pindala. L2: kolmnurga pindala on alus × kõrgus / 2. L3: liida kahe eraldi täisnurkse kolmnurga pindalad (igaüks alus × kõrgus / 2) ja lahuta nende summa algsest ristkülikust.",
+      "params": {
+        "w": 9,
+        "h": 9,
+        "cw": 2,
+        "ch": 6,
+        "cutType": "rect",
+        "phr": 2
+      },
+      "semanticHash": "1f2dda4e",
+      "paramHash": "c5b7480f"
+    },
+    {
+      "id": "D0-data-graph",
+      "provider": "advanced",
+      "block": "data",
+      "family": "data-graph",
+      "level": 2,
+      "question": "Graafikul on kaks näitajat, skaala ×100. Kui palju erineb sinise joone muutus oranži joone muutusest perioodide I ja II vahel?<div class=\"shape-row\"><svg viewBox=\"0 0 320 195\" role=\"img\" aria-label=\"andmegraafik\"><path d=\"M38 10 V150 H305\" stroke=\"#66758b\" fill=\"none\"/><path d=\"M38 145 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"149\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">0</text><path d=\"M38 115 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"119\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">1</text><path d=\"M38 85 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"89\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">2</text><path d=\"M38 55 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"59\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">3</text><path d=\"M38 25 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"29\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">4</text><polyline points=\"58,85 128,55 198,25 268,55\" fill=\"none\" stroke=\"#1264d8\" stroke-width=\"3\"/><circle cx=\"58\" cy=\"85\" r=\"4\" fill=\"#1264d8\"/><circle cx=\"128\" cy=\"55\" r=\"4\" fill=\"#1264d8\"/><circle cx=\"198\" cy=\"25\" r=\"4\" fill=\"#1264d8\"/><circle cx=\"268\" cy=\"55\" r=\"4\" fill=\"#1264d8\"/><polyline points=\"58,115 128,85 198,25 268,55\" fill=\"none\" stroke=\"#e07828\" stroke-width=\"3\"/><circle cx=\"58\" cy=\"115\" r=\"4\" fill=\"#e07828\"/><circle cx=\"128\" cy=\"85\" r=\"4\" fill=\"#e07828\"/><circle cx=\"198\" cy=\"25\" r=\"4\" fill=\"#e07828\"/><circle cx=\"268\" cy=\"55\" r=\"4\" fill=\"#e07828\"/><text x=\"58\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">I</text><text x=\"128\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">II</text><text x=\"198\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">III</text><text x=\"268\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">IV</text><rect x=\"42\" y=\"178\" width=\"9\" height=\"9\" fill=\"#1264d8\"/><text x=\"55\" y=\"186\" font-size=\"9\">Sinine</text><rect x=\"172\" y=\"178\" width=\"9\" height=\"9\" fill=\"#e07828\"/><text x=\"185\" y=\"186\" font-size=\"9\">Oranž</text></svg></div>",
+      "options": [
+        {
+          "value": "0",
+          "label": "0"
+        },
+        {
+          "value": "200",
+          "label": "200"
+        },
+        {
+          "value": "100",
+          "label": "100"
+        },
+        {
+          "value": "1",
+          "label": "1"
+        }
+      ],
+      "answer": "0",
+      "explanation": "Arvuta mõlema joone muutus: hilisem väärtus miinus varasem väärtus. Lahuta sinise joone muutusest oranži joone muutus ning korruta tulemus sajaga.",
+      "params": {
+        "kind": "two-series-change-difference",
+        "x": [
+          2,
+          3,
+          4,
+          3
+        ],
+        "y": [
+          1,
+          2,
+          4,
+          3
+        ],
+        "idx": 0,
+        "scale": 100
+      },
+      "semanticHash": "1ca36e94",
+      "paramHash": "9aafdec9"
+    },
+    {
+      "id": "D0-graph-assertion",
+      "provider": "advanced",
+      "block": "data",
+      "family": "graph-assertion",
+      "level": 3,
+      "question": "Võrdle perioodide A+B ja C+D koondväärtusi. Vali õige väide.<div class=\"shape-row\"><svg viewBox=\"0 0 320 190\" role=\"img\" aria-label=\"joondiagramm; loe väärtus vertikaalteljelt\"><path d=\"M38 10 V150 H305\" stroke=\"#66758b\" fill=\"none\"/><path d=\"M38 140 H300\" stroke=\"#d7e0eb\" stroke-width=\"1\"/><text x=\"30\" y=\"144\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">0</text><path d=\"M38 118 H300\" stroke=\"#d7e0eb\" stroke-width=\"1\"/><text x=\"30\" y=\"122\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">2</text><path d=\"M38 96 H300\" stroke=\"#d7e0eb\" stroke-width=\"1\"/><text x=\"30\" y=\"100\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">4</text><path d=\"M38 74 H300\" stroke=\"#d7e0eb\" stroke-width=\"1\"/><text x=\"30\" y=\"78\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">6</text><path d=\"M38 52 H300\" stroke=\"#d7e0eb\" stroke-width=\"1\"/><text x=\"30\" y=\"56\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">8</text><path d=\"M38 30 H300\" stroke=\"#d7e0eb\" stroke-width=\"1\"/><text x=\"30\" y=\"34\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">10</text><polyline points=\"55,85 127,74 199,118 271,63\" fill=\"none\" stroke=\"#1264d8\" stroke-width=\"3\"/><circle cx=\"55\" cy=\"85\" r=\"4\" fill=\"#1264d8\"/><text x=\"55\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">A</text><circle cx=\"127\" cy=\"74\" r=\"4\" fill=\"#1264d8\"/><text x=\"127\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">B</text><circle cx=\"199\" cy=\"118\" r=\"4\" fill=\"#1264d8\"/><text x=\"199\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">C</text><circle cx=\"271\" cy=\"63\" r=\"4\" fill=\"#1264d8\"/><text x=\"271\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">D</text></svg></div>",
+      "options": [
+        {
+          "value": "Perioodide A ja B väärtuste summa on perioodide C ja D summast suurem.",
+          "label": "Perioodide A ja B väärtuste summa on perioodide C ja D summast suurem."
+        },
+        {
+          "value": "Perioodide A ja B väärtuste summa on perioodide C ja D summast väiksem.",
+          "label": "Perioodide A ja B väärtuste summa on perioodide C ja D summast väiksem."
+        },
+        {
+          "value": "Perioodide A ja B väärtuste summa on perioodide C ja D summast võrdne.",
+          "label": "Perioodide A ja B väärtuste summa on perioodide C ja D summast võrdne."
+        },
+        {
+          "value": "Perioodide A ja B väärtuste summa on 12.",
+          "label": "Perioodide A ja B väärtuste summa on 12."
+        }
+      ],
+      "answer": "Perioodide A ja B väärtuste summa on perioodide C ja D summast suurem.",
+      "explanation": "Liida eraldi perioodide A ja B väärtused ning perioodide C ja D väärtused. Võrdle saadud summasid.",
+      "params": {
+        "vals": [
+          5,
+          6,
+          2,
+          7
+        ],
+        "construct": "compare-pair-sums",
+        "relation": "suurem",
+        "phr": 1,
+        "chart": "line"
+      },
+      "semanticHash": "ddb14cdd",
+      "paramHash": "c7ce3ee7"
+    },
+    {
+      "id": "D0-logic-statements",
+      "provider": "advanced",
+      "block": "math",
+      "family": "logic-statements",
+      "level": 1,
+      "question": "Väidete põhjal: Kõik ragbi on spordialad. Kõik spordialad on tegevused. Vali loogiliselt vältimatu järeldus.",
+      "options": [
+        {
+          "value": "Kõik ragbi on tegevused.",
+          "label": "Kõik ragbi on tegevused."
+        },
+        {
+          "value": "Mõned ragbi ei ole spordialad.",
+          "label": "Mõned ragbi ei ole spordialad."
+        },
+        {
+          "value": "Mõned spordialad ei ole tegevused.",
+          "label": "Mõned spordialad ei ole tegevused."
+        },
+        {
+          "value": "B- ja C-rühmal ei ole ühist elementi.",
+          "label": "B- ja C-rühmal ei ole ühist elementi."
+        }
+      ],
+      "answer": "Kõik ragbi on tegevused.",
+      "explanation": "Universaalse kuuluvuse transitiivsus: kui iga A kuulub B-sse ja iga B kuulub C-sse, siis iga A kuulub C-sse. Järeldus kehtib ka siis, kui mõni rühm on tühi; eeldused ei väida rühmade olemasolu.",
+      "params": {
+        "sets": 500,
+        "variant": 0,
+        "phr": 1
+      },
+      "semanticHash": "b0633145",
+      "paramHash": "2299ca21"
+    },
+    {
+      "id": "D0-matching",
+      "provider": "advanced",
+      "block": "math",
+      "family": "matching",
+      "level": 2,
+      "question": "Iga inimene elab eri linnas. Antud vihjete põhjal: Mari elab Tallinn. Kati elab Rakvere. Peeter elab Tartu. Liis elab Viljandi. Jaan ei ela Narva. Mari ei ela Narva. Leia, kes elab linnas Pärnu.",
+      "options": [
+        {
+          "value": "Jaan",
+          "label": "Jaan"
+        },
+        {
+          "value": "Peeter",
+          "label": "Peeter"
+        },
+        {
+          "value": "Liis",
+          "label": "Liis"
+        },
+        {
+          "value": "Oskar",
+          "label": "Oskar"
+        }
+      ],
+      "answer": "Jaan",
+      "explanation": "Iga vihje piirab võimalikke vastavusi. Otsi paigutust, mis täidab kõik tingimused. Süsteem kontrollib, et alles jääb täpselt üks täielik lahendus; sihtlinna elanikku ei anta vihjena otse.",
+      "params": {
+        "assignment": [
+          "Tallinn",
+          "Pärnu",
+          "Rakvere",
+          "Tartu",
+          "Viljandi",
+          "Narva"
+        ],
+        "clues": [
+          {
+            "person": "Mari",
+            "city": "Tallinn",
+            "is": true
+          },
+          {
+            "person": "Kati",
+            "city": "Rakvere",
+            "is": true
+          },
+          {
+            "person": "Peeter",
+            "city": "Tartu",
+            "is": true
+          },
+          {
+            "person": "Liis",
+            "city": "Viljandi",
+            "is": true
+          },
+          {
+            "person": "Jaan",
+            "city": "Narva",
+            "is": false
+          },
+          {
+            "person": "Mari",
+            "city": "Narva",
+            "is": false
+          }
+        ],
+        "target": 3,
+        "phr": 1,
+        "solutionCount": 1,
+        "people": [
+          "Mari",
+          "Jaan",
+          "Kati",
+          "Peeter",
+          "Liis",
+          "Oskar"
+        ],
+        "cities": [
+          "Narva",
+          "Tartu",
+          "Tallinn",
+          "Pärnu",
+          "Viljandi",
+          "Rakvere"
+        ],
+        "minimalClueCount": 6,
+        "negativeClueCount": 2
+      },
+      "semanticHash": "c6d137b3",
+      "paramHash": "61e9f1c2"
+    },
+    {
+      "id": "D0-order",
+      "provider": "advanced",
+      "block": "math",
+      "family": "order",
+      "level": 3,
+      "question": "Antud võrdlused: Kati on vanem kui Jaan. Jaan on vanem kui Liis. Peeter on vanem kui Jaan. Jaan on vanem kui Mari. Tõnu on vanem kui Jaan. Milline inimene on neljas vanuse järgi?",
+      "options": [
+        {
+          "value": "Jaan",
+          "label": "Jaan"
+        },
+        {
+          "value": "Mari",
+          "label": "Mari"
+        },
+        {
+          "value": "Kati",
+          "label": "Kati"
+        },
+        {
+          "value": "Peeter",
+          "label": "Peeter"
+        }
+      ],
+      "answer": "Jaan",
+      "explanation": "Tõlgenda võrdlusi suunatud seostena. Need määravad küsitud koha, kuid ei esita kogu järjestust ette. Süsteem kontrollib, et küsitud kohal saab olla ainult üks inimene.",
+      "params": {
+        "order": [
+          "Kati",
+          "Peeter",
+          "Tõnu",
+          "Jaan",
+          "Liis",
+          "Mari"
+        ],
+        "rank": 3,
+        "phr": 1,
+        "edges": [
+          [
+            "Kati",
+            "Jaan"
+          ],
+          [
+            "Jaan",
+            "Liis"
+          ],
+          [
+            "Peeter",
+            "Jaan"
+          ],
+          [
+            "Jaan",
+            "Mari"
+          ],
+          [
+            "Tõnu",
+            "Jaan"
+          ]
+        ],
+        "minimalClueCount": 5,
+        "remainingTargetCandidates": 1
+      },
+      "semanticHash": "28f7367d",
+      "paramHash": "b1fcbb15"
+    }
+  ]
+}
