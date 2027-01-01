@@ -36,7 +36,7 @@ function parseSvg(markup){
  assert(!doc.querySelector('parsererror'),'Malformed SVG');
  const svg=doc.documentElement;svg.setAttribute('width','100');svg.setAttribute('height','100');
  $('svg-stage').appendChild(svg);
- const g=svg.querySelector('g'),matrix=g&&g.transform&&g.transform.baseVal.consolidate()?g.transform.baseVal.consolidate().matrix:new DOMMatrix();
+ const g=svg.querySelector('g'),consolidated=g&&g.transform?g.transform.baseVal.consolidate():null,matrix=consolidated?consolidated.matrix:new DOMMatrix();
  const apply=([x,y])=>[matrix.a*x+matrix.c*y+matrix.e,matrix.b*x+matrix.d*y+matrix.f];
  const polygons=[...svg.querySelectorAll('polygon')].map(el=>el.getAttribute('points').trim().split(/\s+/).map(s=>s.split(',').map(Number)).map(apply));
  const paths=[...svg.querySelectorAll('path')].flatMap(el=>parsePath(el.getAttribute('d')).map(apply));
@@ -82,6 +82,7 @@ function semanticKey(group,type,raw){
  }
  if(group==='M03'&&type==='odd-one-out')delete p.rotation;
  if(group==='M03'&&type==='composite-counting')delete p.rot;
+ if(group==='M03'&&type==='reflection')return JSON.stringify({kind:p.kind,axisAngle:p.axisAngle,orientation:p.orientation});
  if(group==='M03'&&type==='symmetry'){
   const markup=(raw.question.match(/<svg[\s\S]*?<\/svg>/)||[])[0],geom=parseSvg(markup).polygons;
   return canonicalGeometry(geom)+'|axes='+raw.answer;
