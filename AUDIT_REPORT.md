@@ -1606,3 +1606,97 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Final publication source commit after app-version metadata correction: `c1a30709239f6c66be6972b6c6c9e8bfdbc9c1db`; GitHub Pages workflow run #336 completed successfully (build, report-build-status and deploy all successful). Published site URL reported by the deploy job: `https://vildejuri30-oss.github.io/tu-academic-test/`.
 - Static runtime smoke checks against the merged main sources: 35/35 generator families generated a four-option item with exactly one correct option; reflection 2,304/2,304 checked with 0 defects and 0 visual option collisions; symmetry 360/360 checked across 64,800 axis hypotheses with 0 defects. Statistics and review rendering functions were executed against controlled sample attempt data: active attempts 2, accuracy 50%, incorrect 1, concept error 1; review listed 3 error records including 1 archived record and 2 active pending items.
 - Limitation: the public Pages URL could not be opened in the available browser environment, and no connected browser context was available. Therefore the successful Pages deployment and source-level smoke tests are confirmed, but direct visual interaction testing of the live UI is not claimed.
+
+## Wave 2 — item 5: mixed stream (in progress)
+- The current official Tartu University description defines three task domains: information retrieval from diagrams/tables/maps, spatial and plane-figure regularities, and mathematical problem solving. It does **not** publish a fixed percentage blueprint. The official sample-task answer key contains 4 diagram/table/map items, 6 mathematics items and 4 spatial-reasoning items; this implementation therefore uses the sample's 4:6:4 ratio (reduced to 2:3:2) as a transparent practice approximation, not as a claim about the confidential/live adaptive bank.
+- Family allocation: 36/36 active generator families assigned exactly once: data 2, mathematics 19 (including formal logic/relation families), figures 15. Overlap 0, unassigned families 0.
+- Mixed scheduler: randomized order within each 7-item weighted cycle (2 data, 3 mathematics, 2 figures); incomplete final cycle uses largest-remainder allocation. No block label or family label is rendered.
+- Mixed-mode UI uses the same four-option answer grid for every family; the special rule-prediction subpanel is retained only in explicitly selected single-family mode.
+- Added `mixed-mode-tests.js`; CI runs the block-allocation and uniform-card contract tests. Tested batch lengths: 5, 7, 10, 14, 21, 40; 100 randomized schedules per length. Each block's count stays within 1 item of its target share.
+- Source: Tartu University official test description and official sample answer key (4/6/4): https://ut.ee/et/akadeemiline-test and https://ut.ee/sites/default/files/2023-02/Akadeemilise%20testi%20n%C3%A4idis%C3%BClesanded_vastused.pdf
+- Status: implementation and CI verification pending final green run; no publication or main-branch change.
+
+## Wave 2 — item 6: fixed D0 diagnostic set (v0.4.96)
+- Added `diagnostic-d0.json` and browser module `diagnostic-d0.js`.
+- Fixed set size: 36 tasks, one per each of the 36 active generator families.
+- Block coverage: data/diagrams 2; mathematics and logic 19; spatial/figures 15. Level balance: L1 12, L2 12, L3 12.
+- D0 semantic hashes: 36/36 unique. Each task carries family, block, level, prompt, four unique answer options, correct answer, explanation, parameters and semantic/parameter hashes.
+- All D0 semantic and parameter hashes are reserved in `diagnosticReservedHashes`; all three generator modules exclude them from training issuance. Diagnostic attempts are stored separately in `diagnosticAttempts`, tagged by session, block, family and semantic hash, and do not enter ordinary training attempts/error queues.
+- D0 mode uses the existing answer card, disables matrix/analogy prediction-gate scoring for this diagnostic session, and reports total and per-block results at completion.
+- Added `diagnostic-d0-tests.js`; CI checks all 36 families, 4-option contract, unique D0 hashes and that normal generation does not issue reserved hashes.
+- Storage key remains `tu-academic-test-data-v1`; `minimumDataSchema` remains 1.
+- Acceptance status: pending CI run after final commit; no claim of external review or published-site validation.
+
+
+## Wave 2 — item 7: matrix rule progression (v0.4.99)
+- Expanded matrix operations from four to six:
+  - L1: union (OR), symmetric difference (XOR), rotation, fill-index progression.
+  - L2: adds intersection (AND).
+  - L3: adds directed set difference A \\ B.
+- The prediction gate exposes all six rule labels. Explanations define OR, XOR, AND and directed difference explicitly.
+- Wording-only prompt variants were removed: the previous three phrasings generated duplicate semantic tasks. Only one wording is retained per parameter set.
+- Unique candidate counts: L1 1,014; L2 3,870; L3 2,510; total 7,394.
+- Per-level rule counts:
+  - L1: union 168, XOR 168, rotation 226, fill 452.
+  - L2: union 1,284, XOR 1,284, intersection 624, rotation 226, fill 452.
+  - L3: union 564, XOR 620, intersection 564, directed difference 84, rotation 226, fill 452.
+- Independent recomputation of every missing-cell answer: 7,394 checked, 0 mismatches.
+- Four-option contract: 0 failures; within-level semantic duplicates: 0; exact cross-level semantic overlap: 0 / 0 / 0.
+- Directed difference uses fixed operand order (A \\ B); it is distinct from symmetric difference.
+- Storage key and schema unchanged (`tu-academic-test-data-v1`, `minimumDataSchema: 1`). Branch-only change; CI pending.
+
+## Wave 2 — item 8: Sõnaveeb terminology review (v0.4.100)
+- Added `TERMINOLOGY_AUDIT.md` with term sources, exact corrections and scope limitations.
+- Corrected reverse percentage wording: `algarv` (prime number) → `algväärtus` (initial value) in generated questions and glossary.
+- Corrected matrix question case: `maatriksi` → `maatriksit` after `täiendama`.
+- Rewrote matrix rule labels and explanations in Estonian: union OR, symmetric difference XOR, intersection AND, directed set difference A \\ B.
+- Replaced vague percentage-base and equal-outcome glossary phrases with precise Estonian wording.
+- Added automated regression assertions for reverse-percent terminology, matrix feedback language and matrix question grammar.
+- Consulted Sõnaveeb Mathematics and Data Analysis & Statistics term bases for `algväärtus`, `maatriks`, `peegeldus`, `sümmeetriatelg`, `aritmeetiline keskmine`, `mediaan`, chart terms, `vastandsündmus` and `tõenäosus`.
+- Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
+- CI is required before accepting this item; no deployment or merge performed.
+
+## Wave 2 — item 9: canonical error bank compatibility (v0.4.101)
+- Added portable `error-bank.js` API: `classify`, `normalizeTask`, `add`, `resolve`, `export`, `pending`.
+- Export record shape is exactly `{task, studentAnswer, errorClass, semanticHash}`; export envelope includes schema 1, source and timestamp.
+- Error classes: `concept` for Prediction Gate rule errors; `procedure` when generator feedback identifies a method/calculation misconception; `attention` as the fallback when no rule or procedural misconception is identified. This is a deterministic heuristic, not a clinical or psychometric diagnosis.
+- Canonical semantic hashes and parameter hashes are exposed by all three generators.
+- Queue entries deduplicate by semantic hash. A task is reissued from its saved task snapshot while pending. A wrong retry updates the same queue record; a correct response resolves and removes it from pending export.
+- Added JSON export button in the error-review screen (`tu-error-bank.json`).
+- Added `error-bank-tests.js`: checks 3 error classes, exact export fields, task deduplication, retry persistence, correct resolution, missing-hash rejection and semantic hashes from all 3 generator providers.
+- Existing legacy `generatorErrors` / `generatorConceptErrors` retained for backward compatibility; new canonical bank is additive.
+- Storage key `tu-academic-test-data-v1`; `minimumDataSchema: 1` unchanged.
+- Branch-only; CI and external main-system import acceptance pending. No merge or deployment.
+
+## Wave 2 — item 10: final acceptance harness correction (v0.4.103)
+- First execution of `final-acceptance-audit.js` exposed a harness defect: requesting UI level 0 forced each provider to concatenate all levels into one large array and caused a Node stack overflow before family metrics could be collected.
+- Corrected the audit to generate 200 sample tasks per family, cycling explicitly through L1/L2/L3; position balance tolerance set to a 25-count maximum spread over 200 attempts rather than an impossible near-perfect random bound.
+- No generator semantics changed in this correction. Full CI rerun required before publishing final acceptance results.
+
+## Wave 2 — item 10: large-pool assembly fix (v0.4.104)
+- Final acceptance rerun revealed a real runtime limitation in `generator.js`: spreading a large candidate array into `Array.push(...items)` exceeded the JavaScript argument limit.
+- Replaced spread insertion with iterative insertion. Candidate order and generator selection semantics are unchanged.
+- This fix is required for large individual family pools; final acceptance rerun must confirm.
+
+## Wave 2 — item 10: difficulty-rank caching (v0.4.105)
+- The corrected final audit progressed beyond the previous spread-argument failure, but 200 generations per family repeatedly recalculated and sorted the same static difficulty ranking up to three times per issued task.
+- Added a WeakMap cache keyed by the exact candidate-pool array. Each pool's difficulty ranking is now calculated once and reused for selection and returned rank/score.
+- This is a semantics-preserving performance change; candidate ordering, difficulty scores and selected-task ordering are unchanged.
+- Final acceptance rerun required.
+
+## Wave 2 — item 10: final acceptance results
+- Successful CI run: #53166807565, commit `47f7c4a8cd020b831cabb824ed0da6889959e90c`, version v0.4.104.
+- 36/36 families passed; aggregate semantic capacity 672,004; minimum family capacity 4,500; maximum 95,040.
+- Each family: 200/200 unique sampled tasks, 0 candidate defects, 0 generated option/key defects; correct answer positions A/B/C/D = 50/50/50/50.
+- Exhaustion simulation: 36/36 families support 4,500 unique tasks (30 × 150); mixed pool 672,004; mixed unique stream 4,500/4,500; zero PARAMETER_SPACE_EXHAUSTED.
+- Full per-family table and method limitations: `FINAL_ACCEPTANCE_RESULTS.md`.
+- Note: the exhaustion audit is based on canonical finite-pool enumeration and unique index simulation; provider `generate()` is separately sampled 200 times per family. It is not 4,500 browser/UI calls.
+- v0.4.105 only caches difficulty rankings; the v0.4.105 CI rerun is tracked separately before declaring the optimized head fully green.
+
+## Wave 2 — final optimized-head confirmation (v0.4.105)
+- Final CI run #53167654399: `success`, head `72a4030e4274ac68ba0836248cd890193c8dd192`.
+- All workflow checks passed: generator module, mixed mode, D0, error bank, final acceptance audit and exhaustion audit.
+- Final acceptance totals unchanged: 36/36 families; semantic capacity 672,004; 7,200/7,200 unique sample items; zero candidate/generated defects; 50 correct positions in each of A/B/C/D per family.
+- Exhaustion: 36/36 families passed 4,500 unique tasks; mixed 4,500/4,500 unique; zero `PARAMETER_SPACE_EXHAUSTED`.
+- Detailed report: `FINAL_ACCEPTANCE_RESULTS.md`, updated on v0.4.105 verification.
+- Wave 2 item 10 is complete on the feature branch. External acceptance / migration decision remains outside this CI result.

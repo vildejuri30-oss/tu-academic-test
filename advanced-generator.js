@@ -89,20 +89,20 @@ function candidates(type,level=1){
   }
  }else if(type==='probability'){
   if(level===1){
-   for(let red=1;red<=12;red++)for(let blue=1;blue<=12;blue++)for(let phr=0;phr<3;phr++){
+   for(let red=1;red<=80;red++)for(let blue=1;blue<=80;blue++)for(let phr=0;phr<3;phr++){
     const total=red+blue,answer=frac(red,total);
     const question=['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Mis on tõenäosus võtta juhuslikult punane kuul?','Leia punase kuuli võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.','Kotis on kokku '+total+' kuuli, neist '+red+' punast. Leia punase kuuli tõenäosus.'][phr];
     push({kind:'single-draw',red,blue,phr},question,answer,[frac(blue,total),frac(1,total),frac(red,blue)],'Ühe juhusliku võtmise korral on tõenäosus sobivate kuulide arv jagatud kõigi kuulide arvuga.');
    }
   }else if(level===2){
-   for(let red=2;red<=10;red++)for(let blue=1;blue<=10;blue++)for(let phr=0;phr<3;phr++){
+   for(let red=2;red<=60;red++)for(let blue=1;blue<=60;blue++)for(let phr=0;phr<3;phr++){
     const total=red+blue,answer=frac(red*(red-1),total*(total-1));
     const question=['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Leia tõenäosus võtta kaks punast kuuli järjest ilma tagasipanekuta.','Kaks kuuli võetakse järjest tagasi panemata. Kui kotis on '+red+' punast ja '+blue+' sinist kuuli, mis on tõenäosus, et mõlemad on punased?','Leia kahe punase kuuli järjestikuse võtmise tõenäosus, kui kotis on '+red+' punast ja '+blue+' sinist kuuli.'][phr];
     push({kind:'two-red-no-replacement',red,blue,phr},question,answer,[frac(red*red,total*total),frac(red,total),frac((red-1),total-1)],'Esimese punase kuuli tõenäosus on r/N. Kuna kuuli tagasi ei panda, on teise punase tõenäosus (r−1)/(N−1). Korruta need tõenäosused.');
    }
   }else{
    const choose=(n,k)=>{if(k<0||k>n)return 0;let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return Math.round(v);};
-   for(let red=1;red<=10;red++)for(let blue=2;blue<=10;blue++)if(red+blue>=3)for(let phr=0;phr<3;phr++){
+   for(let red=1;red<=60;red++)for(let blue=2;blue<=60;blue++)if(red+blue>=3)for(let phr=0;phr<3;phr++){
     const total=red+blue,all=choose(total,3),none=choose(blue,3),answer=frac(all-none,all);
     const question=['Kotis on '+red+' punast ja '+blue+' sinist kuuli. Võetakse korraga kolm kuuli. Leia tõenäosus, et vähemalt üks kuul on punane.','Kolm kuuli valitakse kotist ilma tagasipanekuta. Kui kotis on '+red+' punast ja '+blue+' sinist kuuli, leia vähemalt ühe punase kuuli saamise tõenäosus.','Kotis on '+red+' punast ja '+blue+' sinist kuuli. Kolm kuuli võetakse tagasi panemata. Kui suur on tõenäosus, et valikus leidub vähemalt üks punane kuul?'][phr];
     push({kind:'three-draw-at-least-one-red',red,blue,phr},question,answer,[frac(none,all),frac(choose(red,3),all),frac(red,total)],'Kasuta vastandsündmust. P(vähemalt üks punane) = 1 − P(kõik kolm on sinised). Kõigi kolmikute arv on C(N,3), ainult sinistest koosnevate kolmikute arv C(b,3).');
@@ -110,20 +110,20 @@ function candidates(type,level=1){
   }
  }else if(type==='dice-probability'){
   if(level===1){
-   for(const sides of [4,6,8,10,12,20])for(let threshold=1;threshold<sides;threshold++)for(let phr=0;phr<3;phr++){
+   for(let sides=4;sides<=100;sides+=2)for(let threshold=1;threshold<sides;threshold++)for(let phr=0;phr<3;phr++){
     const answer=frac(sides-threshold,sides);
     const question=['Visatakse üks õiglane '+sides+'-tahuline täring. Leia tõenäosus saada tulemus, mis on suurem kui '+threshold+'.','Kui suur on tõenäosus, et '+sides+'-tahulise täringu tulemus ületab arvu '+threshold+'?','Ühe õiglase '+sides+'-tahulise täringu viskel leia sündmuse X > '+threshold+' tõenäosus.'][phr];
     push({kind:'one-die-greater-than',sides,threshold,phr},question,answer,[frac(threshold,sides),frac(1,sides),frac(sides-threshold-1,sides)],'Tulemused suuremad kui '+threshold+' on '+(sides-threshold)+'; kõiki võimalikke tulemusi on '+sides+'. Jaga soodsate tulemuste arv kõigi tulemustega.');
    }
   }else if(level===2){
-   for(const sides of [4,6,8,10])for(let target=2;target<=2*sides;target++)for(let phr=0;phr<3;phr++){
+   for(let sides=4;sides<=100;sides+=2)for(let target=2;target<=2*sides;target++)for(let phr=0;phr<3;phr++){
     let count=0;for(let a=1;a<=sides;a++)for(let b=1;b<=sides;b++)if(a+b===target)count++;
     const answer=frac(count,sides*sides);
     const question=['Visatakse korraga kahte õiglast '+sides+'-tahulist täringut. Leia tõenäosus, et silmade summa on '+target+'.','Kahe '+sides+'-tahulise täringu viskel peab summa olema '+target+'. Kui suur on tõenäosus?','Leia kahe sõltumatu '+sides+'-tahulise täringu korral sündmuse summa = '+target+' tõenäosus.'][phr];
     push({kind:'two-dice-exact-sum',sides,target,phr},question,answer,[frac(Math.max(0,count-1),sides*sides),frac(Math.min(sides*sides,count+1),sides*sides),frac(1,sides)],'Loenda järjestatud paarid (a,b), mille korral a+b='+target+'. Võimalikke järjestatud paare on '+sides+'²='+sides*sides+'.');
    }
   }else{
-   for(const sides of [4,6,8,10,12])for(let rolls=2;rolls<=4;rolls++)for(let phr=0;phr<3;phr++){
+   for(let sides=4;sides<=200;sides+=2)for(let rolls=2;rolls<=4;rolls++)for(let phr=0;phr<3;phr++){
     const answer=frac(sides**rolls-(sides-1)**rolls,sides**rolls);
     const question=['Õiglast '+sides+'-tahulist täringut visatakse '+rolls+' korda. Leia tõenäosus saada vähemalt üks kord suurim tulemus ('+sides+').','Täringut, mille tahud on 1 kuni '+sides+', visatakse '+rolls+' korda. Kui suur on tõenäosus, et vähemalt ühel viskel tuleb '+sides+'?','Leia vähemalt ühe '+sides+' saamise tõenäosus '+rolls+' sõltumatu viske korral '+sides+'-tahulise täringuga.'][phr];
     push({kind:'repeated-die-at-least-one-max',sides,rolls,phr},question,answer,[frac((sides-1)**rolls,sides**rolls),frac(rolls,sides),frac(1,sides**rolls)],'Kasuta vastandsündmust: vähemalt üks suurim tulemus = 1 − mitte ühtegi suurimat tulemust. Ühe viske tõenäosus vältida tulemust '+sides+' on ('+(sides-1)+'/'+sides+'); sõltumatute visete korral astenda see '+rolls+'-ga.');
@@ -189,9 +189,122 @@ function candidates(type,level=1){
    ['kassid','koduloomad','loomad'],['varblased','linnud','loomad'],['kolmnurgad','hulknurgad','kujundid'],['ruudud','nelinurgad','hulknurgad'],
    ['roosid','lilled','taimed'],['bussid','sõidukid','transpordivahendid'],['viiulid','keelpillid','muusikariistad'],['haiglad','asutused','organisatsioonid'],
    ['haigrud','linnud','selgroogsed'],['porrulaugud','köögiviljad','taimed'],['romaanid','raamatud','teosed'],['jalgrattad','sõidukid','transpordivahendid'],
-   ['õed','tervishoiutöötajad','töötajad'],['eurod','rahaühikud','mõõtühikud'],['kuubid','ruumilised kujundid','geomeetrilised objektid'],['vaalad','imetajad','loomad']
+   ['õed','tervishoiutöötajad','töötajad'],['eurod','rahaühikud','mõõtühikud'],['kuubid','ruumilised kujundid','geomeetrilised objektid'],['vaalad','imetajad','loomad'],
+   ['hundid','imetajad','loomad'],
+   ['rebased','imetajad','loomad'],
+   ['nahkhiired','imetajad','loomad'],
+   ['delfiinid','imetajad','loomad'],
+   ['kotkad','linnud','selgroogsed'],
+   ['pingviinid','linnud','selgroogsed'],
+   ['konnad','kahepaiksed','selgroogsed'],
+   ['salamandrid','kahepaiksed','selgroogsed'],
+   ['maod','roomajad','selgroogsed'],
+   ['kilpkonnad','roomajad','selgroogsed'],
+   ['sirelid','õistaimed','taimed'],
+   ['tulbid','õistaimed','taimed'],
+   ['männid','okaspuud','taimed'],
+   ['kuused','okaspuud','taimed'],
+   ['kased','lehtpuud','taimed'],
+   ['tammed','lehtpuud','taimed'],
+   ['porgandid','köögiviljad','taimed'],
+   ['kartulid','köögiviljad','taimed'],
+   ['maasikad','marjad','taimed'],
+   ['mustikad','marjad','taimed'],
+   ['särgid','rõivad','esemed'],
+   ['mantlid','rõivad','esemed'],
+   ['saapad','jalatsid','esemed'],
+   ['sandaalid','jalatsid','esemed'],
+   ['pliiatsid','kirjutusvahendid','tarbeesemed'],
+   ['pastakad','kirjutusvahendid','tarbeesemed'],
+   ['haamrid','tööriistad','esemed'],
+   ['kruvikeerajad','tööriistad','esemed'],
+   ['bussid','ühissõidukid','sõidukid'],
+   ['trammid','ühissõidukid','sõidukid'],
+   ['kaubikud','mootorsõidukid','sõidukid'],
+   ['mootorrattad','mootorsõidukid','sõidukid'],
+   ['purjekad','veesõidukid','sõidukid'],
+   ['parvlaevad','veesõidukid','sõidukid'],
+   ['lennukid','õhusõidukid','sõidukid'],
+   ['helikopterid','õhusõidukid','sõidukid'],
+   ['romaanid','ilukirjandus','kirjandus'],
+   ['luuletused','ilukirjandus','kirjandus'],
+   ['õpikud','õppekirjandus','kirjandus'],
+   ['entsüklopeediad','teatmekirjandus','kirjandus'],
+   ['viiulid','keelpillid','muusikariistad'],
+   ['tšellod','keelpillid','muusikariistad'],
+   ['flöödid','puhkpillid','muusikariistad'],
+   ['trompetid','puhkpillid','muusikariistad'],
+   ['trummid','löökpillid','muusikariistad'],
+   ['ksülofonid','löökpillid','muusikariistad'],
+   ['sopranid','hääleliigid','hääled'],
+   ['tenorid','hääleliigid','hääled'],
+   ['ruudud','nelinurgad','hulknurgad'],
+   ['ristkülikud','nelinurgad','hulknurgad'],
+   ['võrdkülgsed kolmnurgad','kolmnurgad','hulknurgad'],
+   ['täisnurksed kolmnurgad','kolmnurgad','hulknurgad'],
+   ['kuubid','tahukad','ruumilised kujundid'],
+   ['püramiidid','tahukad','ruumilised kujundid'],
+   ['kerad','pöördkehad','ruumilised kujundid'],
+   ['silindrid','pöördkehad','ruumilised kujundid'],
+   ['sekundid','ajaühikud','mõõtühikud'],
+   ['minutid','ajaühikud','mõõtühikud'],
+   ['sentimeetrid','pikkusühikud','mõõtühikud'],
+   ['kilomeetrid','pikkusühikud','mõõtühikud'],
+   ['grammid','massiühikud','mõõtühikud'],
+   ['kilogrammid','massiühikud','mõõtühikud'],
+   ['liitrid','mahuühikud','mõõtühikud'],
+   ['milliliitrid','mahuühikud','mõõtühikud'],
+   ['vask','metallid','materjalid'],
+   ['raud','metallid','materjalid'],
+   ['graniit','kivimid','materjalid'],
+   ['lubjakivi','kivimid','materjalid'],
+   ['hapnik','keemilised elemendid','ained'],
+   ['vesinik','keemilised elemendid','ained'],
+   ['vesi','ühendid','ained'],
+   ['süsinikdioksiid','ühendid','ained'],
+   ['bakterid','mikroorganismid','organismid'],
+   ['pärmid','mikroorganismid','organismid'],
+   ['männiseemned','seemned','taimeosad'],
+   ['oaseemned','seemned','taimeosad'],
+   ['juured','taimeosad','taimed'],
+   ['lehed','taimeosad','taimed'],
+   ['rõngasussid','ussid','selgrootud'],
+   ['vihmaussid','ussid','selgrootud'],
+   ['ämblikud','lülijalgsed','selgrootud'],
+   ['putukad','lülijalgsed','selgrootud'],
+   ['mesilased','putukad','lülijalgsed'],
+   ['liblikad','putukad','lülijalgsed'],
+   ['krabid','vähid','lülijalgsed'],
+   ['homaarid','vähid','lülijalgsed'],
+   ['kassid','kiskjalised','imetajad'],
+   ['koerad','kiskjalised','imetajad'],
+   ['hobused','kabjalised','imetajad'],
+   ['sebrad','kabjalised','imetajad']
   ];
-  const variants=level===1?[0,4]:level===2?[1,5]:[2,3];
+  for(const item of ["lõvid","tiigrid","leopardid","gepardid","jaaguarid","ilvesed","puumad","hüäänid","šaakalid","hundid","rebased","koiotid","karud","jääkarud","pruunkarud","pandad","pesukarud","mägrad","saarmad","naaritsad","tuhkrud","kärbid","nugised","siilid","mutid","oravad","koprad","rotid","hiired","hamstrid","merisead","jänesed","küülikud","hirved","põdrad","põhjapõdrad","metskitsed","kitsed","lambad","veised","hobused","eeslid","sebrad","kaelkirjakud","elevandid","ninasarvikud","jõehobud","kaamelid","laamad","alpakaad","kängurud","koaalad","opossumid","delfiinid","vaalad","hülged","morsad","nahkhiired"])sets.push([item,'imetajad','loomad']);
+  for(const item of ["kotkad","kullid","pistrikud","kakud","öökullid","varesed","rongad","harakad","hakid","tuvid","kajakad","tiirud","albatrossid","luiged","haned","pardid","lagled","kured","toonekured","haigurid","flamingod","pelikanid","pingviinid","jaanalinnud","emud","paabulinnud","faasanid","nurmkanad","tedred","metsised","kanad","kuked","kalkunid","vutid","papagoid","kakaduud","kanaarilinnud","pääsukesed","piiritajad","kuldnokad","rästad","leevikesed","tihased","varblased","lõokesed","rähnid","jäälinnud","käod","ööbikud"])sets.push([item,'linnud','selgroogsed']);
+  for(const item of ["lõhed","forellid","haugid","ahvenad","kohad","latikad","särjed","karpkalad","linaskid","angerjad","silmud","tuurid","heeringad","räimed","kilud","tursad","lestad","hiidlestad","makrellid","sardiinid","anšoovised","tuunikalad","mõõkkalad","haid","raid","merihobud","karbid","kalad"])sets.push([item,'kalad','selgroogsed']);
+  for(const item of ["mesilased","kimalased","herilased","sipelgad","liblikad","kapsaliblikad","pääsusabad","kiilid","sääsed","kärbsed","toakärbsed","äädikakärbsed","parmud","mardikad","lepatriinud","põrnikad","põrniklased","jaanimardikad","sipelgmardikad","rohutirtsud","ritsikad","kilgid","prussakad","termiidid","täid","kirbud","lehetäid","tsikaadid"])sets.push([item,'putukad','lülijalgsed']);
+  for(const item of ["männid","kuused","nulud","lehised","kadakad","jugapuud","kased","tammed","vahtrad","saared","pärnad","haavad","pajud","lepad","jalakad","paplid","pöögid","kastanid","õunapuud","pirnipuud","kirsipuud","ploomipuud","aprikoosipuud","virsikupuud","pihlakad","sirelid","jasmiinid","roosid","tulbid","nartsissid","krookused","lumikellukesed","sinililled","ülased","võililled","karikakrad","rukkililled","moonid","pojengid","liiliad","iirised","orhideed","päevalilled","rapsid","herned","oad","läätsed","kartulid","tomatid","paprikad","kurgid","kõrvitsad","porgandid","peedid","kaalid","kapsad","brokolid","lillkapsad"])sets.push([item,'taimed','organismid']);
+  for(const item of ["krokodillid","alligaatorid","kaimanid","gekod","iguaanid","kameeleonid","sisalikud","rästikud","nastikud","boad","püütonid"])sets.push([item,'roomajad','selgroogsed']);
+for(const item of ["salamandrid","vesilikud","kärnkonnad","rohukonnad"])sets.push([item,'kahepaiksed','selgroogsed']);
+for(const item of ["kaheksajalad","kalmaarid","seepiad","meduusid","meritähed","merisiilikud","vähid","krabid","homaarid","krevetid","langustid","austrid","rannakarbid","teod","nälkjad","vihmaussid","kaanid","ämblikud","tarantlid","skorpionid","lestad","puugid","sajajalgsed","tuhatjalgsed"])sets.push([item,'selgrootud','loomad']);
+for(const item of ["okapid","tapirid","laisikud","sipelgaõgijad","vombatid","surikaadid","mangustid"])sets.push([item,'imetajad','loomad']);
+for(const item of ["kiivitajad","kurvitsad","tutkad","põldvutid"])sets.push([item,'linnud','selgroogsed']);
+for(const item of ["meriforellid","siiad","rääbised","ogalikud"])sets.push([item,'kalad','selgroogsed']);
+for(const item of ["rabarberid","sparglid","artišokid","baklažaanid"])sets.push([item,'taimed','organismid']);
+for(const item of ["õpetajad","arstid","hambaarstid","kirurgid","õed","ämmaemandad","proviisorid","farmatseudid","psühholoogid","psühhiaatrid","sotsiaaltöötajad","logopeedid","füsioterapeudid","tegevusterapeudid","õpetajaabid","kasvatajad","lasteaiaõpetajad","õppejõud","teadlased","keemikud","füüsikud","bioloogid","geoloogid","astronoomid","matemaatikud","statistikud","programmeerijad","arendajad","süsteemiadministraatorid","võrguadministraatorid","küberturbeanalüütikud","andmeanalüütikud","andmeteadlased","insenerid","elektriinsenerid","mehaanikainsenerid","ehitusinsenerid","arhitektid","geodeedid","elektrikud","torulukksepad","keevitajad","tislerid","puusepad","müürsepad","maalrid","katuseehitajad","autojuhid","bussijuhid","trammijuhid","rongijuhid","vedurijuhid","meremehed","piloodid","stjuardessid","kokad","pagarid","kondiitrid","lihunikud","kalurid","põllumehed","aednikud","metsamehed","loomaarstid","politseinikud","päästjad","tuletõrjujad","piirivalvurid","sõdurid","kohtunikud","advokaadid","notarid","raamatupidajad","audiitorid","pangatöötajad","müüjad","kassapidajad","klienditeenindajad","koristajad","majahoidjad","juuksurid","kosmeetikud","rätsepad","fotograafid","ajakirjanikud","toimetajad","tõlkijad","giidid","muusikud","heliloojad","näitlejad","lavastajad","kunstnikud","disainerid","treenerid","kohtunikud"])sets.push([item,'elukutsed','ametid']);
+for(const item of ["jalgpall","korvpall","võrkpall","käsipall","pesapall","softball","jäähoki","maahoki","sulgpall","tennis","lauatennis","squash","sulgpall","golf","kriket","ragbi","ameerika-jalgpall","kergejõustik","maraton","sprint","kaugushüpe","kõrgushüpe","teivashüpe","kolmikhüpe","kuulitõuge","kettaheide","odavise","ujumine","vettehüpped","veepall","sünkroonujumine","sõudmine","kanuusõit","süstasõit","purjetamine","surfamine","purjelauasõit","suusatamine","mäesuusatamine","murdmaasuusatamine","suusahüpped","laskesuusatamine","lumelauasõit","iluuisutamine","kiiruisutamine","curling","bobisõit","kelgutamine","maadlus","poks","karate","judo","taekwondo","vehklemine","tõstmine","kulturism","ronimine","kaljuronimine","rattasõit","maanteerattasõit","maastikurattasõit","BMX","orienteerumine","vibulaskmine","laskesport","ratsutamine","takistussõit","triatlon"])sets.push([item,'spordialad','tegevused']);
+for(const item of ["klaverid","tiibklaverid","süntesaatorid","orelid","akordionid","lõõtspillid","harmooniumid","kitarrid","basskitarrid","elektrikitarrid","akustilised-kitarrid","ukuleled","mandoliinid","bandžod","harfid","kandleid","tsitrid","lautod","balalaikad","viiulid","vioolad","tšellod","kontrabassid","erhu","vibrafonid","marimbad","ksülofonid","kellamängud","tamburiinid","kastanjetid","marakad","triangelid","gongid","taldrikud","timpanid","trummid","bongod","kongad","djembeid","bassitrummid","snare-trummid","flöödid","plokkflöödid","pikolod","oboed","klarnetid","fagotid","saksofonid","sopransaksofonid","altsaksofonid","tenorsaksofonid","baritonsaksofonid","trompetid","kornetid","tromboonid","metsasarved","tuubad","eufooniumid"])sets.push([item,'muusikariistad','instrumendid']);
+for(const item of ["õunad","pirnid","banaanid","apelsinid","mandariinid","sidrunid","laimid","greibid","viinamarjad","virsikud","nektariinid","ploomid","kirsid","murelid","aprikoosid","mangod","ananassid","papaiad","kiivid","arbuusid","melonid","vaarikad","maasikad","mustikad","pohlad","jõhvikad","murakad","sõstrad","karusmarjad","datlid","viigimarjad","oliivid","mandlid","sarapuupähklid","kreeka-pähklid","india-pähklid","pistaatsiapähklid","maapähklid","päevalilleseemned","kõrvitsaseemned","seesamiseemned","kaerahelbed","riis","tatar","oder","rukis","nisu","mais","hirss","kinoa","läätsed","kikerherned","oad","herned","sojaoad","kartulid","bataadid","porgandid","peedid","redis","redised","kaalid","naerid","pastinaagid","sellerid","sibulad","küüslaugud","porrulaugud","kapsad","lillkapsad","brokolid","rooskapsad","spinatid","salatid","tomatid","kurgid","paprikad","baklažaanid","suvikõrvitsad","kõrvitsad","seened","šampinjonid","kukeseened","puravikud"])sets.push([item,'toiduained','toidud']);
+for(const item of ["haamrid","vasarad","kruvikeerajad","mutrivõtmed","torutangid","näpitsad","lõiketangid","kombitangid","käsisaed","ketassaed","tikksaed","lintsaed","höövlid","peitlid","viilid","rasplid","puurid","akutrellid","lööktrellid","lihvijad","nurklihvijad","freesid","treipingid","keermelõikurid","mõõdulindid","joonlauad","nihikud","mikromeetrid","vesiloodid","loodid","nurgikud","sirklid","kompassid","labidad","kirkad","rehad","kõplad","hargid","kirved","saed","oksakäärid","hekikäärid","aiakäärid","muruniidukid","trimmerid","kettsaed","pintslid","rullid","pahtlilabidad","kellud","müürsepakellud","vuugirauad","keevitusaparaadid","jootekolvid","multimeetrid","ampermeetrid","voltmeetrid","ohmmeetrid","ostsilloskoobid","termomeetrid","baromeetrid","manomeetrid"])sets.push([item,'tööriistad','vahendid']);
+for(const item of ["särgid","pluusid","T-särgid","polosärgid","kampsunid","džemprid","pusad","jakid","mantlid","parkadid","vihmamantlid","talvemantlid","kleidid","seelikud","püksid","teksad","lühikesed-püksid","retuusid","retuusid","retuusid","ülikonnad","frakid","smokingud","vestid","jakid","sokid","sukkpüksid","sukad","retuusid","aluspesud","aluspüksid","rinnahoidjad","öösärgid","pidžaamad","hommikumantlid","ujumisriided","ujumispüksid","ujumistrikood","spordiriided","dressid","dressipluusid","dressipüksid","kindad","labakindad","sõrmkindad","sallid","mütsid","nokamütsid","kübarad","kapuutsid","saapad","kingad","sandaalid","sussid","tossud","spordijalatsid","matkasaapad","kummikud"])sets.push([item,'rõivad','tekstiiltooted']);
+for(const item of ["raamatukoguhoidjad","arhiivitöötajad","muuseumitöötajad","giidid","turismikorraldajad","reisikonsultandid","hotellitöötajad","administraatorid","vastuvõtutöötajad","kelnerid","baarmenid","baristad","sommeljeed","toateenijad","pesumajatöötajad","laotöötajad","komplekteerijad","logistikud","kullerid","postiljonid","pakikandjad","tolliametnikud","maksukonsultandid","juristid","prokurörid","uurijad","notarid","kohtutäiturid","lepitajad","diplomaatid","konsulid","tõlgid","viipekeeletõlgid","keeletoimetajad","korrektorid","kirjastajad","trükitehnikud","graafikud","küljendajad","veebidisainerid","kasutajakogemuse-disainerid","animaatorid","illustraatorid","skulptorid","keraamikud","klaasikunstnikud","tekstiilikunstnikud","sisearhitektid","maastikuarhitektid","linnaplaneerijad","ehitusjärelevalvajad","projektijuhid","töödejuhatajad","objektijuhid","kvaliteedijuhid","ohutusspetsialistid","keskkonnaspetsialistid","laborandid","laboritehnikud","radioloogiatehnikud","hambatehnikud","optometristid","audioloogid","dietoloogid","toitumisnõustajad","kiirabitehnikud","parameedikud","anestesioloogid","dermatoloogid","kardioloogid","neuroloogid","onkoloogid","ortopeedid","lastearstid","perearstid"])sets.push([item,'ametid','tööd']);
+for(const item of ["printerid","skannerid","koopiamasinad","projektorid","monitorid","klaviatuurid","hiired","ruuterid","lülitid","modemid","serverid","tööjaamad","sülearvutid","tahvelarvutid","nutitelefonid","kõvakettad","SSD-d","mälupulgad","mälukaardid","kõlarid","mikrofonid","kõrvaklapid","veebikaamerad","digikaamerad","videokaamerad","droonid","GPS-seadmed","navigaatorid","ruuterid","tulemüürid","andurid","kontrollerid","releed","mootorid","generaatorid","trafod","inverterid","akulaadijad","akud","päikesepaneelid","tuulegeneraatorid","soojuspumbad","katlad","radiaatorid","konditsioneerid","ventilatsiooniseadmed","külmikud","sügavkülmikud","nõudepesumasinad","pesumasinad","kuivatid","tolmuimejad","õmblusmasinad","kohvimasinad","veekeetjad","rösterid","mikserid","blenderid","köögikombainid","pliidid","ahjud","mikrolaineahjud"])sets.push([item,'tehnilised_seadmed','seadmed']);
+for(const item of ["alumiinium","messing","pronks","tsink","tina","nikkel","hõbe","kuld","plaatina","titaan","volfram","plii","elavhõbe","teras","malm","roostevaba-teras","vasktraat","klaas","portselan","keraamika","betoon","tellised","graniit","basalt","marmor","paekivi","liiv","kruus","savi","turvas","puit","vineer","puitlaastplaat","MDF","paber","kartong","papp","puuvill","lina","vill","siid","polüester","nailon","akrüül","viskoos","kumm","silikoon","plast","polüetüleen","polüpropüleen","PVC","polüstüreen","polükarbonaat","epoksüvaik"])sets.push([item,'materjalid','ained']);
+for(const item of ["algebra","geomeetria","aritmeetika","statistika","tõenäosusteooria","matemaatiline-analüüs","füüsika","keemia","bioloogia","geograafia","geoloogia","astronoomia","informaatika","programmeerimine","andmebaasid","võrgutehnoloogia","küberturvalisus","robootika","elektroonika","mehhatroonika","automaatika","majandus","ajalugu","ühiskonnaõpetus","filosoofia","psühholoogia","sotsioloogia","pedagoogika","kasvatusteadus","lingvistika","kirjandusteadus","kunstiajalugu","muusikateooria","teoloogia","õigusteadus","politoloogia","keskkonnateadus","ökoloogia","meteoroloogia","okeanograafia"])sets.push([item,'õppeained','õppevaldkonnad']);
+for(const item of ["sisevõrguadministraatorid","pilveinsenerid","tarkvaratestijad","kvaliteediinsenerid","infoturbejuhid","turbeinsenerid","intsidentide-käsitlejad","digitaalkriminalistika-eksperdid","süsteemianalüütikud","ärianalüütikud","tootejuhid","teenusejuhid","scrum-masterid","projektikoordinaatorid","andmearhitektid","pilvearhitektid","lahendusarhitektid","kasutajatoe-spetsialistid","hooldusinsenerid","automaatikainsenerid","robootikainsenerid","telekommunikatsiooniinsenerid","energiasüsteemide-insenerid","keskkonnainsenerid","veeinsenerid","transpordiinsenerid","materjaliinsenerid","protsessiinsenerid","tootmisinsenerid","metrologid","taksomeetrid","geofüüsikud","klimatoloogid","hüdroloogid","okeanoloogid","botaanikud","zooloogid","mükoloogid","mikrobioloogid","geneetikud","rakubioloogid","ökoloogid","entomoloogid","ornitoloogid","ihtüoloogid","paleontoloogid","antropoloogid","arheoloogid","etnograafid","numismaatikud","kartograafid","demograafid","kriminoloogid","politoloogid","majandusteadlased","ökonomistid","finantsanalüütikud","aktuaarid","maksuspetsialistid","personalijuhid","värbamisspetsialistid","palgaarvestajad","turundajad","reklaamijuhid","kommunikatsioonijuhid","suhtekorraldajad","müügijuhid","ostujuhid","hankespetsialistid","laojuhatajad","transpordiplaneerijad","lennujuhid","sadamakaptenid","laevamehaanikud","laevaelektrikud","rongidispetšerid","liikluskorraldajad","lennukimehaanikud","lennundustehnikud","autotehnikud","diagnostikud","keretööde-tegijad","autoremondilukksepad","rehvitehnikud","külmutusseadmete-tehnikud","liftitehnikud","kraanajuhid","ekskavaatorijuhid","buldooserijuhid","teehöövlijuhid","kaevurid","puurijad","geoloogiatehnikud","laboriinsenerid","biomeditsiiniinsenerid","meditsiinifüüsikud","proteesimeistrid","ortopeediatehnikud","kuulmistehnikud","hambaarstiassistendid","pereõed","kooliõed","vaimse-tervise-õed","hooldusõed","ämmaemandusõed"])sets.push([item,'erialad','ametid']);
+const variants=level===1?[0,4]:level===2?[1,5]:[2,3];
   for(let s=0;s<sets.length;s++)for(const variant of variants)for(let phr=0;phr<3;phr++){
    const [a,b,c]=sets[s];
    const forms=[
@@ -206,8 +319,8 @@ function candidates(type,level=1){
    push({sets:s,variant,phr},q,forms.answer,forms.wrong,forms.exp);
   }
  }else if(type==='matching'){
-  const people=level===3?['Mari','Jaan','Kati','Peeter','Liis']:['Mari','Jaan','Kati','Peeter'];
-  const cities=level===3?['Narva','Tartu','Tallinn','Pärnu','Viljandi']:['Narva','Tartu','Tallinn','Pärnu'],perms=permutations(cities);
+  const people=level===1?['Mari','Jaan','Kati','Peeter','Liis']:level===2?['Mari','Jaan','Kati','Peeter','Liis','Oskar']:['Mari','Jaan','Kati','Peeter','Liis','Oskar'];
+  const cities=level===1?['Narva','Tartu','Tallinn','Pärnu','Viljandi']:level===2?['Narva','Tartu','Tallinn','Pärnu','Viljandi','Rakvere']:['Narva','Tartu','Tallinn','Pärnu','Viljandi','Rakvere'],perms=permutations(cities);
   for(let ai=0;ai<perms.length;ai++){
    const assignment=perms[ai],facts=[];for(let i=0;i<people.length;i++)for(let j=0;j<cities.length;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
    for(let target=0;target<cities.length;target++)for(let phr=0;phr<3;phr++){
@@ -242,18 +355,45 @@ function candidates(type,level=1){
  }
  const result=[...new Map(out.map(x=>[JSON.stringify([x.question,x.answer,[...x.choices].sort()]),x])).values()];CANDIDATE_CACHE.set(cacheKey,result);return result;
 }
+function difficultyFeatures(item){
+ const p=item.params||{},nums=[];
+ const walk=(v,k='')=>{if(typeof v==='number'&&Number.isFinite(v)&&!/(?:level|ask|phr|phase|index|variant|seed|shapeIndex|orientationStep)/i.test(k))nums.push(Math.abs(v));else if(Array.isArray(v))v.forEach(x=>walk(x,k));else if(v&&typeof v==='object')Object.entries(v).forEach(([key,value])=>walk(value,key));};
+ walk(p);
+ const magnitude=nums.length?nums.reduce((s,n)=>s+Math.log1p(n),0)/nums.length:0;
+ const answer=Number(item.answer),choices=(item.choices||[]).map(Number).filter(Number.isFinite);
+ const gaps=choices.filter(v=>Number.isFinite(answer)&&v!==answer).map(v=>Math.abs(v-answer)/(1+Math.abs(answer)));
+ const proximity=gaps.length?1/(1+Math.min(...gaps)):0.5;
+ const steps=Math.max(1,Number(p.steps)||0,Array.isArray(p.chain)?p.chain.length:0,Array.isArray(p.pattern)?Math.max(1,p.pattern.length-1):0,Array.isArray(p.components)?p.components.length:0);
+ return {magnitude,proximity,steps,raw:0.35*magnitude+0.35*proximity+0.30*steps};
+}
+const DIFFICULTY_RANK_CACHE=new WeakMap();
+function difficultyRanks(pool){
+ if(DIFFICULTY_RANK_CACHE.has(pool))return DIFFICULTY_RANK_CACHE.get(pool);
+ const rows=pool.map((item,index)=>({item,index,features:difficultyFeatures(item)}));
+ const groups=new Map();
+ rows.forEach(row=>{const level=Number(row.item.level||row.item.params?.level||1);if(!groups.has(level))groups.set(level,[]);groups.get(level).push(row);});
+ for(const [level,group] of groups){
+  let lo=Infinity,hi=-Infinity;for(const row of group){if(row.features.raw<lo)lo=row.features.raw;if(row.features.raw>hi)hi=row.features.raw;}
+  group.forEach(x=>{x.localScore=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);x.score=Math.round(((Math.max(1,Math.min(3,level))-1)*100+x.localScore)/3);});
+ }
+ rows.sort((a,b)=>a.score-b.score||a.index-b.index);
+ DIFFICULTY_RANK_CACHE.set(pool,rows);
+ return rows;
+}
 function generate(data,{type,level=1}={}){
  const actualLevel=level===0?1+Math.floor(Math.random()*3):level;
- const all=candidates(type,actualLevel),journal=data.advancedGeneratorJournal||(data.advancedGeneratorJournal=[]),used=new Set(journal.flatMap(x=>[x.hash,x.semanticHash].filter(Boolean)));
+ const all=candidates(type,actualLevel),journal=data.advancedGeneratorJournal||(data.advancedGeneratorJournal=[]),used=new Set([...journal.flatMap(x=>[x.hash,x.semanticHash].filter(Boolean)),...(data.diagnosticReservedHashes||[])]);
  const signatures=x=>({paramHash:hash(JSON.stringify(x.params)),semanticHash:hash(JSON.stringify([x.question,String(x.answer),x.choices.map(String).sort()]))});
  const available=shuffle(all.filter(x=>{const h=signatures(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
+ const difficultyOrder=difficultyRanks(all);const rankByItem=new Map(difficultyOrder.map((row,index)=>[row.item,index]));available.sort((a,b)=>rankByItem.get(a)-rankByItem.get(b));
  if(!available.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
  const raw=available[0],{paramHash:h,semanticHash}=signatures(raw),values=shuffle([raw.answer,...raw.choices]);
  const state=data.advancedPositionState||(data.advancedPositionState={bag:[],counts:[0,0,0,0]});
  if(!state.bag.length)state.bag=shuffle([0,1,2,3]);
  const pos=state.bag.pop(),answer=String(raw.answer),options=values.filter(x=>String(x)!==answer);options.splice(pos,0,answer);
  state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,semanticHash,type,level:raw.level,issuedAt:new Date().toISOString()});
- return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
+ const difficulty=difficultyRanks(all).findIndex(row=>row.item===raw);
+ return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,paramHash:h,semanticHash,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos,difficulty:{score:difficultyRanks(all)[difficulty]?.score??50,rank:difficulty+1,total:all.length}};
 }
 function explainDistractor(item,selected){
  const p=item.params||{},v=String(selected),eq=x=>Math.abs(Number(v)-Number(x))<1e-10,fracEq=(n,d)=>eq(frac(n,d));
@@ -297,5 +437,7 @@ function explainDistractor(item,selected){
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
 const TYPES=['divisibility','probability','dice-probability','grid-area','data-graph','graph-assertion','logic-statements','matching','order'];
-window.TUAdvancedGenerator={TYPES,candidates,generate,hash,explainDistractor};
+const providerApi={TYPES,candidates,generate,hash,explainDistractor,difficultyFeatures,difficultyRanks};
+if(typeof module==='object'&&module.exports)module.exports=providerApi;
+if(typeof globalThis!=='undefined')globalThis.TUAdvancedGenerator=providerApi;
 })();

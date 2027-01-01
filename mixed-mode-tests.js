@@ -1,0 +1,37 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const M03=require('./generator.js');
+const CUR=require('./curriculum-generator.js');
+const ADV=require('./advanced-generator.js');
+const index=fs.readFileSync('index.html','utf8');
+const blocks={
+ data:['data-graph','graph-assertion'],
+ math:[...CUR.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
+ figures:[...M03.TYPES]
+};
+const all=[...M03.TYPES,...CUR.TYPES,...ADV.TYPES];
+assert.equal(all.length,36,'expected 36 active generator families');
+const assigned=Object.values(blocks).flat();
+assert.equal(assigned.length,36,'each family must appear exactly once');
+assert.equal(new Set(assigned).size,36,'block assignment must not overlap');
+assert.deepEqual([...assigned].sort(),[...all].sort(),'every active family must be assigned');
+assert.equal(blocks.data.length,2);
+assert.equal(blocks.math.length,19);
+assert.equal(blocks.figures.length,15);
+const schedulerSource=index.match(/function mixedBlockSequence\(count\)\{[\s\S]*?\n\}/);
+assert.ok(schedulerSource,'mixed block scheduler must exist');
+const mixedBlockSequence=new Function('MIXED_WEIGHTS','return ('+schedulerSource[0]+')')({data:2,math:3,figures:2});
+for(const n of [5,7,10,14,21,40]){
+ for(let trial=0;trial<100;trial++){
+  const out=mixedBlockSequence(n),used={data:out.filter(x=>x==='data').length,math:out.filter(x=>x==='math').length,figures:out.filter(x=>x==='figures').length};
+  assert.equal(out.length,n);
+  assert.ok(Math.abs(used.data-n*2/7)<=1,'data block allocation drift');
+  assert.ok(Math.abs(used.math-n*3/7)<=1,'math block allocation drift');
+  assert.ok(Math.abs(used.figures-n*2/7)<=1,'figures block allocation drift');
+ }
+}
+assert.match(index,/const forecast=genSessionType!=='mixed'&&genSessionType!=='diagnostic-d0'&&\(q\.type==='matrix'\|\|q\.type==='analogy'\)/,'mixed and D0 modes must use the same four-option renderer for all families');
+assert.match(index,/function makeGeneratorItem\(d,type,level,mixedBlock\)/,'mixed mode must select from the scheduled official block');
+assert.match(index,/function mixedBlockSequence\(count\)/);
+console.log(JSON.stringify({families:36,blocks:{data:2,math:19,figures:15},weights:'2:3:2',testedLengths:[7,14,21,40],uniformAnswerCard:true,overlap:0},null,2));

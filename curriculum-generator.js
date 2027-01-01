@@ -11,7 +11,7 @@ const frac=(n,d=1)=>{const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):n+'/'+
 const fmt=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(2)));
 const Q={
  percent:['Kui suur on {p}% arvust {n}?','Leia {p}% suurusest {n}.','Arvuta {n} põhjal {p} protsenti.'],
- reverse:['{p}% arvust on {v}. Leia algarv.','Milline arv on tervik, kui {p}% sellest võrdub {v}-ga?','Leia arv, mille {p}% on {v}.'],
+ reverse:['{p}% arvust on {v}. Leia algväärtus.','Milline arv on tervik, kui {p}% sellest võrdub {v}-ga?','Leia arv, mille {p}% on {v}.'],
  change:['Hind oli {n} eurot ja muutus {p}%. Leia uus hind.','Arv muutus {p}%. Milline on uus väärtus, kui algväärtus oli {n}?','Leia väärtus pärast {p}% muutust, kui algväärtus on {n}.'],
  sequential:['Hinda {n} eurot suurendatakse {p}% ja seejärel vähendatakse {q}%. Leia lõpphind.','Algväärtusele {n} rakendatakse järjest muutusi +{p}% ja −{q}%. Mis on tulemus?','Algväärtust {n} muudetakse järjest +{p}% ja −{q}%. Leia lõppväärtus.'],
  ratio:['Jaga {n} suurune summa suhtes {a}:{b}. Kui suur on esimene osa?','Summa {n} jagatakse osadeks suhtes {a}:{b}. Leia esimene osa.','Leia esimene osa, kui kogus {n} jaotatakse suhtes {a}:{b}.'],
@@ -58,32 +58,32 @@ function candidates(type,level){
  const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[]; const push=(p,q,a,w,e)=>out.push(make(type,level,p,q,a,w,e));
  if(type==='percent'){
-  const ns=level===1?[80,100,200,400]:level===2?[120,160,240,300,600,800]:[150,250,500,900,1200,1500];
-  const ps=level===1?[5,10,20,25,50]:level===2?[12.5,30,40,60,75]:[12,18,24,35,45,65];
+  const ns=level===1?Array.from({length:40},(_,i)=>100+i*10):level===2?Array.from({length:40},(_,i)=>600+i*10):Array.from({length:40},(_,i)=>1100+i*10);
+  const ps=level===1?Array.from({length:40},(_,i)=>5+i):level===2?Array.from({length:40},(_,i)=>20+i):Array.from({length:40},(_,i)=>40+i);
   for(let n of ns)for(let p of ps)for(let phr=0;phr<3;phr++){const ans=n*p/100;push({n,p,phr},Q.percent[phr].replace('{n}',n).replace('{p}',p),fmt(ans),[fmt(n*(p+5)/100),fmt(n*(100-p)/100),fmt(n+p)],'Protsendi leidmiseks korruta arv protsendimääraga ja jaga sajaga.');}
  } else if(type==='reverse-percent'){
-  if(level===1){for(const base of [80,100,120,160,200,240,300,400,500,600])for(const p of [10,20,25,50])for(let phr=0;phr<3;phr++){const part=base*p/100;push({kind:'part-of-whole',base,p,part,phr},Q.reverse[phr].replaceAll('{p}',p).replaceAll('{v}',fmt(part)),base,[fmt(part*100/(p+10)),fmt(part*100/(100-p)),fmt(part)],'Leia tervik: teadaolev osa tuleb jagada protsendimäära kümnendmurruga '+p+'/100.');}}
-  else if(level===2){for(const original of [80,100,120,150,180,200,240,300,360,400])for(const p of [10,15,20,25,30,40])for(const sign of [-1,1])for(let phr=0;phr<3;phr++){const factor=1+sign*p/100,final=original*factor;const question=sign>0?['Pärast '+p+'% hinnatõusu on hind '+fmt(final)+' eurot. Leia hind enne tõusu.','Väärtus suurenes '+p+'% ja on nüüd '+fmt(final)+'. Leia algväärtus.','Uus väärtus pärast '+p+'% kasvu on '+fmt(final)+'. Kui suur oli algne väärtus?'][phr]:['Pärast '+p+'% allahindlust maksab ese '+fmt(final)+' eurot. Leia hind enne allahindlust.','Hinda vähendati '+p+'% ja tulemuseks saadi '+fmt(final)+'. Leia algväärtus.','Allahindluse järel on hind '+fmt(final)+'. Kui suur oli hind enne '+p+'% vähendamist?'][phr];push({kind:'single-change-reverse',original,p,sign,final,phr},question,fmt(original),[fmt(final/(1-sign*p/100)),fmt(final*factor),fmt(final)],'Pärast muutust: lõppväärtus = algväärtus × '+fmt(factor)+'. Seega algväärtus = '+fmt(final)+' ÷ '+fmt(factor)+'.');}}
-  else{for(const original of [100,120,150,180,200,240,300,360,400,480])for(const p of [10,20,25,30,40])for(const q of [10,20,25,30,40])for(let phr=0;phr<3;phr++){if(p===q)continue;const factor=(1+p/100)*(1-q/100),final=original*factor;const question=['Hinda tõsteti '+p+'% ja seejärel langetati '+q+'%. Lõpphind on '+fmt(final)+' eurot. Leia algne hind.','Pärast järjestikust '+p+'% kasvu ja '+q+'% langust on väärtus '+fmt(final)+'. Leia algväärtus.','Väärtus muutus esmalt +'+p+'% ja seejärel −'+q+'%. Tulemuseks on '+fmt(final)+'. Milline oli algväärtus?'][phr];push({kind:'sequential-reverse',original,p,q,final,phr},question,fmt(original),[fmt(final/(1+(p-q)/100)),fmt(final/(1+p/100)),fmt(final)],'Taasta algväärtus kahe järjestikuse teguriga: algväärtus = lõppväärtus ÷ (1+'+p+'/100) ÷ (1−'+q+'/100).');}}
+  if(level===1){for(const base of Array.from({length:40},(_,i)=>100+i*10))for(const p of Array.from({length:20},(_,i)=>5+i*2))for(let phr=0;phr<3;phr++){const part=base*p/100;push({kind:'part-of-whole',base,p,part,phr},Q.reverse[phr].replaceAll('{p}',p).replaceAll('{v}',fmt(part)),base,[fmt(part*100/(p+10)),fmt(part*100/(100-p)),fmt(part)],'Leia tervik: teadaolev osa tuleb jagada protsendimäära kümnendmurruga '+p+'/100.');}}
+  else if(level===2){for(const original of Array.from({length:40},(_,i)=>600+i*10))for(const p of Array.from({length:20},(_,i)=>10+i*2))for(const sign of [-1,1])for(let phr=0;phr<3;phr++){const factor=1+sign*p/100,final=original*factor;const question=sign>0?['Pärast '+p+'% hinnatõusu on hind '+fmt(final)+' eurot. Leia hind enne tõusu.','Väärtus suurenes '+p+'% ja on nüüd '+fmt(final)+'. Leia algväärtus.','Uus väärtus pärast '+p+'% kasvu on '+fmt(final)+'. Kui suur oli algne väärtus?'][phr]:['Pärast '+p+'% allahindlust maksab ese '+fmt(final)+' eurot. Leia hind enne allahindlust.','Hinda vähendati '+p+'% ja tulemuseks saadi '+fmt(final)+'. Leia algväärtus.','Allahindluse järel on hind '+fmt(final)+'. Kui suur oli hind enne '+p+'% vähendamist?'][phr];push({kind:'single-change-reverse',original,p,sign,final,phr},question,fmt(original),[fmt(final/(1-sign*p/100)),fmt(final*factor),fmt(final)],'Pärast muutust: lõppväärtus = algväärtus × '+fmt(factor)+'. Seega algväärtus = '+fmt(final)+' ÷ '+fmt(factor)+'.');}}
+  else{for(const original of Array.from({length:40},(_,i)=>1100+i*10))for(const p of Array.from({length:20},(_,i)=>10+i*2))for(const q of Array.from({length:20},(_,i)=>10+i*2))for(let phr=0;phr<3;phr++){if(p===q)continue;const factor=(1+p/100)*(1-q/100),final=original*factor;const question=['Hinda tõsteti '+p+'% ja seejärel langetati '+q+'%. Lõpphind on '+fmt(final)+' eurot. Leia algne hind.','Pärast järjestikust '+p+'% kasvu ja '+q+'% langust on väärtus '+fmt(final)+'. Leia algväärtus.','Väärtus muutus esmalt +'+p+'% ja seejärel −'+q+'%. Tulemuseks on '+fmt(final)+'. Milline oli algväärtus?'][phr];push({kind:'sequential-reverse',original,p,q,final,phr},question,fmt(original),[fmt(final/(1+(p-q)/100)),fmt(final/(1+p/100)),fmt(final)],'Taasta algväärtus kahe järjestikuse teguriga: algväärtus = lõppväärtus ÷ (1+'+p+'/100) ÷ (1−'+q+'/100).');}}
  } else if(type==='percent-change'){
   if(level===1){
-   for(const n of [80,100,120,150,200,240,300,400,500,600])for(const p of [5,10,15,20,25,30,40,50])for(const sign of [1,-1])for(let phr=0;phr<3;phr++){
+   for(const n of Array.from({length:40},(_,i)=>100+i*10))for(const p of Array.from({length:20},(_,i)=>5+i*2))for(const sign of [1,-1])for(let phr=0;phr<3;phr++){
     const delta=n*p/100,verb=sign>0?'suurenes':'vähenes',question=['Arv '+n+' '+verb+' '+p+'%. Kui suur oli muutuse absoluutne suurus?','Väärtus '+n+' muutus '+(sign>0?'üles':'alla')+' '+p+'%. Leia muutuse suurus ühikutes.','Kui palju muutus '+n+'-ühikuline väärtus '+p+'% võrra?'][phr];
     push({kind:'change-amount',n,p,sign,phr},question,fmt(delta),[fmt(n*(1+sign*p/100)),fmt(n*p/1000),fmt(n)],'Muutuse suurus = algväärtus × protsendimäär = '+n+' × '+p+'/100.');
    }
   } else if(level===2){
-   for(const n of [80,100,120,150,200,240,300,400,500,600])for(const p of [5,10,15,20,25,30,40,50])for(const sign of [1,-1])for(let phr=0;phr<3;phr++){
+   for(const n of Array.from({length:40},(_,i)=>100+i*10))for(const p of Array.from({length:20},(_,i)=>5+i*2))for(const sign of [1,-1])for(let phr=0;phr<3;phr++){
     const result=n*(1+sign*p/100),question=Q.change[phr].replace('{n}',n).replace('{p}',(sign>0?'+':'−')+p);
     push({kind:'new-value',n,p,sign,phr},question,fmt(result),[fmt(n*(1-sign*p/100)),fmt(n*(1+sign*2*p/100)),fmt(n)],'Lõppväärtus = algväärtus × (1 '+(sign>0?'+':'−')+' '+p+'/100) = '+n+' × '+fmt(1+sign*p/100)+'.');
    }
   } else {
-   for(const n of [80,100,120,150,200,240,300,400,500,600])for(const p of [5,10,15,20,25,30,40])for(const sign of [1,-1])for(let phr=0;phr<3;phr++){
+   for(const n of Array.from({length:40},(_,i)=>100+i*10))for(const p of Array.from({length:20},(_,i)=>5+i*2))for(const sign of [1,-1])for(let phr=0;phr<3;phr++){
     const result=n*(1+sign*p/100),direction=sign>0?'suurenes':'vähenes',question=['Väärtus muutus '+n+'-lt '+fmt(result)+'-le. Mitu protsenti see '+direction+'?','Algväärtus oli '+n+' ja uus väärtus '+fmt(result)+'. Leia '+direction+'u protsendimäär.','Väärtus '+n+' muutus väärtuseks '+fmt(result)+'. Kui suur oli suhteline '+direction+'?'][phr];
     push({kind:'recover-rate',n,p,sign,phr,result},question,String(p),[fmt(p*2),fmt(p/2),fmt(p*100/(100+sign*p))],'Protsendimäär = muutuse suurus ÷ algväärtus × 100 = ('+fmt(Math.abs(result-n))+' ÷ '+n+') × 100.');
    }
   }
  } else if(type==='sequential-percent'){
-  const bases=[100,120,150,200,240,300,400,500,600,800];
+  const bases=Array.from({length:60},(_,i)=>100+i*20);
   if(level===1){
    for(const n of bases)for(const p of [5,10,20,25])for(const q of [5,10,20,25])for(let phr=0;phr<3;phr++){
     const first=n*(1+p/100),result=first*(1+q/100);
@@ -104,14 +104,14 @@ function candidates(type,level){
    }
   }
  } else if(type==='ratio'){
-  const totals=level===1?[60,72,80,90,100]:level===2?[120,144,150,180,200]:[240,300,360,420,480];const parts=level===1?[1,2,3]:level===2?[2,3,4,5]:[3,4,5,6];
+  const totals=level===1?Array.from({length:50},(_,i)=>100+i*2):level===2?Array.from({length:50},(_,i)=>300+i*2):Array.from({length:50},(_,i)=>500+i*2);const parts=Array.from({length:10},(_,i)=>i+1);
   for(let n of totals)for(let a of parts)for(let b of parts)for(let phr=0;phr<3;phr++){if(a===b)continue;const v=n*a/(a+b);push({n,a,b,phr},Q.ratio[phr].replaceAll('{n}',n).replaceAll('{a}',a).replaceAll('{b}',b),v,[n*b/(a+b),n/(a+b),n*a/b],'Jaga kogus suhte osade summaga ja korruta esimese suhtearvuga.');}
  } else if(type==='scale'){
-  const scales=level===1?[1000,2000,2500]:level===2?[5000,10000,20000]:[25000,50000];const distances=level===1?[1,2,3]:level===2?[2,3,4,5,6]:[5,6,8,10];
+  const scales=level===1?Array.from({length:30},(_,i)=>(i+1)*1000):level===2?Array.from({length:30},(_,i)=>(i+31)*1000):Array.from({length:30},(_,i)=>(i+61)*1000);const distances=Array.from({length:50},(_,i)=>i+1);
   for(let s of scales)for(let d of distances)for(let phr=0;phr<3;phr++){const v=d*s/100;push({s,d,phr},Q.scale[phr].replaceAll('{s}',s).replaceAll('{d}',d),fmt(v),[fmt(d*s/10),fmt(d*s/1000),fmt(d*s/100*10)],'Mõõtkava 1:s tähendab, et 1 cm joonisel vastab s cm tegelikkuses; teisenda sentimeetrid meetriteks.');}
  } else if(type==='motion'){
   const modes=level===1?['meeting']:level===2?['catch-up']:['river-down','river-up'];
-  for(const mode of modes)for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [30,40,50,60,80,100,120,150])for(let phr=0;phr<3;phr++){
+  for(const mode of modes)for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [20,30,40,50,60,70,80,90,100,120,150,180])for(let phr=0;phr<3;phr++){
    let answer,question;
    if(mode==='meeting'){answer=d-(a+b)*t;if(answer<0)continue;question=['Algvahemaa on '+d+' km. Kaks liikujat lähenevad kiirustega '+a+' ja '+b+' km/h. Kui kaugel nad on '+t+' tunni pärast?','Kaks liikujat alustavad '+d+' km kauguselt ja liiguvad teineteisele vastu kiirustega '+a+' ja '+b+' km/h. Leia vahemaa '+t+' tunni pärast.','Leia kahe liikuva objekti vahemaa pärast '+t+' tundi, kui algvahemaa on '+d+' km ning kiirused '+a+' ja '+b+' km/h.'][phr];}
    else if(mode==='catch-up'){if(a<=b)continue;answer=d-(a-b)*t;if(answer<0)continue;question=['Kaks liikurit sõidavad samas suunas. Kiirem alustab '+d+' km aeglasemast tagapool. Nende kiirused on vastavalt '+a+' ja '+b+' km/h. Kui suur on vahemaa '+t+' tunni pärast?','Kiirem liikur alustab '+d+' km aeglasemast tagapool ja sõidab temaga samas suunas. Kiirused on '+a+' ja '+b+' km/h. Kui suur on vahe '+t+' tunni pärast?','Kaks liikurit liiguvad samas suunas ning nende algvahemaa on '+d+' km. Tagapool oleva kiirema kiirus on '+a+' km/h, eespool oleva aeglasema kiirus '+b+' km/h. Leia vahemaa '+t+' tunni pärast.'][phr];}
@@ -119,10 +119,10 @@ function candidates(type,level){
    push({mode,a,b,t,d,phr},question,fmt(answer),[],'Kohtumisel liida kiirused; jälitamisel lahuta kiirused. Jõe pärivoolu korral liida voolu kiirus ja vastuvoolu korral lahuta see paadi kiirusest.');
   }
  } else if(type==='average-speed'){
-  const speeds=level===1?[12,15,20,24,30,36]:level===2?[40,45,48,50,60,72]:[80,90,100,120,150,180,200];
+  const speeds=level===1?Array.from({length:40},(_,i)=>10+i):level===2?Array.from({length:40},(_,i)=>50+i):Array.from({length:40},(_,i)=>90+i);
   for(let a of speeds)for(let b of speeds)for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
  } else if(type==='work'){
-  const times=[2,3,4,5,6,8,10,12,15,20];
+  const times=Array.from({length:70},(_,i)=>i+2);
   if(level===1){
    for(const a of times)for(const b of times)for(let phr=0;phr<3;phr++){if(a===b)continue;const rate=1/a+1/b;push({kind:'combined-rate',a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),frac(a+b,a*b),[frac(1,a),frac(1,b),frac(1,a+b)],'Ühise töö tunnitöö = A tunnitöö + B tunnitöö = 1/'+a+' + 1/'+b+' = ('+a+'+'+b+')/('+a+'×'+b+') = '+frac(a+b,a*b)+'.');}
   } else if(level===2){
@@ -139,7 +139,7 @@ function candidates(type,level){
    }
   }
  } else if(type==='mixture'){
-  const volumes=level===1?[1,2,3]:level===2?[4,5,6]:[7,8];const concentrations=level===1?[5,10,15,20,25,30]:level===2?[10,15,20,25,30,35,40,45]:[15,20,25,30,35,40,45,50,55,60];
+  const volumes=level===1?Array.from({length:6},(_,i)=>i+1):level===2?Array.from({length:6},(_,i)=>i+7):Array.from({length:6},(_,i)=>i+13);const concentrations=Array.from({length:36},(_,i)=>i+5);
   for(let va of volumes)for(let vb of volumes)for(let ca of concentrations)for(let cb of concentrations)for(let phr=0;phr<3;phr++){if(cb<=ca)continue;
    const answer=(va*ca+vb*cb)/(va+vb);
    const question=['Segatakse '+va+' l '+ca+'% lahust ja '+vb+' l '+cb+'% lahust. Leia saadud segu kontsentratsioon.','Kaks lahust kontsentratsioonidega '+ca+'% ja '+cb+'% segatakse vahekorras '+va+':'+vb+'. Kui suur on segu kontsentratsioon?','Segu valmistatakse '+va+' liitrist '+ca+'% lahusest ja '+vb+' liitrist '+cb+'% lahusest. Arvuta lõplik protsent.'][phr];
@@ -147,19 +147,19 @@ function candidates(type,level){
   }
  } else if(type==='numeric-sequence'){
   const phrase=Q.sequence;
-  if(level===1)for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+  if(level===1)for(let start=1;start<=100;start++)for(let step=2;step<=20;step++)for(let variant=0;variant<3;variant++){
    const arr=Array.from({length:5},(_,i)=>start+i*step),next=start+5*step;
    push({kind:'arithmetic',start,step,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+step,next-step,arr[4]+step+1],'Aritmeetilises jadas liidetakse iga kord sama arv.');
   }
-  if(level===1)for(let start=1;start<=30;start++)for(let variant=0;variant<3;variant++){
+  if(level===1)for(let start=1;start<=100;start++)for(let variant=0;variant<3;variant++){
    const ratio=variant===1?2:3,arr=Array.from({length:5},(_,i)=>start*ratio**i),next=start*ratio**5;
    push({kind:'geometric',start,ratio,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next*ratio,next/ratio,arr[4]+ratio],'Geomeetrilises jadas korrutatakse iga liige sama teguriga.');
   }
-  if(level===2)for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+  if(level===2)for(let start=1;start<=100;start++)for(let step=2;step<=20;step++)for(let variant=0;variant<3;variant++){
    const arr=[start,start+step,start+step+1,start+2*step+1,start+2*step+2],next=start+3*step+2;
    push({kind:'alternating',start,step,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+step,next-1,arr[4]+step],'Jada sisaldab kahte vahelduvat sammu.');
   }
-  if(level===2)for(let start=1;start<=20;start++)for(let step=2;step<=8;step++)for(let variant=0;variant<3;variant++){
+  if(level===2)for(let start=1;start<=100;start++)for(let step=2;step<=20;step++)for(let variant=0;variant<3;variant++){
    let x0=start,d=step,arr=[x0];for(let i=0;i<4;i++){x0+=d;arr.push(x0);d+=step;}const next=x0+d;
    push({kind:'growing-difference',start,step,variant,arr},phrase[variant].replace('{seq}',arr.join(', ')),next,[next+step,next-step,arr[4]+step],'Vahed kasvavad iga sammuga sama suuruse võrra.');
   }
@@ -174,7 +174,7 @@ function candidates(type,level){
  } else if(type==='numeric-odd'){
   const phrases=['Milline arv ei sobi arvjada reegliga?','Leia arv, mis rikub jada seaduspära.','Üks arv on jadasse ekslikult lisatud. Milline?'];
   const kinds=level===1?['arithmetic']:level===2?['geometric']:['growing-difference'];
-  for(const kind of kinds)for(let start=2;start<=20;start++)for(let step=2;step<=8;step++)for(let oddIndex=0;oddIndex<5;oddIndex++)for(let phr=0;phr<3;phr++){
+  for(const kind of kinds)for(let start=2;start<=100;start++)for(let step=2;step<=20;step++)for(let oddIndex=0;oddIndex<5;oddIndex++)for(let phr=0;phr<3;phr++){
    let arr=[];
    if(kind==='arithmetic')arr=Array.from({length:5},(_,i)=>start+i*step);
    if(kind==='geometric'){const ratio=step%2?2:3;arr=Array.from({length:5},(_,i)=>start*ratio**i);}
@@ -199,11 +199,37 @@ function capacity(type,level){
  const counts=[...groups.values()];
  return {type,level,total:a.length,unique:groups.size,semanticTasks:groups.size,promptVariants:a.length-groups.size,maxVariantsPerTask:Math.max(0,...counts.map(n=>n-1))};
 }
+function difficultyFeatures(item){
+ const p=item.params||{},nums=[];
+ const walk=(v,k='')=>{if(typeof v==='number'&&Number.isFinite(v)&&!/(?:level|ask|phr|phase|index|variant|seed|shapeIndex|orientationStep)/i.test(k))nums.push(Math.abs(v));else if(Array.isArray(v))v.forEach(x=>walk(x,k));else if(v&&typeof v==='object')Object.entries(v).forEach(([key,value])=>walk(value,key));};
+ walk(p);
+ const magnitude=nums.length?nums.reduce((s,n)=>s+Math.log1p(n),0)/nums.length:0;
+ const answer=Number(item.answer),choices=(item.choices||[]).map(Number).filter(Number.isFinite);
+ const gaps=choices.filter(v=>Number.isFinite(answer)&&v!==answer).map(v=>Math.abs(v-answer)/(1+Math.abs(answer)));
+ const proximity=gaps.length?1/(1+Math.min(...gaps)):0.5;
+ const steps=Math.max(1,Number(p.steps)||0,Array.isArray(p.chain)?p.chain.length:0,Array.isArray(p.pattern)?Math.max(1,p.pattern.length-1):0,Array.isArray(p.components)?p.components.length:0);
+ return {magnitude,proximity,steps,raw:0.35*magnitude+0.35*proximity+0.30*steps};
+}
+const DIFFICULTY_RANK_CACHE=new WeakMap();
+function difficultyRanks(pool){
+ if(DIFFICULTY_RANK_CACHE.has(pool))return DIFFICULTY_RANK_CACHE.get(pool);
+ const rows=pool.map((item,index)=>({item,index,features:difficultyFeatures(item)}));
+ const groups=new Map();
+ rows.forEach(row=>{const level=Number(row.item.level||row.item.params?.level||1);if(!groups.has(level))groups.set(level,[]);groups.get(level).push(row);});
+ for(const [level,group] of groups){
+  let lo=Infinity,hi=-Infinity;for(const row of group){if(row.features.raw<lo)lo=row.features.raw;if(row.features.raw>hi)hi=row.features.raw;}
+  group.forEach(x=>{x.localScore=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);x.score=Math.round(((Math.max(1,Math.min(3,level))-1)*100+x.localScore)/3);});
+ }
+ rows.sort((a,b)=>a.score-b.score||a.index-b.index);
+ DIFFICULTY_RANK_CACHE.set(pool,rows);
+ return rows;
+}
 function generate(data,{type,level=1}={}){
  const actualLevel=level===0?1+Math.floor(Math.random()*3):level;
- const all=candidates(type,actualLevel),journal=data.curriculumGeneratorJournal||(data.curriculumGeneratorJournal=[]),used=new Set(journal.flatMap(x=>[x.hash,x.semanticHash].filter(Boolean)));
+ const all=candidates(type,actualLevel),journal=data.curriculumGeneratorJournal||(data.curriculumGeneratorJournal=[]),used=new Set([...journal.flatMap(x=>[x.hash,x.semanticHash].filter(Boolean)),...(data.diagnosticReservedHashes||[])]);
  const signatures=x=>({paramHash:hash(JSON.stringify(semanticParams(type,x.params))),semanticHash:hash(JSON.stringify([type,semanticParams(type,x.params),String(x.answer),x.choices.map(String).sort()]))});
  const avail=shuffle(all.filter(x=>{const h=signatures(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
+ const difficultyOrder=difficultyRanks(all);const rankByItem=new Map(difficultyOrder.map((row,index)=>[row.item,index]));avail.sort((a,b)=>rankByItem.get(a)-rankByItem.get(b));
  if(!avail.length)throw Error('PARAMETER_SPACE_EXHAUSTED:'+type);
  const raw=avail[0];
  const {paramHash:h,semanticHash}=signatures(raw),answer=String(raw.answer),allOptions=shuffle([answer,...raw.choices.map(String).filter(x=>x!==answer).slice(0,3)]);
@@ -212,7 +238,8 @@ function generate(data,{type,level=1}={}){
  const pos=state.bag.pop(),options=[...allOptions.filter(x=>x!==answer)];options.splice(pos,0,answer);
  state.counts[pos]=(state.counts[pos]||0)+1;
  journal.push({hash:h,semanticHash,type,level:raw.level,issuedAt:new Date().toISOString()});
- return {...raw,hash:h,id:'tu-'+h+'-'+journal.length,options:options.map((value,i)=>({value,label:value})),correctPosition:pos,skill:type};
+ const difficulty=difficultyRanks(all).findIndex(row=>row.item===raw);
+ return {...raw,hash:h,paramHash:h,semanticHash,id:'tu-'+h+'-'+journal.length,options:options.map((value,i)=>({value,label:value})),correctPosition:pos,skill:type,difficulty:{score:difficultyRanks(all)[difficulty]?.score??50,rank:difficulty+1,total:all.length}};
 }
 function explainDistractor(item,selected){
  const p=item.params||{},v=Number(selected),eq=x=>Number.isFinite(x)&&Math.abs(v-x)<1e-8;
@@ -276,5 +303,7 @@ function explainDistractor(item,selected){
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
 const TYPES=['percent','reverse-percent','percent-change','sequential-percent','ratio','scale','motion','average-speed','work','mixture','numeric-sequence','numeric-odd'];
-window.TUCurriculumGenerator={TYPES,candidates,capacity,generate,hash,explainDistractor};
+const providerApi={TYPES,candidates,capacity,generate,hash,explainDistractor,difficultyFeatures,difficultyRanks};
+if(typeof module==='object'&&module.exports)module.exports=providerApi;
+if(typeof globalThis!=='undefined')globalThis.TUCurriculumGenerator=providerApi;
 })();
