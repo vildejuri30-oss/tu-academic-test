@@ -2,5 +2,5 @@
   "version": "0.4.108",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.108: Wave 3 package B adds four algebra families (fraction operations, linear equations, power laws, linear inequalities), 500 semantic tasks per level per family, integrated into mixed mode and generator API. Validation in progress; storage schema unchanged."
+  "notes": "v0.4.108: Wave 3 package B adds four algebra families (fraction operations, linear equations, power laws, linear inequalities), 1,500 semantic tasks per level and 4,500 per family, integrated into mixed mode and generator API. CI validation in progress; storage schema unchanged."
 }
