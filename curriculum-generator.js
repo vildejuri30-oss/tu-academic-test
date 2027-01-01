@@ -239,7 +239,7 @@ function generate(data,{type,level=1}={}){
  state.counts[pos]=(state.counts[pos]||0)+1;
  journal.push({hash:h,semanticHash,type,level:raw.level,issuedAt:new Date().toISOString()});
  const difficulty=difficultyRanks(all).findIndex(row=>row.item===raw);
- return {...raw,hash:h,id:'tu-'+h+'-'+journal.length,options:options.map((value,i)=>({value,label:value})),correctPosition:pos,skill:type,difficulty:{score:difficultyRanks(all)[difficulty]?.score??50,rank:difficulty+1,total:all.length}};
+ return {...raw,hash:h,paramHash:h,semanticHash,id:'tu-'+h+'-'+journal.length,options:options.map((value,i)=>({value,label:value})),correctPosition:pos,skill:type,difficulty:{score:difficultyRanks(all)[difficulty]?.score??50,rank:difficulty+1,total:all.length}};
 }
 function explainDistractor(item,selected){
  const p=item.params||{},v=Number(selected),eq=x=>Number.isFinite(x)&&Math.abs(v-x)<1e-8;
