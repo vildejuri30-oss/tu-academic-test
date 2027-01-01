@@ -1490,3 +1490,17 @@ Candidate counts: 270 / 729 / 600. Exact rendered cross-level overlap: 0/0/0. In
 Full 105-pool regression: 146954 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Remaining exact cross-level overlap families: underdetermined (2/0/0), matching (288/0/0). These remain open and are not claimed fixed.
 
 Version v0.4.85. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
+
+
+## v0.4.86 — matching clue-logic progression
+
+Reworked `matching` so levels differ in both clue logic and assignment-space size:
+- L1: 4 people / 4 cities; positive assignment clues only. Learner deduces the remaining resident by one-to-one elimination.
+- L2: 4 people / 4 cities; at least two negative exclusion clues, alongside positive clues.
+- L3: 5 people / 5 cities; at least three negative exclusion clues, alongside positive clues.
+
+Candidate counts: 288 / 288 / 1,800. Exact rendered cross-level overlap: 0/0/0. Every generated clue set was independently checked by brute-force enumeration of all city permutations: unique full solution 100%; target answer correct 100%; ambiguity 0. Four-option distinctness failures 0; within-pool complete duplicates 0; feedback errors 0.
+
+Full 105-pool regression: 146954 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Remaining exact cross-level overlap: `underdetermined` (2/0/0). This family remains open.
+
+Version v0.4.86. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
