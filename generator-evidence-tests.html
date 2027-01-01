@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TÜ Academic Test — Generator Evidence Tests</title>
+<style>
+:root{font:15px/1.5 system-ui,sans-serif;color:#17243a;background:#f4f8fd}
+body{max-width:1100px;margin:28px auto;padding:0 16px}
+h1{font-size:26px}.panel{background:#fff;border:1px solid #dce6f2;border-radius:14px;padding:16px;margin:14px 0}
+button{border:0;border-radius:9px;padding:10px 15px;background:#1264d8;color:#fff;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:right;padding:6px;border-bottom:1px solid #edf1f6}td:first-child,th:first-child{text-align:left}
+.pass{color:#137a45}.fail{color:#b42318}.muted{color:#66758b}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#svg-stage{position:absolute;left:-10000px;top:-10000px;width:1px;height:1px;overflow:hidden}
+</style>
+<script src="./generator.js"></script><script src="./curriculum-generator.js"></script><script src="./advanced-generator.js"></script>
+</head>
+<body>
+<h1>Generator evidence suite</h1>
+<p class="muted">Exhaustive enumeration of the active 35 generator families. Phrase-only parameters are excluded from semantic capacity. Reflection and symmetry checks inspect the actual SVG geometry. No learner storage is accessed.</p>
+<div class="panel"><button id="run">Run exhaustive evidence checks</button> <span id="status" class="muted">Not run</span><div id="summary"></div></div>
+<div class="panel"><h2>Semantic capacity</h2><div id="capacity">Not run</div></div>
+<div class="panel"><h2>Reflection and symmetry</h2><div id="visual">Not run</div></div>
+<div class="panel"><h2>Machine-readable report</h2><pre id="json">Not run</pre></div>
+<div id="svg-stage" aria-hidden="true"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function assert(v,m){if(!v)throw new Error(m);}
+const groups=[
+ {name:'M03',api:()=>M03Generator,types:()=>M03Generator.TYPES},
+ {name:'MATH',api:()=>TUCurriculumGenerator,types:()=>TUCurriculumGenerator.TYPES},
+ {name:'ADV',api:()=>TUAdvancedGenerator,types:()=>TUAdvancedGenerator.TYPES}
+];
+function parseSvg(markup){
+ const doc=new DOMParser().parseFromString(markup,'image/svg+xml');
+ assert(!doc.querySelector('parsererror'),'Malformed SVG');
+ const svg=doc.documentElement;svg.setAttribute('width','100');svg.setAttribute('height','100');
+ $('svg-stage').appendChild(svg);
+ const g=svg.querySelector('g'),matrix=g&&g.transform&&g.transform.baseVal.consolidate()?g.transform.baseVal.consolidate().matrix:new DOMMatrix();
+ const apply=([x,y])=>[matrix.a*x+matrix.c*y+matrix.e,matrix.b*x+matrix.d*y+matrix.f];
+ const polygons=[...svg.querySelectorAll('polygon')].map(el=>el.getAttribute('points').trim().split(/\s+/).map(s=>s.split(',').map(Number)).map(apply));
+ const paths=[...svg.querySelectorAll('path')].flatMap(el=>parsePath(el.getAttribute('d')).map(apply));
+ const lines=[...svg.querySelectorAll('line')].map(el=>({x1:+el.getAttribute('x1'),y1:+el.getAttribute('y1'),x2:+el.getAttribute('x2'),y2:+el.getAttribute('y2')}));
+ const result={svg,polygons,paths,lines,allPoints:[...polygons.flat(),...paths]};
+ svg.remove();return result;
+}
+function parsePath(d){
+ const t=d.match(/[MLHVZ]|-?(?:\d+\.?\d*|\.\d+)/g)||[];let i=0,x=0,y=0,out=[];
+ while(i<t.length){const c=t[i++];if(c==='M'||c==='L'){x=+t[i++];y=+t[i++];out.push([x,y]);}else if(c==='H'){x=+t[i++];out.push([x,y]);}else if(c==='V'){y=+t[i++];out.push([x,y]);}}
+ return out;
+}
+const round=p=>p.map(x=>+x.toFixed(3));
+const pointKey=p=>round(p).join(',');
+const pointSet=ps=>ps.map(pointKey).sort().join('|');
+const edgeKey=(a,b)=>[pointKey(a),pointKey(b)].sort().join('|');
+function reflected([x,y],angle,cx=50,cy=50){const r=angle*Math.PI/180,c=Math.cos(2*r),s=Math.sin(2*r);x-=cx;y-=cy;return [cx+c*x+s*y,cy+s*x-c*y];}
+function polygonEdges(polys){return polys.flatMap(poly=>poly.map((p,i)=>[p,poly[(i+1)%poly.length]]));}
+function independentAxes(polys){
+ const edges=polygonEdges(polys),base=new Set(edges.map(([a,b])=>edgeKey(a,b))),found=[];
+ for(let a=0;a<180;a++){const moved=new Set(edges.map(([p,q])=>edgeKey(reflected(p,a),reflected(q,a))));if(moved.size===base.size&&[...base].every(k=>moved.has(k)))found.push(a);}
+ return found;
+}
+function canonicalGeometry(polys){
+ if(!polys.length)return '';
+ let best=null;
+ for(const poly of polys)for(let i=0;i<poly.length;i++)for(const mirror of [1,-1]){
+  const p=poly[i],q=poly[(i+1)%poly.length],ang=-Math.atan2(q[1]-p[1],(q[0]-p[0])*mirror),co=Math.cos(ang),si=Math.sin(ang);
+  const transformed=polys.map(P=>P.map(([x,y])=>{x*=mirror;return [co*x-si*y,si*x+co*y];}));
+  const minX=Math.min(...transformed.flat().map(p=>p[0])),minY=Math.min(...transformed.flat().map(p=>p[1]));
+  const sig=transformed.map(P=>{const pts=P.map(([x,y])=>[+(x-minX).toFixed(3),+(y-minY).toFixed(3)]),variants=[];for(let rev=0;rev<2;rev++)for(let j=0;j<pts.length;j++){const a=rev?[...pts].reverse():pts;variants.push(a.slice(j).concat(a.slice(0,j)).map(pointKey).join(';'));}return variants.sort()[0];}).sort().join('|');
+  if(best===null||sig<best)best=sig;
+ }
+ return best;
+}
+function semanticKey(group,type,raw){
+ const p={...(raw.params||{})};
+ for(const k of ['type','level','ask','phr','phrase','wording','form'])delete p[k];
+ if(group==='M03'&&type==='counting'){
+  if(raw.level===1)delete p.variant;
+  if(raw.level===2)p.construct=Number(raw.params.ask)<3?'count-shapes':'sum-sides';
+  if(raw.level===3)p.construct=['intersection-count','inner-segment-count','closed-mark-count'][raw.params.ask];
+ }
+ if(group==='M03'&&type==='odd-one-out')delete p.rotation;
+ if(group==='M03'&&type==='composite-counting')delete p.rot;
+ if(group==='M03'&&type==='symmetry'){
+  const markup=(raw.question.match(/<svg[\s\S]*?<\/svg>/)||[])[0],geom=parseSvg(markup).polygons;
+  return canonicalGeometry(geom)+'|axes='+raw.answer;
+ }
+ return JSON.stringify(p);
+}
+function capacity(){
+ const rows=[];let rawTotal=0,semanticTotal=0;
+ for(const group of groups){const api=group.api();for(const type of group.types()){
+  const raw=[],semantic=[];
+  for(const level of [1,2,3]){const pool=api.candidates(type,level),keys=new Set(pool.map(x=>semanticKey(group.name,type,x)));raw.push(pool.length);semantic.push(keys.size);rawTotal+=pool.length;semanticTotal+=keys.size;}
+  rows.push({group:group.name,type,raw,semantic,total:semantic.reduce((a,b)=>a+b,0)});
+ }}
+ assert(rows.length===35,'Expected exactly 35 active generator families; found '+rows.length);
+ return {rows,rawTotal,semanticTotal};
+}
+function visualAudit(){
+ let reflectionChecked=0,reflectionDefects=0,reflectionOptionCollisions=0,symmetryChecked=0,symmetryDefects=0;
+ const reflectionExamples=[],symmetryExamples=[];
+ for(const level of [1,2,3])for(const raw of M03Generator.candidates('reflection',level)){
+  reflectionChecked++;
+  const sourceMarkup=(raw.question.match(/<svg[\s\S]*?<\/svg>/)||[])[0];assert(sourceMarkup,'Reflection task has no source SVG');
+  const source=parseSvg(sourceMarkup),axis=raw.params.axisAngle,line=source.lines[0];
+  const lineAngle=(Math.atan2(line.y2-line.y1,line.x2-line.x1)*180/Math.PI+180)%180;
+  const item=M03Generator.makeItem(raw),options=item.options,correct=options.find(o=>String(o.value)===String(raw.answer));
+  let defect=[];
+  if(Math.abs(lineAngle-axis)>0.001)defect.push('axis-line-angle');
+  if(Math.abs((line.x1+line.x2)/2-50)>0.001||Math.abs((line.y1+line.y2)/2-50)>0.001)defect.push('axis-line-centre');
+  const expected=source.allPoints.map(p=>reflected(p,axis)),actual=parseSvg(correct.svg).allPoints;
+  if(pointSet(expected)!==pointSet(actual))defect.push('correct-image-not-reflection');
+  const visualOptions=options.map(o=>pointSet(parseSvg(o.svg).allPoints));
+  if(new Set(visualOptions).size!==4){reflectionOptionCollisions++;defect.push('visual-option-collision');}
+  if(defect.length){reflectionDefects++;if(reflectionExamples.length<10)reflectionExamples.push({level,params:raw.params,defect});}
+ }
+ for(const level of [1,2,3])for(const raw of M03Generator.candidates('symmetry',level)){
+  symmetryChecked++;
+  const markup=(raw.question.match(/<svg[\s\S]*?<\/svg>/)||[])[0];assert(markup,'Symmetry task has no SVG');
+  const polys=parseSvg(markup).polygons,found=independentAxes(polys),declared=raw.params.axisAngles||[];
+  if(found.join(',')!==declared.join(',')||String(found.length)!==String(raw.answer)){
+   symmetryDefects++;if(symmetryExamples.length<10)symmetryExamples.push({level,params:raw.params,answer:raw.answer,found});
+  }
+ }
+ return {reflection:{space:reflectionChecked,checked:reflectionChecked,defects:reflectionDefects,optionCollisions:reflectionOptionCollisions,examples:reflectionExamples},symmetry:{space:symmetryChecked,checked:symmetryChecked,defects:symmetryDefects,examples:symmetryExamples}};
+}
+function run(){
+ try{
+  $('status').textContent='Running exhaustive enumeration…';
+  const cap=capacity(),visual=visualAudit(),report={generatedAt:new Date().toISOString(),branch:'feature/attempt-review-statistics',activeFamilies:cap.rows.length,rawCandidates:cap.rawTotal,semanticTasks:cap.semanticTotal,capacities:cap.rows,visual};
+  $('capacity').innerHTML='<p><b>'+cap.semanticTotal.toLocaleString()+'</b> semantic tasks from '+cap.rawTotal.toLocaleString()+' raw candidates.</p><table><thead><tr><th>Family</th><th>L1 raw/semantic</th><th>L2 raw/semantic</th><th>L3 raw/semantic</th><th>Semantic total</th></tr></thead><tbody>'+cap.rows.map(r=>'<tr><td>'+r.group+' / '+r.type+'</td>'+r.raw.map((n,i)=>'<td>'+n+' / '+r.semantic[i]+'</td>').join('')+'<td>'+r.total+'</td></tr>').join('')+'</tbody></table>';
+  $('visual').innerHTML='<p>Reflection: '+visual.reflection.checked+' / '+visual.reflection.space+' checked; defects '+visual.reflection.defects+'; visual option collisions '+visual.reflection.optionCollisions+'.</p><p>Symmetry: '+visual.symmetry.checked+' / '+visual.symmetry.space+' checked; defects '+visual.symmetry.defects+'. Axis search: all integer angles 0°–179° for every rendered figure.</p>';
+  $('json').textContent=JSON.stringify(report,null,2);
+  const fails=visual.reflection.defects+visual.symmetry.defects;
+  $('status').textContent=fails?'Completed with '+fails+' visual defects':'All checks passed';
+  $('status').className=fails?'fail':'pass';
+  $('summary').innerHTML='<h3 class="'+(fails?'fail':'pass')+'">'+(fails?'Defects found':'PASS')+'</h3><p>35 families · '+cap.semanticTotal.toLocaleString()+' semantic tasks · reflection '+visual.reflection.checked+' checked · symmetry '+visual.symmetry.checked+' checked.</p>';
+  window.__GENERATOR_EVIDENCE__=report;
+ }catch(e){$('status').textContent='FAILED: '+(e.message||e);$('status').className='fail';$('json').textContent=e.stack||String(e);}
+}
+$('run').addEventListener('click',run);
+</script>
+</body></html>
