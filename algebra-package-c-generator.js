@@ -22,11 +22,11 @@ function candidates(type,level){
   }
  }else if(type==='powers-roots'){
   outer:for(let base=2;base<=30;base++)for(let exponent=2;exponent<=8;exponent++)for(let factor=2;factor<=15;factor++){
-   const value=base**exponent,p={base,exponent,factor,value};
+   const n=base**exponent*factor,p={base,exponent,factor,n};
    let answer,wrong,question,explanation,kind;
-   if(level===1){kind='integer-root';const n=base*factor;answer=String(n);wrong=[String(n+base),String(n-factor),String(base**2)].filter(x=>x!==answer);question='Leia ruutjuur arvust '+(n*n)+'.';explanation='√'+(n*n)+' = '+n+', sest '+n+'² = '+(n*n)+'.';}
-   else if(level===2){kind='power-product';answer=String(base**exponent*factor);wrong=[String(base**(exponent+1)*factor),String(base**exponent+factor),String(base**(exponent-1)*factor)].filter(x=>x!==answer);question='Lihtsusta avaldis '+base+'^'+exponent+' · '+factor+'.';explanation='Arvuta aste esmalt: '+base+'^'+exponent+' = '+value+'. Korruta '+factor+'-ga: '+answer+'.';}
-   else {kind='root-power';const n=base*factor;answer=String(n**2);wrong=[String(n),String(n**3),String((n+1)**2)];question='Leia väärtus: (√'+(n*n)+')².';explanation='Ruutjuur ja ruutu tõstmine tühistavad teineteist: (√'+(n*n)+')² = '+n+'² = '+answer+'.';}
+   if(level===1){kind='integer-root';answer=String(n);wrong=[String(n+factor),String(n-factor),String(base**exponent)];question='Leia ruutjuur arvust '+(n*n)+'.';explanation='√'+(n*n)+' = '+n+', sest '+n+'² = '+(n*n)+'.';}
+   else if(level===2){kind='power-product';answer=String(n);wrong=[String(base**(exponent+1)*factor),String(base**exponent+factor),String(base**(exponent-1)*factor)];question='Lihtsusta avaldis '+base+'^'+exponent+' · '+factor+'.';explanation='Arvuta aste esmalt: '+base+'^'+exponent+' = '+(base**exponent)+'. Korruta '+factor+'-ga: '+answer+'.';}
+   else {kind='root-power';const powered=n**2;answer=String(powered);wrong=[String(n),String(n**3),String((n+1)**2)];question='Leia väärtus: (√'+powered+')².';explanation='Ruutjuur ja ruutu tõstmine tühistavad teineteist: (√'+powered+')² = '+n+'² = '+answer+'.';}
    push(make(type,level,p,question,answer,wrong,explanation));if(out.length>=1500)break outer;
   }
  }else if(type==='compound-interest'){
@@ -44,7 +44,7 @@ function candidates(type,level){
    let answer,wrong,question,explanation,kind;
    if(level===1){kind='current-age';answer=String(older);wrong=[String(younger),String(older+years),String(younger+years)];question='Noorem inimene on '+younger+'-aastane. Vanem on temast '+gap+' aastat vanem. Kui vana on vanem inimene?';explanation='Vanema vanus = '+younger+' + '+gap+' = '+older+' aastat.';}
    else if(level===2){kind='future-age-sum';answer=String(younger+years+older+years);wrong=[String(younger+older),String(younger+older+years),String(younger+years+older)];question='Praegu on noorem '+younger+'- ja vanem '+older+'-aastane. Kui suur on nende vanuste summa '+years+' aasta pärast?';explanation='Mõlemad vananevad '+years+' aastat: ('+younger+' + '+years+') + ('+older+' + '+years+') = '+answer+'.';}
-   else {kind='age-equation';const x=younger+years,y=older+years;answer=String(x);wrong=[String(y),String(x+gap),String(x-years)];question='Praegu on vanem inimene '+gap+' aastat nooremast vanem. '+years+' aasta pärast on nende vanuste summa '+(x+y)+'. Kui vana on praegu noorem inimene?';explanation='Olgu noorema praegune vanus x. Siis (x + '+years+') + (x + '+gap+' + '+years+') = '+(x+y)+'. Seega x = '+younger+'.';}
+   else {kind='age-equation';const x=younger+years,y=older+years;answer=String(younger);wrong=[String(older),String(younger+gap),String(younger+years)];question='Praegu on vanem inimene '+gap+' aastat nooremast vanem. '+years+' aasta pärast on nende vanuste summa '+(x+y)+'. Kui vana on praegu noorem inimene?';explanation='Olgu noorema praegune vanus x. Siis (x + '+years+') + (x + '+gap+' + '+years+') = '+(x+y)+'. Seega x = '+younger+'.';}
    push(make(type,level,p,question,answer,wrong,explanation));if(out.length>=1500)break outer;
   }
  }
