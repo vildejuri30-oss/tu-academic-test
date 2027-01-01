@@ -7,19 +7,20 @@ const ADV=require('./advanced-generator.js');
 const DATA=require('./data-package-a-generator.js');
 const ALG=require('./algebra-package-b-generator.js');
 const DATA_B=require('./data-package-b-generator.js');
+const DATA_C=require('./data-package-c-generator.js');
 const index=fs.readFileSync('index.html','utf8');
 const blocks={
- data:['data-graph','graph-assertion',...DATA.TYPES,...DATA_B.TYPES],
+ data:['data-graph','graph-assertion',...DATA.TYPES,...DATA_B.TYPES,...DATA_C.TYPES],
  math:[...CUR.TYPES,...ALG.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
  figures:[...M03.TYPES]
 };
-const all=[...M03.TYPES,...CUR.TYPES,...ADV.TYPES,...DATA.TYPES,...DATA_B.TYPES,...ALG.TYPES];
-assert.equal(all.length,48,'expected 48 active generator families');
+const all=[...M03.TYPES,...CUR.TYPES,...ADV.TYPES,...DATA.TYPES,...DATA_B.TYPES,...DATA_C.TYPES,...ALG.TYPES];
+assert.equal(all.length,52,'expected 48 active generator families');
 const assigned=Object.values(blocks).flat();
-assert.equal(assigned.length,48,'each family must appear exactly once');
+assert.equal(assigned.length,52,'each family must appear exactly once');
 assert.equal(new Set(assigned).size,48,'block assignment must not overlap');
 assert.deepEqual([...assigned].sort(),[...all].sort(),'every active family must be assigned');
-assert.equal(blocks.data.length,10);
+assert.equal(blocks.data.length,14);
 assert.equal(blocks.math.length,23);
 assert.equal(blocks.figures.length,15);
 const schedulerSource=index.match(/function mixedBlockSequence\(count\)\{[\s\S]*?\n\}/);
@@ -37,4 +38,4 @@ for(const n of [5,7,10,14,21,40]){
 assert.match(index,/const forecast=genSessionType!=='mixed'&&genSessionType!=='diagnostic-d0'&&\(q\.type==='matrix'\|\|q\.type==='analogy'\)/,'mixed and D0 modes must use the same four-option renderer for all families');
 assert.match(index,/function makeGeneratorItem\(d,type,level,mixedBlock\)/,'mixed mode must select from the scheduled official block');
 assert.match(index,/function mixedBlockSequence\(count\)/);
-console.log(JSON.stringify({families:48,blocks:{data:10,math:23,figures:15},weights:'2:3:2',testedLengths:[7,14,21,40],uniformAnswerCard:true,overlap:0},null,2));
+console.log(JSON.stringify({families:52,blocks:{data:14,math:23,figures:15},weights:'2:3:2',testedLengths:[7,14,21,40],uniformAnswerCard:true,overlap:0},null,2));
