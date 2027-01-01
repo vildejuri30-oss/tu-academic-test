@@ -1782,3 +1782,9 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Added permanent CI checks across every active provider family and level, including post-format option uniqueness, answer membership, scalar/coordinate precision, exact fraction preservation, and static assertions that mixed mode and retry mode use the shared formatter.
 - The final acceptance sampler now audits formatted options as displayed by the app. Storage key `tu-academic-test-data-v1` and schema `minimumDataSchema: 1` are unchanged.
 - Validation: pending current-head CI and full 61-family final-acceptance/exhaustion audit.
+
+### Point 6 reporting requirement — dedicated acceptance row
+
+| Control | Implementation | Permanent verification |
+|---|---|---|
+| **Global answer-format contract** | Shared formatter for all active families, direct mode, mixed mode, and error-review retries; one numeric precision per four-option task; exact fractions preserved. | `answer-format-tests.js` runs in CI; `mixed-mode-tests.js` checks the PWA script load, offline cache, and direct/mixed/retry integration. |
