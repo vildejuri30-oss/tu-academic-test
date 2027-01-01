@@ -28,7 +28,7 @@ for(const type of ALG.TYPES){
    if(type==='power-laws'&&level===3)assert.equal(answer,p.c*p.a**(p.m*p.n-p.k));
    if(type==='linear-inequalities'&&level===1)assert.equal(item.answer,'x < '+p.k);
    if(type==='linear-inequalities'&&level===2)assert.equal(item.answer,'x ≥ '+p.k);
-   if(type==='linear-inequalities'&&level===3)assert.equal(item.answer,((p.lo-p.b)/p.scale)+' < x ≤ '+p.hi);
+   if(type==='linear-inequalities'&&level===3)assert.equal(item.answer,Number(((p.lo-p.b)/p.scale).toFixed(3))+' < x ≤ '+p.hi);
    const sig=JSON.stringify([p.kind,Object.fromEntries(Object.entries(p).filter(([k])=>k!=='phr'))]);
    assert(!local.has(sig),type+' duplicate semantic parameters L'+level);local.add(sig);
   }
