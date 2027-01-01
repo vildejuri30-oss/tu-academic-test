@@ -28,6 +28,7 @@ on:
       - "spatial-package-tests.js"
       - "answer-format.js"
       - "answer-format-tests.js"
+      - "button-handler-tests.js"
       - "index.html"
       - "mixed-mode-tests.js"
       - "diagnostic-d0.js"
@@ -69,6 +70,7 @@ jobs:
       - run: node algebra-package-c-tests.js
       - run: node spatial-package-tests.js
       - run: node answer-format-tests.js
+      - run: node button-handler-tests.js
       - run: node generator-module-tests.js
       - run: node mixed-mode-tests.js
       - run: node diagnostic-d0-tests.js
