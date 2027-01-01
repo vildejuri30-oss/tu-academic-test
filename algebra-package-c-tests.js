@@ -18,7 +18,7 @@ for(const type of M.TYPES){
    if(type==='powers-roots'){
     if(l===0){assert.equal(Number(q.answer),p.n);assert.match(q.question,/ruutjuur/);}
     if(l===1)assert.equal(Number(q.answer),p.base**p.exponent*p.factor);
-    if(l===2){const n=Number(q.question.match(/√(\d+)/)?.[1]);assert.equal(Number(q.answer),n);}
+    if(l===2){assert.equal(Number(q.answer),p.n**2);assert.ok(q.question.includes(String(p.n**2)));}
    }
    if(type==='compound-interest'){
     const simple=p.principal*(1+p.rate*p.years/100),compound=p.principal*(1+p.rate/100)**p.years;
