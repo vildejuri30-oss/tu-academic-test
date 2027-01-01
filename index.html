@@ -110,7 +110,7 @@ window.TUVersionReady=(async()=>{
   const response=await fetch('./version.json',{cache:'no-store'});
   if(!response.ok)throw new Error('version.json HTTP '+response.status);
   const data=await response.json();
-  if(!data||typeof data.version!=='string'||!/^\\d+\\.\\d+\\.\\d+$/.test(data.version))throw new Error('Invalid version.json');
+  if(!data||typeof data.version!=='string'||!/^\d+\.\d+\.\d+$/.test(data.version))throw new Error('Invalid version.json');
   set('appVersion','v'+data.version);set('versionLabel',data.version);set('footerVersion','v'+data.version);
   return data.version;
  }catch(error){
