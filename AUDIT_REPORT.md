@@ -1557,3 +1557,21 @@ Independently recomputed all answer claims:
 Full 105-pool regression: 146,714 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0; exact cross-level overlap across all families 0.
 
 Version v0.4.89. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. This corrects the discovered geometric inconsistency; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
+
+
+## v0.4.90 — categorical logic wording and order-constraint audit
+
+### logic-statements
+Corrected grammatically invalid negative categorical constructions such as `Ükski koerad` by expressing the negations in neutral A/B set language (`A-rühma objekt`, `A- ja B-rühmal ei ole ühist elementi`). This keeps the formal meaning independent of Estonian noun inflection.
+
+Candidate counts: 120 / 63 / 63. Exact rendered cross-level overlap: 0/0/0. All six logical templates were checked for satisfiable models over a finite 3-object universe; no template had zero satisfying models. Option distinctness failures 0; within-pool complete duplicates 0; feedback errors 0. Formal construct mapping:
+- L1: universal transitivity and negation of universal inclusion.
+- L2: subset plus disjointness and negation of existential intersection.
+- L3: existential inclusion with explicit counterexample to universal inclusion, and disjointness transfer.
+
+### order
+Independently enumerated all permutations for every generated item and applied its directed older-than constraints. Candidate counts: 288 / 1,800 / 12,960. Every item has exactly one possible person at the queried rank; independently recovered answer mismatches 0; exact rendered cross-level overlap 0/0/0. Option distinctness failures 0; within-pool complete duplicates 0; feedback errors 0.
+
+Full 105-pool regression: 146,714 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0; exact cross-level overlap across all families 0.
+
+Version v0.4.90. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. The finite-model satisfiability check is not a full formal proof or psychometric validation. No CI pass or iPhone Safari acceptance claimed.
