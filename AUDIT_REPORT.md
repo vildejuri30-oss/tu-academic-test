@@ -1692,3 +1692,11 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Full per-family table and method limitations: `FINAL_ACCEPTANCE_RESULTS.md`.
 - Note: the exhaustion audit is based on canonical finite-pool enumeration and unique index simulation; provider `generate()` is separately sampled 200 times per family. It is not 4,500 browser/UI calls.
 - v0.4.105 only caches difficulty rankings; the v0.4.105 CI rerun is tracked separately before declaring the optimized head fully green.
+
+## Wave 2 — final optimized-head confirmation (v0.4.105)
+- Final CI run #53167654399: `success`, head `72a4030e4274ac68ba0836248cd890193c8dd192`.
+- All workflow checks passed: generator module, mixed mode, D0, error bank, final acceptance audit and exhaustion audit.
+- Final acceptance totals unchanged: 36/36 families; semantic capacity 672,004; 7,200/7,200 unique sample items; zero candidate/generated defects; 50 correct positions in each of A/B/C/D per family.
+- Exhaustion: 36/36 families passed 4,500 unique tasks; mixed 4,500/4,500 unique; zero `PARAMETER_SPACE_EXHAUSTED`.
+- Detailed report: `FINAL_ACCEPTANCE_RESULTS.md`, updated on v0.4.105 verification.
+- Wave 2 item 10 is complete on the feature branch. External acceptance / migration decision remains outside this CI result.
