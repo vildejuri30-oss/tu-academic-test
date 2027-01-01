@@ -1,6 +1,6 @@
 {
-  "version": "0.4.91",
+  "version": "0.4.92",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.91: replace arbitrary motion distractors with misconception-derived options and precision-aware explanations."
+  "notes": "v0.4.92: reflection family expanded to 2,304 semantic tasks; correct and distractor options rendered as SVG. Symmetry remains 27 canonical compositions."
 }
