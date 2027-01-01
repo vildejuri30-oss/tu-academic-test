@@ -267,7 +267,7 @@ function candidates(type,level){
    const orient=foldCubeNet(cells);
    for(const labels of labelings)for(let target=0;target<6;target++)for(let ask=0;ask<3;ask++){
     const normal=orient[target].n,opposite=orient.findIndex(o=>eq(o.n,neg(normal))),answer=labels[opposite],wrong=labels.filter((v,i)=>i!==opposite).slice(0,3);
-    out.push({type,level,params:{type,level,net,shift,target,ask,cells,labels,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,choices:wrong,explanation:'Märgitud tahk on '+labels[target]+'. Selle normaalvektor on ['+normal.join(', ')+']; vastastahul on vastassuunaline vektor ['+neg(normal).join(', ')+'], mis kuulub tahule '+answer+'.'});
+    out.push({type,level,params:{type,level,net,labels,target,ask,cells,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,choices:wrong,explanation:'Märgitud tahk on '+labels[target]+'. Selle normaalvektor on ['+normal.join(', ')+']; vastastahul on vastassuunaline vektor ['+neg(normal).join(', ')+'], mis kuulub tahule '+answer+'.'});
    }
   }
  } else if(type==='cube-net-validity'){
@@ -279,7 +279,7 @@ function candidates(type,level){
   for(const {cells,net} of nets){const orient=foldCubeNet(cells);for(const labels of labelings){
    const opposites=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(eq(orient[i].n,neg(orient[j].n)))opposites.push([labels[i],labels[j]]);
    const all=triples(labels),invalid=all.filter(t=>opposites.some(pair=>pair.every(v=>t.includes(v)))),valid=all.filter(t=>!invalid.includes(t));
-   for(const triple of invalid)for(let ask=0;ask<3;ask++){const answer=triple.join('/'),wrong=valid.slice(0,3).map(t=>t.join('/'));out.push({type,level,params:{type,level,net,shift,invalid:triple,ask,cells,labels,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,null)+'</div><p class="muted">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>',answer,choices:wrong,explanation:'Kombinatsioon '+triple.join('/')+' sisaldab vastastahkude paari '+opposites.find(pair=>pair.every(v=>triple.includes(v))).join(' ↔ ')+'. Kuubi kolmel nähtaval tahul ei saa vastastahud korraga esineda, seega see variant võimatu.'});}
+   for(const triple of invalid)for(let ask=0;ask<3;ask++){const answer=triple.join('/'),wrong=valid.slice(0,3).map(t=>t.join('/'));out.push({type,level,params:{type,level,net,labels,invalid:triple,ask,cells,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,null)+'</div><p class="muted">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>',answer,choices:wrong,explanation:'Kombinatsioon '+triple.join('/')+' sisaldab vastastahkude paari '+opposites.find(pair=>pair.every(v=>triple.includes(v))).join(' ↔ ')+'. Kuubi kolmel nähtaval tahul ei saa vastastahud korraga esineda, seega see variant võimatu.'});}
   }}
  } else if(type==='matrix'){
   const rules=['union','remove','rotation','fill'];
