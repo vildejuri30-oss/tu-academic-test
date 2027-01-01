@@ -206,8 +206,8 @@ function candidates(type,level=1){
    push({sets:s,variant,phr},q,forms.answer,forms.wrong,forms.exp);
   }
  }else if(type==='matching'){
-  const people=level===3?['Mari','Jaan','Kati','Peeter','Liis']:['Mari','Jaan','Kati','Peeter'];
-  const cities=level===3?['Narva','Tartu','Tallinn','Pärnu','Viljandi']:['Narva','Tartu','Tallinn','Pärnu'],perms=permutations(cities);
+  const people=level===1?['Mari','Jaan','Kati','Peeter','Liis']:level===2?['Mari','Jaan','Kati','Peeter','Liis','Oskar']:['Mari','Jaan','Kati','Peeter','Liis','Oskar'];
+  const cities=level===1?['Narva','Tartu','Tallinn','Pärnu','Viljandi']:level===2?['Narva','Tartu','Tallinn','Pärnu','Viljandi','Rakvere']:['Narva','Tartu','Tallinn','Pärnu','Viljandi','Rakvere'],perms=permutations(cities);
   for(let ai=0;ai<perms.length;ai++){
    const assignment=perms[ai],facts=[];for(let i=0;i<people.length;i++)for(let j=0;j<cities.length;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
    for(let target=0;target<cities.length;target++)for(let phr=0;phr<3;phr++){
