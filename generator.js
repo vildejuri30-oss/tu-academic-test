@@ -156,13 +156,11 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,kind:shapes[si],initial,final,chain:chain.map(op=>({kind:op.kind,value:op.value})),chainCode:operationSets[ci]},question:'Antud kujund läbis järgmised teisendused: '+chainText+'. Lõppasend on '+final+'°. Leia algasend enne kõiki teisendusi.<div class="shape-row">'+card(shapes[si],final)+'<span class="arrow-sep">←</span><span class="shape-card question-mark">?</span></div>',answer,choices:wrong,explanation:'Lahenda ahel tagurpidi. Lõppasend '+final+'°. Pööra iga pööramine vastassuunas ja peegeldus on iseenda pöördteisendus. Tagurpidi arvutus taastab algasendi '+initial+'°.'});
   }
  } else if(type==='sequence'){
-  const sets=level===1?[
-   ['tri','square'],['diamond','pent'],['hex','tri'],['square','pent'],['hept','diamond'],['oct','hex']
-  ]:level===2?[
-   ['tri','square','pent'],['diamond','hex','tri'],['square','hept','diamond'],['pent','oct','hex'],['hept','tri','oct'],['diamond','pent','square']
-  ]:[
-   ['tri','square','pent','hex'],['diamond','hept','tri','oct'],['square','pent','hept','diamond'],['hex','oct','tri','square'],['pent','diamond','oct','hept'],['tri','hex','diamond','square']
-  ];
+  const symbols=['tri','square','diamond','pent','hex','hept','oct','arrow'];
+  const patternLength=level===1?2:level===2?3:5;
+  const sets=[];
+  const buildPatterns=(prefix,remaining)=>{if(prefix.length===patternLength){sets.push(prefix);return;}for(const shape of remaining)buildPatterns([...prefix,shape],remaining.filter(x=>x!==shape));};
+  buildPatterns([],symbols);
   for(let si=0;si<sets.length;si++)for(let phase=0;phase<sets[si].length;phase++)for(let ask=0;ask<asks.length;ask++)for(let form=0;form<4;form++){
    const p=sets[si];if(3+form<p.length)continue;const seq=Array.from({length:3+form},(_,i)=>p[(i+phase)%p.length]),answer=p[(3+form+phase)%p.length];
    out.push({type,level,params:{type,level,pattern:p,phase,ask,displayLength:3+form},question:asks[ask]+'<div class="shape-row">'+seq.map(x=>card(x)).join('')+'<span class="shape-card question-mark">?</span></div>',answer,choices:distractors(answer,SHAPES,'sequence'),explanation:'Jada tsükkel on '+p.join(' → ')+'. Nähtud '+seq.length+' elementi läbivad tsükli; järgmine element on '+answer+'.'});
