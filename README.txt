@@ -1,11 +1,11 @@
-TÜ Academic Test — PWA v0.4.32
+TÜ Academic Test — PWA v0.4.93
 
 Current active test scope
-- 35 parametric academic test families:
-  - 14 visual and spatial reasoning families (M03Generator).
+- 36 parametric academic test families:
+  - 15 visual and spatial reasoning families (M03Generator), including inverse transformation chains (1–3 steps).
   - 12 mathematics families (TUCurriculumGenerator).
   - 9 advanced reasoning, probability, data and logic families (TUAdvancedGenerator).
-- Mixed mode samples only these 35 active academic families.
+- Mixed mode samples only these 36 active academic families.
 - Estonian-language exercises are not part of the current academic test set. The former language-generator.js source is retained in the repository as legacy material, but is no longer loaded by the app, exposed in the selector, cached by the service worker, or included in mixed mode.
 - Question prompts remain in Estonian; this is distinct from testing Estonian grammar as a subject.
 
@@ -19,7 +19,7 @@ Architecture and learner data
 - Data schema remains version 1; review snapshots are additive and stored only for incorrect answers or Prediction Gate errors. Existing learner records remain readable.
 
 Active generator modules
-- generator.js — 14 visual/spatial reasoning families.
+- generator.js — 15 visual/spatial reasoning families.
 - curriculum-generator.js — 12 mathematics families.
 - advanced-generator.js — 9 probability, data and advanced-logic families.
 
@@ -29,7 +29,7 @@ Mixed difficulty
 Review and statistics
 - The review screen reads incorrect answers and Prediction Gate errors from the existing attempts history.
 - Error snapshots preserve answer values and SVG options only for mistakes, limiting storage growth.
-- Statistics are calculated from confirmed attempts in the active 35-family pool; legacy language-generator attempts are excluded from current accuracy.
+- Statistics are calculated from confirmed attempts in the active 36-family pool; legacy language-generator attempts are excluded from current accuracy.
 
 Approved curriculum boundary
 - The approved plan remains 24 weeks, 96 lessons, 6 modules, and 4 lessons per week: mathematics, data analysis, flat patterns, spatial reasoning, complex tasks, and exam practice.
