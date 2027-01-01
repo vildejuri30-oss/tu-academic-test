@@ -131,3 +131,12 @@ The same successful CI run executed `exhaustion-audit.js`:
 - Mixed capacity: 707,815; mixed unique issue simulation: 4,500/4,500.
 - The dice-probability L3 update passed exhaustive independent answer recomputation and zero cross-level semantic-overlap tests.
 - Metadata/cache version subsequently advanced to v0.4.109; validate the resulting metadata head with its own CI run.
+
+
+## v0.4.110 — Wave 3 data package B (pending CI)
+
+- Four new data families: histogram, box-plot, scatter-correlation, stacked-composition.
+- Target: 1,500 semantic tasks per level and 4,500 per family.
+- New family-level tests independently recalculate answers and check SVG/data consistency, four-option uniqueness and zero cross-level overlap.
+- Integrated into the data block, mixed mode, module provider registry, final acceptance and exhaustion audit.
+- Current active family target: 48. CI has been triggered; acceptance numbers are not yet certified.
