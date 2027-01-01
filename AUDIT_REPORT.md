@@ -1627,18 +1627,20 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Storage key remains `tu-academic-test-data-v1`; `minimumDataSchema` remains 1.
 - Acceptance status: pending CI run after final commit; no claim of external review or published-site validation.
 
-## Wave 2 — item 7: matrix rule progression (v0.4.98)
+
+## Wave 2 — item 7: matrix rule progression (v0.4.99)
 - Expanded matrix operations from four to six:
   - L1: union (OR), symmetric difference (XOR), rotation, fill-index progression.
   - L2: adds intersection (AND).
   - L3: adds directed set difference A \\ B.
-- The rule prediction gate exposes all six rule labels. Explanations now define OR, XOR, AND and directed difference explicitly; XOR is no longer described merely as generic removal.
-- Candidate counts: L1 3,042; L2 11,610; L3 7,530; total 22,182.
+- The prediction gate exposes all six rule labels. Explanations define OR, XOR, AND and directed difference explicitly.
+- Wording-only prompt variants were removed: the previous three phrasings generated duplicate semantic tasks. Only one wording is retained per parameter set.
+- Unique candidate counts: L1 1,014; L2 3,870; L3 2,510; total 7,394.
 - Per-level rule counts:
-  - L1: union 504, XOR 504, rotation 678, fill 1,356.
-  - L2: union 3,852, XOR 3,852, intersection 1,872, rotation 678, fill 1,356.
-  - L3: union 1,692, XOR 1,860, intersection 1,692, directed difference 252, rotation 678, fill 1,356.
-- Independent recomputation of every missing-cell answer: 22,182 checked, 0 mismatches.
+  - L1: union 168, XOR 168, rotation 226, fill 452.
+  - L2: union 1,284, XOR 1,284, intersection 624, rotation 226, fill 452.
+  - L3: union 564, XOR 620, intersection 564, directed difference 84, rotation 226, fill 452.
+- Independent recomputation of every missing-cell answer: 7,394 checked, 0 mismatches.
 - Four-option contract: 0 failures; within-level semantic duplicates: 0; exact cross-level semantic overlap: 0 / 0 / 0.
-- The directed difference uses a fixed first-minus-second operand order (A \\ B); it is not interchangeable with symmetric difference.
-- Storage key and schema unchanged (`tu-academic-test-data-v1`, `minimumDataSchema: 1`). No desktop/mobile deployment claim; this is a branch change awaiting CI.
+- Directed difference uses fixed operand order (A \\ B); it is distinct from symmetric difference.
+- Storage key and schema unchanged (`tu-academic-test-data-v1`, `minimumDataSchema: 1`). Branch-only change; CI pending.
