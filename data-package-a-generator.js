@@ -14,8 +14,8 @@ function candidates(type,level){
  const key=type+':'+level;if(CACHE.has(key))return CACHE.get(key);
  if(!TYPES.includes(type)||!LEVELS.includes(level))throw new Error('UNKNOWN_DATA_FAMILY:'+type+':'+level);
  const out=[];
- const offset=(level-1)*3;
- for(let a=10+offset;a<30+offset;a++)for(let b=1;b<=12;b++)for(let c=1;c<=12;c++){
+ const aStart=10+(level-1)*25;
+ for(let a=aStart;a<aStart+20;a++)for(let b=1;b<=16;b++)for(let c=1;c<=16;c++){
   const p={a,b,c,level};
   if(type==='truncated-axis'){
    const base=a*10+b*2,delta=c*2,axisMin=Math.max(0,Math.floor(base/10)*10-30-level*5),after=base+delta;
