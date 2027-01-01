@@ -380,7 +380,7 @@ function candidates(type,level){
   // never from a fixed answer associated with a level.
   const asks=['Kas järgmise pöördenurga saab reegli järgi üheselt määrata?','Kas esitatud kujundite põhjal saab kindlalt leida järgmise pöörde?','Kas informatsiooni piisab ühe järgmise asendi määramiseks?'];
   const angleSets={1:[90,180],2:[60,120],3:[45,135,225,315]};
-  const deltas=angleSets[level],starts=level===1?[0,45,90,135]:level===2?[15,75,135,195]:[10,55,100,145,190,235,280,325],kind='asym';
+  const deltas=angleSets[level],starts=level===1?[0,45,90,135]:level===2?[15,75,195,255]:[10,55,100,145,190,235,280,325],kind='asym';
   const distractorAngles=[45,60,90,120,135,180,225,240,270,315];
   const push=(start,delta,secondDelta,visible,ask)=>{
    const angle=i=>(start+i*delta)%360;
