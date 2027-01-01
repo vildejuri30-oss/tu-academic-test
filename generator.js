@@ -556,11 +556,14 @@ function difficultyFeatures(item){
  const steps=Math.max(1,Number(p.steps)||0,Array.isArray(p.chain)?p.chain.length:0,Array.isArray(p.pattern)?Math.max(1,p.pattern.length-1):0,Array.isArray(p.components)?p.components.length:0);
  return {magnitude,proximity,steps,raw:0.35*magnitude+0.35*proximity+0.30*steps};
 }
+const DIFFICULTY_RANK_CACHE=new WeakMap();
 function difficultyRanks(pool){
+ if(DIFFICULTY_RANK_CACHE.has(pool))return DIFFICULTY_RANK_CACHE.get(pool);
  const rows=pool.map((item,index)=>({item,index,features:difficultyFeatures(item)}));
  const values=rows.map(x=>x.features.raw),lo=Math.min(...values),hi=Math.max(...values);
  rows.forEach(x=>{x.score=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);});
  rows.sort((a,b)=>a.score-b.score||a.index-b.index);
+ DIFFICULTY_RANK_CACHE.set(pool,rows);
  return rows;
 }
 function generate(data,{type=null,level=1,mixed=false}={}){
