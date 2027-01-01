@@ -1,6 +1,6 @@
 {
-  "version": "0.4.90",
+  "version": "0.4.91",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.90: correct categorical negation wording; verify logical entailment and order uniqueness."
+  "notes": "v0.4.91: replace arbitrary motion distractors with misconception-derived options and precision-aware explanations."
 }
