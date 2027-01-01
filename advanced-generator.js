@@ -286,7 +286,10 @@ function candidates(type,level=1){
   for(const item of ["lõhed","forellid","haugid","ahvenad","kohad","latikad","särjed","karpkalad","linaskid","angerjad","silmud","tuurid","heeringad","räimed","kilud","tursad","lestad","hiidlestad","makrellid","sardiinid","anšoovised","tuunikalad","mõõkkalad","haid","raid","merihobud","karbid","kalad"])sets.push([item,'kalad','selgroogsed']);
   for(const item of ["mesilased","kimalased","herilased","sipelgad","liblikad","kapsaliblikad","pääsusabad","kiilid","sääsed","kärbsed","toakärbsed","äädikakärbsed","parmud","mardikad","lepatriinud","põrnikad","põrniklased","jaanimardikad","sipelgmardikad","rohutirtsud","ritsikad","kilgid","prussakad","termiidid","täid","kirbud","lehetäid","tsikaadid"])sets.push([item,'putukad','lülijalgsed']);
   for(const item of ["männid","kuused","nulud","lehised","kadakad","jugapuud","kased","tammed","vahtrad","saared","pärnad","haavad","pajud","lepad","jalakad","paplid","pöögid","kastanid","õunapuud","pirnipuud","kirsipuud","ploomipuud","aprikoosipuud","virsikupuud","pihlakad","sirelid","jasmiinid","roosid","tulbid","nartsissid","krookused","lumikellukesed","sinililled","ülased","võililled","karikakrad","rukkililled","moonid","pojengid","liiliad","iirised","orhideed","päevalilled","rapsid","herned","oad","läätsed","kartulid","tomatid","paprikad","kurgid","kõrvitsad","porgandid","peedid","kaalid","kapsad","brokolid","lillkapsad"])sets.push([item,'taimed','organismid']);
-  const variants=level===1?[0,4]:level===2?[1,5]:[2,3];
+  for(const item of ["krokodillid","alligaatorid","kaimanid","gekod","iguaanid","kameeleonid","sisalikud","rästikud","nastikud","boad","püütonid"])sets.push([item,'roomajad','selgroogsed']);
+for(const item of ["salamandrid","vesilikud","kärnkonnad","rohukonnad"])sets.push([item,'kahepaiksed','selgroogsed']);
+for(const item of ["kaheksajalad","kalmaarid","seepiad","meduusid","meritähed","merisiilikud","vähid","krabid","homaarid","krevetid","langustid","austrid","rannakarbid","teod","nälkjad","vihmaussid","kaanid","ämblikud","tarantlid","skorpionid","lestad","puugid","sajajalgsed","tuhatjalgsed"])sets.push([item,'selgrootud','loomad']);
+const variants=level===1?[0,4]:level===2?[1,5]:[2,3];
   for(let s=0;s<sets.length;s++)for(const variant of variants)for(let phr=0;phr<3;phr++){
    const [a,b,c]=sets[s];
    const forms=[
