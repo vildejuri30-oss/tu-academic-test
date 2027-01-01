@@ -5,9 +5,10 @@ const moduleSource=fs.readFileSync(__dirname+'/generator-module.js','utf8');
 const M03Generator=require('./generator.js');
 const TUCurriculumGenerator=require('./curriculum-generator.js');
 const TUAdvancedGenerator=require('./advanced-generator.js');
+const TUDataPackageA=require('./data-package-a-generator.js');
 const TUGeneratorModule=require('./generator-module.js');
-const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator});
-const expected=15+12+9;
+const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator,data:TUDataPackageA});
+const expected=15+12+9+4;
 assert.strictEqual(api.types.length,expected);
 assert.strictEqual(TUGeneratorModule.hash({b:2,a:1}),TUGeneratorModule.hash({a:1,b:2}),'canonical hash must ignore object key order');
 const wordingProvider={TYPES:['wording-probe'],candidates:()=>[
@@ -42,7 +43,7 @@ const mixedRanks=api.rankCandidates(boundaryProbe);
 assert(mixedRanks.every((x,i)=>i===0||x.score>=mixedRanks[i-1].score),'mixed-level ranking must remain globally nondecreasing');
 assert(mixedRanks.filter(x=>x.item.level===1).every(x=>x.score<=33)&&mixedRanks.filter(x=>x.item.level===2).every(x=>x.score>=33&&x.score<=67)&&mixedRanks.filter(x=>x.item.level===3).every(x=>x.score>=67),'mixed-level candidates must retain their level bands');
 
-for(const [provider,type] of [[M03Generator,'reverse-transformation'],[TUCurriculumGenerator,'percent'],[TUAdvancedGenerator,'dice-probability']]){
+for(const [provider,type] of [[M03Generator,'reverse-transformation'],[TUCurriculumGenerator,'percent'],[TUAdvancedGenerator,'dice-probability'],[TUDataPackageA,'truncated-axis']]){
  const data={};let previous=-1;
  for(let i=0;i<8;i++){const item=provider.generate(data,{type,level:1});assert(item.difficulty&&item.difficulty.score>=previous,'provider must issue tasks from easier to harder');previous=item.difficulty.score;}
 }
@@ -67,7 +68,7 @@ assert.deepStrictEqual(transformAudit.map(x=>x.invalid),[0,0,0]);
 assert.deepStrictEqual(transformAudit.map(x=>x.count),[768,6144,49152]);
 assert.deepStrictEqual(transformOverlaps,[0,0,0]);
 let generated=0,failures=[];
-for(const provider of [M03Generator,TUCurriculumGenerator,TUAdvancedGenerator]){
+for(const provider of [M03Generator,TUCurriculumGenerator,TUAdvancedGenerator,TUDataPackageA]){
  for(const type of provider.TYPES)for(let level=1;level<=3;level++){
   try{
    const item=api.generate(type,level);
@@ -126,4 +127,6 @@ const forbidden=/\b(?:localStorage|document|window|generatorJournal|curriculumGe
 const hasForbidden=forbidden.test(executableSource);
 assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journal dependency');
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
+
+for(const type of TUDataPackageA.TYPES)for(let level=1;level<=3;level++){const pool=TUDataPackageA.candidates(type,level);assert(pool.length>=1500,type+' level '+level+' must have at least 1,500 candidates');const keys=new Set(pool.map(x=>JSON.stringify([x.type,x.params,x.answer,x.choices.slice().sort()])));assert.strictEqual(keys.size,pool.length,type+' level '+level+' semantic candidates must be unique');for(const item of pool){assert.strictEqual(item.choices.length,3);assert.strictEqual(new Set([item.answer,...item.choices]).size,4);assert.match(item.question,/<svg[\\s>]/);}}
 console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps, matrixAudit:matrixSemantics.map(({level,count,rules})=>({level,count,rules})), matrixCrossLevelOverlap:matrixOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
