@@ -1,6 +1,6 @@
 {
-  "version": "0.4.106",
+  "version": "0.4.107",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.106: Wave 3 data package A adds truncated-axis, dual-axis, percent-point and scale-claim parametric families; integrated into mixed mode and modular API. New families excluded from D0."
+  "notes": "v0.4.107: Wave 3 package A adds four parametric data-literacy families; level domains are disjoint, each family has 4,500 unique tasks, integrated into mixed mode and modular API. New families remain excluded from D0. Storage schema unchanged."
 }
