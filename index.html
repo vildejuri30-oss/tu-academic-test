@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1264d8"><meta name="description" content="TÜ Academic Test — персональная система подготовки">
-<link rel="manifest" href="./manifest.webmanifest"><script src="./generator.js" defer></script><script src="./curriculum-generator.js" defer></script><script src="./advanced-generator.js" defer></script><script src="./data-package-a-generator.js" defer></script><script src="./algebra-package-b-generator.js" defer></script><script src="./algebra-package-c-generator.js" defer></script><script src="./data-package-b-generator.js" defer></script><script src="./data-package-c-generator.js" defer></script><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>TÜ Academic Test v0.4.112</title>
+<link rel="manifest" href="./manifest.webmanifest"><script src="./generator.js" defer></script><script src="./curriculum-generator.js" defer></script><script src="./advanced-generator.js" defer></script><script src="./data-package-a-generator.js" defer></script><script src="./algebra-package-b-generator.js" defer></script><script src="./algebra-package-c-generator.js" defer></script><script src="./data-package-b-generator.js" defer></script><script src="./data-package-c-generator.js" defer></script><script src="./spatial-package-generator.js" defer></script><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>TÜ Academic Test v0.4.113</title>
 <style>
 :root{--blue:#1264d8;--blue2:#eaf3ff;--ink:#17243a;--muted:#66758b;--line:#dce6f2;--bg:#f4f8fd;--white:#fff;--green:#16834a;--greenbg:#eaf8f0;--shadow:0 8px 26px rgba(27,65,112,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button{font:inherit;cursor:pointer}
@@ -82,7 +82,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}
 </main><footer>TÜ Academic Test v1.0 · PWA foundation v0.4.112</footer></div>
 <nav><button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Главная</button><button data-page="program" onclick="show('program')"><span>▦</span>Модули</button><button data-page="tests" onclick="show('tests')"><span>☑</span>Тесты</button><button data-page="stats" onclick="show('stats')"><span>▥</span>Статистика</button><button data-page="settings" onclick="show('settings')"><span>⚙</span>Система</button></nav>
 <script>
-const APP_VERSION='0.4.112', DATA_KEY='tu-academic-test-data-v1';
+const APP_VERSION='0.4.113', DATA_KEY='tu-academic-test-data-v1';
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='review')renderReview();if(id==='stats')renderStats();renderHomeSummary();scrollTo({top:0,behavior:'smooth'});}
 function getData(){try{return JSON.parse(localStorage.getItem(DATA_KEY))||{schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}catch{return {schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}}
 function activeGeneratorTypeSet(){return new Set([...M03Generator.TYPES,...TUCurriculumGenerator.TYPES,...TUAdvancedGenerator.TYPES]);}
@@ -147,7 +147,7 @@ let genItems=[],genIndex=0,genSessionType='mixed',genSessionLevel=1,genSessionCo
 const MIXED_BLOCKS={
  data:['data-graph','graph-assertion',...TUDataPackageA.TYPES,...TUDataPackageB.TYPES,...TUDataPackageC.TYPES],
  math:[...TUCurriculumGenerator.TYPES,...TUAlgebraPackageB.TYPES,...TUMathPackageC.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
- figures:[...M03Generator.TYPES]
+ figures:[...M03Generator.TYPES,...TUSpatialPackage.TYPES]
 };
 const MIXED_WEIGHTS={data:2,math:3,figures:2};
 function mixedBlockSequence(count){
@@ -173,7 +173,7 @@ function makeGeneratorItem(d,type,level,mixedBlock){
   const retryItem=retry(chosen);if(retryItem)return retryItem;
   return M03Generator.TYPES.includes(chosen)?M03Generator.generate(d,{type:chosen,level}):TUCurriculumGenerator.TYPES.includes(chosen)?TUCurriculumGenerator.generate(d,{type:chosen,level}):TUAlgebraPackageB.TYPES.includes(chosen)?TUAlgebraPackageB.generate(d,{type:chosen,level}):TUMathPackageC.TYPES.includes(chosen)?TUMathPackageC.generate(d,{type:chosen,level}):TUDataPackageA.TYPES.includes(chosen)?TUDataPackageA.generate(d,{type:chosen,level}):TUDataPackageB.TYPES.includes(chosen)?TUDataPackageB.generate(d,{type:chosen,level}):TUDataPackageC.TYPES.includes(chosen)?TUDataPackageC.generate(d,{type:chosen,level}):TUAdvancedGenerator.generate(d,{type:chosen,level});
  }
- const retryItem=retry(type);if(retryItem)return retryItem;if(TUCurriculumGenerator.TYPES.includes(type))return TUCurriculumGenerator.generate(d,{type,level});if(TUDataPackageA.TYPES.includes(type))return TUDataPackageA.generate(d,{type,level});if(TUDataPackageB.TYPES.includes(type))return TUDataPackageB.generate(d,{type,level});if(TUDataPackageC.TYPES.includes(type))return TUDataPackageC.generate(d,{type,level});if(TUAlgebraPackageB.TYPES.includes(type))return TUAlgebraPackageB.generate(d,{type,level});if(TUMathPackageC.TYPES.includes(type))return TUMathPackageC.generate(d,{type,level});if(TUAdvancedGenerator.TYPES.includes(type))return TUAdvancedGenerator.generate(d,{type,level});if(M03Generator.TYPES.includes(type))return M03Generator.generate(d,{type,level});throw new Error('Неизвестный тип академического задания: '+type);
+ const retryItem=retry(type);if(retryItem)return retryItem;if(TUCurriculumGenerator.TYPES.includes(type))return TUCurriculumGenerator.generate(d,{type,level});if(TUDataPackageA.TYPES.includes(type))return TUDataPackageA.generate(d,{type,level});if(TUDataPackageB.TYPES.includes(type))return TUDataPackageB.generate(d,{type,level});if(TUDataPackageC.TYPES.includes(type))return TUDataPackageC.generate(d,{type,level});if(TUAlgebraPackageB.TYPES.includes(type))return TUAlgebraPackageB.generate(d,{type,level});if(TUMathPackageC.TYPES.includes(type))return TUMathPackageC.generate(d,{type,level});if(TUSpatialPackage.TYPES.includes(type))return TUSpatialPackage.generate(d,{type,level});if(TUAdvancedGenerator.TYPES.includes(type))return TUAdvancedGenerator.generate(d,{type,level});if(M03Generator.TYPES.includes(type))return M03Generator.generate(d,{type,level});throw new Error('Неизвестный тип академического задания: '+type);
 }
 function createGenBatch(){
  const d=ensureGeneratorData(getData());
