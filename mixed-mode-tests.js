@@ -14,10 +14,10 @@ const blocks={
  figures:[...M03.TYPES]
 };
 const all=[...M03.TYPES,...CUR.TYPES,...ADV.TYPES,...DATA.TYPES,...DATA_B.TYPES,...ALG.TYPES];
-assert.equal(all.length,48,'expected 44 active generator families');
+assert.equal(all.length,48,'expected 48 active generator families');
 const assigned=Object.values(blocks).flat();
 assert.equal(assigned.length,48,'each family must appear exactly once');
-assert.equal(new Set(assigned).size,44,'block assignment must not overlap');
+assert.equal(new Set(assigned).size,48,'block assignment must not overlap');
 assert.deepEqual([...assigned].sort(),[...all].sort(),'every active family must be assigned');
 assert.equal(blocks.data.length,10);
 assert.equal(blocks.math.length,23);
