@@ -237,7 +237,7 @@ function candidates(type,level){
   };
   const prompts={sides:'külgede arv',symmetry:'peegelsümmeetria', 'right-angles':'täisnurkade olemasolu',closed:'suletus'};
   const levelCriteria=level===1?['sides','closed']:level===2?['symmetry','right-angles']:['composite'];
-  for(const criterion of levelCriteria)for(let variant=0;variant<(criterion==='composite'?60:12);variant++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<4;rotation++){
+  for(const criterion of levelCriteria)for(let variant=0;variant<(criterion==='composite'?60:12);variant++)for(let oddIndex=0;oddIndex<4;oddIndex++)for(let ask=0;ask<asks.length;ask++)for(let rotation=0;rotation<12;rotation++){
    const group=groups[criterion],odd=group.out[variant%group.out.length],common=[...group.common];
    const combos=[];for(let a=0;a<common.length;a++)for(let b=a+1;b<common.length;b++)for(let d=b+1;d<common.length;d++)combos.push([common[a],common[b],common[d]]);
    const chosen=criterion==='composite'?combos[Math.floor(variant/group.out.length)%combos.length]:[common[(variant+0)%common.length],common[(variant+1)%common.length],common[(variant+2)%common.length]];
@@ -245,7 +245,7 @@ function candidates(type,level){
    const answer=String(oddIndex),labels=['I','II','III','IV'];
    const prompt=criterion==='composite'
     ?'Leia kujund, mis ei vasta mõlemale tingimusele: kujund on nelinurk ja tal on peegelsümmeetria.'
-    :asks[ask]+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div><p class="muted">Leia kujund, mille '+prompts[criterion]+' erineb ülejäänutest.</p>';
+    :asks[ask]+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*30)+'<small>'+labels[i]+'</small></div>').join('')+'</div><p class="muted">Leia kujund, mille '+prompts[criterion]+' erineb ülejäänutest.</p>';
    const question=criterion==='composite'?prompt+'<div class="shape-row">'+arr.map((kind,i)=>'<div>'+card(kind,rotation*90)+'<small>'+labels[i]+'</small></div>').join('')+'</div>':prompt;
    const explanation=criterion==='composite'
     ?'Kontrolli kahte tingimust eraldi: kujund peab olema nelinurk ning sellel peab olema vähemalt üks peegelsümmeetriatelg. Kolm kujundit vastavad mõlemale tingimusele; üks ei vasta.'
