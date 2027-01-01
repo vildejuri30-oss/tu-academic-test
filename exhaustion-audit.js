@@ -17,8 +17,6 @@ for(const provider of providers)for(const type of provider.TYPES){
  families.set(type,unique);
 }
 const perFamily=[...families].map(([type,pool])=>({type,capacity:pool.length,issued:Math.min(target,pool.length),exhausted:pool.length<target,exhaustionAt:pool.length<target?pool.length+1:null}));
-let seed=20270101;
-const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
 const combined=[];
 for(const [type,pool] of families)for(let index=0;index<pool.length;index++)combined.push({type,index});
 let seed=20270101;
