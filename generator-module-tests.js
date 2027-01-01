@@ -130,6 +130,30 @@ assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journ
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
 
 for(const type of TUDataPackageA.TYPES)for(let level=1;level<=3;level++){const pool=TUDataPackageA.candidates(type,level);assert(pool.length>=1500,type+' level '+level+' must have at least 1,500 candidates');const keys=new Set(pool.map(x=>JSON.stringify([x.type,x.params,x.answer,x.choices.slice().sort()])));assert.strictEqual(keys.size,pool.length,type+' level '+level+' semantic candidates must be unique');for(const item of pool){assert.strictEqual(item.choices.length,3);assert.strictEqual(new Set([item.answer,...item.choices]).size,4);assert.ok(item.question.includes('<svg'));}}
+// grid-area: wording variants must be visibly distinct; geometry and area keys independently recomputed.
+{
+ const levels=[1,2,3].map(level=>TUAdvancedGenerator.candidates('grid-area',level));
+ const semantic=q=>{const p={...q.params};delete p.phr;return JSON.stringify([q.type,p,q.answer,q.choices.slice().sort()]);};
+ const sets=levels.map(pool=>new Set(pool.map(semantic)));
+ for(let l=0;l<3;l++){
+  const pool=levels[l];
+  assert(pool.length>0);
+  assert.strictEqual(sets[l].size,pool.length/3,'grid-area must have exactly three wording variants per semantic item');
+  const grouped=new Map();
+  for(const q of pool){
+   const p=q.params,total=p.w*p.h;
+   const cut=p.cutType==='rect'?p.cw*p.ch:p.cutType==='triangle'?p.cw*p.ch/2:p.cw*p.ch;
+   assert(Number.isInteger(total-cut));
+   assert.strictEqual(Number(q.answer),total-cut,'grid-area answer must match independent geometry');
+   assert.strictEqual(q.choices.length,3);
+   assert.strictEqual(new Set([q.answer,...q.choices]).size,4);
+   assert(q.question.includes('<svg'));
+   const key=semantic(q);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(q.question.replace(/<div class="shape-row">[\s\S]*?<\/div>/,''));
+  }
+  for(const prompts of grouped.values())assert.strictEqual(new Set(prompts).size,3,'wording variants must render three distinct prompt texts');
+ }
+ for(const [a,b] of [[0,1],[0,2],[1,2]])assert.strictEqual([...sets[a]].filter(x=>sets[b].has(x)).length,0,'grid-area cross-level semantic overlap must be zero');
+}
 // dice-probability: independent formula check and cross-level semantic separation.
 {
  const levels=[1,2,3].map(level=>TUAdvancedGenerator.candidates('dice-probability',level));
