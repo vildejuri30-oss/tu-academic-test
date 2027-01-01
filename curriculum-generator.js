@@ -124,12 +124,12 @@ function candidates(type,level){
  } else if(type==='work'){
   const times=[2,3,4,5,6,8,10,12,15,20];
   if(level===1){
-   for(const a of times)for(const b of times)for(let phr=0;phr<3;phr++){if(a===b)continue;const rate=1/a+1/b;push({kind:'combined-rate',a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),frac(a+b,a*b),[frac(1,a),frac(1,b),frac(1,a+b)],'Ühise töö tunnitöö = A tunnitöö + B tunnitöö = 1/'+a+' + 1/'+b+' = '+fmt(rate)+'.');}
+   for(const a of times)for(const b of times)for(let phr=0;phr<3;phr++){if(a===b)continue;const rate=1/a+1/b;push({kind:'combined-rate',a,b,phr},Q.work[phr].replaceAll('{a}',a).replaceAll('{b}',b),frac(a+b,a*b),[frac(1,a),frac(1,b),frac(1,a+b)],'Ühise töö tunnitöö = A tunnitöö + B tunnitöö = 1/'+a+' + 1/'+b+' = ('+a+'+'+b+')/('+a+'×'+b+') = '+frac(a+b,a*b)+'.');}
   } else if(level===2){
    for(const a of times)for(const b of times)for(const t of [1,2,3])for(let phr=0;phr<3;phr++){
     if(a===b||t>=a)continue;const remaining=1-t/a,rate=1/a+1/b,joinTime=remaining/rate,total=t+joinTime;
     const questions=['A teeb töö üksi '+a+' tunniga. Ta töötab üksi '+t+' tundi, seejärel liitub B, kes teeks sama töö üksi '+b+' tunniga. Kui kaua kulub töö lõpetamiseks kokku?','Töötaja A alustab üksi ja töötab '+t+' tundi. Seejärel töötavad A ja B koos. A lõpetaks kogu töö '+a+' tunniga, B '+b+' tunniga. Leia kogu kulunud aeg.','A alustab tööd üksinda. '+t+' tunni pärast liitub B. A tööaeg kogu ülesande jaoks oleks '+a+' tundi ja B-l '+b+' tundi. Leia töö valmimise koguaeg.'];
-    push({kind:'solo-then-together',a,b,t,phr},questions[phr],fmt(total),[fmt(t+remaining/(1/b)),fmt(remaining/rate),fmt(t+remaining/(1/a))],'A teeb üksi '+t+'/'+a+' tööst. Alles jääb '+fmt(remaining)+'. Koos töötamise kiirus on 1/'+a+' + 1/'+b+' = '+fmt(rate)+'. Ülejäänud aeg = '+fmt(remaining)+' ÷ '+fmt(rate)+'. Koguaeg = '+t+' + '+fmt(joinTime)+' = '+fmt(total)+' tundi.');
+    push({kind:'solo-then-together',a,b,t,phr},questions[phr],fmt(total),[fmt(t+remaining/(1/b)),fmt(remaining/rate),fmt(t+remaining/(1/a))],'A teeb üksi '+t+'/'+a+' tööst. Alles jääb '+fmt(remaining)+'. Koos töötamise kiirus on 1/'+a+' + 1/'+b+'. Ülejäänud aeg = '+fmt(remaining)+' ÷ (1/'+a+' + 1/'+b+'). Koguaeg = '+t+' + '+fmt(joinTime)+' = '+fmt(total)+' tundi.');
    }
   } else {
    for(const a of times)for(const b of times)for(const t of [1,2,3])for(let phr=0;phr<3;phr++){
