@@ -1,0 +1,29 @@
+name: Generator module contract tests
+on:
+  push:
+    branches:
+      - "wave2/**"
+    paths:
+      - "generator-module.js"
+      - "generator-module-tests.js"
+      - "generator.js"
+      - "curriculum-generator.js"
+      - "advanced-generator.js"
+      - ".github/workflows/generator-module-tests.yml"
+  pull_request:
+    paths:
+      - "generator-module.js"
+      - "generator-module-tests.js"
+      - "generator.js"
+      - "curriculum-generator.js"
+      - "advanced-generator.js"
+      - ".github/workflows/generator-module-tests.yml"
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node generator-module-tests.js
