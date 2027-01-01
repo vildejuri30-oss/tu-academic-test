@@ -1736,3 +1736,15 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Full final acceptance and exhaustion audits on that head: 44/44 families passed; mixed capacity 707,815; 4,500/4,500 unique mixed tasks issued; no family exhaustion at 4,500 tasks per 30 days.
 - App and service-worker metadata advanced to v0.4.109 after that CI run; a new CI run is required to validate the metadata-updated head.
 - Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. No psychometric calibration or iPhone Safari acceptance is claimed.
+
+
+## Wave 3 — v0.4.110 data package B
+
+- Added four new data-literacy families: `histogram`, `box-plot`, `scatter-correlation`, `stacked-composition`.
+- Each family is designed for 1,500 semantic tasks at each of three levels; candidate capacity and uniqueness are enforced by the family test.
+- All four render SVG directly from the same parameter values used by the answer calculation.
+- Added independent checks for histogram frequencies/cumulative median class, five-number box-plot calculations, Pearson direction/strength and outlier residuals, and stacked-composition shares/differences.
+- Added misconception-based distractors, difficulty ranks, issue journal and provider API integration.
+- Added the four families to the official data block, mixed mode, final acceptance and exhaustion audit.
+- This package expands the active family target from 44 to 48. CI validation is pending on the current head.
+- Storage key `tu-academic-test-data-v1` and schema v1 unchanged.
