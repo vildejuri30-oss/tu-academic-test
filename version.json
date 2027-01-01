@@ -1,6 +1,6 @@
 {
-  "version": "0.4.97",
+  "version": "0.4.98",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.97: D0 diagnostic set uses uniform four-option answer cards for every family; reserved from training issuance; separate diagnostic attempts."
+  "notes": "v0.4.98: matrix rule progression expanded: L1 union/XOR/rotation/fill; L2 adds intersection; L3 adds directed difference. 22,182 matrix candidates audited; zero key mismatches, option failures or exact cross-level semantic overlaps."
 }
