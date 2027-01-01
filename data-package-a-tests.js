@@ -33,6 +33,7 @@ for(const type of types){
     assert.ok(item.question.includes('>'+item.params.count+'<'));
     assert.ok(item.question.includes('>'+item.params.otherCount+'<'));
     assert.equal(item.answer,item.params.missing?'Andmeid ei piisa':item.params.moreThanHalf?'Jah':'Ei');
+    if(item.params.missing){assert.equal(item.params.total,null);assert.equal(item.params.unclassified,null);}else{assert.equal(item.params.total,item.params.count+item.params.otherCount+item.params.unclassified);}
    }
   }
  }
