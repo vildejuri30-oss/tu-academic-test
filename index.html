@@ -110,7 +110,7 @@ function renderReview(){
    return '<div class="review-option '+(selected?'selected ':'')+(correct?'correct':'')+'"><b>'+('ABCD'[i]||'')+'.</b><span>'+body+'</span><small>'+marks+'</small></div>';
   }).join('');
   const oldVisual=!a.optionSnapshots&&options.length&&options.every(o=>!o.label);
-  const ruleNames={union:'Объединение',remove:'Удаление общих частей',rotation:'Поворот',fill:'Изменение заливки','rotate-90':'Поворот на 90°','mirror-v':'Вертикальное отражение','mirror-h':'Горизонтальное отражение','fill-dark':'Изменение заливки'};
+  const ruleNames={union:'Объединение',remove:'Симметрическая разность (XOR)',intersection:'Пересечение (AND)',subtract:'Разность множеств A \\ B',rotation:'Поворот',fill:'Изменение заливки','rotate-90':'Поворот на 90°','mirror-v':'Вертикальное отражение','mirror-h':'Горизонтальное отражение','fill-dark':'Изменение заливки'};
   const ruleNote=a.conceptError?'<p class="review-explanation">Prediction Gate: выбрано правило «'+escapeHtml(ruleNames[a.selectedRule]||a.selectedRule||'не указано')+'», ожидалось «'+escapeHtml(ruleNames[a.expectedRule]||a.expectedRule||'не указано')+'».</p>':'';
   const canPractice=active.has(a.type);
   const button=canPractice?'<button class="btn secondary" data-review-type="'+escapeHtml(a.type)+'" data-review-level="'+escapeHtml(a.level||1)+'">Тренировка этого типа</button>':'';
