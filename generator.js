@@ -581,7 +581,7 @@ function difficultyRanks(pool){
 }
 function generate(data,{type=null,level=1,mixed=false}={}){
  const journal=data.generatorJournal||(data.generatorJournal=[]);
- const used=new Set(journal.flatMap(x=>[x.hash,x.paramHash,x.semanticHash].filter(Boolean)));
+ const used=new Set([...journal.flatMap(x=>[x.hash,x.paramHash,x.semanticHash].filter(Boolean)),...(data.diagnosticReservedHashes||[])]);
  const poolKey=(mixed?'mixed':type||'sequence')+':'+level;let pool=POOL_CACHE.get(poolKey);
  if(!pool){pool=[];const types=mixed?TYPES:[type||'sequence'];for(const t of types)for(const lv of (level===0?LEVELS:[level]))pool.push(...candidates(t,lv));POOL_CACHE.set(poolKey,pool);}
  if(type&&data.generatorConceptErrors&&data.generatorConceptErrors[type]&&data.generatorConceptErrors[type].pending&&data.generatorConceptErrors[type].pending.length){const target=data.generatorConceptErrors[type].pending[0].expectedRule;const focused=pool.filter(x=>(x.rule||x.params.rule||x.params.transform)===target);if(focused.length)pool=focused;}
