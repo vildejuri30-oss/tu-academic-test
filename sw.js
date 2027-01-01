@@ -1,4 +1,4 @@
-const VERSION='0.4.99';
+const VERSION='0.4.100';
 const CACHE_NAME='tu-academic-test-shell-'+VERSION;
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./version.json','./generator.js','./curriculum-generator.js','./advanced-generator.js','./diagnostic-d0.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(FILES);})()));
