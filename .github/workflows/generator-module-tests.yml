@@ -21,6 +21,8 @@ on:
       - "data-package-c-tests.js"
       - "algebra-package-b-generator.js"
       - "algebra-package-b-tests.js"
+      - "algebra-package-c-generator.js"
+      - "algebra-package-c-tests.js"
       - "index.html"
       - "mixed-mode-tests.js"
       - "diagnostic-d0.js"
@@ -59,6 +61,7 @@ jobs:
       - run: node data-package-b-tests.js
       - run: node data-package-c-tests.js
       - run: node algebra-package-b-tests.js
+      - run: node algebra-package-c-tests.js
       - run: node generator-module-tests.js
       - run: node mixed-mode-tests.js
       - run: node diagnostic-d0-tests.js
