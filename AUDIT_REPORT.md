@@ -1599,7 +1599,7 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 
 - The opening v0.4.25 tables above are explicitly historical and must not be used as current capacity data. The current source of truth is [GENERATOR_EVIDENCE.md](./GENERATOR_EVIDENCE.md), reproduced by [generator-evidence-tests.html](./generator-evidence-tests.html).
 - Reflection: 2,304 semantic tasks (384 / 768 / 1,152); exhaustive SVG transform verification: 2,304 checked, 0 defects, 0 visually colliding option sets.
-- Symmetry: 27 semantic compositions (9 / 9 / 9) after canonicalization of translation, rotation, reflection, polygon start vertex and component order; 108 raw candidates are not 108 semantic tasks. Exhaustive axis verification: 108 checked, 19,440 axis hypotheses, 0 defects.
-- Reflection target (at least 1,000) met. Symmetry target (at least 300) not met; next work must expand distinct compositions, not wording or rotated copies.
+- Symmetry: 360 semantic compositions (120 / 120 / 120) after canonicalization of translation, rotation, reflection, polygon start vertex and component order; 360 raw candidates equal 360 canonical compositions. Exhaustive axis verification: 360 checked, 64,800 axis hypotheses, 0 defects.
+- Reflection target (at least 1,000) and symmetry target (at least 300) met by the branch code-level count; outside acceptance and browser execution remain pending.
 - App version metadata aligned to v0.4.92; minimumDataSchema remains 1 and learner storage key remains tu-academic-test-data-v1.
 - This branch is not merged or published. Live-site verification and merge commit are pending.
