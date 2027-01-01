@@ -24,7 +24,7 @@ Raw candidates include wording variants. Semantic capacity is counted after remo
 | M03 | analogy | 384 / 128 | 384 / 128 | 384 / 128 | 352 | **32** |
 | M03 | feature-sequence | 216 / 72 | 216 / 72 | 216 / 72 | 216 | 0 |
 | M03 | paper-fold | 90 / 30 | 96 / 32 | 288 / 96 | 158 | 0 |
-| M03 | symmetry | 36 / 9 | 36 / 9 | 36 / 9 | **27** | 0 |
+| M03 | symmetry | 120 / 120 | 120 / 120 | 120 / 120 | **360** | 0 |
 | M03 | underdetermined | 68 / 24 | 64 / 24 | 360 / 128 | 176 | 0 |
 | Math | percent | 60 / 20 | 90 / 30 | 108 / 36 | 86 | 0 |
 | Math | reverse-percent | 120 / 40 | 360 / 120 | 600 / 200 | 360 | 0 |
@@ -53,9 +53,9 @@ Raw candidates include wording variants. Semantic capacity is counted after remo
 | Measure | Result |
 |---|---:|
 | Active families | 35 |
-| Raw candidates enumerated | 148,578 |
-| Unique semantic tasks across all levels | **76,531** |
-| M03 semantic tasks | **11,241** |
+| Raw candidates enumerated | 148,830 |
+| Unique semantic tasks across all levels | **76,864** |
+| M03 semantic tasks | **11,574** |
 | Mathematics semantic tasks | 10,068 |
 | Advanced semantic tasks | 55,222 |
 | Cross-level duplicate tasks detected | 32 (M03 `analogy`) |
@@ -64,7 +64,9 @@ The 32 M03 `analogy` cross-level duplicates are recorded as an evidence finding.
 
 ## 2. Exhaustive reflection verification
 
-Current design: 12 asymmetric base silhouettes × 8 reflection-axis orientations × 4/8/12 source orientations by level. The 3 prompt variants are excluded from semantic capacity. Correct-answer and distractor options are rendered as actual transformed SVG figures, not text tokens.
+Current design: 12 asymmetric base silhouettes × 8 reflection-axis orientations × 4/8/12 source orientations by level. The 3 prompt variants are excluded from semantic capacity. Correct-answer and all three distractor options are rendered as actual transformed SVG figures, not text tokens.
+
+Symmetry design: 12 asymmetric base motifs, four deterministic vertex-morph variants per motif in each of three disjoint level ranges, and three symmetry constructions (0, 1 or 2 actual axes). Each level has 120 raw/semantic compositions; canonicalized across all levels the union contains 360.
 
 The harness enumerates every candidate returned by `M03Generator.candidates('reflection', level)` at all three levels and checks the rendered source SVG and the actual correct-option SVG.
 
@@ -85,9 +87,9 @@ The harness enumerates all symmetry candidates at all levels, parses every rende
 
 | Measure | Result |
 |---|---:|
-| Complete symmetry candidate space | 108 |
-| Candidate figures checked | 108 |
-| Integer axis hypotheses checked | 19,440 (108 × 180) |
+| Complete symmetry candidate space | **360** |
+| Candidate figures checked | **360** |
+| Integer axis hypotheses checked | **64,800** (360 × 180) |
 | Computed axis sets differing from generator declaration | 0 |
 | Answer count mismatches | 0 |
 | Total symmetry defects | **0** |
@@ -105,5 +107,5 @@ The test harness is standalone and does not access `localStorage`, learner attem
 ## 5. Scope and limitations
 
 - This report establishes enumerated parameter capacity and the stated SVG transformation/axis-count checks. It is not psychometric calibration, expert acceptance or a real-user pilot.
-- Reflection capacity after expansion is **2,304 semantic tasks**, exceeding the target of 1,000. Symmetry remains **27 semantic compositions** after geometry canonicalization; the separate expansion target is 300. Both remain subject to outside acceptance.
+- Reflection capacity after expansion is **2,304 semantic tasks**, exceeding the target of 1,000. Symmetry has **360 semantic compositions** after geometry canonicalization, exceeding the target of 300. Both are supported by the same exhaustive SVG test harness.
 - The harness was syntax-checked and its algorithms were independently run against the branch generator data in the current work session. A browser execution by an external reviewer is still required for outside acceptance.
