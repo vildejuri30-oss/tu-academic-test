@@ -123,10 +123,20 @@ function candidates(type,level=1){
     push({kind:'two-dice-exact-sum',sides,target,phr},question,answer,[frac(Math.max(0,count-1),sides*sides),frac(Math.min(sides*sides,count+1),sides*sides),frac(1,sides)],'Loenda järjestatud paarid (a,b), mille korral a+b='+target+'. Võimalikke järjestatud paare on '+sides+'²='+sides*sides+'.');
    }
   }else{
-   for(let sides=4;sides<=200;sides+=2)for(let rolls=2;rolls<=4;rolls++)for(let phr=0;phr<3;phr++){
-    const answer=frac(sides**rolls-(sides-1)**rolls,sides**rolls);
-    const question=['Õiglast '+sides+'-tahulist täringut visatakse '+rolls+' korda. Leia tõenäosus saada vähemalt üks kord suurim tulemus ('+sides+').','Täringut, mille tahud on 1 kuni '+sides+', visatakse '+rolls+' korda. Kui suur on tõenäosus, et vähemalt ühel viskel tuleb '+sides+'?','Leia vähemalt ühe '+sides+' saamise tõenäosus '+rolls+' sõltumatu viske korral '+sides+'-tahulise täringuga.'][phr];
-    push({kind:'repeated-die-at-least-one-max',sides,rolls,phr},question,answer,[frac((sides-1)**rolls,sides**rolls),frac(rolls,sides),frac(1,sides**rolls)],'Kasuta vastandsündmust: vähemalt üks suurim tulemus = 1 − mitte ühtegi suurimat tulemust. Ühe viske tõenäosus vältida tulemust '+sides+' on ('+(sides-1)+'/'+sides+'); sõltumatute visete korral astenda see '+rolls+'-ga.');
+   // L3 combines two conditions over the 36 ordered outcomes of two fair dice.
+   for(let sides=4;sides<=20;sides+=2)for(let divisor=2;divisor<=5;divisor++)for(let topCount=1;topCount<=3;topCount++)for(let phr=0;phr<3;phr++){
+    const threshold=sides-topCount+1;
+    let favourable=0;
+    for(let a=1;a<=sides;a++)for(let b=1;b<=sides;b++){
+     if((a+b)%divisor===0&&(a>=threshold||b>=threshold))favourable++;
+    }
+    const answer=frac(favourable,sides*sides);
+    const question=[
+     'Visatakse kaks õiglast '+sides+'-tahulist täringut. Leia tõenäosus, et summa jagub '+divisor+'-ga ja vähemalt üks tulemus on vähemalt '+threshold+'.',
+     'Kahe sõltumatu '+sides+'-tahulise täringu korral peavad korraga kehtima kaks tingimust: summa jagub '+divisor+'-ga ning vähemalt üks täring näitab '+threshold+' või rohkem. Leia tõenäosus.',
+     'Leia kahe '+sides+'-tahulise täringu viskel sündmuse (summa mod '+divisor+' = 0) JA (max tulemus ≥ '+threshold+') tõenäosus.'
+    ][phr];
+    push({kind:'two-dice-intersection',sides,divisor,topCount,threshold,phr},question,answer,[frac(sides*sides-favourable,sides*sides),frac(Math.max(0,favourable-1),sides*sides),frac(Math.min(sides*sides,favourable+1),sides*sides)],'Loenda kõik järjestatud paarid (a,b), kokku '+sides+'². Jäta alles ainult paarid, mille summa jagub '+divisor+'-ga JA milles vähemalt üks tulemus on vähemalt '+threshold+'. Mõlemad tingimused peavad kehtima korraga.');
    }
   }
  }else if(type==='grid-area'){
@@ -135,8 +145,20 @@ function candidates(type,level=1){
     if(cutType==='double-triangle'&&cw*2>w&&ch*2>h)continue;
     const total=w*h,cut=cutType==='rect'?cw*ch:cutType==='triangle'?cw*ch/2:cw*ch,ans=total-cut;
     if(!Number.isInteger(ans))continue;
-    const prompt=level===1?'Eemalda ristkülikukujuline valge osa ja leia sinise piirkonna pindala.':level===2?'Valge osa on täisnurkne kolmnurk. Arvuta sinise piirkonna pindala.':'Kujundist on eemaldatud kaks täisnurkset kolmnurka. Leia allesjäänud sinise piirkonna pindala.';
-    push({w,h,cw,ch,cutType,phr},prompt+'<div class="shape-row">'+svgGrid(w,h,cw,ch,cutType)+'</div>',ans,[total,cut,total-2*cut],'L1: lahuta ristküliku pindala. L2: kolmnurga pindala on alus × kõrgus / 2. L3: liida kahe eraldi täisnurkse kolmnurga pindalad (igaüks alus × kõrgus / 2) ja lahuta nende summa algsest ristkülikust.');
+    const prompts=level===1?[
+     'Eemalda ruudustikust valge ristkülik ja arvuta siniseks jääva osa pindala.',
+     'Leia sinise piirkonna pindala, kui valge ristkülikukujuline osa eemaldatakse.',
+     'Arvuta kogu ristküliku pindala ja lahuta sellest valge ristküliku pindala.'
+    ]:level===2?[
+     'Valge väljalõige on täisnurkne kolmnurk. Leia sinise piirkonna pindala.',
+     'Arvuta sinine pindala, lahutades ristkülikust ühe kolmnurkse väljalõike.',
+     'Leia allesjäänud pindala, kui ristküliku nurgast eemaldatakse näidatud täisnurkne kolmnurk.'
+    ]:[
+     'Ristkülikust eemaldatakse kaks täisnurkset kolmnurka. Leia sinise piirkonna pindala.',
+     'Arvuta siniseks jääv pindala, lahutades kogu ristkülikust mõlema kolmnurga pindalad.',
+     'Leia allesjäänud pindala pärast kahe vastasnurkse kolmnurkse osa eemaldamist.'
+    ];
+    push({w,h,cw,ch,cutType,phr},prompts[phr]+'<div class="shape-row">'+svgGrid(w,h,cw,ch,cutType)+'</div>',ans,[total,cut,total-2*cut],'L1: lahuta ristküliku pindala. L2: kolmnurga pindala on alus × kõrgus / 2. L3: liida kahe eraldi täisnurkse kolmnurga pindalad (igaüks alus × kõrgus / 2) ja lahuta nende summa algsest ristkülikust.');
    }
   }else if(type==='data-graph'){
   const labels=['I','II','III','IV'];
@@ -408,7 +430,7 @@ function explainDistractor(item,selected){
   const n=+p.sides;
   if(p.kind==='one-die-greater-than'){const t=+p.threshold;return fracEq(t,n)?note('piirväärtus','Arvestasid ka tulemuse '+t+'. Tingimus on rangelt suurem.'):note('soodsate tahkude arv','Loenda tulemused '+(t+1)+' kuni '+n+' ja jaga '+n+'-ga.');}
   if(p.kind==='two-dice-exact-sum')return note('valimi suurus','Kahe täringu korral on '+n+'²='+n*n+' järjestatud paari. Loenda paarid, mille summa on '+p.target+'.');
-  if(p.kind==='repeated-die-at-least-one-max'){const rolls=+p.rolls,none=(n-1)**rolls,all=n**rolls;return fracEq(none,all)?note('vastandsündmus','Arvutasid, et maksimumi ei tule ühelgi viskel. Lahuta see ühest.'):note('vastandsündmus','Kasuta 1 − (('+n+'−1)/'+n+')^'+rolls+'. Lihtsalt visete arvu ja ühe viske tõenäosuse korrutamine ei anna õiget tulemust.');}
+  if(p.kind==='two-dice-intersection'){return note('kahe tingimuse ühisosa','Kontrolli iga järjestatud paari (a,b): (a+b) peab jaguma '+p.divisor+'-ga JA vähemalt üks väärtus peab olema ≥ '+p.threshold+'. Ära liida tingimuste tõenäosusi; loenda nende ühisosa.');}
  }
  if(item.type==='divisibility'){
   if(p.kind==='divisibility-test')return note('jaguvuse tunnus','Kontrolli jääki või jaguvuse tunnust arvu '+p.n+' jagamisel '+p.d+'-ga.');

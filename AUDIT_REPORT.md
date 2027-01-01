@@ -1700,3 +1700,127 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Exhaustion: 36/36 families passed 4,500 unique tasks; mixed 4,500/4,500 unique; zero `PARAMETER_SPACE_EXHAUSTED`.
 - Detailed report: `FINAL_ACCEPTANCE_RESULTS.md`, updated on v0.4.105 verification.
 - Wave 2 item 10 is complete on the feature branch. External acceptance / migration decision remains outside this CI result.
+
+
+## Wave 3 — Data package A (v0.4.107)
+- Added four SVG-backed parametric data-literacy families: `truncated-axis`, `dual-axis`, `percent-point`, `scale-claim`.
+- Integrated all four into the active selector, direct family training, mixed mode, portable generator API, service-worker cache and regression workflow. Active family count: 40 (15 M03 + 12 math + 9 advanced + 4 data package A).
+- Level parameter domains are separated; exact rendered task signatures have zero cross-level overlap for all four new families. Each family has 1,500 candidates at each level, 4,500 total. The data-family audit verifies SVG evidence matches the stored parameters and answer, four unique answer choices, integer sample counts, no duplicate tasks, and 200 unique generated items per family.
+- Data-package tests: PASS. Generator-module, mixed-mode, D0, error-bank, final acceptance and exhaustion tests: PASS on workflow run #53180195381 (head `892f9b1a21de83858e4e161528e9d36d9913795b`).
+- Final acceptance: 40/40 families passed; 200/200 unique sampled tasks per family; zero candidate and generated-option defects; correct answer-position spread within the configured limit.
+- Exhaustion simulation: 40/40 families support 4,500 unique tasks (30 × 150); mixed capacity 690,004; mixed unique stream 4,500/4,500; no `PARAMETER_SPACE_EXHAUSTED`.
+- The new data package remains excluded from the fixed D0 diagnostic. No change to `tu-academic-test-data-v1` or `minimumDataSchema: 1`.
+- These are structural, semantic-capacity and contract checks; they do not establish psychometric calibration, external exam equivalence, or a validated difficulty scale. No iPhone Safari manual acceptance is claimed.
+
+
+## Wave 3 — Algebra package B (v0.4.108)
+- Added four algebra families: `fraction-operations`, `linear-equations`, `power-laws`, `linear-inequalities`.
+- Each family has 1,500 unique semantic tasks at each of three levels (4,500 per family); wording variants are not counted as separate semantic tasks.
+- Level progression is based on mathematical construct: fraction-of-whole → recover-whole → nested fractions; one-step → two-step → variables on both sides; direct arithmetic with powers → product rule → power-of-power plus quotient; single strict bound → scaled inclusive bound → compound interval.
+- Added family-specific misconception feedback and routed it into the app's existing wrong-answer remediation path.
+- Integrated into direct family selection, mixed practice, provider API, service-worker cache, CI tests, final acceptance and exhaustion audit. Active family count: 44.
+- Dedicated tests verify 1,500 semantic tasks per level, zero cross-level semantic overlap, 4 distinct answer choices, independently recomputed answers, generated answer positions and remediation feedback.
+- CI workflow run #53186270730: PASS on head `77dbd080eb70f3e8428cc8718f124b7d5046afe9`. Data package, algebra package, generator module, mixed mode, D0, error bank, final acceptance and exhaustion checks all passed.
+- Final acceptance: 44/44 families passed; mixed capacity 708,004; 4,500/4,500 unique mixed tasks issued.
+- Exhaustion simulation: 44/44 families passed the 4,500-task / 30-day target; no exhaustion; mixed stream 4,500/4,500 unique.
+- No changes to `tu-academic-test-data-v1` or `minimumDataSchema: 1`.
+- Structural capacity and progression checks do not establish psychometric calibration, external exam equivalence or empirically validated difficulty. No manual iPhone Safari acceptance is claimed.
+
+
+## Wave 3 — v0.4.109 dice probability construct audit
+
+- Replaced the previous L3 repeated-maximum-roll task with a two-event intersection over ordered pairs from two fair dice: the sum must be divisible by a selected divisor AND at least one die must meet a selected threshold.
+- Progression now separates L1 one-die threshold counting, L2 exact-sum counting over ordered two-die outcomes, and L3 a conjunction/intersection of two events.
+- Added independent enumeration tests for every generated L1/L2/L3 item, four-option uniqueness and exact cross-level semantic overlap checks.
+- Dedicated tests passed in CI workflow #53188858694 on code head `265581f09720a22498224c43d966cdc43081992f`; all workflow steps succeeded.
+- Full final acceptance and exhaustion audits on that head: 44/44 families passed; mixed capacity 707,815; 4,500/4,500 unique mixed tasks issued; no family exhaustion at 4,500 tasks per 30 days.
+- App and service-worker metadata advanced to v0.4.109 after that CI run; a new CI run is required to validate the metadata-updated head.
+- Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. No psychometric calibration or iPhone Safari acceptance is claimed.
+
+
+## Wave 3 — v0.4.110 data package B
+
+- Added four new data-literacy families: `histogram`, `box-plot`, `scatter-correlation`, `stacked-composition`.
+- Each family is designed for 1,500 semantic tasks at each of three levels; candidate capacity and uniqueness are enforced by the family test.
+- All four render SVG directly from the same parameter values used by the answer calculation.
+- Added independent checks for histogram frequencies/cumulative median class, five-number box-plot calculations, Pearson direction/strength and outlier residuals, and stacked-composition shares/differences.
+- Added misconception-based distractors, difficulty ranks, issue journal and provider API integration.
+- Added the four families to the official data block, mixed mode, final acceptance and exhaustion audit.
+- This package expands the active family target from 44 to 48. CI validation is pending on the current head.
+- Storage key `tu-academic-test-data-v1` and schema v1 unchanged.
+
+
+## Wave 3 — v0.4.111 data package C (validation pending)
+
+- Added `conditional-share`: 2×2 contingency tables, within-row vs within-column shares and percentage-point comparisons.
+- Added `table-missing`: restore missing values, derive percentages and calculate a mean after reconstruction.
+- Added `index-numbers`: base-year index 100, index-to-value, value-to-index and index-point changes.
+- Added `map-reading`: scale-based straight-line distance, compass direction and grid rectangle area.
+- SVG tables, index charts and grid maps are generated from the same parameters used by answer calculations.
+- Added family-level tests for 1,500 tasks per level, answer recomputation, SVG/data correspondence, option uniqueness and cross-level overlap.
+- Integrated four families into the data block, mixed mode, portable provider API, final acceptance and exhaustion audit. Active target is now 52 families.
+- CI and the 52-family final acceptance/exhaustion audit are pending.
+- Storage key `tu-academic-test-data-v1` and schema v1 unchanged.
+
+
+## Wave 3 — v0.4.112 algebra package C (validation pending)
+
+- Added four algebra families: `quadratic-equation`, `powers-roots`, `compound-interest`, and `age-system`.
+- Existing `linear-equations` and `fraction-operations` remain in algebra package B; no existing accepted family was rewritten.
+- Each new family targets 1,500 semantic tasks at each of three levels (4,500 per family).
+- Tests independently recalculate quadratic roots/discriminants, power/root identities, simple vs compound interest and age-system solutions.
+- Integrated into the portable generator API, official mathematics block, mixed mode, final acceptance and exhaustion audit.
+- Active target: 56 families. CI and full 56-family audits pending.
+- Storage key `tu-academic-test-data-v1` and schema v1 unchanged.
+
+## Wave 3 — v0.4.114 spatial reasoning and answer-format contract (CI validation pending)
+
+- Added five spatial families: `views`, `cube-rolling`, `painted-cube`, `hidden-figure`, and `coordinate-geometry`.
+- `cube-rolling` now renders a six-face cross-shaped cube net. Each roll step is numbered on the SVG and connected in sequence; the question no longer exposes the path as a text-only direction string.
+- Added shared `answer-format.js` at the application generation boundary. Direct tasks, mixed-mode tasks, and error-review retries pass through the same formatter.
+- Numeric scalar options (including matching units and percentages) and coordinate-pair options use one precision per question, selected from the greatest precision present among the four options. Integer distractors are padded to that precision. Exact fractions and symbolic/text answers are preserved rather than converted to approximate decimals.
+- Added permanent CI checks across every active provider family and level, including post-format option uniqueness, answer membership, scalar/coordinate precision, exact fraction preservation, and static assertions that mixed mode and retry mode use the shared formatter.
+- The final acceptance sampler now audits formatted options as displayed by the app. Storage key `tu-academic-test-data-v1` and schema `minimumDataSchema: 1` are unchanged.
+- Validation: pending current-head CI and full 61-family final-acceptance/exhaustion audit.
+
+### Point 6 reporting requirement — dedicated acceptance row
+
+| Control | Implementation | Permanent verification |
+|---|---|---|
+| **Global answer-format contract** | Implemented for all active families, direct mode, mixed mode, and error-review retries; one numeric precision per four-option task; exact fractions preserved. | `answer-format-tests.js` and `mixed-mode-tests.js` PASS; the 61-family acceptance and exhaustion audit subsequently completed PASS in CI run #53207280543. |
+
+## Wave 3 — Point 6 final acceptance snapshot (v0.4.114)
+
+| Metric | Result |
+|---|---:|
+| Active families (all providers) | 61 |
+| Families passing final acceptance | 61 / 61 |
+| Semantic capacity, summed across families | 784,315 |
+| Smallest / largest family capacity | 4,500 / 95,040 |
+| Families below the 4,500 target | 0 |
+| Acceptance sample | 200 per family |
+| Sampled tasks / unique semantic tasks | 12,200 / 12,200 |
+| Candidate option/key defects | 0 |
+| Generated option/key defects | 0 |
+| Generated acceptance tasks | 12,200 |
+| Correct-answer positions (A/B/C/D) | 3,050 / 3,050 / 3,050 / 3,050 |
+| Exhaustion simulation per family | 61 / 61 passed; 4,500 unique issues each |
+| Mixed-stream exhaustion simulation | 4,500 issued / 4,500 unique; no exhaustion |
+| Global answer-format CI contract | PASS — separate control row below |
+
+**Position methodology:** the final-acceptance table uses a balanced deterministic audit sample to check all four answer positions equally. Runtime generation shuffles answer options uniformly at random; the balanced table is not a claim that every runtime batch has exactly 25% per position.
+
+**CI evidence:** GitHub Actions run [#53207280543](https://github.com/vildejuri30-oss/tu-academic-test/actions/runs/53207280543), commit `52c5df35765df587012a52bbc70abf91b72b899a`, completed successfully. All 13 test/audit scripts passed, including spatial SVG checks, answer formatting, mixed mode, final acceptance, and exhaustion.
+
+### Dedicated answer-format acceptance row
+
+| Control | Result |
+|---|---|
+| Shared formatting layer | `answer-format.js` |
+| PWA integration | Direct, mixed, and error-review retry paths use the shared formatter |
+| Numeric display | One precision across all four numeric options within each question; units retained |
+| Exact values | Fractions and symbolic/text answers remain exact |
+| Cross-family test | `answer-format-tests.js`: 61 families × 3 levels × 3 candidates = 549 candidate cases; PASS |
+| Permanent CI enforcement | PASS — `answer-format-tests.js` plus mixed-mode integration assertions |
+
+**Scope note:** the successful CI run is on code commit `52c5df3`; subsequent branch commits only updated the acceptance report. The current branch head is `dabe8ca65518bc0c0ce39c2436bcebb0068326b5`. No merge to `main` and no publication were performed; external acceptance remains the gate.

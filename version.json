@@ -1,6 +1,6 @@
 {
-  "version": "0.4.105",
+  "version": "0.4.114",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.105: cache per-pool difficulty ranking during generation; avoids recomputing the full ranking three times per issued task and allows the 36-family final acceptance audit to complete efficiently."
+  "notes": "v0.4.114: Wave 3 spatial package adds five visual reasoning families; cube-rolling uses a numbered cross-shaped cube net. Shared answer-format contract applies uniform per-question numeric precision to all four options in every family and mixed mode; exact fractions are preserved. CI checks the format across all active providers. Validation pending."
 }

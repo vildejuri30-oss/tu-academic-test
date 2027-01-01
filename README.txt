@@ -1,3 +1,48 @@
+TÜ Academic Test — branch status (2027-01-01)
+Application version: v0.4.112 (Wave 3 algebra package C validation pending)
+Active target: 56 families — 15 visual/spatial, 12 core mathematics, 9 advanced logic/data, 4 data package A, 4 algebra package B, 4 data package B, 4 data package C, 4 algebra package C.
+New algebra package C: quadratic-equation, powers-roots, compound-interest, age-system. Existing linear-equations and fraction-operations remain active in algebra package B.
+No merge to main or production publication. Storage key tu-academic-test-data-v1 and schema v1 unchanged. Manual iPhone Safari acceptance and psychometric calibration are not claimed.
+
+---
+
+TÜ Academic Test — branch status (2027-01-01)
+Application version: v0.4.111 (Wave 3 data package C validation pending)
+Active target: 52 families — 15 visual/spatial, 12 core mathematics, 9 advanced logic/data, 4 data package A, 4 data package B, 4 data package C, 4 algebra package B.
+New package C: conditional-share, table-missing, index-numbers, map-reading. Each targets 4,500 semantic tasks across three levels and is integrated into the provider API and mixed data block.
+No merge to main or production publication. Storage key tu-academic-test-data-v1 and schema v1 unchanged. Manual iPhone Safari acceptance and psychometric calibration are not claimed.
+
+---
+
+TÜ Academic Test — current branch status (2027-01-01)
+Application version: v0.4.110 (CI validation pending)
+Active scope: 48 generator families: 15 visual/spatial, 12 mathematics, 9 advanced probability/data/logic, 8 Wave 3 data-literacy, and 4 Wave 3 algebra families.
+Wave 3 data package B adds histogram, box-plot, scatter-correlation and stacked-composition; each targets 1,500 semantic tasks per level (4,500 total), with SVG/data consistency checks and mixed-mode integration.
+No merge to main or production publication. Storage key tu-academic-test-data-v1 and schema v1 unchanged. Manual iPhone Safari acceptance and psychometric calibration are not claimed.
+
+---
+
+TÜ Academic Test — current branch status (2027-01-01)
+Application version: v0.4.109 (metadata/cache version; final CI for this metadata head is running)
+Active scope: 44 generator families across five modules/providers:
+- 15 visual/spatial families
+- 12 mathematics families
+- 9 advanced probability/data/logic families
+- 4 data-literacy families (Wave 3 package A)
+- 4 algebra families (Wave 3 package B)
+
+Recent verified work:
+- Wave 3 package A and B are integrated into direct selection, mixed practice, provider API and CI.
+- Each new Wave 3 family has 1,500 semantic tasks per level and 4,500 per family, with family-specific answer validation and remediation feedback.
+- dice-probability L3 now tests the intersection of two events over ordered pairs from two fair dice; independent enumeration and cross-level overlap tests passed in CI #53188858694.
+- grid-area prompt wording was corrected so the three phrasing selectors render three distinct prompt formulations. Independent geometry, answer-option and cross-level semantic tests have been added; latest CI is pending.
+- Last completed full acceptance/exhaustion audit: 44/44 families passed; 4,500 unique mixed tasks issued; no exhaustion at the 30-day target. Mixed capacity on that code head: 707,815.
+
+Data compatibility: localStorage key `tu-academic-test-data-v1`; `minimumDataSchema: 1`. No schema migration.
+Release boundary: no merge to main and no production publication. Manual iPhone Safari acceptance and external psychometric calibration are not claimed.
+
+---
+
 TÜ Academic Test — PWA v0.4.94
 
 Current active test scope

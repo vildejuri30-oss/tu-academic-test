@@ -1,6 +1,7 @@
 'use strict';
-const M03=require('./generator.js'),MathGen=require('./curriculum-generator.js'),Advanced=require('./advanced-generator.js');
-const providers=[['M03',M03],['Math',MathGen],['Advanced',Advanced]],TARGET=200;
+const M03=require('./generator.js'),MathGen=require('./curriculum-generator.js'),Advanced=require('./advanced-generator.js'),Data=require('./data-package-a-generator.js'),Algebra=require('./algebra-package-b-generator.js'),DataB=require('./data-package-b-generator.js'),DataC=require('./data-package-c-generator.js'),AlgebraC=require('./algebra-package-c-generator.js'),Spatial=require('./spatial-package-generator.js');
+const AnswerFormat=require('./answer-format.js');
+const providers=[['M03',M03],['Math',MathGen],['Advanced',Advanced],['Data',Data],['Algebra',Algebra],['Data B',DataB],['Data C',DataC],['Algebra C',AlgebraC],['Spatial',Spatial]],TARGET=200;
 const rows=[];
 for(const [providerName,provider] of providers)for(const type of provider.TYPES){
  const candidates=[1,2,3].flatMap(level=>provider.candidates(type,level));
@@ -10,7 +11,7 @@ for(const [providerName,provider] of providers)for(const type of provider.TYPES)
  const candidateDefects=candidates.filter(item=>item.choices.length!==3||new Set([String(item.answer),...item.choices.map(String)]).size!==4).length;
  const data={};const positions=[0,0,0,0];let generated=0,generatedDefects=0;
  for(let i=0;i<TARGET;i++){
-  const item=provider.generate(data,{type,level:(i%3)+1});generated++;
+  const item=AnswerFormat.formatTask(provider.generate(data,{type,level:(i%3)+1,random:()=>((i%4)+0.25)/4}));generated++;
   if(!Number.isInteger(item.correctPosition)||item.correctPosition<0||item.correctPosition>3||item.options.length!==4||new Set(item.options.map(o=>String(o.value))).size!==4||String(item.options[item.correctPosition].value)!==String(item.answer))generatedDefects++;
   else positions[item.correctPosition]++;
  }

@@ -5,9 +5,15 @@ const moduleSource=fs.readFileSync(__dirname+'/generator-module.js','utf8');
 const M03Generator=require('./generator.js');
 const TUCurriculumGenerator=require('./curriculum-generator.js');
 const TUAdvancedGenerator=require('./advanced-generator.js');
+const TUDataPackageA=require('./data-package-a-generator.js');
+const TUAlgebraPackageB=require('./algebra-package-b-generator.js');
+const TUDataPackageB=require('./data-package-b-generator.js');
+const TUDataPackageC=require('./data-package-c-generator.js');
+const TUMathPackageC=require('./algebra-package-c-generator.js');
+const TUSpatialPackage=require('./spatial-package-generator.js');
 const TUGeneratorModule=require('./generator-module.js');
-const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator});
-const expected=15+12+9;
+const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator,data:TUDataPackageA,dataB:TUDataPackageB,dataC:TUDataPackageC,algebra:TUAlgebraPackageB,algebraC:TUMathPackageC,spatial:TUSpatialPackage});
+const expected=15+12+9+4+4+4+4+4+5;
 assert.strictEqual(api.types.length,expected);
 assert.strictEqual(TUGeneratorModule.hash({b:2,a:1}),TUGeneratorModule.hash({a:1,b:2}),'canonical hash must ignore object key order');
 const wordingProvider={TYPES:['wording-probe'],candidates:()=>[
@@ -42,7 +48,7 @@ const mixedRanks=api.rankCandidates(boundaryProbe);
 assert(mixedRanks.every((x,i)=>i===0||x.score>=mixedRanks[i-1].score),'mixed-level ranking must remain globally nondecreasing');
 assert(mixedRanks.filter(x=>x.item.level===1).every(x=>x.score<=33)&&mixedRanks.filter(x=>x.item.level===2).every(x=>x.score>=33&&x.score<=67)&&mixedRanks.filter(x=>x.item.level===3).every(x=>x.score>=67),'mixed-level candidates must retain their level bands');
 
-for(const [provider,type] of [[M03Generator,'reverse-transformation'],[TUCurriculumGenerator,'percent'],[TUAdvancedGenerator,'dice-probability']]){
+for(const [provider,type] of [[M03Generator,'reverse-transformation'],[TUCurriculumGenerator,'percent'],[TUAdvancedGenerator,'dice-probability'],[TUDataPackageA,'truncated-axis'],[TUDataPackageB,'histogram']]){
  const data={};let previous=-1;
  for(let i=0;i<8;i++){const item=provider.generate(data,{type,level:1});assert(item.difficulty&&item.difficulty.score>=previous,'provider must issue tasks from easier to harder');previous=item.difficulty.score;}
 }
@@ -67,7 +73,7 @@ assert.deepStrictEqual(transformAudit.map(x=>x.invalid),[0,0,0]);
 assert.deepStrictEqual(transformAudit.map(x=>x.count),[768,6144,49152]);
 assert.deepStrictEqual(transformOverlaps,[0,0,0]);
 let generated=0,failures=[];
-for(const provider of [M03Generator,TUCurriculumGenerator,TUAdvancedGenerator]){
+for(const provider of [M03Generator,TUCurriculumGenerator,TUAdvancedGenerator,TUDataPackageA]){
  for(const type of provider.TYPES)for(let level=1;level<=3;level++){
   try{
    const item=api.generate(type,level);
@@ -126,4 +132,49 @@ const forbidden=/\b(?:localStorage|document|window|generatorJournal|curriculumGe
 const hasForbidden=forbidden.test(executableSource);
 assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journal dependency');
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
-console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps, matrixAudit:matrixSemantics.map(({level,count,rules})=>({level,count,rules})), matrixCrossLevelOverlap:matrixOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
+
+for(const type of TUDataPackageA.TYPES)for(let level=1;level<=3;level++){const pool=TUDataPackageA.candidates(type,level);assert(pool.length>=1500,type+' level '+level+' must have at least 1,500 candidates');const keys=new Set(pool.map(x=>JSON.stringify([x.type,x.params,x.answer,x.choices.slice().sort()])));assert.strictEqual(keys.size,pool.length,type+' level '+level+' semantic candidates must be unique');for(const item of pool){assert.strictEqual(item.choices.length,3);assert.strictEqual(new Set([item.answer,...item.choices]).size,4);assert.ok(item.question.includes('<svg'));}}
+// grid-area: wording variants must be visibly distinct; geometry and area keys independently recomputed.
+{
+ const levels=[1,2,3].map(level=>TUAdvancedGenerator.candidates('grid-area',level));
+ const semantic=q=>{const p={...q.params};delete p.phr;return JSON.stringify([q.type,p,q.answer,q.choices.slice().sort()]);};
+ const sets=levels.map(pool=>new Set(pool.map(semantic)));
+ for(let l=0;l<3;l++){
+  const pool=levels[l];
+  assert(pool.length>0);
+  assert.strictEqual(sets[l].size,pool.length/3,'grid-area must have exactly three wording variants per semantic item');
+  const grouped=new Map();
+  for(const q of pool){
+   const p=q.params,total=p.w*p.h;
+   const cut=p.cutType==='rect'?p.cw*p.ch:p.cutType==='triangle'?p.cw*p.ch/2:p.cw*p.ch;
+   assert(Number.isInteger(total-cut));
+   assert.strictEqual(Number(q.answer),total-cut,'grid-area answer must match independent geometry');
+   assert.strictEqual(q.choices.length,3);
+   assert.strictEqual(new Set([q.answer,...q.choices]).size,4);
+   assert(q.question.includes('<svg'));
+   const key=semantic(q);if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(q.question.replace(/<div class="shape-row">[\s\S]*?<\/div>/,''));
+  }
+  for(const prompts of grouped.values())assert.strictEqual(new Set(prompts).size,3,'wording variants must render three distinct prompt texts');
+ }
+ for(const [a,b] of [[0,1],[0,2],[1,2]])assert.strictEqual([...sets[a]].filter(x=>sets[b].has(x)).length,0,'grid-area cross-level semantic overlap must be zero');
+}
+// dice-probability: independent formula check and cross-level semantic separation.
+{
+ const levels=[1,2,3].map(level=>TUAdvancedGenerator.candidates('dice-probability',level));
+ const semantic=q=>{const p={...q.params};delete p.phr;return JSON.stringify([q.type,p]);};
+ const sets=levels.map(pool=>new Set(pool.map(semantic)));
+ for(let l=0;l<3;l++){
+  assert(levels[l].length>0,'dice probability level '+(l+1)+' must not be empty');
+  assert.strictEqual(sets[l].size,levels[l].length/3,'three wording variants per semantic task');
+  for(const q of levels[l]){
+   assert.strictEqual(q.choices.length,3);
+   assert.strictEqual(new Set([q.answer,...q.choices]).size,4);
+   const p=q.params,v=q.answer.split('/').map(Number),actual=v[0]/v[1];
+   if(l===0)assert(Math.abs(actual-(p.sides-p.threshold)/p.sides)<1e-12);
+   if(l===1){let n=0;for(let a=1;a<=p.sides;a++)for(let b=1;b<=p.sides;b++)if(a+b===p.target)n++;assert(Math.abs(actual-n/(p.sides*p.sides))<1e-12);}
+   if(l===2){let n=0;for(let a=1;a<=p.sides;a++)for(let b=1;b<=p.sides;b++)if((a+b)%p.divisor===0&&(a>=p.threshold||b>=p.threshold))n++;assert(Math.abs(actual-n/(p.sides*p.sides))<1e-12);assert.strictEqual(p.kind,'two-dice-intersection');}
+  }
+ }
+ for(const [a,b] of [[0,1],[0,2],[1,2]])assert.strictEqual([...sets[a]].filter(x=>sets[b].has(x)).length,0,'dice probability cross-level overlap must be zero');
+}
+console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:8,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps, matrixAudit:matrixSemantics.map(({level,count,rules})=>({level,count,rules})), matrixCrossLevelOverlap:matrixOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));

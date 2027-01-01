@@ -101,3 +101,60 @@ The same successful CI run executed `exhaustion-audit.js`:
 - Final acceptance totals remain 36/36 families, 672,004 semantic candidates, 7,200/7,200 unique sample items, zero candidate/generated defects, and balanced A/B/C/D positions (50 each per family).
 - Exhaustion simulation remains 36/36 families with 4,500 issued each, mixed stream 4,500/4,500 unique, and zero `PARAMETER_SPACE_EXHAUSTED`.
 - This closes Wave 2 item 10 on the feature branch. It does not constitute external approval or permission to merge/deploy.
+
+
+## Wave 3 — v0.4.107 data package A
+
+- 40/40 active generator families passed final acceptance.
+- Four new data-literacy families: truncated-axis, dual-axis, percent-point, scale-claim.
+- Each new family: 4,500 unique semantic tasks (1,500 per level), 200/200 unique sampled tasks, zero candidate defects, zero generated answer/option defects.
+- Exact rendered cross-level semantic overlap: 0 for each of the four new families.
+- Exhaustion: 40/40 families support 4,500 unique tasks; mixed capacity 690,004; mixed 4,500/4,500 unique; no exhaustion.
+- CI workflow run #53180195381 passed all steps, including final acceptance and exhaustion audit. Head at that verification: 892f9b1a21de83858e4e161528e9d36d9913795b. Version metadata subsequently advanced to v0.4.107 for the final feature head; a CI run for that metadata-only revision is separate.
+
+
+## Wave 3 — v0.4.108 algebra package B
+
+- 44/44 active generator families passed final acceptance.
+- Four new algebra families: fraction-operations, linear-equations, power-laws, linear-inequalities.
+- Each new family: 4,500 semantic tasks (1,500 per level); all three levels have zero exact semantic overlap.
+- Independent formula checks, answer-option uniqueness, answer-position output and family-specific misconception feedback passed.
+- Exhaustion: 44/44 families support 4,500 unique tasks; mixed capacity 708,004; mixed stream 4,500/4,500 unique; no exhaustion.
+- CI workflow run #53186270730 passed all checks on head 77dbd080eb70f3e8428cc8718f124b7d5046afe9.
+- Storage key and schema unchanged. No psychometric calibration or manual iPhone Safari acceptance is claimed.
+
+
+## v0.4.109 — dice probability construct update
+
+- CI workflow #53188858694 passed all checks on code head 265581f09720a22498224c43d966cdc43081992f.
+- 44/44 active families passed final acceptance and exhaustion.
+- Mixed capacity: 707,815; mixed unique issue simulation: 4,500/4,500.
+- The dice-probability L3 update passed exhaustive independent answer recomputation and zero cross-level semantic-overlap tests.
+- Metadata/cache version subsequently advanced to v0.4.109; validate the resulting metadata head with its own CI run.
+
+
+## v0.4.110 — Wave 3 data package B (pending CI)
+
+- Four new data families: histogram, box-plot, scatter-correlation, stacked-composition.
+- Target: 1,500 semantic tasks per level and 4,500 per family.
+- New family-level tests independently recalculate answers and check SVG/data consistency, four-option uniqueness and zero cross-level overlap.
+- Integrated into the data block, mixed mode, module provider registry, final acceptance and exhaustion audit.
+- Current active family target: 48. CI has been triggered; acceptance numbers are not yet certified.
+
+
+## v0.4.111 — Wave 3 data package C (pending validation)
+
+- Four new data families: conditional-share, table-missing, index-numbers, map-reading.
+- Each targets 1,500 semantic tasks per level (4,500 per family).
+- Added independent arithmetic and visual-parameter tests, four-option checks, and cross-level overlap checks.
+- Integrated into mixed data block, provider API, final acceptance and exhaustion scripts.
+- Active target: 52 families. Awaiting CI and exhaustive audits.
+
+
+## v0.4.112 — Wave 3 algebra package C (pending validation)
+
+- Four new algebra families: quadratic-equation, powers-roots, compound-interest, age-system.
+- Existing linear-equations and fraction-operations continue to cover the corresponding items in the approved algebra scope.
+- Each new family targets 4,500 semantic tasks across three levels.
+- Integrated into mathematics mixed mode, provider API, final acceptance and exhaustion scripts.
+- Active target: 56 families. CI validation pending.

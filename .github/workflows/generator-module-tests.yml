@@ -3,13 +3,30 @@ on:
   push:
     branches:
       - "wave2/**"
+      - "wave3/**"
     paths:
       - "generator-module.js"
       - "generator-module-tests.js"
       - "exhaustion-audit.js"
       - "generator.js"
+      - "data-package-a-tests.js"
       - "curriculum-generator.js"
       - "advanced-generator.js"
+      - "data-package-a-generator.js"
+      - "data-package-b-generator.js"
+      - "data-package-c-generator.js"
+      - "data-package-c-tests.js"
+      - "data-package-b-tests.js"
+      - "data-package-c-generator.js"
+      - "data-package-c-tests.js"
+      - "algebra-package-b-generator.js"
+      - "algebra-package-b-tests.js"
+      - "algebra-package-c-generator.js"
+      - "algebra-package-c-tests.js"
+      - "spatial-package-generator.js"
+      - "spatial-package-tests.js"
+      - "answer-format.js"
+      - "answer-format-tests.js"
       - "index.html"
       - "mixed-mode-tests.js"
       - "diagnostic-d0.js"
@@ -24,8 +41,12 @@ on:
       - "generator-module.js"
       - "generator-module-tests.js"
       - "generator.js"
+      - "data-package-a-tests.js"
       - "curriculum-generator.js"
       - "advanced-generator.js"
+      - "data-package-a-generator.js"
+      - "algebra-package-b-generator.js"
+      - "algebra-package-b-tests.js"
       - "index.html"
       - "mixed-mode-tests.js"
       - "diagnostic-d0.js"
@@ -40,6 +61,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node data-package-a-tests.js
+      - run: node data-package-b-tests.js
+      - run: node data-package-c-tests.js
+      - run: node algebra-package-b-tests.js
+      - run: node algebra-package-c-tests.js
+      - run: node spatial-package-tests.js
+      - run: node answer-format-tests.js
       - run: node generator-module-tests.js
       - run: node mixed-mode-tests.js
       - run: node diagnostic-d0-tests.js
