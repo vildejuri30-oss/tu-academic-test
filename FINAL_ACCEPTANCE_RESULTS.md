@@ -140,3 +140,12 @@ The same successful CI run executed `exhaustion-audit.js`:
 - New family-level tests independently recalculate answers and check SVG/data consistency, four-option uniqueness and zero cross-level overlap.
 - Integrated into the data block, mixed mode, module provider registry, final acceptance and exhaustion audit.
 - Current active family target: 48. CI has been triggered; acceptance numbers are not yet certified.
+
+
+## v0.4.111 — Wave 3 data package C (pending validation)
+
+- Four new data families: conditional-share, table-missing, index-numbers, map-reading.
+- Each targets 1,500 semantic tasks per level (4,500 per family).
+- Added independent arithmetic and visual-parameter tests, four-option checks, and cross-level overlap checks.
+- Integrated into mixed data block, provider API, final acceptance and exhaustion scripts.
+- Active target: 52 families. Awaiting CI and exhaustive audits.
