@@ -1408,3 +1408,26 @@ Added `TUAdvancedGenerator.explainDistractor(item, selected)` and integrated it 
 Validation: 91,080 generated candidates across 27 advanced pools; empty pools 0; complete within-pool duplicates 0; four-option distinctness failures 0; empty/undefined/NaN feedback failures 0. Advanced generator, inline app scripts, Service Worker syntax and version JSON validated. Version v0.4.80; storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
 
 Feedback is a deterministic interpretation of distractor choice, not a confirmed diagnosis of a learner's thought process. No expert review, psychometric calibration, CI pass or real iPhone Safari acceptance is claimed.
+
+
+## v0.4.81 — motion progression and cross-level overlap audit
+
+A complete exact rendered-semantic comparison was run across all 105 active generator pools (158,370 candidates). It found cross-level exact overlaps in seven families:
+- `reverse-percent`: L1/L2 180, L1/L3 180, L2/L3 216.
+- `percent-change`: 252, 252, 576.
+- `sequential-percent`: 162, 162, 480.
+- `motion`: 5,196, 5,196, 8,604.
+- `work`: 168, 168, 270.
+- `matching`: 288, 0, 0.
+- `underdetermined`: 2, 0, 0.
+
+The `motion` family was corrected in this pass to make level constructs mutually exclusive:
+- L1: two objects moving toward each other (closing distance).
+- L2: same-direction catch-up with a faster object behind.
+- L3: river current, with downstream and upstream speed composition.
+
+Motion pool counts after correction: L1 5,196; L2 3,408; L3 2,400. Exact rendered overlap across L1/L2/L3: 0/0/0. Independent formula check: 0 mismatches beyond the generator's two-decimal rounding tolerance (0.0051); option contract errors 0; within-level complete duplicates 0.
+
+The other six families remain flagged for follow-up remediation; this commit does not claim the whole curriculum has clean cross-level separation. This is structural construct progression, not psychometric calibration.
+
+Version v0.4.81. Storage key `tu-academic-test-data-v1` and schema `minimumDataSchema: 1` unchanged.
