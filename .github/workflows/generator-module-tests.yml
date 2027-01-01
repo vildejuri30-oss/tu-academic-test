@@ -4,6 +4,7 @@ on:
     branches:
       - "wave2/**"
       - "wave3/**"
+      - "wave3/**"
     paths:
       - "generator-module.js"
       - "generator-module-tests.js"
