@@ -217,7 +217,7 @@ function difficultyRanks(pool){
  const groups=new Map();
  rows.forEach(row=>{const level=Number(row.item.level||row.item.params?.level||1);if(!groups.has(level))groups.set(level,[]);groups.get(level).push(row);});
  for(const [level,group] of groups){
-  const values=group.map(x=>x.features.raw),lo=Math.min(...values),hi=Math.max(...values);
+  let lo=Infinity,hi=-Infinity;for(const row of group){if(row.features.raw<lo)lo=row.features.raw;if(row.features.raw>hi)hi=row.features.raw;}
   group.forEach(x=>{x.localScore=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);x.score=Math.round(((Math.max(1,Math.min(3,level))-1)*100+x.localScore)/3);});
  }
  rows.sort((a,b)=>a.score-b.score||a.index-b.index);
