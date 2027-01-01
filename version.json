@@ -1,6 +1,6 @@
 {
-  "version": "0.4.111",
+  "version": "0.4.112",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.111: Wave 3 data package C adds conditional-share, table-missing, index-numbers and map-reading. Parameterized table/map visuals, independent formula checks, misconception distractors, difficulty ranking, mixed-mode and provider integration. Storage schema unchanged; validation pending."
+  "notes": "v0.4.112: Wave 3 algebra package C adds quadratic-equation, powers-roots, compound-interest and age-system. Existing linear-equations and fraction-operations remain in Algebra package B. Parameterized pools target 1,500 semantic tasks per level; independent arithmetic, answer-key, distractor, mixed-mode, provider and exhaustion checks. Storage schema unchanged; validation pending."
 }
