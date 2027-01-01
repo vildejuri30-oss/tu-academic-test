@@ -19,7 +19,7 @@ for(const type of S.TYPES){
     assert.equal(q.answer,expected);for(const n of p.heights.flat())assert.ok(q.visual.includes('stroke'));
    }
    if(type==='cube-rolling'){
-    let s={top:p.initial.top,bottom:opposite(p.initial.top),north:p.initial.front,south:opposite(p.initial.front),east:p.initial.right,west:opposite(p.initial.right)};for(const d of p.path)s=roll(s,d);assert.equal(q.answer,String(s.top));assert.ok(q.question.includes(p.path.join(' → ')));
+    let s={top:p.initial.top,bottom:opposite(p.initial.top),north:p.initial.front,south:opposite(p.initial.front),east:p.initial.right,west:opposite(p.initial.right)};for(const d of p.path)s=roll(s,d);assert.equal(q.answer,String(s.top));assert.ok(!q.question.includes(p.path.join(' → ')),'roll directions must not be text-only');assert.match(q.visual,/<marker id=\"rollArrow\"/);assert.match(q.visual,/Kuuetahuline ristkujuline kuubi laotus/);for(let step=1;step<=p.path.length;step++)assert.ok(q.visual.includes('>'+step+'</text>'),'roll step '+step+' must be numbered on the net');
    }
    if(type==='painted-cube')assert.equal(Number(q.answer),painted(p.a,p.b,p.c,p.paintedFaces));
    if(type==='hidden-figure'){assert.equal(q.answer,['L-kujund','Siksak','U-kujund','Trepp'][p.target]);assert.ok(p.edges.length>=3);assert.ok(q.visual.includes('stroke'));}
