@@ -1462,3 +1462,17 @@ Candidate counts: 470 / 480 / 420. Exact rendered cross-level overlap: 0/0/0. In
 Full 105-pool regression: 144,896 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Remaining exact cross-level overlap families: underdetermined (2/0/0), sequential-percent (162/162/480), work (168/168/270), matching (288/0/0). These remain open and are not claimed fixed.
 
 Version v0.4.83. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
+
+
+## v0.4.84 — sequential-percent construct progression
+
+Rebuilt `sequential-percent` into three distinct mathematical demands:
+- L1: calculate the final value after two consecutive increases.
+- L2: calculate the final value after an increase followed by a decrease, applying the second percentage to the changed base.
+- L3: calculate the equivalent single net percentage rate from the two sequential changes.
+
+Candidate counts: 480 / 1,080 / 756. Exact rendered cross-level overlap: 0/0/0. Independent formula verification: 0 mismatches (0.0051 rounding tolerance); four-option distinctness failures 0; within-pool complete duplicates 0; feedback errors 0. Distractors are generated from construct-specific misconceptions (adding rates, omitting a step, applying the second rate to the original base, reversing net direction). Signed percentage-rate alternatives in L3 are intentional: a negative rate can be the correct net result or a meaningful direction-error distractor.
+
+Full 105-pool regression: 146,063 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Remaining exact cross-level overlap families: underdetermined (2/0/0), work (168/168/270), matching (288/0/0). These remain open and are not claimed fixed.
+
+Version v0.4.84. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
