@@ -1,6 +1,6 @@
 {
-  "version": "0.4.104",
+  "version": "0.4.105",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.104: avoid spread-argument stack overflow while assembling large finite generator pools; preserves candidate order and selection semantics."
+  "notes": "v0.4.105: cache per-pool difficulty ranking during generation; avoids recomputing the full ranking three times per issued task and allows the 36-family final acceptance audit to complete efficiently."
 }
