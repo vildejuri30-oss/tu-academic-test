@@ -150,10 +150,17 @@ const MIXED_BLOCKS={
 };
 const MIXED_WEIGHTS={data:2,math:3,figures:2};
 function mixedBlockSequence(count){
- const names=Object.keys(MIXED_WEIGHTS),used=Object.fromEntries(names.map(x=>[x,0])),out=[];
- for(let i=0;i<count;i++){
-  const block=names.map(name=>({name,deficit:(i+1)*MIXED_WEIGHTS[name]/7-used[name]})).sort((a,b)=>b.deficit-a.deficit)[0].name;
-  used[block]++;out.push(block);
+ const names=Object.keys(MIXED_WEIGHTS),cycle=names.flatMap(name=>Array(MIXED_WEIGHTS[name]).fill(name)),out=[];
+ const shuffleBlocks=items=>{const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+ while(out.length+7<=count)out.push(...shuffleBlocks(cycle));
+ const remainder=count-out.length;
+ if(remainder){
+  const quotas=names.map(name=>({name,exact:remainder*MIXED_WEIGHTS[name]/7}));
+  const chosen=quotas.map(x=>({name:x.name,count:Math.floor(x.exact),fraction:x.exact-Math.floor(x.exact)}));
+  let left=remainder-chosen.reduce((sum,x)=>sum+x.count,0);
+  chosen.sort((a,b)=>b.fraction-a.fraction);
+  for(let i=0;i<left;i++)chosen[i].count++;
+  out.push(...shuffleBlocks(chosen.flatMap(x=>Array(x.count).fill(x.name))));
  }
  return out;
 }
