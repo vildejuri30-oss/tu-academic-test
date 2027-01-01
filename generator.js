@@ -389,7 +389,7 @@ function candidates(type,level){
   const cutSvg=(cut,x,y)=>cut==='hole'?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="#d33"/>':'<rect x="'+(x-5)+'" y="'+(y-5)+'" width="10" height="10" fill="#d33"/>';
   const foldedSvg=(fold,cut,marks)=>'<svg viewBox="0 0 120 120" role="img" aria-label="kokkuvolditud paber"><rect x="10" y="10" width="'+(fold==='vertical'?50:50)+'" height="'+(fold==='vertical'?100:50)+'" fill="#eaf3ff" stroke="#1264d8" stroke-width="2"/>'+(fold==='vertical-horizontal'?'<path d="M10 60 H60" stroke="#1264d8" stroke-dasharray="4 3"/>':'')+marks.map(([x,y])=>cutSvg(cut,x,y)).join('')+'</svg>';
   const unfoldedSvg=(cut,points)=>'<svg viewBox="0 0 120 120" role="img" aria-label="lahtivolditud paber"><rect x="10" y="10" width="100" height="100" fill="#fff" stroke="#1264d8" stroke-width="2"/>'+points.map(([x,y])=>cutSvg(cut,x,y)).join('')+'</svg>';
-  const config=level===1?{fold:'vertical',xs:[20,30,40,50],ys:[20,40,60,80,100],markCount:1}:level===2?{fold:'vertical-horizontal',xs:[20,30,40,50],ys:[20,30,40,50],markCount:1}:{fold:'vertical-horizontal',xs:[20,30,40,50],ys:[20,30,40,50],markCount:2};
+  const grid=Array.from({length:40},(_,i)=>15+i*0.85);const config=level===1?{fold:'vertical',xs:grid,ys:grid,markCount:1}:level===2?{fold:'vertical-horizontal',xs:grid,ys:grid,markCount:1}:{fold:'vertical-horizontal',xs:grid,ys:grid,markCount:2};
   const {fold,xs,ys,markCount}=config;
   for(let xi=0;xi<xs.length;xi++)for(let yi=0;yi<ys.length;yi++)for(let variant=0;variant<(markCount===1?1:Math.min(3,xs.length-1));variant++)for(const cut of ['hole','square'])for(let ask=0;ask<3;ask++){
    const marks=[[xs[xi],ys[yi]]];
