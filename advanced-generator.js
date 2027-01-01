@@ -393,7 +393,7 @@ function generate(data,{type,level=1}={}){
  const pos=state.bag.pop(),answer=String(raw.answer),options=values.filter(x=>String(x)!==answer);options.splice(pos,0,answer);
  state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,semanticHash,type,level:raw.level,issuedAt:new Date().toISOString()});
  const difficulty=difficultyRanks(all).findIndex(row=>row.item===raw);
- return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos,difficulty:{score:difficultyRanks(all)[difficulty]?.score??50,rank:difficulty+1,total:all.length}};
+ return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,paramHash:h,semanticHash,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos,difficulty:{score:difficultyRanks(all)[difficulty]?.score??50,rank:difficulty+1,total:all.length}};
 }
 function explainDistractor(item,selected){
  const p=item.params||{},v=String(selected),eq=x=>Math.abs(Number(v)-Number(x))<1e-10,fracEq=(n,d)=>eq(frac(n,d));
