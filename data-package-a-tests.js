@@ -31,8 +31,8 @@ for(const type of types){
     assert.equal(Number.isInteger(item.params.sampleSize)&&Number.isInteger(item.params.startCount)&&Number.isInteger(item.params.endCount),true);
     assert.equal(item.params.sampleSize%200,0,'percent-point sample size supports half-percentage-point shares with integer counts');
     assert.ok(item.params.startShare%0.5===0&&item.params.changePoints%0.5===0,'shares and changes use half-point increments');
-    assert.ok(item.options.every(option=>/^[-+]?\\d+,\\d\\s*(?:%|protsendipunkti)$/.test(option.value)),'all four percent-point options must display one decimal place with decimal comma');
-    assert.ok(/^[-+]?\\d+,\\d\\s*protsendipunkti$/.test(item.answer),'correct answer must also use decimal-comma notation');
+    assert.ok(item.options.every(option=>/^[-+]?\d+,\d\s*(?:%|protsendipunkti)$/.test(option.value)),'all four percent-point options must display one decimal place with decimal comma');
+    assert.ok(/^[-+]?\d+,\d\s*protsendipunkti$/.test(item.answer),'correct answer must also use decimal-comma notation');
    }
    if(type==='scale-claim'){
     assert.ok(item.question.includes('>'+item.params.count+'<'));
