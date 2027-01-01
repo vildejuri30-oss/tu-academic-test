@@ -262,11 +262,11 @@ function candidates(type,level){
   const asks=['Milline tahk asub märgitud tahu vastas?','Leia tahk, mis jääb märgitud tahu vastasküljele.','Milline number paikneb kuubis märgitud tahuga vastastikku?'];
   const branchCount=cells=>cells.filter(([x,y])=>cells.filter(([a,b])=>Math.abs(a-x)+Math.abs(b-y)===1).length>=3).length;
   const nets=CUBE_NETS.map((cells,net)=>({cells,net,branches:branchCount(cells)})).filter(n=>level===1?n.branches===0:level===2?n.branches===1:n.branches>=2);
-  const shifts=level===1?[0]:level===2?[1,3,5]:[0,1,2,3,4,5];
+  const labelings=permutations(['1','2','3','4','5','6']);
   for(const {cells,net} of nets){
    const orient=foldCubeNet(cells);
-   for(const shift of shifts)for(let target=0;target<6;target++)for(let ask=0;ask<3;ask++){
-    const labels=cells.map((_,i)=>String((i+shift)%6+1)),normal=orient[target].n,opposite=orient.findIndex(o=>eq(o.n,neg(normal))),answer=labels[opposite],wrong=labels.filter((v,i)=>i!==opposite).slice(0,3);
+   for(const labels of labelings)for(let target=0;target<6;target++)for(let ask=0;ask<3;ask++){
+    const normal=orient[target].n,opposite=orient.findIndex(o=>eq(o.n,neg(normal))),answer=labels[opposite],wrong=labels.filter((v,i)=>i!==opposite).slice(0,3);
     out.push({type,level,params:{type,level,net,shift,target,ask,cells,labels,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,target)+'</div><p class="muted">Roosa tahk on märgitud tahk.</p>',answer,choices:wrong,explanation:'Märgitud tahk on '+labels[target]+'. Selle normaalvektor on ['+normal.join(', ')+']; vastastahul on vastassuunaline vektor ['+neg(normal).join(', ')+'], mis kuulub tahule '+answer+'.'});
    }
   }
@@ -275,9 +275,9 @@ function candidates(type,level){
   const triples=arr=>{const out=[];for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++)for(let k=j+1;k<arr.length;k++)out.push([arr[i],arr[j],arr[k]]);return out;};
   const branchCount=cells=>cells.filter(([x,y])=>cells.filter(([a,b])=>Math.abs(a-x)+Math.abs(b-y)===1).length>=3).length;
   const nets=CUBE_NETS.map((cells,net)=>({cells,net,branches:branchCount(cells)})).filter(n=>level===1?n.branches===0:level===2?n.branches===1:n.branches>=2);
-  const shifts=level===1?[0]:level===2?[1,3,5]:[0,1,2,3,4,5];
-  for(const {cells,net} of nets){const orient=foldCubeNet(cells);for(const shift of shifts){
-   const labels=cells.map((_,i)=>String((i+shift)%6+1)),opposites=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(eq(orient[i].n,neg(orient[j].n)))opposites.push([labels[i],labels[j]]);
+  const labelings=permutations(['1','2','3','4','5','6']);
+  for(const {cells,net} of nets){const orient=foldCubeNet(cells);for(const labels of labelings){
+   const opposites=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(eq(orient[i].n,neg(orient[j].n)))opposites.push([labels[i],labels[j]]);
    const all=triples(labels),invalid=all.filter(t=>opposites.some(pair=>pair.every(v=>t.includes(v)))),valid=all.filter(t=>!invalid.includes(t));
    for(const triple of invalid)for(let ask=0;ask<3;ask++){const answer=triple.join('/'),wrong=valid.slice(0,3).map(t=>t.join('/'));out.push({type,level,params:{type,level,net,shift,invalid:triple,ask,cells,labels,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,null)+'</div><p class="muted">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>',answer,choices:wrong,explanation:'Kombinatsioon '+triple.join('/')+' sisaldab vastastahkude paari '+opposites.find(pair=>pair.every(v=>triple.includes(v))).join(' ↔ ')+'. Kuubi kolmel nähtaval tahul ei saa vastastahud korraga esineda, seega see variant võimatu.'});}
   }}
