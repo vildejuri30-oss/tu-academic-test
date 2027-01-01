@@ -1677,3 +1677,9 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Final acceptance rerun revealed a real runtime limitation in `generator.js`: spreading a large candidate array into `Array.push(...items)` exceeded the JavaScript argument limit.
 - Replaced spread insertion with iterative insertion. Candidate order and generator selection semantics are unchanged.
 - This fix is required for large individual family pools; final acceptance rerun must confirm.
+
+## Wave 2 — item 10: difficulty-rank caching (v0.4.105)
+- The corrected final audit progressed beyond the previous spread-argument failure, but 200 generations per family repeatedly recalculated and sorted the same static difficulty ranking up to three times per issued task.
+- Added a WeakMap cache keyed by the exact candidate-pool array. Each pool's difficulty ranking is now calculated once and reused for selection and returned rank/score.
+- This is a semantics-preserving performance change; candidate ordering, difficulty scores and selected-task ordering are unchanged.
+- Final acceptance rerun required.
