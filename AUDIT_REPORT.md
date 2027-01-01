@@ -1667,3 +1667,8 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Existing legacy `generatorErrors` / `generatorConceptErrors` retained for backward compatibility; new canonical bank is additive.
 - Storage key `tu-academic-test-data-v1`; `minimumDataSchema: 1` unchanged.
 - Branch-only; CI and external main-system import acceptance pending. No merge or deployment.
+
+## Wave 2 — item 10: final acceptance harness correction (v0.4.103)
+- First execution of `final-acceptance-audit.js` exposed a harness defect: requesting UI level 0 forced each provider to concatenate all levels into one large array and caused a Node stack overflow before family metrics could be collected.
+- Corrected the audit to generate 200 sample tasks per family, cycling explicitly through L1/L2/L3; position balance tolerance set to a 25-count maximum spread over 200 attempts rather than an impossible near-perfect random bound.
+- No generator semantics changed in this correction. Full CI rerun required before publishing final acceptance results.
