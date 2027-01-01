@@ -19,15 +19,18 @@ for(const provider of providers)for(const type of provider.TYPES){
 const perFamily=[...families].map(([type,pool])=>({type,capacity:pool.length,issued:Math.min(target,pool.length),exhausted:pool.length<target,exhaustionAt:pool.length<target?pool.length+1:null}));
 let seed=20270101;
 const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
-const used=new Map([...families.keys()].map(type=>[type,new Set()]));
+const combined=[];
+for(const [type,pool] of families)for(let index=0;index<pool.length;index++)combined.push({type,index});
+let seed=20270101;
+const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+const mixedSeen=new Set();
 let mixedFailure=null,issued=0;
 for(let day=1;day<=30&&!mixedFailure;day++)for(let task=1;task<=150;task++){
- const types=[...families.keys()],type=types[Math.floor(random()*types.length)],pool=families.get(type),seen=used.get(type);
- if(seen.size>=pool.length){mixedFailure={day,task,type,error:'PARAMETER_SPACE_EXHAUSTED'};break;}
- let index=Math.floor(random()*pool.length),attempts=0;
- while(seen.has(index)&&attempts<pool.length){index=(index+1)%pool.length;attempts++;}
- if(attempts>=pool.length){mixedFailure={day,task,type,error:'PARAMETER_SPACE_EXHAUSTED'};break;}
- seen.add(index);issued++;
+ if(mixedSeen.size>=combined.length){mixedFailure={day,task,error:'PARAMETER_SPACE_EXHAUSTED'};break;}
+ let index=Math.floor(random()*combined.length),attempts=0;
+ while(mixedSeen.has(index)&&attempts<combined.length){index=(index+1)%combined.length;attempts++;}
+ if(attempts>=combined.length){mixedFailure={day,task,error:'PARAMETER_SPACE_EXHAUSTED'};break;}
+ mixedSeen.add(index);issued++;
 }
-const result={targetPerFamily:target,days:30,tasksPerDay:150,families:families.size,perFamilyPassed:perFamily.filter(x=>!x.exhausted).length,perFamilyFailed:perFamily.filter(x=>x.exhausted).length,mixed:{issued,failed:!!mixedFailure,failure:mixedFailure},perFamily};
+const result={targetPerFamily:target,days:30,tasksPerDay:150,families:families.size,perFamilyPassed:perFamily.filter(x=>!x.exhausted).length,perFamilyFailed:perFamily.filter(x=>x.exhausted).length,mixed:{capacity:combined.length,issued,uniqueIssued:mixedSeen.size,failed:!!mixedFailure,failure:mixedFailure},perFamily};
 console.log(JSON.stringify(result,null,2));
