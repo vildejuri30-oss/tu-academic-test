@@ -377,5 +377,5 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
   setUpdateStatus('Для обновления открой приложение через HTTPS или localhost.');
   updateButton.disabled=true;
 }
-addEventListener('DOMContentLoaded',async()=>{renderHomeSummary();await window.TUVersionReady;window.__TU_INIT_RECOVERY__?.complete();});
+addEventListener('DOMContentLoaded',async()=>{try{await window.TUVersionReady;renderHomeSummary();window.__TU_INIT_RECOVERY__?.complete();}catch(error){console.error('Application initialization failed',error);}});
 </script></body></html>
