@@ -258,7 +258,9 @@ function difficultyRanks(pool){
  if(DIFFICULTY_RANK_CACHE.has(pool))return DIFFICULTY_RANK_CACHE.get(pool);
  const rows=pool.map((item,index)=>({item,index,features:difficultyFeatures(item)}));
  const values=rows.map(x=>x.features.raw),lo=Math.min(...values),hi=Math.max(...values);
- rows.forEach(x=>{x.score=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);});
+ rows.forEach(x=>{x.localScore=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);});
+ const level=Number(rows[0]?.item?.level||rows[0]?.item?.params?.level||1);
+ rows.forEach(x=>{x.score=Math.round(((Math.max(1,Math.min(3,level))-1)*100+x.localScore)/3);});
  rows.sort((a,b)=>a.score-b.score||a.index-b.index);
  DIFFICULTY_RANK_CACHE.set(pool,rows);
  return rows;
@@ -276,7 +278,7 @@ function generate(data,{type,level=1}={}){
  const pos=state.bag.pop(),answer=String(raw.answer),options=values.filter(x=>String(x)!==answer);options.splice(pos,0,answer);
  state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,semanticHash,type,level:raw.level,issuedAt:new Date().toISOString()});
  const difficulty=difficultyRanks(all).findIndex(row=>row.item===raw);
- return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos,difficulty:{score:all.length>1?Math.round(difficulty/(all.length-1)*100):50,rank:difficulty+1,total:all.length}};
+ return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos,difficulty:{score:difficultyRanks(all)[difficulty]?.score??50,rank:difficulty+1,total:all.length}};
 }
 function explainDistractor(item,selected){
  const p=item.params||{},v=String(selected),eq=x=>Math.abs(Number(v)-Number(x))<1e-10,fracEq=(n,d)=>eq(frac(n,d));
