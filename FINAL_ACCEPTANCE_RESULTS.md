@@ -101,3 +101,13 @@ The same successful CI run executed `exhaustion-audit.js`:
 - Final acceptance totals remain 36/36 families, 672,004 semantic candidates, 7,200/7,200 unique sample items, zero candidate/generated defects, and balanced A/B/C/D positions (50 each per family).
 - Exhaustion simulation remains 36/36 families with 4,500 issued each, mixed stream 4,500/4,500 unique, and zero `PARAMETER_SPACE_EXHAUSTED`.
 - This closes Wave 2 item 10 on the feature branch. It does not constitute external approval or permission to merge/deploy.
+
+
+## Wave 3 — v0.4.107 data package A
+
+- 40/40 active generator families passed final acceptance.
+- Four new data-literacy families: truncated-axis, dual-axis, percent-point, scale-claim.
+- Each new family: 4,500 unique semantic tasks (1,500 per level), 200/200 unique sampled tasks, zero candidate defects, zero generated answer/option defects.
+- Exact rendered cross-level semantic overlap: 0 for each of the four new families.
+- Exhaustion: 40/40 families support 4,500 unique tasks; mixed capacity 690,004; mixed 4,500/4,500 unique; no exhaustion.
+- CI workflow run #53180195381 passed all steps, including final acceptance and exhaustion audit. Head at that verification: 892f9b1a21de83858e4e161528e9d36d9913795b. Version metadata subsequently advanced to v0.4.107 for the final feature head; a CI run for that metadata-only revision is separate.
