@@ -234,7 +234,34 @@ function explainDistractor(item,selected){
  if(p.kind==='equivalent-rate'){const actual=(+p.result/n-1)*100;if(eq(r-q))return note('protsendipunktide lahutamine','Ekvivalentne netomuutus ei ole lihtsalt '+r+' − '+q+' protsendipunkti, sest teine muutus rakendub uuele väärtusele.');if(eq(q-r))return note('suuna ümberpööramine','Arvutasid muutuste järjekorra või suuna valesti. Arvuta esmalt lõppväärtus ja võrdle seda algväärtusega.');if(eq(r+q))return note('muutuste liitmine','Kasvu ja languse protsente ei liideta. Kasuta järjestikuseid tegureid.');return note('ekvivalentne netomuutus','Netomuutus = ('+fmt(+p.result)+' ÷ '+n+' − 1) × 100 = '+fmt(actual)+'%.');}
  } if(item.type==='ratio'){const n=+p.n,a=+p.a,b=+p.b;if(eq(n*b/(a+b)))return note('osad vahetuses','Arvutasid teise suhteosa, küsiti esimest.');if(eq(n/(a+b)))return note('üks suhteosa','Leidsid ühe ühiku, kuid ei korrutanud seda '+a+'-ga.');return note('suhte valem','Esimene osa = kogus × '+a+'/'+(a+b)+'.');}
  if(item.type==='scale'){const cm=+p.d*+p.s;if(eq(cm/10))return note('ühikud','Teisendasid cm millimeetriteks, mitte meetriteks.');if(eq(cm/1000))return note('ühikud','Sentimeetritest meetriteks jagatakse 100-ga.');return note('mõõtkava','Tegelik kaugus = '+p.d+' × '+p.s+' cm, seejärel jaga 100-ga.');}
- if(item.type==='motion'){const m=p.mode,a=+p.a,b=+p.b,t=+p.t,d=+p.d;if(m==='meeting'&&eq(d+(a+b)*t))return note('kohtumine','Teineteisele liikudes vahemaa väheneb.');if(m==='meeting'&&eq(d-(a-b)*t))return note('suhteline kiirus','Kohtumisel liidetakse kiirused.');if(m==='catch-up'&&eq(d-(a+b)*t))return note('jälitamine','Samas suunas liikumisel lahutatakse kiirused.');if(m==='river-down'&&eq(d/a))return note('allavool','Liida paadi ja voolu kiirus.');if(m==='river-up'&&eq(d/a))return note('vastuvool','Lahuta voolu kiirus paadi kiirusest.');return note('suhteline kiirus','Kohtumisel liida, jälitamisel lahuta kiirused.');}
+ if(item.type==='motion'){
+  const m=p.mode,a=+p.a,b=+p.b,t=+p.t,d=+p.d;
+  if(m==='meeting'){
+   if(eq(d+(a+b)*t))return note('vahemaa suurenemine','Lahutasid asemel liitsid lähenejate kiirused. Vahemaa peab vähenema.');
+   if(eq(d-(a-b)*t))return note('kiiruste lahutamine','Kohtumisel vähenevad vahemaad mõlema kiiruse võrra: kasuta a+b, mitte a−b.');
+   if(eq(d))return note('liikumise eiramine','Arvesta mõlema liikuja läbitud teepikkust.');
+   if(eq(Math.abs(d-(a+b)*t)))return note('absoluutväärtus','Kui arvutus läheb nullist väiksemaks, ei tohi võtta lihtsalt absoluutväärtust; kontrolli, kas nad on juba kohtunud.');
+  }
+  if(m==='catch-up'){
+   if(eq(d+(a-b)*t))return note('vahemaa suurenemine','Kiirem liikur on tagapool ja läheneb. Lahuta suhteline teepikkus algvahemaast.');
+   if(eq(d-(a+b)*t))return note('kiiruste liitmine','Samas suunas liikudes kasuta kiiruste vahet, mitte summat.');
+   if(eq(d))return note('liikumise eiramine','Arvesta, kui palju kiirem liikur jõuab lähemale.');
+   if(eq(Math.abs(d-(a-b)*t)))return note('absoluutväärtus','Kui vahe muutub negatiivseks, tähendab see, et kiirem on möödunud; ülesande tingimus tuleb üle kontrollida.');
+  }
+  if(m==='river-down'){
+   if(eq(d/(a-b)))return note('voolu suund','Allavoolu liida paadi kiirusele voolu kiirus, ära lahuta.');
+   if(eq(d/a+b))return note('tehete järjekord','Arvuta esmalt tegelik kiirus a+b ja jaga siis vahemaa selle kiirusega.');
+   if(eq(2*d/(a+b)))return note('vale keskmine kiirus','Tegemist on ühe suuna teekonnaga, mitte kahe võrdse lõigu keskmise kiirusega.');
+   if(eq(d/a))return note('voolu eiramine','Allavool suurendab paadi kiirust; arvesta voolu mõju.');
+  }
+  if(m==='river-up'){
+   if(eq(d/(a+b)))return note('voolu suund','Vastuvoolu lahuta voolu kiirus paadi kiirusest, ära liida.');
+   if(eq(d/a-b))return note('tehete järjekord','Arvuta esmalt tegelik kiirus a−b ja jaga siis vahemaa selle kiirusega.');
+   if(eq(2*d/(a-b)))return note('vale keskmine kiirus','Tegemist on ühe suuna teekonnaga, mitte kahe võrdse lõigu keskmise kiirusega.');
+   if(eq(d/a))return note('voolu eiramine','Vastuvool vähendab paadi kiirust; arvesta voolu mõju.');
+  }
+  return note('suhteline kiirus','Vali õige suhteline kiirus: kohtumisel a+b, jälitamisel a−b, allavoolu a+b ja vastuvoolu a−b.');
+ }
  if(item.type==='average-speed'){const a=+p.a,b=+p.b;if(eq((a+b)/2))return note('aritmeetiline keskmine','Võrdsete teepikkuste korral kasuta harmoonilist keskmist 2ab/(a+b).');if(eq(Math.min(a,b))||eq(Math.max(a,b)))return note('üks lõik','Arvesta mõlemat võrdset teepikkust.');return note('keskmine kiirus','Kasuta 2 × '+a+' × '+b+' / ('+a+' + '+b+').');}
  if(item.type==='work'){
  const a=+p.a,b=+p.b,t=+p.t;
