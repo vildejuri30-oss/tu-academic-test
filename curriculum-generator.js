@@ -107,7 +107,7 @@ function candidates(type,level){
   const totals=level===1?[60,72,80,90,100]:level===2?[120,144,150,180,200]:[240,300,360,420,480];const parts=level===1?[1,2,3]:level===2?[2,3,4,5]:[3,4,5,6];
   for(let n of totals)for(let a of parts)for(let b of parts)for(let phr=0;phr<3;phr++){if(a===b)continue;const v=n*a/(a+b);push({n,a,b,phr},Q.ratio[phr].replaceAll('{n}',n).replaceAll('{a}',a).replaceAll('{b}',b),v,[n*b/(a+b),n/(a+b),n*a/b],'Jaga kogus suhte osade summaga ja korruta esimese suhtearvuga.');}
  } else if(type==='scale'){
-  const scales=level===1?[1000,2000,2500]:level===2?[5000,10000,20000]:[25000,50000];const distances=level===1?[1,2,3]:level===2?[2,3,4,5,6]:[5,6,8,10];
+  const scales=level===1?Array.from({length:30},(_,i)=>(i+1)*1000):level===2?Array.from({length:30},(_,i)=>(i+31)*1000):Array.from({length:30},(_,i)=>(i+61)*1000);const distances=Array.from({length:50},(_,i)=>i+1);
   for(let s of scales)for(let d of distances)for(let phr=0;phr<3;phr++){const v=d*s/100;push({s,d,phr},Q.scale[phr].replaceAll('{s}',s).replaceAll('{d}',d),fmt(v),[fmt(d*s/10),fmt(d*s/1000),fmt(d*s/100*10)],'Mõõtkava 1:s tähendab, et 1 cm joonisel vastab s cm tegelikkuses; teisenda sentimeetrid meetriteks.');}
  } else if(type==='motion'){
   const modes=level===1?['meeting']:level===2?['catch-up']:['river-down','river-up'];
