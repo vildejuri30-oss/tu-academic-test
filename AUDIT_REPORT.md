@@ -1810,7 +1810,7 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 
 **Position methodology:** the final-acceptance table uses a balanced deterministic audit sample to check all four answer positions equally. Runtime generation shuffles answer options uniformly at random; the balanced table is not a claim that every runtime batch has exactly 25% per position.
 
-**CI evidence:** GitHub Actions run [#53207280543](https://github.com/vildejuri30-oss/tu-academic-test/actions/runs/53207280543), commit `52c5df35765df587012a52bbc70abf91b72b899a`, completed successfully. All 16 test/audit commands passed, including spatial SVG checks, answer formatting, mixed mode, final acceptance, and exhaustion.
+**CI evidence:** GitHub Actions run [#53207280543](https://github.com/vildejuri30-oss/tu-academic-test/actions/runs/53207280543), commit `52c5df35765df587012a52bbc70abf91b72b899a`, completed successfully. All 13 test/audit scripts passed, including spatial SVG checks, answer formatting, mixed mode, final acceptance, and exhaustion.
 
 ### Dedicated answer-format acceptance row
 
