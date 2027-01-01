@@ -262,7 +262,7 @@ function candidates(type,level){
   const asks=['Milline tahk asub märgitud tahu vastas?','Leia tahk, mis jääb märgitud tahu vastasküljele.','Milline number paikneb kuubis märgitud tahuga vastastikku?'];
   const branchCount=cells=>cells.filter(([x,y])=>cells.filter(([a,b])=>Math.abs(a-x)+Math.abs(b-y)===1).length>=3).length;
   const nets=CUBE_NETS.map((cells,net)=>({cells,net,branches:branchCount(cells)})).filter(n=>level===1?n.branches===0:level===2?n.branches===1:n.branches>=2);
-  const labelings=permutations(['1','2','3','4','5','6']);
+  const labelings=[];const buildLabels=(prefix,remaining)=>{if(!remaining.length){labelings.push(prefix);return;}for(let i=0;i<remaining.length;i++)buildLabels([...prefix,remaining[i]],remaining.filter((_,j)=>j!==i));};buildLabels([],['1','2','3','4','5','6']);
   for(const {cells,net} of nets){
    const orient=foldCubeNet(cells);
    for(const labels of labelings)for(let target=0;target<6;target++)for(let ask=0;ask<3;ask++){
