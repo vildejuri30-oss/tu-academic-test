@@ -17,6 +17,7 @@ on:
       - "diagnostic-d0-tests.js"
       - "error-bank.js"
       - "error-bank-tests.js"
+      - "final-acceptance-audit.js"
       - ".github/workflows/generator-module-tests.yml"
   pull_request:
     paths:
@@ -43,4 +44,5 @@ jobs:
       - run: node mixed-mode-tests.js
       - run: node diagnostic-d0-tests.js
       - run: node error-bank-tests.js
+      - run: node final-acceptance-audit.js
       - run: node exhaustion-audit.js
