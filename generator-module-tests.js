@@ -24,12 +24,25 @@ const difficultyProbe=[
  {params:{n:900,steps:3},answer:900,choices:[899,901,950]}
 ];
 const rankedProbe=TUGeneratorModule.rankCandidates(difficultyProbe);
-assert.deepStrictEqual(rankedProbe.map(x=>x.score),[0,50,100],'difficulty score must increase with magnitude, close distractors and steps');
+assert.deepStrictEqual(rankedProbe.map(x=>x.localScore),[0,50,100],'within-level score must increase with magnitude, close distractors and steps');
+assert.deepStrictEqual(rankedProbe.map(x=>x.score),[0,17,33],'level 1 score must occupy the first continuous band');
 const orderedProbeProvider={TYPES:['ordered-probe'],candidates:()=>difficultyProbe.map((x,i)=>({...x,type:'ordered-probe',level:1,question:'Q'+i,explanation:'x'}))};
 const orderedApi=TUGeneratorModule.create({probe:orderedProbeProvider},{random:()=>0});
 const ordered=[0,1,2].map(sequenceIndex=>orderedApi.generate('ordered-probe',1,{sequenceIndex}));
-assert.deepStrictEqual(ordered.map(x=>x.difficulty.score),[0,50,100],'sequenceIndex must issue easiest to hardest');
+assert.deepStrictEqual(ordered.map(x=>x.difficulty.score),[0,17,33],'sequenceIndex must issue easiest to hardest');
 assert.deepStrictEqual(ordered.map(x=>x.difficulty.rank),[1,2,3],'difficulty rank must be one-based');
+const boundaryProbe=[1,2,3].flatMap(level=>[
+ {type:'boundary-probe',level,params:{level,n:2,steps:1},answer:2,choices:[1,3,4]},
+ {type:'boundary-probe',level,params:{level,n:50,steps:2},answer:50,choices:[49,51,60]},
+ {type:'boundary-probe',level,params:{level,n:900,steps:3},answer:900,choices:[899,901,950]}
+]);
+const boundaryRanks=[1,2,3].map(level=>TUGeneratorModule.rankCandidates(boundaryProbe.filter(x=>x.level===level)).map(x=>x.score));
+assert(boundaryRanks[0].every(x=>x<=33)&&boundaryRanks[1].every(x=>x>=33&&x<=67)&&boundaryRanks[2].every(x=>x>=67),'difficulty bands must meet without gaps or overlap');
+for(const [provider,type] of [[M03Generator,'reverse-transformation'],[TUCurriculumGenerator,'percent'],[TUAdvancedGenerator,'dice-probability']]){
+ const data={};let previous=-1;
+ for(let i=0;i<8;i++){const item=provider.generate(data,{type,level:1});assert(item.difficulty&&item.difficulty.score>=previous,'provider must issue tasks from easier to harder');previous=item.difficulty.score;}
+}
+
 
 const transformLevels=[1,2,3].map(level=>M03Generator.candidates('reverse-transformation',level));
 const transformAudit=transformLevels.map((pool,index)=>{
