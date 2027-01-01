@@ -1,6 +1,6 @@
 {
-  "version": "0.4.103",
+  "version": "0.4.104",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.103: final acceptance audit avoids constructing the full all-level pool for each generated sample; checks 200 issued tasks per family across L1-L3 and applies a bounded position-distribution tolerance."
+  "notes": "v0.4.104: avoid spread-argument stack overflow while assembling large finite generator pools; preserves candidate order and selection semantics."
 }
