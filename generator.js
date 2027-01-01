@@ -411,7 +411,7 @@ function candidates(type,level){
  } else if(type==='symmetry'){
   // Count symmetry axes from the complete polygon-edge geometry of composite figures.
   for(let targetAxes=0;targetAxes<=2;targetAxes++)for(let localVariant=0;localVariant<700;localVariant++){
-   const variant=(level-1)*40+localVariant,built=symmetryPolygon(targetAxes,variant,level);
+   const variant=(level-1)*700+localVariant,built=symmetryPolygon(targetAxes,variant,level);
    const answer=String(built.axes.length);
    const asks=['Mitu sümmeetriatelge on liitkujundil?','Loenda kogu kujundi peegeldussümmeetria teljed.','Leia liitkujundi kõigi sümmeetriatelgede arv.'];
    const ask=(variant+targetAxes)%asks.length;
