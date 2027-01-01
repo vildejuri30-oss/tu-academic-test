@@ -128,7 +128,8 @@
       },
       "semanticHash": "e2164f9a",
       "paramHash": "31f2be14",
-      "type": "sequence"
+      "type": "sequence",
+      "hash": "e2164f9a"
     },
     {
       "id": "D0-rotation",
@@ -167,7 +168,8 @@
       },
       "semanticHash": "ccb85b8f",
       "paramHash": "911f6253",
-      "type": "rotation"
+      "type": "rotation",
+      "hash": "ccb85b8f"
     },
     {
       "id": "D0-reflection",
@@ -208,7 +210,8 @@
       },
       "semanticHash": "26c2cd06",
       "paramHash": "638137c3",
-      "type": "reflection"
+      "type": "reflection",
+      "hash": "26c2cd06"
     },
     {
       "id": "D0-reverse-transformation",
@@ -255,7 +258,8 @@
       },
       "semanticHash": "c663c62b",
       "paramHash": "e123b055",
-      "type": "reverse-transformation"
+      "type": "reverse-transformation",
+      "hash": "c663c62b"
     },
     {
       "id": "D0-counting",
@@ -300,7 +304,8 @@
       },
       "semanticHash": "d82a9228",
       "paramHash": "dc5395b3",
-      "type": "counting"
+      "type": "counting",
+      "hash": "d82a9228"
     },
     {
       "id": "D0-odd-one-out",
@@ -346,7 +351,8 @@
       },
       "semanticHash": "88648432",
       "paramHash": "101a79b6",
-      "type": "odd-one-out"
+      "type": "odd-one-out",
+      "hash": "88648432"
     },
     {
       "id": "D0-composite-counting",
@@ -386,7 +392,8 @@
       },
       "semanticHash": "6eea1564",
       "paramHash": "db35b830",
-      "type": "composite-counting"
+      "type": "composite-counting",
+      "hash": "6eea1564"
     },
     {
       "id": "D0-cube-net",
@@ -459,7 +466,8 @@
       },
       "semanticHash": "cd9769b6",
       "paramHash": "b23b2895",
-      "type": "cube-net"
+      "type": "cube-net",
+      "hash": "cd9769b6"
     },
     {
       "id": "D0-cube-net-validity",
@@ -536,7 +544,8 @@
       },
       "semanticHash": "dd342c99",
       "paramHash": "235307aa",
-      "type": "cube-net-validity"
+      "type": "cube-net-validity",
+      "hash": "dd342c99"
     },
     {
       "id": "D0-matrix",
@@ -578,7 +587,8 @@
       },
       "semanticHash": "002d73d6",
       "paramHash": "5959c9f6",
-      "type": "matrix"
+      "type": "matrix",
+      "hash": "002d73d6"
     },
     {
       "id": "D0-analogy",
@@ -619,7 +629,8 @@
       },
       "semanticHash": "085a0951",
       "paramHash": "8346ff99",
-      "type": "analogy"
+      "type": "analogy",
+      "hash": "085a0951"
     },
     {
       "id": "D0-feature-sequence",
@@ -660,7 +671,8 @@
       },
       "semanticHash": "dffb34fd",
       "paramHash": "c9c04154",
-      "type": "feature-sequence"
+      "type": "feature-sequence",
+      "hash": "dffb34fd"
     },
     {
       "id": "D0-paper-fold",
@@ -705,7 +717,8 @@
       },
       "semanticHash": "b32c5af7",
       "paramHash": "e4efa5bc",
-      "type": "paper-fold"
+      "type": "paper-fold",
+      "hash": "b32c5af7"
     },
     {
       "id": "D0-symmetry",
@@ -747,7 +760,8 @@
       },
       "semanticHash": "1dda0617",
       "paramHash": "9aa9ff4a",
-      "type": "symmetry"
+      "type": "symmetry",
+      "hash": "1dda0617"
     },
     {
       "id": "D0-underdetermined",
@@ -804,7 +818,8 @@
       },
       "semanticHash": "f55497db",
       "paramHash": "6877b22f",
-      "type": "underdetermined"
+      "type": "underdetermined",
+      "hash": "f55497db"
     },
     {
       "id": "D0-percent",
@@ -840,7 +855,8 @@
       },
       "semanticHash": "27ca3257",
       "paramHash": "60933c1a",
-      "type": "percent"
+      "type": "percent",
+      "hash": "27ca3257"
     },
     {
       "id": "D0-reverse-percent",
@@ -879,7 +895,8 @@
       },
       "semanticHash": "42cf8415",
       "paramHash": "79f6fd55",
-      "type": "reverse-percent"
+      "type": "reverse-percent",
+      "hash": "42cf8415"
     },
     {
       "id": "D0-percent-change",
@@ -918,7 +935,8 @@
       },
       "semanticHash": "5e912bdf",
       "paramHash": "4acc96a5",
-      "type": "percent-change"
+      "type": "percent-change",
+      "hash": "5e912bdf"
     },
     {
       "id": "D0-sequential-percent",
@@ -956,7 +974,8 @@
       },
       "semanticHash": "4494ae98",
       "paramHash": "ac422dbc",
-      "type": "sequential-percent"
+      "type": "sequential-percent",
+      "hash": "4494ae98"
     },
     {
       "id": "D0-ratio",
@@ -993,7 +1012,8 @@
       },
       "semanticHash": "4128056b",
       "paramHash": "2548ae76",
-      "type": "ratio"
+      "type": "ratio",
+      "hash": "4128056b"
     },
     {
       "id": "D0-scale",
@@ -1029,7 +1049,8 @@
       },
       "semanticHash": "90099929",
       "paramHash": "311a3d02",
-      "type": "scale"
+      "type": "scale",
+      "hash": "90099929"
     },
     {
       "id": "D0-motion",
@@ -1068,7 +1089,8 @@
       },
       "semanticHash": "1fa2a97b",
       "paramHash": "c1e3b046",
-      "type": "motion"
+      "type": "motion",
+      "hash": "1fa2a97b"
     },
     {
       "id": "D0-average-speed",
@@ -1104,7 +1126,8 @@
       },
       "semanticHash": "90aa7567",
       "paramHash": "4792a8cb",
-      "type": "average-speed"
+      "type": "average-speed",
+      "hash": "90aa7567"
     },
     {
       "id": "D0-work",
@@ -1142,7 +1165,8 @@
       },
       "semanticHash": "e78e2074",
       "paramHash": "31d2698f",
-      "type": "work"
+      "type": "work",
+      "hash": "e78e2074"
     },
     {
       "id": "D0-mixture",
@@ -1180,7 +1204,8 @@
       },
       "semanticHash": "4a3d8c3a",
       "paramHash": "f8755afe",
-      "type": "mixture"
+      "type": "mixture",
+      "hash": "4a3d8c3a"
     },
     {
       "id": "D0-numeric-sequence",
@@ -1224,7 +1249,8 @@
       },
       "semanticHash": "03174813",
       "paramHash": "f69c0032",
-      "type": "numeric-sequence"
+      "type": "numeric-sequence",
+      "hash": "03174813"
     },
     {
       "id": "D0-numeric-odd",
@@ -1264,7 +1290,8 @@
       },
       "semanticHash": "dd592a58",
       "paramHash": "240e5dc1",
-      "type": "numeric-odd"
+      "type": "numeric-odd",
+      "hash": "dd592a58"
     },
     {
       "id": "D0-divisibility",
@@ -1301,7 +1328,8 @@
       },
       "semanticHash": "dcaa9015",
       "paramHash": "46952f8c",
-      "type": "divisibility"
+      "type": "divisibility",
+      "hash": "dcaa9015"
     },
     {
       "id": "D0-probability",
@@ -1338,7 +1366,8 @@
       },
       "semanticHash": "800d5596",
       "paramHash": "487ced0b",
-      "type": "probability"
+      "type": "probability",
+      "hash": "800d5596"
     },
     {
       "id": "D0-dice-probability",
@@ -1375,7 +1404,8 @@
       },
       "semanticHash": "8e4359b1",
       "paramHash": "f1dc038d",
-      "type": "dice-probability"
+      "type": "dice-probability",
+      "hash": "8e4359b1"
     },
     {
       "id": "D0-grid-area",
@@ -1414,7 +1444,8 @@
       },
       "semanticHash": "1f2dda4e",
       "paramHash": "c5b7480f",
-      "type": "grid-area"
+      "type": "grid-area",
+      "hash": "1f2dda4e"
     },
     {
       "id": "D0-data-graph",
@@ -1462,7 +1493,8 @@
       },
       "semanticHash": "1ca36e94",
       "paramHash": "9aafdec9",
-      "type": "data-graph"
+      "type": "data-graph",
+      "hash": "1ca36e94"
     },
     {
       "id": "D0-graph-assertion",
@@ -1505,7 +1537,8 @@
       },
       "semanticHash": "ddb14cdd",
       "paramHash": "c7ce3ee7",
-      "type": "graph-assertion"
+      "type": "graph-assertion",
+      "hash": "ddb14cdd"
     },
     {
       "id": "D0-logic-statements",
@@ -1541,7 +1574,8 @@
       },
       "semanticHash": "b0633145",
       "paramHash": "2299ca21",
-      "type": "logic-statements"
+      "type": "logic-statements",
+      "hash": "b0633145"
     },
     {
       "id": "D0-matching",
@@ -1635,7 +1669,8 @@
       },
       "semanticHash": "c6d137b3",
       "paramHash": "61e9f1c2",
-      "type": "matching"
+      "type": "matching",
+      "hash": "c6d137b3"
     },
     {
       "id": "D0-order",
@@ -1702,7 +1737,8 @@
       },
       "semanticHash": "28f7367d",
       "paramHash": "b1fcbb15",
-      "type": "order"
+      "type": "order",
+      "hash": "28f7367d"
     }
   ]
 }
