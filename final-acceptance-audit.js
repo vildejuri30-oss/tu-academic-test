@@ -1,5 +1,5 @@
 'use strict';
-const M03=require('./generator.js'),MathGen=require('./curriculum-generator.js'),Advanced=require('./advanced-generator.js');
+const M03=require('./generator.js'),MathGen=require('./curriculum-generator.js'),Advanced=require('./advanced-generator.js'),Data=require('./data-package-a-generator.js');
 const providers=[['M03',M03],['Math',MathGen],['Advanced',Advanced],['Data',Data]],TARGET=200;
 const rows=[];
 for(const [providerName,provider] of providers)for(const type of provider.TYPES){
