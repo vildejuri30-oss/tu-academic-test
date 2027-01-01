@@ -590,7 +590,7 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  return {...item,id,hash:h,correctPosition:pos,options,issuedAt,difficulty:{score:pool.length>1?Math.round(difficulty/(pool.length-1)*100):50,rank:difficulty+1,total:pool.length}};
 }
 function capacity(type,level){const list=candidates(type,level);return {type,level,raw:list.length,unique:new Set(list.map(x=>hash(canonical(x.params)))).size};}
-const providerApi={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates,makeItem,explainDistractor};
+const providerApi={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates,makeItem,explainDistractor,difficultyFeatures,difficultyRanks};
 if(typeof module==='object'&&module.exports)module.exports=providerApi;
 if(typeof globalThis!=='undefined')globalThis.M03Generator=providerApi;
 })();
