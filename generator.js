@@ -560,10 +560,12 @@ const DIFFICULTY_RANK_CACHE=new WeakMap();
 function difficultyRanks(pool){
  if(DIFFICULTY_RANK_CACHE.has(pool))return DIFFICULTY_RANK_CACHE.get(pool);
  const rows=pool.map((item,index)=>({item,index,features:difficultyFeatures(item)}));
- const values=rows.map(x=>x.features.raw),lo=Math.min(...values),hi=Math.max(...values);
- rows.forEach(x=>{x.localScore=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);});
- const level=Number(rows[0]?.item?.level||rows[0]?.item?.params?.level||1);
- rows.forEach(x=>{x.score=Math.round(((Math.max(1,Math.min(3,level))-1)*100+x.localScore)/3);});
+ const groups=new Map();
+ rows.forEach(row=>{const level=Number(row.item.level||row.item.params?.level||1);if(!groups.has(level))groups.set(level,[]);groups.get(level).push(row);});
+ for(const [level,group] of groups){
+  const values=group.map(x=>x.features.raw),lo=Math.min(...values),hi=Math.max(...values);
+  group.forEach(x=>{x.localScore=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);x.score=Math.round(((Math.max(1,Math.min(3,level))-1)*100+x.localScore)/3);});
+ }
  rows.sort((a,b)=>a.score-b.score||a.index-b.index);
  DIFFICULTY_RANK_CACHE.set(pool,rows);
  return rows;
