@@ -1,11 +1,11 @@
-TÜ Academic Test — PWA v0.4.93
+TÜ Academic Test — PWA v0.4.94
 
 Current active test scope
 - 36 parametric academic test families:
   - 15 visual and spatial reasoning families (M03Generator), including inverse transformation chains (1–3 steps).
   - 12 mathematics families (TUCurriculumGenerator).
   - 9 advanced reasoning, probability, data and logic families (TUAdvancedGenerator).
-- Mixed mode samples only these 36 active academic families.
+- Mixed mode samples only these 36 active academic families. Within each family and level, unused tasks are issued in ascending parameter-based difficulty score (L1 0–33, L2 33–67, L3 67–100).
 - Estonian-language exercises are not part of the current academic test set. The former language-generator.js source is retained in the repository as legacy material, but is no longer loaded by the app, exposed in the selector, cached by the service worker, or included in mixed mode.
 - Question prompts remain in Estonian; this is distinct from testing Estonian grammar as a subject.
 
