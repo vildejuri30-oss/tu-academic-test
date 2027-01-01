@@ -42,7 +42,9 @@
   if(rankCache.has(pool))return rankCache.get(pool);
   const rows=pool.map((item,index)=>({item,index,features:difficultyFeatures(item)}));
   const values=rows.map(x=>x.features.raw),lo=Math.min(...values),hi=Math.max(...values);
-  rows.forEach(x=>{x.score=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);});
+  rows.forEach(x=>{x.localScore=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);});
+ const level=Number(rows[0]?.item?.level||rows[0]?.item?.params?.level||1);
+ rows.forEach(x=>{x.score=Math.round(((Math.max(1,Math.min(3,level))-1)*100+x.localScore)/3);});
   rows.sort((a,b)=>a.score-b.score||a.index-b.index);
   rankCache.set(pool,rows);return rows;
  };
