@@ -33,6 +33,8 @@ on:
       - "curriculum-generator.js"
       - "advanced-generator.js"
       - "data-package-a-generator.js"
+      - "algebra-package-b-generator.js"
+      - "algebra-package-b-tests.js"
       - "index.html"
       - "mixed-mode-tests.js"
       - "diagnostic-d0.js"
