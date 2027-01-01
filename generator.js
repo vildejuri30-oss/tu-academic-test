@@ -471,7 +471,7 @@ function explainDistractor(item,selected){
 }
 function optionSvg(raw,value){
  if(raw.type==='reflection'){
-  const match=String(value).match(/^mirror-(\\d+)$/);
+  const match=String(value).match(/^mirror-(\d+)$/);
   return match?svg(raw.params.kind,Number(raw.params.orientation),false,false,Number(match[1])):'';
  }
  if(['odd-one-out','symmetry','underdetermined'].includes(raw.type))return '';
