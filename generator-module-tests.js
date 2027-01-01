@@ -45,7 +45,7 @@ const mixedRanks=api.rankCandidates(boundaryProbe);
 assert(mixedRanks.every((x,i)=>i===0||x.score>=mixedRanks[i-1].score),'mixed-level ranking must remain globally nondecreasing');
 assert(mixedRanks.filter(x=>x.item.level===1).every(x=>x.score<=33)&&mixedRanks.filter(x=>x.item.level===2).every(x=>x.score>=33&&x.score<=67)&&mixedRanks.filter(x=>x.item.level===3).every(x=>x.score>=67),'mixed-level candidates must retain their level bands');
 
-for(const [provider,type] of [[M03Generator,'reverse-transformation'],[TUCurriculumGenerator,'percent'],[TUAdvancedGenerator,'dice-probability'],[TUDataPackageA,'truncated-axis']]){
+for(const [provider,type] of [[M03Generator,'reverse-transformation'],[TUCurriculumGenerator,'percent'],[TUAdvancedGenerator,'dice-probability'],[TUDataPackageA,'truncated-axis'],[TUDataPackageB,'histogram']]){
  const data={};let previous=-1;
  for(let i=0;i<8;i++){const item=provider.generate(data,{type,level:1});assert(item.difficulty&&item.difficulty.score>=previous,'provider must issue tasks from easier to harder');previous=item.difficulty.score;}
 }
