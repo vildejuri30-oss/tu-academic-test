@@ -16,7 +16,7 @@ for(const type of M.TYPES){
     if(l===2)assert.ok(q.answer.includes('x²'));
    }
    if(type==='powers-roots'){
-    if(l===0){const n=Number(q.answer);assert.equal(n*n,Number(q.question.match(/√(\d+)/)?.[1]));}
+    if(l===0){assert.equal(Number(q.answer),p.n);assert.match(q.question,/ruutjuur/);}
     if(l===1)assert.equal(Number(q.answer),p.base**p.exponent*p.factor);
     if(l===2){const n=Number(q.question.match(/√(\d+)/)?.[1]);assert.equal(Number(q.answer),n);}
    }
