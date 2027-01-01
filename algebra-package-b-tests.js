@@ -33,9 +33,9 @@ for(const type of ALG.TYPES){
   levels.push(keys);
   for(let i=0;i<30;i++){
    const item=ALG.generate({}, {type,level,random:()=>((i%4)+0.25)/4});
-   assert.equal(item.choices.length,4);
-   assert.equal(new Set(item.choices).size,4);
-   assert.equal(item.choices[item.correctIndex],item.answer);
+   assert.equal(item.options.length,4);
+   assert.equal(new Set(item.options.map(o=>o.value)).size,4);
+   assert.equal(item.options[item.correctPosition].value,item.answer);
   }
  }
  for(const [a,b] of [[0,1],[0,2],[1,2]]){
