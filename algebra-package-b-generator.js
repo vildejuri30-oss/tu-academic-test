@@ -18,11 +18,11 @@ function candidates(type,level){
  let rows=[];
  if(type==='fraction-operations'){
   if(level===1){
-   for(let b=2;b<=16&&rows.length<500;b++)for(let a=1;a<b&&rows.length<500;a++)for(let n=1;n<=30&&rows.length<500;n++){const whole=b*n,ans=a*n;rows.push({p:{kind:'fraction-of-whole',a,b,whole},expr:a+'/'+b+' of '+whole,ans,wrong:[whole/a,whole-ans,ans+a]});}
+   for(let b=2;b<=16&&rows.length<500;b++)for(let a=1;a<b&&rows.length<500;a++)for(let n=1;n<=30&&rows.length<500;n++){const whole=b*n,ans=a*n;rows.push({p:{kind:'fraction-of-whole',a,b,whole},expr:a+'/'+b+' osa arvust '+whole,ans,wrong:[whole/a,whole-ans,ans+a]});}
   }else if(level===2){
-   for(let b=2;b<=11;b++)for(let a=1;a<b;a++)for(let n=1;n<=30&&rows.length<500;n++){const part=a*n,ans=b*n;rows.push({p:{kind:'recover-whole',a,b,part},expr:a+'/'+b+' of a number is '+part+'. Find the number',ans,wrong:[part/a,part*b,ans-a]});}
+   for(let b=2;b<=11;b++)for(let a=1;a<b;a++)for(let n=1;n<=30&&rows.length<500;n++){const part=a*n,ans=b*n;rows.push({p:{kind:'recover-whole',a,b,part},expr:'Kui '+a+'/'+b+' arvust on '+part+', leia tervik'',ans,wrong:[part/a,part*b,ans-a]});}
   }else{
-   for(let b=2;b<=10;b++)for(let a=1;a<b;a++)for(let d=2;d<=10;d++)for(let c=1;c<d&&rows.length<500;c++)for(let n=1;n<=20&&rows.length<500;n++){const whole=b*d*n,inner=c*whole/d,ans=a*inner/b;rows.push({p:{kind:'nested-fractions',a,b,c,d,whole},expr:a+'/'+b+' of '+c+'/'+d+' of '+whole,ans,wrong:[a*c*whole/(b*d*d),c*whole/d,ans+a]});}
+   for(let b=2;b<=10;b++)for(let a=1;a<b;a++)for(let d=2;d<=10;d++)for(let c=1;c<d&&rows.length<500;c++)for(let n=1;n<=20&&rows.length<500;n++){const whole=b*d*n,inner=c*whole/d,ans=a*inner/b;rows.push({p:{kind:'nested-fractions',a,b,c,d,whole},expr:a+'/'+b+' arvust '+c+'/'+d+' arvust '+whole,ans,wrong:[a*c*whole/(b*d*d),c*whole/d,ans+a]});}
   }
  }else if(type==='linear-equations'){
   if(level===1){for(let a=1;a<=20;a++)for(let x=1;x<=25;x++){const b=a+x;rows.push({p:{kind:'one-step',a,b},expr:'x + '+a+' = '+b,ans:x,wrong:[b+a,b-a,a-b]});}}
