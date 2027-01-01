@@ -240,6 +240,7 @@ function explainDistractor(item,selected){
    if(near(d+(a+b)*t))return note('vahemaa suurenemine','Lahutasid asemel liitsid lähenejate kiirused. Vahemaa peab vähenema.');
    if(near(d-(a-b)*t))return note('kiiruste lahutamine','Kohtumisel vähenevad vahemaad mõlema kiiruse võrra: kasuta a+b, mitte a−b.');
    if(near(d))return note('liikumise eiramine','Arvesta mõlema liikuja läbitud teepikkust.');
+   if(near(d-t*a)||near(d-t*b))return note('ainult ühe liikuri teepikkus','Arvutasid vahemaa muutuse ainult ühe liikuja kiiruse põhjal. Kohtumisel tuleb arvestada mõlema kiirust.');
    if(near(Math.abs(d-(a+b)*t)))return note('absoluutväärtus','Kui arvutus läheb nullist väiksemaks, ei tohi võtta lihtsalt absoluutväärtust; kontrolli, kas nad on juba kohtunud.');
   }
   if(m==='catch-up'){
