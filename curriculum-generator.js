@@ -39,10 +39,10 @@ const make=(type,level,params,question,answer,wrong,explanation)=>{
   if(type==='mixture')return [fmt((params.ca+params.cb)/2),fmt(params.ca),fmt(params.cb),fmt((params.va*params.cb+params.vb*params.ca)/(params.va+params.vb)),fmt(params.ca+(params.cb-params.ca)/3)];
   if(type==='motion'){
    const {mode,a,b,t,d}=params;
-   if(mode==='meeting')return [fmt(d+(a+b)*t),fmt(d-(a-b)*t),fmt(d),fmt(Math.abs(d-(a+b)*t))];
-   if(mode==='catch-up')return [fmt(d+(a-b)*t),fmt(d-(a+b)*t),fmt(d),fmt(Math.abs(d-(a-b)*t))];
-   if(mode==='river-down')return [fmt(d/(a-b)),fmt(d/a+b),fmt(d/(a+b)*2),fmt(d/a)];
-   if(mode==='river-up')return [fmt(d/(a+b)),fmt(d/a-b),fmt(d/(a-b)*2),fmt(d/a)];
+   if(mode==='meeting')return [fmt(d+(a+b)*t),fmt(d-(a-b)*t),fmt(d),fmt(Math.abs(d-(a+b)*t)),fmt(d+(a-b)*t),fmt(d-t*a),fmt(d-t*b)];
+   if(mode==='catch-up')return [fmt(d+(a-b)*t),fmt(d-(a+b)*t),fmt(d),fmt(Math.abs(d-(a-b)*t)),fmt(d+(a+b)*t),fmt(d-t*a),fmt(d-t*b)];
+   if(mode==='river-down')return [fmt(d/(a-b)),fmt(d/a+b),fmt(d/(a+b)*2),fmt(d/a),fmt(d/(a+b/2)),fmt(d/(a-b/2)),fmt(d/(a+b)*1.5)];
+   if(mode==='river-up')return [fmt(d/(a+b)),fmt(d/a-b),fmt(d/(a-b)*2),fmt(d/a),fmt(d/(a-b/2)),fmt(d/(a+b/2)),fmt(d/(a-b)*1.5)];
   }
   return [];
  };
