@@ -3,7 +3,7 @@ const M03=require('./generator.js');
 const MathGen=require('./curriculum-generator.js');
 const Advanced=require('./advanced-generator.js');
 const providers=[M03,MathGen,Advanced];
-const target=150*30;
+const target=150*30; // 4,500 semantic tasks per family and in mixed mode.
 const families=new Map();
 for(const provider of providers)for(const type of provider.TYPES){
  const items=[1,2,3].flatMap(level=>provider.candidates(type,level));
