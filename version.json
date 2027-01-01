@@ -1,6 +1,6 @@
 {
-  "version": "0.4.101",
+  "version": "0.4.102",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.101: canonical error bank export {task, studentAnswer, errorClass, semanticHash}; concept/procedure/attention classification; semantic deduplication; retries remain queued until correct resolution. Schema v1 unchanged."
+  "notes": "v0.4.102: canonical error bank queue count deduplicates legacy pending records against canonical semantic/parameter hashes; no double counting."
 }
