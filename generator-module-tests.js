@@ -31,7 +31,7 @@ const transformAudit=transformLevels.map((pool,index)=>{
  return {level,count:pool.length,unique:semantics.size,invalid};
 });
 const transformSemantics=transformLevels.map(pool=>new Set(pool.map(item=>JSON.stringify([item.question,item.answer,item.choices.map(String).sort()]))));
-const transformOverlaps=[0,1,2].flatMap(i=>[i+1,2].filter(j=>j>i).map(j=>[...transformSemantics[i]].filter(k=>transformSemantics[j].has(k)).length));
+const transformOverlaps=[[0,1],[0,2],[1,2]].map(([i,j])=>[...transformSemantics[i]].filter(k=>transformSemantics[j].has(k)).length);
 assert.deepStrictEqual(transformAudit.map(x=>x.invalid),[0,0,0]);
 assert.deepStrictEqual(transformAudit.map(x=>x.count),[768,6144,49152]);
 assert.deepStrictEqual(transformOverlaps,[0,0,0]);
