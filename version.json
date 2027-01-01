@@ -1,6 +1,6 @@
 {
-  "version": "0.4.89",
+  "version": "0.4.90",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.89: prevent overlapping double-triangle cutouts and validate graph assertions."
+  "notes": "v0.4.90: correct categorical negation wording; verify logical entailment and order uniqueness."
 }
