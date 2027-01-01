@@ -44,15 +44,15 @@ for(const provider of providers)for(const type of provider.TYPES)for(let level=1
  }
 }
 const scalar=F.formatSet(['1','1.2','1.25','1.234']);
-assert.deepEqual(scalar,['1.000','1.200','1.250','1.234']);
+assert.deepEqual(scalar,['1,000','1,200','1,250','1,234']);
 const coords=F.formatSet(['(1; 2)','(1.5; 2)','(-3; 4.25)','(0; 0)']);
-assert.deepEqual(coords,['(1.00; 2.00)','(1.50; 2.00)','(-3.00; 4.25)','(0.00; 0.00)']);
+assert.deepEqual(coords,['(1,00; 2,00)','(1,50; 2,00)','(-3,00; 4,25)','(0,00; 0,00)']);
 assert.deepEqual(F.formatSet(['1/2','2/3','3/4','4/5']),['1/2','2/3','3/4','4/5'],'exact fractions remain exact');
 // Mixed-unit options are grouped by their own unit; text and exact values remain intact.
 assert.deepEqual(F.formatSet(['2,9%','1%','4 protsendipunkti','5 protsendipunkti']),['2,9%','1,0%','4 protsendipunkti','5 protsendipunkti']);
 assert.deepEqual(F.formatSet(['2.9%','1%','4.0%','5']),['2,9%','1,0%','4,0%','5']);
-const scalarPattern=/^([+-]?\\d+(?:[.,]\\d+)?)(\\s*(?:%|[a-zA-Z²³]+))?$/;
-function optionPrecision(value){const m=String(value).match(scalarPattern);if(!m)return null;const d=m[1].match(/[.,](\\d+)$/);return d?d[1].length:0;}
+const scalarPattern=/^([+-]?\d+(?:[.,]\d+)?)(\s*(?:%|[a-zA-Z²³]+))?$/;
+function optionPrecision(value){const m=String(value).match(scalarPattern);if(!m)return null;const d=m[1].match(/[.,](\d+)$/);return d?d[1].length:0;}
 let biasObserved=0,biasExpected=0,biasVariance=0,biasEligible=0,maxFamilyZ=0,eligibleFamilies=0;
 for(const provider of providers)for(const type of provider.TYPES){
  let observed=0,expected=0,variance=0,eligible=0;
