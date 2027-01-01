@@ -30,8 +30,8 @@ function candidates(type,level){
   else{for(let a=2;a<=11;a++)for(let c=1;c<=10;c++)if(a!==c)for(let b=1;b<=10;b++)for(let x=1;x<=10;x++){const d=(a-c)*x+a*b;rows.push({p:{kind:'both-sides',a,b,c,d},expr:a+'(x + '+b+') = '+c+'x + '+d,ans:x,wrong:[(d-a*b)/(a+c),(d+a*b)/(a-c),x+1]});}}
  }else if(type==='power-laws'){
   if(level===1){for(let a=2;a<=26;a++)for(let b=1;b<=20;b++){rows.push({p:{kind:'square-plus',a,b},expr:a+'² + '+b,ans:a*a+b,wrong:[a*(a+b),a*a-b,(a+b)*(a+b)]});}}
-  else if(level===2){for(let a=2;a<=11;a++)for(let m=1;m<=5;m++)for(let n=1;n<=10;n++){rows.push({p:{kind:'product-powers',a,m,n},expr:a+'^'+m+' × '+a+'^'+n,ans:a**(m+n),wrong:[a**(m*n),a**Math.abs(m-n),a**m+a**n]});}}
-  else{for(let a=2;a<=11;a++)for(let m=2;m<=6;m++)for(let n=2;n<=6;n++)for(let k=1;k<=5;k++){const exp=m*n-k;if(exp>=1)rows.push({p:{kind:'power-of-power-quotient',a,m,n,k},expr:'('+a+'^'+m+')^'+n+' ÷ '+a+'^'+k,ans:a**exp,wrong:[a**(m+n-k),a**(m*n+k),a**(m*n)]});}}
+  else if(level===2){for(let a=2;a<=5;a++)for(let m=1;m<=5;m++)for(let n=1;n<=5;n++)for(let c=1;c<=5;c++){rows.push({p:{kind:'product-powers',a,m,n,c},expr:c+' × '+a+'^'+m+' × '+a+'^'+n,ans:c*a**(m+n),wrong:[c*a**(m*n),c*a**Math.abs(m-n),c*(a**m+a**n)]});}}
+  else{for(let a=2;a<=5;a++)for(let m=2;m<=4;m++)for(let n=2;n<=4;n++)for(let k=1;k<=3;k++)for(let c=1;c<=5;c++){const exp=m*n-k;if(exp>=1)rows.push({p:{kind:'power-of-power-quotient',a,m,n,k,c},expr:c+' × ('+a+'^'+m+')^'+n+' ÷ '+a+'^'+k,ans:c*a**exp,wrong:[c*a**(m+n-k),c*a**(m*n+k),c*a**(m*n)]});}}
  }else{
   if(level===1){for(let a=1;a<=25;a++)for(let k=1;k<=20;k++){rows.push({p:{kind:'shifted-strict',a,k},expr:'x + '+a+' < '+(a+k),ans:'x < '+k,wrong:['x > '+k,'x < '+(k+1),'x ≤ '+k]});}}
   else if(level===2){for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)for(let k=1;k<=5;k++){rows.push({p:{kind:'scaled-inclusive',a,b,k},expr:a+'x + '+b+' ≥ '+(a*k+b),ans:'x ≥ '+k,wrong:['x ≤ '+k,'x > '+k,'x ≥ '+(k+1)]});}}
