@@ -1518,3 +1518,21 @@ L2 initial orientations were adjusted to remove two exact rendered duplicates wi
 Full 105-pool regression: 146,954 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0; exact cross-level overlaps across all 35 families 0.
 
 Version v0.4.87. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. This closes the measured exact rendered overlap found in this regression, not a general psychometric validation. No psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
+
+
+## v0.4.88 — data-graph SVG rendering correction
+
+Found a rendering defect in the bar-chart renderer: the inner array of SVG `<rect>` elements used default `Array.join()`, inserting literal commas between adjacent bars. Changed it to `join('')`.
+
+Focused verification across all `data-graph` levels:
+- Candidate counts: 26,244 / 4,080 / 2,401.
+- Rendered SVGs inspected: 32,725.
+- Stray comma separators between bar rectangles: 0.
+- Independent answer recomputation mismatches: 0.
+- Four-option distinctness failures: 0.
+- Within-pool complete duplicates: 0.
+- Feedback errors: 0.
+
+Full 105-pool regression: 146,954 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0; exact cross-level overlap across all families 0.
+
+Version v0.4.88. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. This is a targeted SVG rendering correction, not a full visual/accessibility or psychometric validation. No CI pass or iPhone Safari acceptance claimed.
