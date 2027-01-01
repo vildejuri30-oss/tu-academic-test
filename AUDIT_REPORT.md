@@ -1434,3 +1434,17 @@ Version v0.4.81. Storage key `tu-academic-test-data-v1` and schema `minimumDataS
 
 ### v0.4.81 regression count correction
 After separating motion constructs, the latest 105-pool regression contains **144,570** candidates (not 158,370; that was the pre-change count). Empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. The earlier 158,370 figure remains the baseline count before the motion pool was reduced.
+
+
+## v0.4.82 — reverse-percent construct progression
+
+Rebuilt `reverse-percent` with three distinct constructs:
+- L1: recover a whole from a known percentage part.
+- L2: recover the original value after one percentage increase or discount (invert one multiplicative factor).
+- L3: recover the original value after two sequential percentage changes (invert two multiplicative factors in reverse order).
+
+Pool counts: 120 / 360 / 600. Exact rendered cross-level overlap: 0/0/0. Independent formula verification: 0 mismatches (tolerance 0.0051 for two-decimal rounding); four-option distinctness failures 0; within-pool complete duplicates 0; feedback empty/undefined/NaN failures 0.
+
+Full 105-pool regression after the change: 144966 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Exact cross-level overlap remains in 5 other families: underdetermined (2/0/0), percent-change (252/252/576), sequential-percent (162/162/480), work (168/168/270), matching (288/0/0). These are not claimed fixed in this pass.
+
+Version v0.4.82. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
