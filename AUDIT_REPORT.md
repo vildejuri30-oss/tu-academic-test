@@ -1476,3 +1476,17 @@ Candidate counts: 480 / 1,080 / 756. Exact rendered cross-level overlap: 0/0/0. 
 Full 105-pool regression: 146,063 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Remaining exact cross-level overlap families: underdetermined (2/0/0), work (168/168/270), matching (288/0/0). These remain open and are not claimed fixed.
 
 Version v0.4.84. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
+
+
+## v0.4.85 — work-rate construct progression
+
+Rebuilt `work` into three distinct work-rate tasks:
+- L1: combine two workers' hourly work rates (exact fractional output).
+- L2: worker A works alone first; worker B joins; calculate total elapsed time.
+- L3: both work together first; worker A leaves; worker B completes the remaining work.
+
+Candidate counts: 270 / 729 / 600. Exact rendered cross-level overlap: 0/0/0. Independent formula verification: 0 mismatches (0.0051 tolerance for displayed decimals; exact fractions parsed for L1); four-option distinctness failures 0; within-pool complete duplicates 0; feedback errors 0.
+
+Full 105-pool regression: 146954 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Remaining exact cross-level overlap families: underdetermined (2/0/0), matching (288/0/0). These remain open and are not claimed fixed.
+
+Version v0.4.85. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
