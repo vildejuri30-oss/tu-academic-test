@@ -1672,3 +1672,8 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - First execution of `final-acceptance-audit.js` exposed a harness defect: requesting UI level 0 forced each provider to concatenate all levels into one large array and caused a Node stack overflow before family metrics could be collected.
 - Corrected the audit to generate 200 sample tasks per family, cycling explicitly through L1/L2/L3; position balance tolerance set to a 25-count maximum spread over 200 attempts rather than an impossible near-perfect random bound.
 - No generator semantics changed in this correction. Full CI rerun required before publishing final acceptance results.
+
+## Wave 2 — item 10: large-pool assembly fix (v0.4.104)
+- Final acceptance rerun revealed a real runtime limitation in `generator.js`: spreading a large candidate array into `Array.push(...items)` exceeded the JavaScript argument limit.
+- Replaced spread insertion with iterative insertion. Candidate order and generator selection semantics are unchanged.
+- This fix is required for large individual family pools; final acceptance rerun must confirm.
