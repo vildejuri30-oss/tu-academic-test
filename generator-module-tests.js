@@ -23,7 +23,7 @@ const difficultyProbe=[
  {params:{n:50,steps:2},answer:50,choices:[49,51,60]},
  {params:{n:900,steps:3},answer:900,choices:[899,901,950]}
 ];
-const rankedProbe=TUGeneratorModule.rankCandidates(difficultyProbe);
+const rankedProbe=api.rankCandidates(difficultyProbe);
 assert.deepStrictEqual(rankedProbe.map(x=>x.localScore),[0,50,100],'within-level score must increase with magnitude, close distractors and steps');
 assert.deepStrictEqual(rankedProbe.map(x=>x.score),[0,17,33],'level 1 score must occupy the first continuous band');
 const orderedProbeProvider={TYPES:['ordered-probe'],candidates:()=>difficultyProbe.map((x,i)=>({...x,type:'ordered-probe',level:1,question:'Q'+i,explanation:'x'}))};
@@ -36,7 +36,7 @@ const boundaryProbe=[1,2,3].flatMap(level=>[
  {type:'boundary-probe',level,params:{level,n:50,steps:2},answer:50,choices:[49,51,60]},
  {type:'boundary-probe',level,params:{level,n:900,steps:3},answer:900,choices:[899,901,950]}
 ]);
-const boundaryRanks=[1,2,3].map(level=>TUGeneratorModule.rankCandidates(boundaryProbe.filter(x=>x.level===level)).map(x=>x.score));
+const boundaryRanks=[1,2,3].map(level=>api.rankCandidates(boundaryProbe.filter(x=>x.level===level)).map(x=>x.score));
 assert(boundaryRanks[0].every(x=>x<=33)&&boundaryRanks[1].every(x=>x>=33&&x<=67)&&boundaryRanks[2].every(x=>x>=67),'difficulty bands must meet without gaps or overlap');
 for(const [provider,type] of [[M03Generator,'reverse-transformation'],[TUCurriculumGenerator,'percent'],[TUAdvancedGenerator,'dice-probability']]){
  const data={};let previous=-1;
