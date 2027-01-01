@@ -132,6 +132,7 @@ function candidates(type,level=1){
  }else if(type==='grid-area'){
    const cutType=level===1?'rect':level===2?'triangle':'double-triangle';
    for(let w=5;w<=12;w++)for(let h=4;h<=10;h++)for(let cw=1;cw<w-1;cw++)for(let ch=1;ch<h-1;ch++)for(let phr=0;phr<3;phr++){
+    if(cutType==='double-triangle'&&cw*2>w&&ch*2>h)continue;
     const total=w*h,cut=cutType==='rect'?cw*ch:cutType==='triangle'?cw*ch/2:cw*ch,ans=total-cut;
     if(!Number.isInteger(ans))continue;
     const prompt=level===1?'Eemalda ristkülikukujuline valge osa ja leia sinise piirkonna pindala.':level===2?'Valge osa on täisnurkne kolmnurk. Arvuta sinise piirkonna pindala.':'Kujundist on eemaldatud kaks täisnurkset kolmnurka. Leia allesjäänud sinise piirkonna pindala.';
