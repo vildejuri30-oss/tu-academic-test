@@ -13,6 +13,8 @@ on:
       - "curriculum-generator.js"
       - "advanced-generator.js"
       - "data-package-a-generator.js"
+      - "algebra-package-b-generator.js"
+      - "algebra-package-b-tests.js"
       - "index.html"
       - "mixed-mode-tests.js"
       - "diagnostic-d0.js"
@@ -46,6 +48,7 @@ jobs:
         with:
           node-version: 22
       - run: node data-package-a-tests.js
+      - run: node algebra-package-b-tests.js
       - run: node generator-module-tests.js
       - run: node mixed-mode-tests.js
       - run: node diagnostic-d0-tests.js
