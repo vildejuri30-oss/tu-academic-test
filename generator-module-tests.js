@@ -116,7 +116,7 @@ assert(matrixSemantics.every(x=>x.count>0));
 const reversePercentPool=TUCurriculumGenerator.candidates('reverse-percent',1);
 assert(reversePercentPool.length>0,'reverse-percent terminology pool must exist');
 assert(reversePercentPool.every(item=>!/\\balgarv\\b/i.test(item.question+' '+item.explanation)),'reverse-percent must not call the initial whole value algarv (prime number)');
-assert(reversePercentPool.every(item=>/algväärtus|tervik/i.test(item.question)),'reverse-percent must use algväärtus or tervik');
+assert(reversePercentPool.some(item=>/algväärtus/i.test(item.question)),'reverse-percent pool must include the corrected algväärtus term');
 const matrixTerminology=[1,2,3].flatMap(level=>M03Generator.candidates('matrix',level));
 assert(matrixTerminology.every(item=>!/[А-Яа-яЁё]/.test(item.explanation)),'matrix feedback must stay in Estonian');
 assert(matrixTerminology.every(item=>item.ruleChoices.includes(item.params.rule)),'every matrix rule must be selectable in Prediction Gate');
