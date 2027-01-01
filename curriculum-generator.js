@@ -28,7 +28,12 @@ const make=(type,level,params,question,answer,wrong,explanation)=>{
  const derived=()=>{
   if(type==='percent')return [fmt(n*p),fmt(n*(100-p)/100),fmt(n*(p+5)/100),fmt(n+p),fmt(n*p/1000)];
   if(type==='percent-change')return [fmt(n*(1-sign*p/100)),fmt(n*(1+sign*2*p/100)),fmt(n),fmt(n+sign*p),fmt(n*(1+sign*p/10000))];
-  if(type==='sequential-percent')return [fmt(n),fmt(n*(1+(p-q)/100)),fmt(n*(1+(p+q)/100)),fmt(n*(1+p/100)),fmt(n*(1-q/100))];
+  if(type==='sequential-percent'){
+   if(params.kind==='two-increases')return [fmt(n*(1+(p+q)/100)),fmt(n*(1+p/100)),fmt(n)];
+   if(params.kind==='increase-decrease')return [fmt(n*(1+(p-q)/100)),fmt(n*(1+p/100)),fmt(n*(1-q/100))];
+   if(params.kind==='equivalent-rate')return p===q?[fmt(0),fmt(p),fmt(p+q)]:[fmt(p-q),fmt(q-p),fmt(p+q)];
+   return [fmt(n),fmt(n*(1+(p-q)/100)),fmt(n*(1+(p+q)/100))];
+  }
   if(type==='ratio')return [fmt(params.n*params.b/(params.a+params.b)),fmt(params.n/(params.a+params.b)),fmt(params.n*params.a/params.b),fmt(params.n*params.a/(params.a+params.b+1))];
   if(type==='average-speed')return [fmt((params.a+params.b)/2),fmt(Math.min(params.a,params.b)),fmt(Math.max(params.a,params.b)),fmt(params.a*params.b/(params.a+params.b)),fmt(2*params.a*params.b/(params.a+params.b+1))];
   if(type==='mixture')return [fmt((params.ca+params.cb)/2),fmt(params.ca),fmt(params.cb),fmt((params.va*params.cb+params.vb*params.ca)/(params.va+params.vb)),fmt(params.ca+(params.cb-params.ca)/3)];
