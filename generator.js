@@ -205,6 +205,12 @@ function candidates(type,level){
     out.push({type,level,params:{type,level,kind:'overlapping-compound',components:kinds,sideCounts,phr},question:question+'<div class="shape-row">'+diagram+'</div><p class="muted">Ristumiskohad ei jaga algseid külgi uuteks külgedeks.</p>',answer,choices:wrong,explanation:'Loenda iga kontuur eraldi: '+names.join(' + ')+'. Külgede koguarv = '+sideCounts.join(' + ')+' = '+answer+'. Ristumiskohad ei muuda hulknurkade algsete külgede arvu.'});
    }
   } else if(level===2){
+   const sixPartSets=[];const buildSix=(prefix,remaining)=>{if(prefix.length===6){sixPartSets.push(prefix);return;}for(const kind of remaining)buildSix([...prefix,kind],remaining.filter(x=>x!==kind));};buildSix([],shapeKinds);
+   for(let si=0;si<sixPartSets.length;si++){
+    const kinds=sixPartSets[si],count=kinds.length,n=kinds.reduce((s,k)=>s+polygonSides[k],0),visual=kinds.map(k=>card(k)).join('');
+    const askType=si%2,answer=askType? n:count;
+    out.push({type,level,params:{type,level,kind:'six-shape-composition',components:kinds,askType},question:(askType?'Leia kuue eraldi kujundi külgede koguarv.':'Mitu eraldi kujundit on näidatud?')+'<div class="shape-row">'+visual+'</div>',answer,choices:distractors(answer,askType?[n-3,n-2,n-1,n+1,n+2]:[count-2,count-1,count+1,count+2,count+3],'counting').map(Number),explanation:askType?'Külgede arvud: '+kinds.map(k=>polygonSides[k]).join(' + ')+' = '+n+'.':'Iga eraldi suletud kontuur on üks kujund. Neid on '+count+'.'});
+   }
    for(let a=0;a<shapeKinds.length;a++)for(let b=0;b<shapeKinds.length;b++)for(let relation=0;relation<3;relation++)for(let ask=0;ask<6;ask++){
     const count=relation===0?2:relation===1?3:4;
     const kinds=Array.from({length:count},(_,i)=>shapeKinds[(a+i*b+relation)%shapeKinds.length]);
