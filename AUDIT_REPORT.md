@@ -1575,3 +1575,19 @@ Independently enumerated all permutations for every generated item and applied i
 Full 105-pool regression: 146,714 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0; exact cross-level overlap across all families 0.
 
 Version v0.4.90. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. The finite-model satisfiability check is not a full formal proof or psychometric validation. No CI pass or iPhone Safari acceptance claimed.
+
+
+## v0.4.91 — motion distractor quality audit
+
+Rebuilt `motion` answer choices from task-specific misconception models rather than arbitrary answer ± 1 / ± 2 offsets:
+- Meeting: increasing the gap, subtracting instead of adding speeds, ignoring motion, or counting only one traveller.
+- Catch-up: increasing the gap, adding instead of subtracting speeds, or ignoring motion.
+- River travel: reversing current direction, ignoring current, misapplying operation order, using a false average-speed model, or using only half the current speed.
+
+Fixed explanation matching to respect the displayed numeric precision (0.0051 tolerance), and filtered non-finite derived values such as `Infinity` when equal boat/current speeds make a wrong-direction formula undefined.
+
+Motion candidates: 5,196 / 3,408 / 2,400 (11,004 total). Distractor explanations checked: 33,012; unclassified 0; independent answer formula mismatches 0; four-option distinctness failures 0; non-finite options 0; within-pool complete duplicates 0.
+
+Full 105-pool regression: 146714 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0; exact cross-level overlap families 0. No exact cross-level overlaps found.
+
+Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. This pass specifically audits `motion`; it does not certify every mathematical distractor family. No psychometric calibration, CI pass or iPhone Safari acceptance claimed.
