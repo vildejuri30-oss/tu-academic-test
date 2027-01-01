@@ -289,6 +289,10 @@ function candidates(type,level=1){
   for(const item of ["krokodillid","alligaatorid","kaimanid","gekod","iguaanid","kameeleonid","sisalikud","rästikud","nastikud","boad","püütonid"])sets.push([item,'roomajad','selgroogsed']);
 for(const item of ["salamandrid","vesilikud","kärnkonnad","rohukonnad"])sets.push([item,'kahepaiksed','selgroogsed']);
 for(const item of ["kaheksajalad","kalmaarid","seepiad","meduusid","meritähed","merisiilikud","vähid","krabid","homaarid","krevetid","langustid","austrid","rannakarbid","teod","nälkjad","vihmaussid","kaanid","ämblikud","tarantlid","skorpionid","lestad","puugid","sajajalgsed","tuhatjalgsed"])sets.push([item,'selgrootud','loomad']);
+for(const item of ["okapid","tapirid","laisikud","sipelgaõgijad","vombatid","surikaadid","mangustid"])sets.push([item,'imetajad','loomad']);
+for(const item of ["kiivitajad","kurvitsad","tutkad","põldvutid"])sets.push([item,'linnud','selgroogsed']);
+for(const item of ["meriforellid","siiad","rääbised","ogalikud"])sets.push([item,'kalad','selgroogsed']);
+for(const item of ["rabarberid","sparglid","artišokid","baklažaanid"])sets.push([item,'taimed','organismid']);
 const variants=level===1?[0,4]:level===2?[1,5]:[2,3];
   for(let s=0;s<sets.length;s++)for(const variant of variants)for(let phr=0;phr<3;phr++){
    const [a,b,c]=sets[s];
