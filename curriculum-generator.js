@@ -69,7 +69,7 @@ function candidates(type,level){
   const scales=level===1?[1000,2000,2500]:level===2?[5000,10000,20000]:[25000,50000];const distances=level===1?[1,2,3]:level===2?[2,3,4,5,6]:[5,6,8,10];
   for(let s of scales)for(let d of distances)for(let phr=0;phr<3;phr++){const v=d*s/100;push({s,d,phr},Q.scale[phr].replaceAll('{s}',s).replaceAll('{d}',d),fmt(v),[fmt(d*s/10),fmt(d*s/1000),fmt(d*s/100*10)],'Mõõtkava 1:s tähendab, et 1 cm joonisel vastab s cm tegelikkuses; teisenda sentimeetrid meetriteks.');}
  } else if(type==='motion'){
-  const modes=level===1?['meeting']:level===2?['meeting','catch-up']:['meeting','catch-up','river-down','river-up'];
+  const modes=level===1?['meeting']:level===2?['catch-up']:['river-down','river-up'];
   for(const mode of modes)for(let a of [3,4,5,6,8,10,12,15])for(let b of [2,3,4,5,6,8,10,12])for(let t of [1,2,3,4])for(let d of [30,40,50,60,80,100,120,150])for(let phr=0;phr<3;phr++){
    let answer,question;
    if(mode==='meeting'){answer=d-(a+b)*t;if(answer<0)continue;question=['Algvahemaa on '+d+' km. Kaks liikujat lähenevad kiirustega '+a+' ja '+b+' km/h. Kui kaugel nad on '+t+' tunni pärast?','Kaks liikujat alustavad '+d+' km kauguselt ja liiguvad teineteisele vastu kiirustega '+a+' ja '+b+' km/h. Leia vahemaa '+t+' tunni pärast.','Leia kahe liikuva objekti vahemaa pärast '+t+' tundi, kui algvahemaa on '+d+' km ning kiirused '+a+' ja '+b+' km/h.'][phr];}
