@@ -226,7 +226,7 @@ function difficultyRanks(pool){
 }
 function generate(data,{type,level=1}={}){
  const actualLevel=level===0?1+Math.floor(Math.random()*3):level;
- const all=candidates(type,actualLevel),journal=data.curriculumGeneratorJournal||(data.curriculumGeneratorJournal=[]),used=new Set(journal.flatMap(x=>[x.hash,x.semanticHash].filter(Boolean)));
+ const all=candidates(type,actualLevel),journal=data.curriculumGeneratorJournal||(data.curriculumGeneratorJournal=[]),used=new Set([...journal.flatMap(x=>[x.hash,x.semanticHash].filter(Boolean)),...(data.diagnosticReservedHashes||[])]);
  const signatures=x=>({paramHash:hash(JSON.stringify(semanticParams(type,x.params))),semanticHash:hash(JSON.stringify([type,semanticParams(type,x.params),String(x.answer),x.choices.map(String).sort()]))});
  const avail=shuffle(all.filter(x=>{const h=signatures(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
  const difficultyOrder=difficultyRanks(all);const rankByItem=new Map(difficultyOrder.map((row,index)=>[row.item,index]));avail.sort((a,b)=>rankByItem.get(a)-rankByItem.get(b));
