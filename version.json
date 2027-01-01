@@ -1,6 +1,6 @@
 {
-  "version": "0.4.110",
+  "version": "0.4.111",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.110: Wave 3 data package B adds histogram, box-plot, scatter-correlation and stacked-composition. Each family has 1,500 semantic tasks per level (4,500 total), SVG/data consistency tests, misconception distractors, difficulty ranking, mixed-mode and provider integration. Storage schema unchanged."
+  "notes": "v0.4.111: Wave 3 data package C adds conditional-share, table-missing, index-numbers and map-reading. Parameterized table/map visuals, independent formula checks, misconception distractors, difficulty ranking, mixed-mode and provider integration. Storage schema unchanged; validation pending."
 }
