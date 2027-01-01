@@ -17,7 +17,7 @@ for(const type of DATA.TYPES){
    }
    if(type==='table-missing'){
     assert.equal(Number(q.answer),l===0?p.d:l===1?Number((100*p.d/(p.c+p.d)).toFixed(2)):Number(((p.a+p.b+p.c+p.d)/4).toFixed(2)));
-    for(const n of [p.a,p.b,p.c,p.d,p.c+p.d])assert.ok(q.question.includes(String(n)));
+    for(const n of [p.a,p.b,p.c,p.c+p.d])assert.ok(q.question.includes(String(n)));
    }
    if(type==='index-numbers'){
     const expected=l===0?p.base*p.index1*p.unit/100:l===1?p.index2:l===2?p.index2-p.index1:null;
