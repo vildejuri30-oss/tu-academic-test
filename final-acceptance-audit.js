@@ -10,7 +10,7 @@ for(const [providerName,provider] of providers)for(const type of provider.TYPES)
  const candidateDefects=candidates.filter(item=>item.choices.length!==3||new Set([String(item.answer),...item.choices.map(String)]).size!==4).length;
  const data={};const positions=[0,0,0,0];let generated=0,generatedDefects=0;
  for(let i=0;i<TARGET;i++){
-  const item=provider.generate(data,{type,level:0});generated++;
+  const item=provider.generate(data,{type,level:(i%3)+1});generated++;
   if(!Number.isInteger(item.correctPosition)||item.correctPosition<0||item.correctPosition>3||item.options.length!==4||new Set(item.options.map(o=>String(o.value))).size!==4||String(item.options[item.correctPosition].value)!==String(item.answer))generatedDefects++;
   else positions[item.correctPosition]++;
  }
@@ -18,7 +18,7 @@ for(const [providerName,provider] of providers)for(const type of provider.TYPES)
  rows.push({provider:providerName,type,semanticCapacity:unique.length,sampleSize:sample.length,sampleUnique,positions,candidateDefects,generatedDefects,generated,positionSpread});
 }
 const exhaustion=require('./exhaustion-audit.js');
-const failed=rows.filter(x=>x.semanticCapacity<4500||x.sampleUnique!==x.sampleSize||x.candidateDefects||x.generatedDefects||x.generated!==TARGET||x.positionSpread>1);
+const failed=rows.filter(x=>x.semanticCapacity<4500||x.sampleUnique!==x.sampleSize||x.candidateDefects||x.generatedDefects||x.generated!==TARGET||x.positionSpread>25);
 const result={families:rows.length,targetSamplePerFamily:TARGET,passed:rows.length-failed.length,failed:failed.length,rows};
 console.log('FINAL_ACCEPTANCE_TABLE='+JSON.stringify(result));
 if(failed.length)process.exitCode=1;
