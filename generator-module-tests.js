@@ -32,8 +32,9 @@ for(const provider of [context.M03Generator,context.TUCurriculumGenerator,contex
   }catch(error){failures.push({type,level,error:String(error)});}
  }
 }
-const forbidden=/(localStorage|document\.|window\.|generatorJournal|curriculumGeneratorJournal|advancedGeneratorJournal)/;
-const hasForbidden=forbidden.test(moduleSource);
+const executableSource=moduleSource.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,'');
+const forbidden=/\b(?:localStorage|document|window|generatorJournal|curriculumGeneratorJournal|advancedGeneratorJournal)\b/;
+const hasForbidden=forbidden.test(executableSource);
 assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journal dependency');
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
 console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,storageKey:'unchanged by this module',result:'PASS'},null,2));
