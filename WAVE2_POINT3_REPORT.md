@@ -2,7 +2,7 @@
 
 **Status:** implementation and exhaustive parameter-pool audit complete on `wave2/generator-module-api`. No merge to `main`, no production publication.  
 **PWA version in branch:** v0.4.94  
-**CI:** [run #53143815770](https://github.com/vildejuri30-oss/tu-academic-test/actions/runs/53143815770) — success on code/test head `9bab9c9731aafc060cc48c3d273ad4e961708c49`. Later commits update documentation, app display and version metadata.
+**CI:** [run #53144321997](https://github.com/vildejuri30-oss/tu-academic-test/actions/runs/53144321997) — success on head `c1b453744ca85c35f7f0a58035381069a71fb648` (36 families × 3 levels = 108 API cases; 0 contract failures).
 
 ## Scoring model
 
@@ -16,7 +16,7 @@ Within each family and level, normalize the raw feature score to a percentile fr
 - L2: 33–67;
 - L3: 67–100.
 
-Available candidates are sorted by this score before selection. The issue result carries `difficulty: {score, rank, total}`; the practice card displays `Индекс сложности · N/100`. The ranking is cached per candidate pool so large enumerated families are not re-sorted on every task.
+Available candidates are sorted by this score before selection, including mixed-level pools where each task is ranked within its own level band. The issue result carries `difficulty: {score, rank, total}`; the practice card displays `Индекс сложности · N/100`. The ranking is cached per candidate pool so large enumerated families are not re-sorted on every task.
 
 This is a deterministic adaptive-ordering heuristic, not psychometric calibration.
 
@@ -45,7 +45,7 @@ Per-family/per-level quantiles and candidate counts are in [DIFFICULTY_AUDIT.csv
 - 204,894 candidates scored.
 - 36/36 families have a non-flat score distribution at each level.
 - 108/108 sorted pools are nondecreasing.
-- Three provider-level issue simulations (M03, mathematics, advanced), 8 tasks each: scores did not decrease.
+- Three provider-level issue simulations (M03, mathematics, advanced), 8 tasks each: scores did not decrease.\n- Mixed-level ranking unit test: all candidates sorted globally in L1/L2/L3 bands without overlap or gap.
 - Synthetic unit tests check magnitude, distractor proximity, rule depth, sequence-index ordering and continuous level bands.
 - API contract regression: 36 families × 3 levels = 108 cases; 0 contract failures in the successful CI run.
 - Storage key `tu-academic-test-data-v1` and schema `minimumDataSchema: 1` unchanged.
