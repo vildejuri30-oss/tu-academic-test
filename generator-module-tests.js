@@ -42,4 +42,4 @@ const forbidden=/\b(?:localStorage|document|window|generatorJournal|curriculumGe
 const hasForbidden=forbidden.test(executableSource);
 assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journal dependency');
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
-console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',storageKey:'unchanged by this module',result:'PASS'},null,2));
+console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',storageKey:'unchanged by this module',result:'PASS'},null,2));
