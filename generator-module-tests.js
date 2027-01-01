@@ -24,8 +24,9 @@ const transformAudit=transformLevels.map((pool,index)=>{
  for(const item of pool){
   const p=item.params;let angle=p.initial;
   for(const op of p.chain)angle=op.kind==='rotate'?(angle+op.value)%360:(2*op.value-angle+720)%360;
+  let recovered=p.final;for(const op of p.chain.slice().reverse())recovered=op.kind==='rotate'?(recovered-op.value+360)%360:(2*op.value-recovered+720)%360;
   const opts=[String(item.answer),...item.choices.map(String)];
-  if(p.chain.length!==level||angle!==p.final||String(p.initial)!==String(item.answer)||new Set(opts).size!==4)invalid++;
+  if(p.chain.length!==level||angle!==p.final||recovered!==p.initial||String(p.initial)!==String(item.answer)||new Set(opts).size!==4)invalid++;
   semantics.add(JSON.stringify([item.question,item.answer,item.choices.map(String).sort()]));
  }
  return {level,count:pool.length,unique:semantics.size,invalid};
