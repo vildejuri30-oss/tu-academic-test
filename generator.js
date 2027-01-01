@@ -34,7 +34,14 @@ const svg=(kind,rotation=0,mirror=false,flip=false,reflectAngle=null)=>{
  asym:'<path d="M12 18 L76 11 L59 43 L91 78 L31 91 Z"/>',
  asym2:'<path d="M15 14 L80 9 L91 39 L62 53 L77 88 L24 79 L8 47 Z"/>',
  asym3:'<path d="M18 8 L42 23 L88 17 L71 57 L94 84 L35 91 L11 62 Z"/>',
- asym4:'<path d="M9 31 L48 8 L74 24 L91 67 L53 92 L25 71 L14 53 Z"/>'
+ asym4:'<path d="M9 31 L48 8 L74 24 L91 67 L53 92 L25 71 L14 53 Z"/>',
+ asym5:'<polygon points="14,12 83,7 69,31 94,58 58,91 39,67 7,82"/>',
+ asym6:'<polygon points="8,24 39,9 57,27 91,16 78,54 94,83 48,72 25,94"/>',
+ asym7:'<polygon points="21,6 55,18 88,9 72,43 96,69 54,87 30,65 5,79"/>',
+ asym8:'<polygon points="9,16 63,8 49,36 91,47 74,91 43,72 18,94 26,51"/>',
+ asym9:'<polygon points="17,8 45,25 86,13 68,49 94,85 51,76 24,94 31,53 6,34"/>',
+ asym10:'<polygon points="7,33 38,8 62,22 91,12 79,48 95,77 57,88 29,69 12,91"/>',
+ asym11:'<polygon points="18,9 72,16 54,39 93,61 63,92 41,67 8,81 29,45"/>'
  };
  const body=shapes[kind]||shapes.tri;
  const transform=reflectAngle!==null?'translate(50 50) rotate('+reflectAngle+') scale(1 -1) rotate('+(-reflectAngle)+') translate(-50 -50) rotate('+rotation+' 50 50)':(mirror?'translate(100 0) scale(-1 1) ':'')+(flip?'translate(0 100) scale(1 -1) ':'')+'rotate('+rotation+' 50 50)';
@@ -141,9 +148,9 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,kind,start,angle,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,start)+'<span class="arrow-sep">→</span><span class="shape-card question-mark">?</span></div><p class="muted">Pööra kujundit '+angle+'° päripäeva.</p>',answer:String(expected),choices:distractors(expected,[0,45,90,135,180,225,270,315],'rotation').map(Number),explanation:'Algasend on '+start+'°. Lisa päripäevane pööre '+angle+'°: '+start+'° + '+angle+'° = '+(start+angle)+'°. Täisringi 360° võrra taandades saad '+expected+'°. Kuju ei muutu.'});
   }
  } else if(type==='reflection'){
-  const shapes=['l','asym','asym2','asym3','asym4'];
+  const shapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
   const orientations=level===1?[0,90,180,270]:level===2?Array.from({length:8},(_,i)=>22.5+i*45):Array.from({length:12},(_,i)=>10+i*30);
-  const axes=level===1?[0,90]:[0,45,90,135];
+  const axes=[0,30,45,60,90,120,135,150];
   const axisName=a=>a===0?'horisontaalne':a===45?'diagonaalne 45°':a===90?'vertikaalne':'diagonaalne 135°';
   for(let si=0;si<shapes.length;si++)for(let ai=0;ai<axes.length;ai++)for(let oi=0;oi<orientations.length;oi++){
    const kind=shapes[si],axisAngle=axes[ai],orientation=orientations[oi],ask=(si+ai+oi)%asks.length;
