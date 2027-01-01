@@ -5,20 +5,21 @@ const M03=require('./generator.js');
 const CUR=require('./curriculum-generator.js');
 const ADV=require('./advanced-generator.js');
 const DATA=require('./data-package-a-generator.js');
+const ALG=require('./algebra-package-b-generator.js');
 const index=fs.readFileSync('index.html','utf8');
 const blocks={
  data:['data-graph','graph-assertion',...DATA.TYPES],
- math:[...CUR.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
+ math:[...CUR.TYPES,...ALG.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
  figures:[...M03.TYPES]
 };
-const all=[...M03.TYPES,...CUR.TYPES,...ADV.TYPES,...DATA.TYPES];
-assert.equal(all.length,40,'expected 40 active generator families');
+const all=[...M03.TYPES,...CUR.TYPES,...ADV.TYPES,...DATA.TYPES,...ALG.TYPES];
+assert.equal(all.length,44,'expected 40 active generator families');
 const assigned=Object.values(blocks).flat();
 assert.equal(assigned.length,40,'each family must appear exactly once');
 assert.equal(new Set(assigned).size,40,'block assignment must not overlap');
 assert.deepEqual([...assigned].sort(),[...all].sort(),'every active family must be assigned');
 assert.equal(blocks.data.length,6);
-assert.equal(blocks.math.length,19);
+assert.equal(blocks.math.length,23);
 assert.equal(blocks.figures.length,15);
 const schedulerSource=index.match(/function mixedBlockSequence\(count\)\{[\s\S]*?\n\}/);
 assert.ok(schedulerSource,'mixed block scheduler must exist');
