@@ -561,7 +561,9 @@ function difficultyRanks(pool){
  if(DIFFICULTY_RANK_CACHE.has(pool))return DIFFICULTY_RANK_CACHE.get(pool);
  const rows=pool.map((item,index)=>({item,index,features:difficultyFeatures(item)}));
  const values=rows.map(x=>x.features.raw),lo=Math.min(...values),hi=Math.max(...values);
- rows.forEach(x=>{x.score=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);});
+ rows.forEach(x=>{x.localScore=hi===lo?50:Math.round((x.features.raw-lo)/(hi-lo)*100);});
+ const level=Number(rows[0]?.item?.level||rows[0]?.item?.params?.level||1);
+ rows.forEach(x=>{x.score=Math.round(((Math.max(1,Math.min(3,level))-1)*100+x.localScore)/3);});
  rows.sort((a,b)=>a.score-b.score||a.index-b.index);
  DIFFICULTY_RANK_CACHE.set(pool,rows);
  return rows;
@@ -587,7 +589,7 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  const id='m03-'+h+'-'+(journal.length+1),issuedAt=new Date().toISOString();
  journal.push({hash:h,paramHash,semanticHash,type:raw.type,level:raw.level,params:raw.params,id,issuedAt});
  const difficulty=difficultyRanks(pool).findIndex(row=>row.item===raw);
- return {...item,id,hash:h,correctPosition:pos,options,issuedAt,difficulty:{score:pool.length>1?Math.round(difficulty/(pool.length-1)*100):50,rank:difficulty+1,total:pool.length}};
+ return {...item,id,hash:h,correctPosition:pos,options,issuedAt,difficulty:{score:difficultyRanks(pool)[difficulty]?.score??50,rank:difficulty+1,total:pool.length}};
 }
 function capacity(type,level){const list=candidates(type,level);return {type,level,raw:list.length,unique:new Set(list.map(x=>hash(canonical(x.params)))).size};}
 const providerApi={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates,makeItem,explainDistractor,difficultyFeatures,difficultyRanks};
