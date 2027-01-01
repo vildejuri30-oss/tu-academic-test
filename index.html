@@ -143,17 +143,36 @@ document.getElementById('importFile').onchange=async e=>{const f=e.target.files[
 // M03 generator integration. Issued-task journal and error queue live in the existing data key.
 function ensureGeneratorData(d){d.attempts=d.attempts||[];d.generatorJournal=d.generatorJournal||[];d.curriculumGeneratorJournal=d.curriculumGeneratorJournal||[];d.generatorErrors=d.generatorErrors||{};d.generatorConceptErrors=d.generatorConceptErrors||{};d.advancedGeneratorJournal=d.advancedGeneratorJournal||[];d.advancedPositionState=d.advancedPositionState||{bag:[],counts:[0,0,0,0]};d.generatorPositionState=d.generatorPositionState||{bag:[],counts:[0,0,0,0]};return d;}
 let genItems=[],genIndex=0,genSessionType='mixed',genSessionLevel=1,genSessionCount=5,genSessionCompleted=0;
-function makeGeneratorItem(d,type,level){
- if(type==='mixed'){const pool=[...M03Generator.TYPES,...TUCurriculumGenerator.TYPES,...TUAdvancedGenerator.TYPES],chosen=pool[Math.floor(Math.random()*pool.length)];return M03Generator.TYPES.includes(chosen)?M03Generator.generate(d,{type:chosen,level}):TUCurriculumGenerator.TYPES.includes(chosen)?TUCurriculumGenerator.generate(d,{type:chosen,level}):TUAdvancedGenerator.generate(d,{type:chosen,level});}
+const MIXED_BLOCKS={
+ data:['data-graph','graph-assertion'],
+ math:[...TUCurriculumGenerator.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
+ figures:[...M03Generator.TYPES]
+};
+const MIXED_WEIGHTS={data:2,math:3,figures:2};
+function mixedBlockSequence(count){
+ const names=Object.keys(MIXED_WEIGHTS),used=Object.fromEntries(names.map(x=>[x,0])),out=[];
+ for(let i=0;i<count;i++){
+  const block=names.map(name=>({name,deficit:(i+1)*MIXED_WEIGHTS[name]/7-used[name]})).sort((a,b)=>b.deficit-a.deficit)[0].name;
+  used[block]++;out.push(block);
+ }
+ return out;
+}
+function makeGeneratorItem(d,type,level,mixedBlock){
+ if(type==='mixed'){
+  const pool=MIXED_BLOCKS[mixedBlock];if(!pool||!pool.length)throw new Error('Неизвестный блок смешанного режима: '+mixedBlock);
+  const chosen=pool[Math.floor(Math.random()*pool.length)];
+  return M03Generator.TYPES.includes(chosen)?M03Generator.generate(d,{type:chosen,level}):TUCurriculumGenerator.TYPES.includes(chosen)?TUCurriculumGenerator.generate(d,{type:chosen,level}):TUAdvancedGenerator.generate(d,{type:chosen,level});
+ }
  if(TUCurriculumGenerator.TYPES.includes(type))return TUCurriculumGenerator.generate(d,{type,level});if(TUAdvancedGenerator.TYPES.includes(type))return TUAdvancedGenerator.generate(d,{type,level});if(M03Generator.TYPES.includes(type))return M03Generator.generate(d,{type,level});throw new Error('Неизвестный тип академического задания: '+type);
 }
 function createGenBatch(){
- const d=ensureGeneratorData(getData());genItems=[];
- for(let i=0;i<genSessionCount;i++)genItems.push(makeGeneratorItem(d,genSessionType,genSessionLevel));
+ const d=ensureGeneratorData(getData()),blocks=genSessionType==='mixed'?mixedBlockSequence(genSessionCount):[];
+ genItems=[];
+ for(let i=0;i<genSessionCount;i++)genItems.push(makeGeneratorItem(d,genSessionType,genSessionLevel,blocks[i]));
  localStorage.setItem(DATA_KEY,JSON.stringify(d));genIndex=0;
 }
 document.getElementById('startGen').onclick=()=>{try{genSessionType=document.getElementById('genType').value;genSessionLevel=+document.getElementById('genLevel').value;genSessionCount=+document.getElementById('genCount').value;genSessionCompleted=0;createGenBatch();document.getElementById('genTask').style.display='block';document.getElementById('genStatus').textContent=`Создана серия из ${genSessionCount} новых уникальных заданий. После серии генерация продолжится автоматически.`;renderGen();}catch(e){document.getElementById('genStatus').textContent='Генерация остановлена: пространство уникальных параметров исчерпано или обнаружена ошибка ('+e.message+').';}};
-function renderGen(){const q=genItems[genIndex];genCurrent=q;genChoice=null;genRuleChoice=null;genLocked=false;document.getElementById('genProgress').textContent=`Задание ${genSessionCompleted+genIndex+1} · непрерывная серия`;document.getElementById('genQuestion').innerHTML=(q.difficulty?'<div class="eyebrow">Индекс сложности · '+q.difficulty.score+'/100</div>':'')+q.question;document.getElementById('genFeedback').textContent='';document.getElementById('genTranslation').hidden=true;document.getElementById('genConfirm').disabled=false;document.getElementById('genNext').disabled=true;document.getElementById('genTranslate').hidden=false;const forecast=q.type==='matrix'||q.type==='analogy';const ruleBox=document.getElementById('genRuleChoices');ruleBox.style.display=forecast?'block':'none';ruleBox.innerHTML='';const box=document.getElementById('genOptions');box.innerHTML='';box.style.display=forecast?'none':'grid';if(forecast){const labels=q.type==='matrix'?{union:'Ühendamine',remove:'Eemaldamine',rotation:'Pööramine',fill:'Täidise muutmine'}:{'rotate-90':'Pööramine','mirror-v':'Vertikaalne peegeldus','mirror-h':'Horisontaalne peegeldus','fill-dark':'Täidise muutmine'};const rules=q.type==='matrix'?(q.ruleChoices||['union','remove','rotation','fill']):['rotate-90','mirror-v','mirror-h','fill-dark'];rules.forEach(rule=>{const b=document.createElement('button');b.className='btn secondary';b.textContent=labels[rule];b.dataset.rule=rule;b.style.margin='4px';b.onclick=()=>{if(genLocked)return;genRuleChoice=rule;ruleBox.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');box.style.display='grid';};ruleBox.appendChild(b);});}q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='btn secondary answer-option';b.innerHTML=`<b>${'ABCD'[i]}.</b> ${typeof o.svg==='string'&&o.svg.startsWith('<svg')?o.svg:o.label}`;b.onclick=()=>{if(genLocked)return;genChoice=o.value;box.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen')};box.appendChild(b)});}
+function renderGen(){const q=genItems[genIndex];genCurrent=q;genChoice=null;genRuleChoice=null;genLocked=false;document.getElementById('genProgress').textContent=`Задание ${genSessionCompleted+genIndex+1} · непрерывная серия`;document.getElementById('genQuestion').innerHTML=(q.difficulty?'<div class="eyebrow">Индекс сложности · '+q.difficulty.score+'/100</div>':'')+q.question;document.getElementById('genFeedback').textContent='';document.getElementById('genTranslation').hidden=true;document.getElementById('genConfirm').disabled=false;document.getElementById('genNext').disabled=true;document.getElementById('genTranslate').hidden=false;const forecast=genSessionType!=='mixed'&&(q.type==='matrix'||q.type==='analogy');const ruleBox=document.getElementById('genRuleChoices');ruleBox.style.display=forecast?'block':'none';ruleBox.innerHTML='';const box=document.getElementById('genOptions');box.innerHTML='';box.style.display=forecast?'none':'grid';if(forecast){const labels=q.type==='matrix'?{union:'Ühendamine',remove:'Eemaldamine',rotation:'Pööramine',fill:'Täidise muutmine'}:{'rotate-90':'Pööramine','mirror-v':'Vertikaalne peegeldus','mirror-h':'Horisontaalne peegeldus','fill-dark':'Täidise muutmine'};const rules=q.type==='matrix'?(q.ruleChoices||['union','remove','rotation','fill']):['rotate-90','mirror-v','mirror-h','fill-dark'];rules.forEach(rule=>{const b=document.createElement('button');b.className='btn secondary';b.textContent=labels[rule];b.dataset.rule=rule;b.style.margin='4px';b.onclick=()=>{if(genLocked)return;genRuleChoice=rule;ruleBox.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen');box.style.display='grid';};ruleBox.appendChild(b);});}q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='btn secondary answer-option';b.innerHTML=`<b>${'ABCD'[i]}.</b> ${typeof o.svg==='string'&&o.svg.startsWith('<svg')?o.svg:o.label}`;b.onclick=()=>{if(genLocked)return;genChoice=o.value;box.querySelectorAll('button').forEach(x=>x.classList.remove('chosen'));b.classList.add('chosen')};box.appendChild(b)});}
 document.getElementById('genTranslate').onclick=()=>{const dict={
  rotation:'Pööramine — поворот фигуры вокруг заданного центра.',
  reflection:'Peegeldamine — зеркальное отражение относительно оси.',
