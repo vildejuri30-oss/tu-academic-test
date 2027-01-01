@@ -1787,4 +1787,4 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 
 | Control | Implementation | Permanent verification |
 |---|---|---|
-| **Global answer-format contract** | Shared formatter for all active families, direct mode, mixed mode, and error-review retries; one numeric precision per four-option task; exact fractions preserved. | `answer-format-tests.js` runs in CI; `mixed-mode-tests.js` checks the PWA script load, offline cache, and direct/mixed/retry integration. |
+| **Global answer-format contract** | Implemented for all active families, direct mode, mixed mode, and error-review retries; one numeric precision per four-option task; exact fractions preserved. | `answer-format-tests.js` and `mixed-mode-tests.js` PASS on current code; full 61-family acceptance/exhaustion audit still running. |
