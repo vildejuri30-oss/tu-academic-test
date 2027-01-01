@@ -291,11 +291,12 @@ function candidates(type,level){
    for(const triple of invalid)for(let ask=0;ask<3;ask++){const answer=triple.join('/'),wrong=valid.slice(0,3).map(t=>t.join('/'));out.push({type,level,params:{type,level,net,labels,invalid:triple,ask,cells,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,null)+'</div><p class="muted">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>',answer,choices:wrong,explanation:'Kombinatsioon '+triple.join('/')+' sisaldab vastastahkude paari '+opposites.find(pair=>pair.every(v=>triple.includes(v))).join(' ↔ ')+'. Kuubi kolmel nähtaval tahul ei saa vastastahud korraga esineda, seega see variant võimatu.'});}
   }}
  } else if(type==='matrix'){
-  const rules=['union','remove','rotation','fill'];
-  const labels={union:'Ühendamine',remove:'Eemaldamine',rotation:'Pööramine',fill:'Täidise muutmine'};
-  const apply=(rule,a,b)=>rule==='union'?(a|b):rule==='remove'?(a^b):rule==='rotation'?(a+b)%4:(a+b)%4;
+  const rules=['union','remove','intersection','subtract','rotation','fill'];
+  const labels={union:'Объединение',remove:'Исключение общих частей (XOR)',intersection:'Пересечение',subtract:'Разность A \\ B',rotation:'Поворот',fill:'Изменение заливки'};
+  const componentRules=['union','remove','intersection','subtract'];
+  const apply=(rule,a,b)=>rule==='union'?(a|b):rule==='remove'?(a^b):rule==='intersection'?(a&b):rule==='subtract'?(a&(~b&15)):(a+b)%4;
   const drawCell=(rule,v,kind)=>{
-   if(rule==='union'||rule==='remove'){
+   if(componentRules.includes(rule)){
     const parts=[['circle',22,22],['rect',68,22],['tri',22,68],['diamond',68,68]];
     const body=parts.map(([shape,x,y],i)=>{if(!(v&(1<<i)))return '';if(shape==='circle')return '<circle cx="'+x+'" cy="'+y+'" r="13"/>';if(shape==='rect')return '<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24"/>';if(shape==='tri')return '<polygon points="'+x+','+(y-15)+' '+(x+14)+','+(y+12)+' '+(x-14)+','+(y+12)+'"/>';return '<polygon points="'+x+','+(y-15)+' '+(x+15)+','+y+' '+x+','+(y+15)+' '+(x-15)+','+y+'"/>';}).join('');
     return '<svg viewBox="0 0 100 100" role="img" aria-label="Koondkujund"><g fill="#9cc5ff" stroke="#1264d8" stroke-width="3">'+body+'</g></svg>';
@@ -309,18 +310,29 @@ function candidates(type,level){
   const opSets=[
    {rule:'union',values:componentValues},
    {rule:'remove',values:componentValues},
+   ...(level>=2?[{rule:'intersection',values:componentValues}]:[]),
+   ...(level>=3?[{rule:'subtract',values:componentValues}]:[]),
    {rule:'rotation',values:[0,1,2,3]},
    {rule:'fill',values:[0,1,2,3]}
   ];
-  for(const spec of opSets)for(const kind of ((spec.rule==='rotation')?(level===1?['l']:level===2?['asym']:['arrow']):((spec.rule==='union'||spec.rule==='remove')?['components']:(level===1?['tri','square']:level===2?['pent','hex']:['arrow','diamond']))))for(const a0 of spec.values)for(const b0 of spec.values)for(const c0 of spec.values)for(const d0 of spec.values)for(let ask=0;ask<3;ask++){
+  for(const spec of opSets)for(const kind of ((spec.rule==='rotation')?(level===1?['l']:level===2?['asym']:['arrow']):(componentRules.includes(spec.rule)?['components']:(level===1?['tri','square']:level===2?['pent','hex']:['arrow','diamond']))))for(const a0 of spec.values)for(const b0 of spec.values)for(const c0 of spec.values)for(const d0 of spec.values)for(let ask=0;ask<3;ask++){
    const rule=spec.rule, ab=apply(rule,a0,b0), cd=apply(rule,c0,d0), ac=apply(rule,a0,c0), bd=apply(rule,b0,d0), answer=apply(rule,ac,bd);
-   if((rule==='union'||rule==='remove')&&!( (a0&b0)||(c0&d0)||(a0&c0)||(b0&d0) ))continue;
+   if(componentRules.includes(rule)){
+    const pairs=[[a0,b0],[c0,d0],[a0,c0],[b0,d0]];
+    if(rule==='intersection'&&!pairs.every(([x,y])=>(x&y)!==0))continue;
+    if(rule==='subtract'&&!pairs.every(([x,y])=>(x&(~y&15))!==0&&(y&(~x&15))!==0))continue;
+    if((rule==='union'||rule==='remove')&&!pairs.some(([x,y])=>(x&y)!==0))continue;
+   }
    const vals=[a0,b0,ab,c0,d0,cd,ac,bd];
    if(new Set(vals).size<3)continue;
    const distract=[];
-   if(rule==='union'||rule==='remove'){
-    const alternate=apply(rule==='union'?'remove':'union',ac,bd);
-    if(alternate!==answer)distract.push(alternate);
+   if(componentRules.includes(rule)){
+    const alternatives=rule==='intersection'
+      ?[apply('remove',ac,bd),apply('union',ac,bd),apply('subtract',ac,bd)]
+      :rule==='subtract'
+       ?[apply('intersection',ac,bd),apply('remove',ac,bd),apply('union',ac,bd)]
+       :[apply(rule==='union'?'remove':'union',ac,bd)];
+    for(const v of alternatives)if(v!==answer&&!distract.includes(v))distract.push(v);
     for(const bit of [1,2,4,8]){const v=answer^bit;if(v!==answer&&!distract.includes(v))distract.push(v);}
    }else{
     for(const delta of [1,2,3]){const v=(answer+delta)%4;if(v!==answer&&!distract.includes(v))distract.push(v);}
@@ -330,7 +342,7 @@ function candidates(type,level){
    const matrixVals=[a0,b0,ab,c0,d0,cd,ac,bd,null];
    const cells=matrixVals.map((v,idx)=>idx===8?'<div class="matrix-cell question-mark">?</div>':cellHtml(rule,v,kind)).join('');
    const ruleLabel=labels[rule];
-   const explain=rule==='union'?'Ühendamise reegel: puuduva lahtri väärtus = '+ac+' | '+bd+' = '+answer+'. Binaarselt ühendatakse mõlema lähteruudu märgitud osad.':rule==='remove'?'Erinevuse reegel (XOR): puuduva lahtri väärtus = '+ac+' XOR '+bd+' = '+answer+'. Alles jäävad ainult osad, mis esinevad täpselt ühes lähteruudus.':rule==='rotation'?'Pööramise reegel: veeru väärtused liidetakse moodulis 4. Puuduv lahter = ('+ac+' + '+bd+') mod 4 = '+answer+', ehk '+(answer*90)+'°.':'Täidise reegel: indeksid liidetakse moodulis 4. Puuduv lahter = ('+ac+' + '+bd+') mod 4 = '+answer+'. Värvi indeks on '+answer+'.'
+   const explain=rule==='union'?'Объединение: в недостающей ячейке остаются все элементы из обоих исходных наборов. '+ac+' OR '+bd+' = '+answer+'.':rule==='remove'?'Симметрическая разность (XOR): остаются элементы, встречающиеся ровно в одном из двух наборов. '+ac+' XOR '+bd+' = '+answer+'.':rule==='intersection'?'Пересечение: остаются только общие элементы двух наборов. '+ac+' AND '+bd+' = '+answer+'.':rule==='subtract'?'Направленная разность A \\ B: из первого набора удаляются все элементы второго. '+ac+' \\ '+bd+' = '+answer+'.':rule==='rotation'?'Поворот: индексы ориентации складываются по модулю 4. ('+ac+' + '+bd+') mod 4 = '+answer+', то есть '+(answer*90)+'°.':'Заливка: индексы цвета складываются по модулю 4. ('+ac+' + '+bd+') mod 4 = '+answer+'. Индекс заливки — '+answer+'.'
    out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksi?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
   }
  } else if(type==='analogy'){
