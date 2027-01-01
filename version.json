@@ -1,6 +1,6 @@
 {
-  "version": "0.4.100",
+  "version": "0.4.101",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.100: terminology corrections verified against Sõnaveeb Mathematics and Data Analysis & Statistics term bases; corrected reverse-percent algarv to algväärtus, standardized matrix set-operation labels and Estonian feedback, and updated the explanatory glossary. Storage schema unchanged."
+  "notes": "v0.4.101: canonical error bank export {task, studentAnswer, errorClass, semanticHash}; concept/procedure/attention classification; semantic deduplication; retries remain queued until correct resolution. Schema v1 unchanged."
 }
