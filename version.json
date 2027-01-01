@@ -1,6 +1,6 @@
 {
-  "version": "0.4.107",
+  "version": "0.4.108",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.107: Wave 3 package A adds four parametric data-literacy families; level domains are disjoint, each family has 4,500 unique tasks, integrated into mixed mode and modular API. New families remain excluded from D0. Storage schema unchanged."
+  "notes": "v0.4.108: Wave 3 package B adds four algebra families (fraction operations, linear equations, power laws, linear inequalities), 500 semantic tasks per level per family, integrated into mixed mode and generator API. Validation in progress; storage schema unchanged."
 }
