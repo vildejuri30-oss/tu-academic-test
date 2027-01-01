@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1264d8"><meta name="description" content="TÜ Academic Test — персональная система подготовки">
-<link rel="manifest" href="./manifest.webmanifest"><script src="./generator.js" defer></script><script src="./curriculum-generator.js" defer></script><script src="./advanced-generator.js" defer></script><script src="./data-package-a-generator.js" defer></script><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest"><script src="./generator.js" defer></script><script src="./curriculum-generator.js" defer></script><script src="./advanced-generator.js" defer></script><script src="./data-package-a-generator.js" defer></script><script src="./algebra-package-b-generator.js" defer></script><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>TÜ Academic Test v0.4.107</title>
 <style>
 :root{--blue:#1264d8;--blue2:#eaf3ff;--ink:#17243a;--muted:#66758b;--line:#dce6f2;--bg:#f4f8fd;--white:#fff;--green:#16834a;--greenbg:#eaf8f0;--shadow:0 8px 26px rgba(27,65,112,.07)}
@@ -173,7 +173,7 @@ function makeGeneratorItem(d,type,level,mixedBlock){
   const retryItem=retry(chosen);if(retryItem)return retryItem;
   return M03Generator.TYPES.includes(chosen)?M03Generator.generate(d,{type:chosen,level}):TUCurriculumGenerator.TYPES.includes(chosen)?TUCurriculumGenerator.generate(d,{type:chosen,level}):TUDataPackageA.TYPES.includes(chosen)?TUDataPackageA.generate(d,{type:chosen,level}):TUAdvancedGenerator.generate(d,{type:chosen,level});
  }
- const retryItem=retry(type);if(retryItem)return retryItem;if(TUCurriculumGenerator.TYPES.includes(type))return TUCurriculumGenerator.generate(d,{type,level});if(TUDataPackageA.TYPES.includes(type))return TUDataPackageA.generate(d,{type,level});if(TUAdvancedGenerator.TYPES.includes(type))return TUAdvancedGenerator.generate(d,{type,level});if(M03Generator.TYPES.includes(type))return M03Generator.generate(d,{type,level});throw new Error('Неизвестный тип академического задания: '+type);
+ const retryItem=retry(type);if(retryItem)return retryItem;if(TUCurriculumGenerator.TYPES.includes(type))return TUCurriculumGenerator.generate(d,{type,level});if(TUDataPackageA.TYPES.includes(type))return TUDataPackageA.generate(d,{type,level});if(TUAlgebraPackageB.TYPES.includes(type))return TUAlgebraPackageB.generate(d,{type,level});if(TUAdvancedGenerator.TYPES.includes(type))return TUAdvancedGenerator.generate(d,{type,level});if(M03Generator.TYPES.includes(type))return M03Generator.generate(d,{type,level});throw new Error('Неизвестный тип академического задания: '+type);
 }
 function createGenBatch(){
  const d=ensureGeneratorData(getData());
