@@ -11,7 +11,7 @@ function candidates(type,level){
  if(!TYPES.includes(type)||![1,2,3].includes(level))throw Error('UNKNOWN_ALGEBRA_C_FAMILY:'+key);
  const out=[],push=q=>{if(q.choices.length===3&&new Set([q.answer,...q.choices]).size===4)out.push(q);};
  if(type==='quadratic-equation'){
-  outer:for(let r1=-30;r1<=30;r1++)for(let r2=-30;r2<=30;r2++){
+  outer:for(let r1=-60;r1<=60;r1++)for(let r2=-60;r2<=60;r2++){
    if(r1===r2||r1===0&&r2===0)continue;
    const a=1+(Math.abs(r1)+Math.abs(r2))%4,b=-(r1+r2)*a,c=r1*r2*a,D=b*b-4*a*c,roots=[Math.min(r1,r2),Math.max(r1,r2)],p={a,b,c,discriminant:D,roots};
    let answer,wrong,question,explanation,kind;
