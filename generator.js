@@ -168,15 +168,15 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,pattern:p,phase,ask,displayLength:3+form},question:asks[ask]+'<div class="shape-row">'+seq.map(x=>card(x)).join('')+'<span class="shape-card question-mark">?</span></div>',answer,choices:distractors(answer,SHAPES,'sequence'),explanation:'Jada tsükkel on '+p.join(' → ')+'. Nähtud '+seq.length+' elementi läbivad tsükli; järgmine element on '+answer+'.'});
   }
  } else if(type==='rotation'){
-  const angles=level===1?[90,180]:level===2?[45,135,225,315]:[30,60,120,150,210,240,300,330];
-  const shapes=['l','asym']; // Asymmetric silhouettes keep all 45°/90° rotation states visually distinct.
-  for(const kind of shapes)for(const start of [0,90,180,270])for(const angle of angles)for(let ask=0;ask<asks.length;ask++){
+  const angles=level===1?[45,90,135,180]:level===2?[22.5,67.5,112.5,157.5,202.5,247.5,292.5,337.5]:[15,30,60,75,105,120,150,165,195,210,240,255];
+  const shapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
+  for(const kind of shapes)for(const start of Array.from({length:16},(_,i)=>i*22.5))for(const angle of angles)for(let ask=0;ask<asks.length;ask++){
    const expected=(start+angle)%360;
    out.push({type,level,params:{type,level,kind,start,angle,ask},question:asks[ask]+'<div class="shape-row">'+card(kind,start)+'<span class="arrow-sep">→</span><span class="shape-card question-mark">?</span></div><p class="muted">Pööra kujundit '+angle+'° päripäeva.</p>',answer:String(expected),choices:distractors(expected,[0,45,90,135,180,225,270,315],'rotation').map(Number),explanation:'Algasend on '+start+'°. Lisa päripäevane pööre '+angle+'°: '+start+'° + '+angle+'° = '+(start+angle)+'°. Täisringi 360° võrra taandades saad '+expected+'°. Kuju ei muutu.'});
   }
  } else if(type==='reflection'){
   const shapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
-  const orientations=level===1?[0,90,180,270]:level===2?Array.from({length:8},(_,i)=>22.5+i*45):Array.from({length:12},(_,i)=>10+i*30);
+  const orientations=level===1?Array.from({length:8},(_,i)=>i*45):level===2?Array.from({length:16},(_,i)=>11.25+i*22.5):Array.from({length:24},(_,i)=>3.75+i*15);
   const axes=[0,30,45,60,90,120,135,150];
   const axisName=a=>a===0?'horisontaalne':a===45?'diagonaalne 45°':a===90?'vertikaalne':'diagonaalne 135°';
   for(let si=0;si<shapes.length;si++)for(let ai=0;ai<axes.length;ai++)for(let oi=0;oi<orientations.length;oi++){
