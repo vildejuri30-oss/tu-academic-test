@@ -292,7 +292,7 @@ function candidates(type,level){
   }}
  } else if(type==='matrix'){
   const rules=['union','remove','intersection','subtract','rotation','fill'];
-  const labels={union:'Объединение',remove:'Исключение общих частей (XOR)',intersection:'Пересечение',subtract:'Разность A \\ B',rotation:'Поворот',fill:'Изменение заливки'};
+  const labels={union:'Ühendamine (OR)',remove:'Sümmeetriline vahe (XOR)',intersection:'Ühisosa (AND)',subtract:'Hulkade vahe A \\ B',rotation:'Pööramine',fill:'Täidise muutmine'};
   const componentRules=['union','remove','intersection','subtract'];
   const apply=(rule,a,b)=>rule==='union'?(a|b):rule==='remove'?(a^b):rule==='intersection'?(a&b):rule==='subtract'?(a&(~b&15)):(a+b)%4;
   const drawCell=(rule,v,kind)=>{
@@ -342,8 +342,8 @@ function candidates(type,level){
    const matrixVals=[a0,b0,ab,c0,d0,cd,ac,bd,null];
    const cells=matrixVals.map((v,idx)=>idx===8?'<div class="matrix-cell question-mark">?</div>':cellHtml(rule,v,kind)).join('');
    const ruleLabel=labels[rule];
-   const explain=rule==='union'?'Объединение: в недостающей ячейке остаются все элементы из обоих исходных наборов. '+ac+' OR '+bd+' = '+answer+'.':rule==='remove'?'Симметрическая разность (XOR): остаются элементы, встречающиеся ровно в одном из двух наборов. '+ac+' XOR '+bd+' = '+answer+'.':rule==='intersection'?'Пересечение: остаются только общие элементы двух наборов. '+ac+' AND '+bd+' = '+answer+'.':rule==='subtract'?'Направленная разность A \\ B: из первого набора удаляются все элементы второго. '+ac+' \\ '+bd+' = '+answer+'.':rule==='rotation'?'Поворот: индексы ориентации складываются по модулю 4. ('+ac+' + '+bd+') mod 4 = '+answer+', то есть '+(answer*90)+'°.':'Заливка: индексы цвета складываются по модулю 4. ('+ac+' + '+bd+') mod 4 = '+answer+'. Индекс заливки — '+answer+'.'
-   out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksi?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
+   const explain=rule==='union'?'Ühendamine (OR): puuduvasse lahtrisse kuuluvad mõlema lähteruudu osad. '+ac+' OR '+bd+' = '+answer+'.':rule==='remove'?'Sümmeetriline vahe (XOR): alles jäävad osad, mis esinevad täpselt ühes lähteruudus. '+ac+' XOR '+bd+' = '+answer+'.':rule==='intersection'?'Ühisosa (AND): alles jäävad ainult mõlemas lähteruudus esinevad osad. '+ac+' AND '+bd+' = '+answer+'.':rule==='subtract'?'Hulkade vahe A \\ B: esimesest hulgast eemaldatakse teises hulgas esinevad osad. '+ac+' \\ '+bd+' = '+answer+'.':'Täidise indeksite reegel: ('+ac+' + '+bd+') moodul 4 = '+answer+'. Vastav täidis on indeksiga '+answer+'.';
+   out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksit?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
   }
  } else if(type==='analogy'){
   const shapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
