@@ -471,8 +471,10 @@ function explainDistractor(item,selected){
 }
 function optionSvg(raw,value){
  if(raw.type==='reflection'){
-  const match=String(value).match(/^mirror-(\d+)$/);
-  return match?svg(raw.params.kind,Number(raw.params.orientation),false,false,Number(match[1])):'';
+  const v=String(value),orientation=Number(raw.params.orientation),mirror=v.match(/^mirror-(\d+)$/);
+  if(v==='same')return svg(raw.params.kind,orientation);
+  if(v==='rotation-180')return svg(raw.params.kind,orientation+180);
+  return mirror?svg(raw.params.kind,orientation,false,false,Number(mirror[1])):'';
  }
  if(['odd-one-out','symmetry','underdetermined'].includes(raw.type))return '';
  if(raw.type==='paper-fold'){
