@@ -74,7 +74,7 @@ function candidates(type,level){
   } else {
    for(const n of [80,100,120,150,200,240,300,400,500,600])for(const p of [5,10,15,20,25,30,40])for(const sign of [1,-1])for(let phr=0;phr<3;phr++){
     const result=n*(1+sign*p/100),direction=sign>0?'suurenes':'vähenes',question=['Väärtus muutus '+n+'-lt '+fmt(result)+'-le. Mitu protsenti see '+direction+'?','Algväärtus oli '+n+' ja uus väärtus '+fmt(result)+'. Leia '+direction+'u protsendimäär.','Väärtus '+n+' muutus väärtuseks '+fmt(result)+'. Kui suur oli suhteline '+direction+'?'][phr];
-    push({kind:'recover-rate',n,p,sign,phr,result},question,String(p),[String(p+5),String(Math.max(1,p-5)),String(p*2)],'Protsendimäär = muutuse suurus ÷ algväärtus × 100 = ('+fmt(Math.abs(result-n))+' ÷ '+n+') × 100.');
+    push({kind:'recover-rate',n,p,sign,phr,result},question,String(p),[fmt(p*2),fmt(p/2),fmt(p*100/(100+sign*p))],'Protsendimäär = muutuse suurus ÷ algväärtus × 100 = ('+fmt(Math.abs(result-n))+' ÷ '+n+') × 100.');
    }
   }
  } else if(type==='sequential-percent'){
