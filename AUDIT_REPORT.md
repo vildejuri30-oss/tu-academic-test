@@ -1655,3 +1655,15 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Consulted Sõnaveeb Mathematics and Data Analysis & Statistics term bases for `algväärtus`, `maatriks`, `peegeldus`, `sümmeetriatelg`, `aritmeetiline keskmine`, `mediaan`, chart terms, `vastandsündmus` and `tõenäosus`.
 - Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
 - CI is required before accepting this item; no deployment or merge performed.
+
+## Wave 2 — item 9: canonical error bank compatibility (v0.4.101)
+- Added portable `error-bank.js` API: `classify`, `normalizeTask`, `add`, `resolve`, `export`, `pending`.
+- Export record shape is exactly `{task, studentAnswer, errorClass, semanticHash}`; export envelope includes schema 1, source and timestamp.
+- Error classes: `concept` for Prediction Gate rule errors; `procedure` when generator feedback identifies a method/calculation misconception; `attention` as the fallback when no rule or procedural misconception is identified. This is a deterministic heuristic, not a clinical or psychometric diagnosis.
+- Canonical semantic hashes and parameter hashes are exposed by all three generators.
+- Queue entries deduplicate by semantic hash. A task is reissued from its saved task snapshot while pending. A wrong retry updates the same queue record; a correct response resolves and removes it from pending export.
+- Added JSON export button in the error-review screen (`tu-error-bank.json`).
+- Added `error-bank-tests.js`: checks 3 error classes, exact export fields, task deduplication, retry persistence, correct resolution, missing-hash rejection and semantic hashes from all 3 generator providers.
+- Existing legacy `generatorErrors` / `generatorConceptErrors` retained for backward compatibility; new canonical bank is additive.
+- Storage key `tu-academic-test-data-v1`; `minimumDataSchema: 1` unchanged.
+- Branch-only; CI and external main-system import acceptance pending. No merge or deployment.
