@@ -1,7 +1,7 @@
 # Generator evidence — acceptance point 1
 
 **Branch:** `feature/attempt-review-statistics`  
-**Generator revision:** `v0.4.92` (branch work; not merged or published)  
+**Generator revision:** `v0.4.92` (merged to `main`; GitHub Pages deployment succeeded for the published source commit recorded below)  
 **Scope:** active generators only; 35 families across M03, mathematics and advanced reasoning. Language generator excluded from the active pool.  
 **Reproducible harness:** [`generator-evidence-tests.html`](./generator-evidence-tests.html)  
 **Method:** full enumeration through each generator's `candidates(type, level)`; semantic capacity excludes phrase-only parameters. The harness independently inspects rendered SVG geometry for reflection and symmetry. It does not read or write learner storage.
