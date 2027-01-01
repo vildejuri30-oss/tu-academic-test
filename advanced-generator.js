@@ -251,7 +251,47 @@ function generate(data,{type,level=1}={}){
  state.counts[pos]=(state.counts[pos]||0)+1;journal.push({hash:h,semanticHash,type,level:raw.level,issuedAt:new Date().toISOString()});
  return {...raw,id:'adv-'+h+'-'+journal.length,hash:h,options:options.map(value=>({value:String(value),label:String(value)})),correctPosition:pos};
 }
+function explainDistractor(item,selected){
+ const p=item.params||{},v=String(selected),eq=x=>Math.abs(Number(v)-Number(x))<1e-10,fracEq=(n,d)=>eq(frac(n,d));
+ const note=(kind,detail)=>'Tõenäoline viga ('+kind+'): '+detail+' Õige vastus: '+item.answer+'.';
+ if(item.type==='probability'){
+  const r=+p.red,b=+p.blue,n=r+b;
+  if(p.kind==='single-draw')return fracEq(b,n)?note('värvide segiajamine','Arvutasid siniste, mitte punaste kuulide tõenäosuse.'):note('soodsad juhud','Jaga punaste kuulide arv '+r+' kõigi kuulide arvuga '+n+'.');
+  if(p.kind==='two-red-no-replacement')return fracEq(r*r,n*n)?note('tagasipanek','Arvutasid, nagu kuul pandaks pärast esimest võtmist tagasi.'):note('tinglik tõenäosus','Teisel võttel on punase tõenäosus '+(r-1)+'/'+(n-1)+', sest kuuli tagasi ei panda.');
+  if(p.kind==='three-draw-at-least-one-red'){const choose=(x,k)=>{if(k<0||k>x)return 0;let z=1;for(let i=1;i<=k;i++)z=z*(x-i+1)/i;return Math.round(z);},all=choose(n,3),none=choose(b,3);return fracEq(none,all)?note('vastandsündmus','Leidsid kõigi siniste kuulide tõenäosuse. Lahuta see ühest, sest küsitakse vähemalt üht punast.'):fracEq(choose(r,3),all)?note('liiga kitsas sündmus','Arvestasid ainult kolme punase kuuli juhtumit. Arvesse lähevad ka segakombinatsioonid.'):note('kombinatsioonid','Kasuta 1 − C('+b+',3)/C('+n+',3), sest otsitakse vähemalt üht punast.');}
+ }
+ if(item.type==='dice-probability'){
+  const n=+p.sides;
+  if(p.kind==='one-die-greater-than'){const t=+p.threshold;return fracEq(t,n)?note('piirväärtus','Arvestasid ka tulemuse '+t+'. Tingimus on rangelt suurem.'):note('soodsate tahkude arv','Loenda tulemused '+(t+1)+' kuni '+n+' ja jaga '+n+'-ga.');}
+  if(p.kind==='two-dice-exact-sum')return note('valimi suurus','Kahe täringu korral on '+n+'²='+n*n+' järjestatud paari. Loenda paarid, mille summa on '+p.target+'.');
+  if(p.kind==='repeated-die-at-least-one-max'){const rolls=+p.rolls,none=(n-1)**rolls,all=n**rolls;return fracEq(none,all)?note('vastandsündmus','Arvutasid, et maksimumi ei tule ühelgi viskel. Lahuta see ühest.'):note('vastandsündmus','Kasuta 1 − (('+n+'−1)/'+n+')^'+rolls+'. Lihtsalt visete arvu ja ühe viske tõenäosuse korrutamine ei anna õiget tulemust.');}
+ }
+ if(item.type==='divisibility'){
+  if(p.kind==='divisibility-test')return note('jaguvuse tunnus','Kontrolli jääki või jaguvuse tunnust arvu '+p.n+' jagamisel '+p.d+'-ga.');
+  if(p.kind==='gcd')return note('suurim ühistegur','Leia suurim arv, mis jagab mõlemad arvud jäägita; ära aja seda segi korrutise või vähima ühiskordsega.');
+  if(p.kind==='lcm')return note('vähim ühiskordne','Leia väikseim positiivne arv, mis jagub mõlema arvuga; KÜT ja VÜK ei ole sama.');
+  return note('jäägitingimused','Vastus peab korraga täitma x mod '+p.m+' = '+p.r+' ja x mod '+p.n+' = '+p.s+', olles vähemalt '+p.floor+'.');
+ }
+ if(item.type==='data-graph'){
+  const labels=['I','II','III','IV'],i=+p.idx;
+  if(p.kind==='single-series-read')return note('graafiku skaala','Loe perioodi '+labels[i]+' tulba kõrgus ja korruta see telje skaalaga ×10.');
+  if(p.kind==='two-series-change-difference'){const dx=p.x[i+1]-p.x[i],dy=p.y[i+1]-p.y[i];return note('muutuste võrdlemine','Arvuta mõlema joone muutus ('+dx+' ja '+dy+'), seejärel leia nende vahe ja korruta 100-ga.');}
+  if(p.kind==='approximate-share'){const total=p.vals.reduce((a,b)=>a+b,0);return note('osa tervikust','Jaga perioodi '+labels[i]+' väärtus '+p.vals[i]+' summaga '+total+' ja korruta sajaga; ümarda lähima viie protsendipunktini.');}
+ }
+ if(item.type==='graph-assertion'){
+  const a=p.vals||[],names=['A','B','C','D'];
+  if(p.construct==='maximum-period')return note('suurima väärtuse leidmine','Võrdle väärtusi '+a.join(', ')+'. Suurim on perioodil '+names[a.indexOf(Math.max(...a))]+'.');
+  if(p.construct==='largest-consecutive-change'){const d=a.slice(1).map((x,i)=>x-a[i]);return note('muutuse ja taseme segiajamine','Järjestikused muutused on '+d.join(', ')+'. Võrdle nende absoluutväärtusi.');}
+  return note('paarissummade võrdlemine','Arvuta A+B = '+(a[0]+a[1])+' ja C+D = '+(a[2]+a[3])+'.');
+ }
+ if(item.type==='logic-statements'){
+  const explanations=['Kui kõik A kuuluvad B-sse ja kõik B kuuluvad C-sse, siis kõik A kuuluvad C-sse. Ära järelda rühma olemasolu.','Kui A kuulub B-sse ja B ei kattu C-ga, siis A ei kattu C-ga.','Mõned A on B ja kõik B on C, seega mõned A on C. „Mõned” ei tähenda „kõik”.','Kui C kuulub A-sse ja A ei kattu B-ga, siis C ei kattu B-ga.','„Kõik A on B” eitus: leidub vähemalt üks A, mis ei ole B.','„Mõned A on B” eitus: ükski A ei ole B.'];
+  return note('hulkade loogika',explanations[+p.variant]||'Kontrolli, kas väide räägib kõigist või vähemalt ühest objektist.');
+ }
+ if(item.type==='matching'||item.type==='order')return note('tingimuste koondamine','Kontrolli iga vihjet ning välista kõik paigutused, mis rikuvad kasvõi üht tingimust.');
+ return 'Valitud vastus ei sobi. '+(item.explanation||'Kontrolli arvutust või loogilist seost.');
+}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
 const TYPES=['divisibility','probability','dice-probability','grid-area','data-graph','graph-assertion','logic-statements','matching','order'];
-window.TUAdvancedGenerator={TYPES,candidates,generate,hash};
+window.TUAdvancedGenerator={TYPES,candidates,generate,hash,explainDistractor};
 })();
