@@ -1626,3 +1626,19 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Added `diagnostic-d0-tests.js`; CI checks all 36 families, 4-option contract, unique D0 hashes and that normal generation does not issue reserved hashes.
 - Storage key remains `tu-academic-test-data-v1`; `minimumDataSchema` remains 1.
 - Acceptance status: pending CI run after final commit; no claim of external review or published-site validation.
+
+## Wave 2 — item 7: matrix rule progression (v0.4.98)
+- Expanded matrix operations from four to six:
+  - L1: union (OR), symmetric difference (XOR), rotation, fill-index progression.
+  - L2: adds intersection (AND).
+  - L3: adds directed set difference A \\ B.
+- The rule prediction gate exposes all six rule labels. Explanations now define OR, XOR, AND and directed difference explicitly; XOR is no longer described merely as generic removal.
+- Candidate counts: L1 3,042; L2 11,610; L3 7,530; total 22,182.
+- Per-level rule counts:
+  - L1: union 504, XOR 504, rotation 678, fill 1,356.
+  - L2: union 3,852, XOR 3,852, intersection 1,872, rotation 678, fill 1,356.
+  - L3: union 1,692, XOR 1,860, intersection 1,692, directed difference 252, rotation 678, fill 1,356.
+- Independent recomputation of every missing-cell answer: 22,182 checked, 0 mismatches.
+- Four-option contract: 0 failures; within-level semantic duplicates: 0; exact cross-level semantic overlap: 0 / 0 / 0.
+- The directed difference uses a fixed first-minus-second operand order (A \\ B); it is not interchangeable with symmetric difference.
+- Storage key and schema unchanged (`tu-academic-test-data-v1`, `minimumDataSchema: 1`). No desktop/mobile deployment claim; this is a branch change awaiting CI.
