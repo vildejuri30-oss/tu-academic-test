@@ -275,7 +275,7 @@ function candidates(type,level){
   const triples=arr=>{const out=[];for(let i=0;i<arr.length;i++)for(let j=i+1;j<arr.length;j++)for(let k=j+1;k<arr.length;k++)out.push([arr[i],arr[j],arr[k]]);return out;};
   const branchCount=cells=>cells.filter(([x,y])=>cells.filter(([a,b])=>Math.abs(a-x)+Math.abs(b-y)===1).length>=3).length;
   const nets=CUBE_NETS.map((cells,net)=>({cells,net,branches:branchCount(cells)})).filter(n=>level===1?n.branches===0:level===2?n.branches===1:n.branches>=2);
-  const labelings=permutations(['1','2','3','4','5','6']);
+  const labelings=[];const buildLabels=(prefix,remaining)=>{if(!remaining.length){labelings.push(prefix);return;}for(let i=0;i<remaining.length;i++)buildLabels([...prefix,remaining[i]],remaining.filter((_,j)=>j!==i));};buildLabels([],['1','2','3','4','5','6']);
   for(const {cells,net} of nets){const orient=foldCubeNet(cells);for(const labels of labelings){
    const opposites=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)if(eq(orient[i].n,neg(orient[j].n)))opposites.push([labels[i],labels[j]]);
    const all=triples(labels),invalid=all.filter(t=>opposites.some(pair=>pair.every(v=>t.includes(v)))),valid=all.filter(t=>!invalid.includes(t));
