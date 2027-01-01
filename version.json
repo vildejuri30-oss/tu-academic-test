@@ -1,6 +1,6 @@
 {
-  "version": "0.4.81",
+  "version": "0.4.82",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.81: motion reasoning progression separated by construct across levels."
+  "notes": "v0.4.82: reverse-percent construct progression separated across three levels."
 }
