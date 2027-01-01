@@ -1772,3 +1772,13 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Integrated into the portable generator API, official mathematics block, mixed mode, final acceptance and exhaustion audit.
 - Active target: 56 families. CI and full 56-family audits pending.
 - Storage key `tu-academic-test-data-v1` and schema v1 unchanged.
+
+## Wave 3 — v0.4.114 spatial reasoning and answer-format contract (CI validation pending)
+
+- Added five spatial families: `views`, `cube-rolling`, `painted-cube`, `hidden-figure`, and `coordinate-geometry`.
+- `cube-rolling` now renders a six-face cross-shaped cube net. Each roll step is numbered on the SVG and connected in sequence; the question no longer exposes the path as a text-only direction string.
+- Added shared `answer-format.js` at the application generation boundary. Direct tasks, mixed-mode tasks, and error-review retries pass through the same formatter.
+- Numeric scalar options (including matching units and percentages) and coordinate-pair options use one precision per question, selected from the greatest precision present among the four options. Integer distractors are padded to that precision. Exact fractions and symbolic/text answers are preserved rather than converted to approximate decimals.
+- Added permanent CI checks across every active provider family and level, including post-format option uniqueness, answer membership, scalar/coordinate precision, exact fraction preservation, and static assertions that mixed mode and retry mode use the shared formatter.
+- The final acceptance sampler now audits formatted options as displayed by the app. Storage key `tu-academic-test-data-v1` and schema `minimumDataSchema: 1` are unchanged.
+- Validation: pending current-head CI and full 61-family final-acceptance/exhaustion audit.
