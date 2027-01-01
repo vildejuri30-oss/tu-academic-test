@@ -11,6 +11,7 @@ const DATA_C=require('./data-package-c-generator.js');
 const ALG_C=require('./algebra-package-c-generator.js');
 const SPACE=require('./spatial-package-generator.js');
 const index=fs.readFileSync('index.html','utf8');
+const serviceWorker=fs.readFileSync('sw.js','utf8');
 const blocks={
  data:['data-graph','graph-assertion',...DATA.TYPES,...DATA_B.TYPES,...DATA_C.TYPES],
  math:[...CUR.TYPES,...ALG.TYPES,...ALG_C.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
@@ -39,6 +40,8 @@ for(const n of [5,7,10,14,21,40]){
 }
 assert.match(index,/const forecast=genSessionType!=='mixed'&&genSessionType!=='diagnostic-d0'&&\(q\.type==='matrix'\|\|q\.type==='analogy'\)/,'mixed and D0 modes must use the same four-option renderer for all families');
 assert.match(index,/function makeGeneratorItem\(d,type,level,mixedBlock\)/,'mixed mode must select from the scheduled official block');
+assert.match(index,/answer-format\.js/,'PWA must load the shared answer formatter');
+assert.match(serviceWorker,/answer-format\.js/,'offline cache must include the shared answer formatter');
 assert.match(index,/TUAnswerFormat\.formatTask\(item\)/,'all direct and mixed items must pass through the shared answer formatter');
 assert.match(index,/const format=item=>TUAnswerFormat\.formatTask\(item\)/,'retry and error-review items must also use the shared formatter');
 assert.match(index,/function mixedBlockSequence\(count\)/);
