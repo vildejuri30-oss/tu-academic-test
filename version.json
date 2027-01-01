@@ -1,6 +1,6 @@
 {
-  "version": "0.4.25",
-  "build": "2026-12-30",
+  "version": "0.4.92",
+  "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.25: Removed the legacy Estonian-language generator from the active academic test selector and mixed pool. Active pool: 14 visual-reasoning + 12 mathematics + 9 advanced-reasoning families = 35. Learner data schema unchanged."
+  "notes": "v0.4.92: reflection family expanded to 2,304 semantic tasks; correct and distractor options rendered as SVG. Symmetry expanded to 360 canonical compositions."
 }
