@@ -18,26 +18,26 @@ function candidates(type,level){
  let rows=[];
  if(type==='fraction-operations'){
   if(level===1){
-   for(let b=2;b<=16&&rows.length<500;b++)for(let a=1;a<b&&rows.length<500;a++)for(let n=1;n<=30&&rows.length<500;n++){const whole=b*n,ans=a*n;rows.push({p:{kind:'fraction-of-whole',a,b,whole},expr:a+'/'+b+' osa arvust '+whole,ans,wrong:[whole/a,whole-ans,ans+a]});}
+   for(let b=2;b<=16&&rows.length<1500;b++)for(let a=1;a<b&&rows.length<1500;a++)for(let n=1;n<=30&&rows.length<1500;n++){const whole=b*n,ans=a*n;rows.push({p:{kind:'fraction-of-whole',a,b,whole},expr:a+'/'+b+' osa arvust '+whole,ans,wrong:[whole/a,whole-ans,ans+a]});}
   }else if(level===2){
-   for(let b=2;b<=11;b++)for(let a=1;a<b;a++)for(let n=1;n<=30&&rows.length<500;n++){const part=a*n,ans=b*n;rows.push({p:{kind:'recover-whole',a,b,part},expr:'Kui '+a+'/'+b+' arvust on '+part+', leia tervik',ans,wrong:[part/a,part*b,ans-a]});}
+   for(let b=2;b<=11;b++)for(let a=1;a<b;a++)for(let n=1;n<=30&&rows.length<1500;n++){const part=a*n,ans=b*n;rows.push({p:{kind:'recover-whole',a,b,part},expr:'Kui '+a+'/'+b+' arvust on '+part+', leia tervik',ans,wrong:[part/a,part*b,ans-a]});}
   }else{
-   for(let b=2;b<=10;b++)for(let a=1;a<b;a++)for(let d=2;d<=10;d++)for(let c=1;c<d&&rows.length<500;c++)for(let n=1;n<=20&&rows.length<500;n++){const whole=b*d*n,inner=c*whole/d,ans=a*inner/b;rows.push({p:{kind:'nested-fractions',a,b,c,d,whole},expr:a+'/'+b+' arvust '+c+'/'+d+' arvust '+whole,ans,wrong:[a*c*whole/(b*d*d),c*whole/d,ans+a]});}
+   for(let b=2;b<=10;b++)for(let a=1;a<b;a++)for(let d=2;d<=10;d++)for(let c=1;c<d&&rows.length<1500;c++)for(let n=1;n<=20&&rows.length<1500;n++){const whole=b*d*n,inner=c*whole/d,ans=a*inner/b;rows.push({p:{kind:'nested-fractions',a,b,c,d,whole},expr:a+'/'+b+' arvust '+c+'/'+d+' arvust '+whole,ans,wrong:[a*c*whole/(b*d*d),c*whole/d,ans+a]});}
   }
  }else if(type==='linear-equations'){
-  if(level===1){for(let a=1;a<=20;a++)for(let x=1;x<=25;x++){const b=a+x;rows.push({p:{kind:'one-step',a,b},expr:'x + '+a+' = '+b,ans:x,wrong:[b+a,b-a,a-b]});}}
-  else if(level===2){for(let a=2;a<=11;a++)for(let b=1;b<=10;b++)for(let x=1;x<=10;x++){const c=a*x+b;rows.push({p:{kind:'two-step',a,b,c},expr:a+'x + '+b+' = '+c,ans:x,wrong:[(c+b)/a,c-b,c/a]});}}
+  if(level===1){for(let a=1;a<=30;a++)for(let x=1;x<=50;x++){const b=a+x;rows.push({p:{kind:'one-step',a,b},expr:'x + '+a+' = '+b,ans:x,wrong:[b+a,b-a,a-b]});}}
+  else if(level===2){for(let a=2;a<=16;a++)for(let b=1;b<=10;b++)for(let x=1;x<=10;x++){const c=a*x+b;rows.push({p:{kind:'two-step',a,b,c},expr:a+'x + '+b+' = '+c,ans:x,wrong:[(c+b)/a,c-b,c/a]});}}
   else{for(let a=2;a<=11;a++)for(let c=1;c<=10;c++)if(a!==c)for(let b=1;b<=10;b++)for(let x=1;x<=10;x++){const d=(a-c)*x+a*b;rows.push({p:{kind:'both-sides',a,b,c,d},expr:a+'(x + '+b+') = '+c+'x + '+d,ans:x,wrong:[(d-a*b)/(a+c),(d+a*b)/(a-c),x+1]});}}
  }else if(type==='power-laws'){
-  if(level===1){for(let a=2;a<=26;a++)for(let b=1;b<=20;b++){rows.push({p:{kind:'square-plus',a,b},expr:a+'² + '+b,ans:a*a+b,wrong:[a*(a+b),a*a-b,(a+b)*(a+b)]});}}
-  else if(level===2){for(let a=2;a<=5;a++)for(let m=1;m<=5;m++)for(let n=1;n<=5;n++)for(let c=1;c<=5;c++){rows.push({p:{kind:'product-powers',a,m,n,c},expr:c+' × '+a+'^'+m+' × '+a+'^'+n,ans:c*a**(m+n),wrong:[c*a**(m*n),c*a**Math.abs(m-n),c*(a**m+a**n)]});}}
-  else{for(let a=2;a<=5;a++)for(let m=2;m<=4;m++)for(let n=2;n<=4;n++)for(let k=1;k<=3;k++)for(let c=1;c<=5;c++){const exp=m*n-k;if(exp>=1)rows.push({p:{kind:'power-of-power-quotient',a,m,n,k,c},expr:c+' × ('+a+'^'+m+')^'+n+' ÷ '+a+'^'+k,ans:c*a**exp,wrong:[c*a**(m+n-k),c*a**(m*n+k),c*a**(m*n)]});}}
+  if(level===1){for(let a=2;a<=51;a++)for(let b=1;b<=30;b++){rows.push({p:{kind:'square-plus',a,b},expr:a+'² + '+b,ans:a*a+b,wrong:[a*(a+b),a*a-b,(a+b)*(a+b)]});}}
+  else if(level===2){for(let a=2;a<=5;a++)for(let m=1;m<=5;m++)for(let n=1;n<=5;n++)for(let c=1;c<=15;c++){rows.push({p:{kind:'product-powers',a,m,n,c},expr:c+' × '+a+'^'+m+' × '+a+'^'+n,ans:c*a**(m+n),wrong:[c*a**(m*n),c*a**Math.abs(m-n),c*(a**m+a**n)]});}}
+  else{for(let a=2;a<=5;a++)for(let m=2;m<=4;m++)for(let n=2;n<=4;n++)for(let k=1;k<=3;k++)for(let c=1;c<=15;c++){const exp=m*n-k;if(exp>=1)rows.push({p:{kind:'power-of-power-quotient',a,m,n,k,c},expr:c+' × ('+a+'^'+m+')^'+n+' ÷ '+a+'^'+k,ans:c*a**exp,wrong:[c*a**(m+n-k),c*a**(m*n+k),c*a**(m*n)]});}}
  }else{
-  if(level===1){for(let a=1;a<=25;a++)for(let k=1;k<=20;k++){rows.push({p:{kind:'shifted-strict',a,k},expr:'x + '+a+' < '+(a+k),ans:'x < '+k,wrong:['x > '+k,'x < '+(k+1),'x ≤ '+k]});}}
-  else if(level===2){for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)for(let k=1;k<=5;k++){rows.push({p:{kind:'scaled-inclusive',a,b,k},expr:a+'x + '+b+' ≥ '+(a*k+b),ans:'x ≥ '+k,wrong:['x ≤ '+k,'x > '+k,'x ≥ '+(k+1)]});}}
+  if(level===1){for(let a=1;a<=25;a++)for(let k=1;k<=60;k++){rows.push({p:{kind:'shifted-strict',a,k},expr:'x + '+a+' < '+(a+k),ans:'x < '+k,wrong:['x > '+k,'x < '+(k+1),'x ≤ '+k]});}}
+  else if(level===2){for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)for(let k=1;k<=15;k++){rows.push({p:{kind:'scaled-inclusive',a,b,k},expr:a+'x + '+b+' ≥ '+(a*k+b),ans:'x ≥ '+k,wrong:['x ≤ '+k,'x > '+k,'x ≥ '+(k+1)]});}}
   else{for(let lo=1;lo<=10;lo++)for(let width=2;width<=6;width++)for(let b=1;b<=10;b++)for(let scale=1;scale<=3;scale++){const hi=lo+width;rows.push({p:{kind:'compound-interval',lo,hi,b,scale},expr:lo+' < '+scale+'x + '+b+' ≤ '+(scale*hi+b),ans:fmt((lo-b)/scale)+' < x ≤ '+hi,wrong:['x < '+hi,'x ≥ '+lo,'x ≤ '+hi]});}}
  }
- rows=rows.slice(0,500);
+ rows=rows.slice(0,1500);
  const out=[];for(const r of rows){const answer=String(r.ans),choices=type==='linear-inequalities'?r.wrong:unique(answer,r.wrong);for(let phr=0;phr<3;phr++)out.push(make(type,level,{...r.p,phr},WORDS[type][phr]+r.expr,answer,choices,'Näita vahearvutused. Rakenda tehete järjekorda ning tee võrrandi või võrratuse mõlemale poolele sama pöördtehe.'));}
  const uniqueRows=[...new Map(out.map(x=>[JSON.stringify([x.params,x.question,x.answer,x.choices]),x])).values()];CACHE.set(key,uniqueRows);return uniqueRows;
 }
