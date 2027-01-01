@@ -1788,3 +1788,39 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 | Control | Implementation | Permanent verification |
 |---|---|---|
 | **Global answer-format contract** | Implemented for all active families, direct mode, mixed mode, and error-review retries; one numeric precision per four-option task; exact fractions preserved. | `answer-format-tests.js` and `mixed-mode-tests.js` PASS on current code; full 61-family acceptance/exhaustion audit still running. |
+
+## Wave 3 — Point 6 final acceptance snapshot (v0.4.114)
+
+| Metric | Result |
+|---|---:|
+| Active families (all providers) | 61 |
+| Families passing final acceptance | 61 / 61 |
+| Semantic capacity, summed across families | 784,315 |
+| Smallest / largest family capacity | 4,500 / 95,040 |
+| Families below the 4,500 target | 0 |
+| Acceptance sample | 200 per family |
+| Sampled tasks / unique semantic tasks | 12,200 / 12,200 |
+| Candidate option/key defects | 0 |
+| Generated option/key defects | 0 |
+| Generated acceptance tasks | 12,200 |
+| Correct-answer positions (A/B/C/D) | 3,050 / 3,050 / 3,050 / 3,050 |
+| Exhaustion simulation per family | 61 / 61 passed; 4,500 unique issues each |
+| Mixed-stream exhaustion simulation | 4,500 issued / 4,500 unique; no exhaustion |
+| Global answer-format CI contract | PASS — separate control row below |
+
+**Position methodology:** the final-acceptance table uses a balanced deterministic audit sample to check all four answer positions equally. Runtime generation shuffles answer options uniformly at random; the balanced table is not a claim that every runtime batch has exactly 25% per position.
+
+**CI evidence:** GitHub Actions run [#53207280543](https://github.com/vildejuri30-oss/tu-academic-test/actions/runs/53207280543), commit `52c5df35765df587012a52bbc70abf91b72b899a`, completed successfully. All 16 test/audit commands passed, including spatial SVG checks, answer formatting, mixed mode, final acceptance, and exhaustion.
+
+### Dedicated answer-format acceptance row
+
+| Control | Result |
+|---|---|
+| Shared formatting layer | `answer-format.js` |
+| PWA integration | Direct, mixed, and error-review retry paths use the shared formatter |
+| Numeric display | One precision across all four numeric options within each question; units retained |
+| Exact values | Fractions and symbolic/text answers remain exact |
+| Cross-family test | `answer-format-tests.js`: 61 families × 3 levels × 3 candidates = 549 candidate cases; PASS |
+| Permanent CI enforcement | PASS — `answer-format-tests.js` plus mixed-mode integration assertions |
+
+**Scope note:** the successful CI run is on code commit `52c5df3`; subsequent branch commits only updated the acceptance report. The current branch head is `dabe8ca65518bc0c0ce39c2436bcebb0068326b5`. No merge to `main` and no publication were performed; external acceptance remains the gate.
