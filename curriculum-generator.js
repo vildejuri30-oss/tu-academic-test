@@ -119,7 +119,7 @@ function candidates(type,level){
    push({mode,a,b,t,d,phr},question,fmt(answer),[],'Kohtumisel liida kiirused; jälitamisel lahuta kiirused. Jõe pärivoolu korral liida voolu kiirus ja vastuvoolu korral lahuta see paadi kiirusest.');
   }
  } else if(type==='average-speed'){
-  const speeds=level===1?[12,15,20,24,30,36]:level===2?[40,45,48,50,60,72]:[80,90,100,120,150,180,200];
+  const speeds=level===1?Array.from({length:40},(_,i)=>10+i):level===2?Array.from({length:40},(_,i)=>50+i):Array.from({length:40},(_,i)=>90+i);
   for(let a of speeds)for(let b of speeds)for(let phr=0;phr<3;phr++){if(a===b)continue;const v=2*a*b/(a+b);push({a,b,phr},Q.average[phr].replaceAll('{a}',a).replaceAll('{b}',b),v,[(a+b)/2,Math.min(a,b),Math.max(a,b)],'Võrdsete teepikkuste korral on keskmine kiirus harmooniline keskmine: 2ab/(a+b), mitte kiiruste aritmeetiline keskmine.');}
  } else if(type==='work'){
   const times=[2,3,4,5,6,8,10,12,15,20];
