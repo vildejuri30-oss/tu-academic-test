@@ -254,12 +254,14 @@ function explainDistractor(item,selected){
    if(near(d/a+b))return note('tehete järjekord','Arvuta esmalt tegelik kiirus a+b ja jaga siis vahemaa selle kiirusega.');
    if(near(2*d/(a+b)))return note('vale keskmine kiirus','Tegemist on ühe suuna teekonnaga, mitte kahe võrdse lõigu keskmise kiirusega.');
    if(near(d/a))return note('voolu eiramine','Allavool suurendab paadi kiirust; arvesta voolu mõju.');
+   if(near(d/(a+b/2)))return note('voolukiiruse osaline arvestamine','Kasutasid voolu kiirusest ainult poolt. Allavoolu tegelik kiirus on paadi kiirus + kogu voolu kiirus.');
   }
   if(m==='river-up'){
    if(near(d/(a+b)))return note('voolu suund','Vastuvoolu lahuta voolu kiirus paadi kiirusest, ära liida.');
    if(near(d/a-b))return note('tehete järjekord','Arvuta esmalt tegelik kiirus a−b ja jaga siis vahemaa selle kiirusega.');
    if(near(2*d/(a-b)))return note('vale keskmine kiirus','Tegemist on ühe suuna teekonnaga, mitte kahe võrdse lõigu keskmise kiirusega.');
    if(near(d/a))return note('voolu eiramine','Vastuvool vähendab paadi kiirust; arvesta voolu mõju.');
+   if(near(d/(a-b/2)))return note('voolukiiruse osaline arvestamine','Kasutasid voolu kiirusest ainult poolt. Vastuvoolu tegelik kiirus on paadi kiirus − kogu voolu kiirus.');
   }
   return note('suhteline kiirus','Vali õige suhteline kiirus: kohtumisel a+b, jälitamisel a−b, allavoolu a+b ja vastuvoolu a−b.');
  }
