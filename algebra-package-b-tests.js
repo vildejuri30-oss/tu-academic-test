@@ -31,6 +31,7 @@ for(const type of ALG.TYPES){
   }
   assert.equal(keys.size,1500,type+' semantic uniqueness after wording normalization L'+level);
   levels.push(keys);
+  const sample=ALG.candidates(type,level)[0],feedback=ALG.explainDistractor(sample,sample.choices[0]);assert.equal(typeof feedback,'string');assert.ok(feedback.includes('Tõenäoline viga'),type+' remediation feedback');
   for(let i=0;i<30;i++){
    const item=ALG.generate({}, {type,level,random:()=>((i%4)+0.25)/4});
    assert.equal(item.options.length,4);
