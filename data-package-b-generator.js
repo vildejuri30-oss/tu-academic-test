@@ -47,10 +47,10 @@ function candidates(type,level){
    if(out.length>=1500)break outer;
   }
  }else if(type==='stacked-composition'){
-  outer:for(let a=5;a<=35;a+=2)for(let b=5;b<=35;b+=2)for(let c=5;c<=35;c+=2)for(let d=5;d<=35;d+=2)for(let e=5;e<=35;e+=2)for(let f=5;f<=35;f+=2){
+  outer:for(let a=5;a<=35;a+=2)for(let b=5;b<=35;b+=2)for(let c=5;c<=35;c+=2)for(let d=5;d<=35;d+=2){
    const rows=[[a,b,40-a-b],[c,d,40-c-d]],valid=rows.every(r=>r.every(v=>v>0));if(!valid)continue;
    const labels=['I periood','II periood'],visual=svg(chartStack(rows,labels),'Kahe perioodi koostisega virnastatud tulpdiagramm');
-   if(level===1){const idx=(a+b+c+d+e+f)%3,part=rows[0][idx],total=40,answer=fmt(100*part/total);add(out,item(type,level,{kind:'within-category-share',rows,idx,total},'Kui suure osa moodustab komponent '+(idx+1)+' I perioodi koguväärtusest?',answer,[fmt(100*part/Math.max(...rows[0])),fmt(100*part/80),fmt(100*(40-part)/40)],'Jaga I perioodi valitud komponendi väärtus selle perioodi koguväärtusega 40 ja korruta sajaga.',visual));}
+   if(level===1){const idx=(a+b+c+d)%3,part=rows[0][idx],total=40,answer=fmt(100*part/total);add(out,item(type,level,{kind:'within-category-share',rows,idx,total},'Kui suure osa moodustab komponent '+(idx+1)+' I perioodi koguväärtusest?',answer,[fmt(100*part/Math.max(...rows[0])),fmt(100*part/80),fmt(100*(40-part)/40)],'Jaga I perioodi valitud komponendi väärtus selle perioodi koguväärtusega 40 ja korruta sajaga.',visual));}
    else if(level===2){const idx=(a+c)%3,answer=rows[1][idx]-rows[0][idx];add(out,item(type,level,{kind:'component-difference',rows,idx},'Kui palju muutus komponendi '+(idx+1)+' absoluutväärtus I perioodist II perioodi?',answer,[rows[0][idx]-rows[1][idx],rows[1][idx]+rows[0][idx],rows[1][idx]],'Lahuta I perioodi komponendi väärtus II perioodi vastavast väärtusest: '+rows[1][idx]+' − '+rows[0][idx]+' = '+answer+'.',visual));}
    else {const idx=(b+d)%3,share1=100*rows[0][idx]/40,share2=100*rows[1][idx]/40,answer=fmt(share2-share1);add(out,item(type,level,{kind:'share-change-points',rows,idx,share1:fmt(share1),share2:fmt(share2)},'Mitu protsendipunkti muutus komponendi '+(idx+1)+' osakaal I ja II perioodi vahel?',answer,[fmt(share1-share2),fmt(share2+share1),fmt(share2)],'Arvuta mõlema perioodi osakaal eraldi ning lahuta: '+fmt(share2)+'% − '+fmt(share1)+'% = '+answer+' protsendipunkti.',visual));}
    if(out.length>=1500)break outer;
