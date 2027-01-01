@@ -21,7 +21,7 @@ function candidates(type,level){
    push(make(type,level,p,question,answer,wrong,explanation));if(out.length>=2400)break outer;
   }
  }else if(type==='powers-roots'){
-  outer:for(let base=2;base<=30;base++)for(let exponent=2;exponent<=8;exponent++)for(let factor=2;factor<=15;factor++){
+  outer:for(let base=2;base<=15;base++)for(let exponent=2;exponent<=5;exponent++)for(let factor=2;factor<=40;factor++){
    const n=base**exponent*factor,p={base,exponent,factor,n};
    let answer,wrong,question,explanation,kind;
    if(level===1){kind='integer-root';answer=String(n);wrong=[String(n+factor),String(n-factor),String(base**exponent)];question='Leia ruutjuur arvust '+(n*n)+'.';explanation='√'+(n*n)+' = '+n+', sest '+n+'² = '+(n*n)+'.';}
