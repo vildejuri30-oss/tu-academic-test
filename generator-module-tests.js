@@ -8,9 +8,10 @@ const TUAdvancedGenerator=require('./advanced-generator.js');
 const TUDataPackageA=require('./data-package-a-generator.js');
 const TUAlgebraPackageB=require('./algebra-package-b-generator.js');
 const TUDataPackageB=require('./data-package-b-generator.js');
+const TUDataPackageC=require('./data-package-c-generator.js');
 const TUGeneratorModule=require('./generator-module.js');
-const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator,data:TUDataPackageA,dataB:TUDataPackageB,algebra:TUAlgebraPackageB});
-const expected=15+12+9+4+4+4;
+const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator,data:TUDataPackageA,dataB:TUDataPackageB,dataC:TUDataPackageC,algebra:TUAlgebraPackageB});
+const expected=15+12+9+4+4+4+4;
 assert.strictEqual(api.types.length,expected);
 assert.strictEqual(TUGeneratorModule.hash({b:2,a:1}),TUGeneratorModule.hash({a:1,b:2}),'canonical hash must ignore object key order');
 const wordingProvider={TYPES:['wording-probe'],candidates:()=>[
@@ -174,4 +175,4 @@ for(const type of TUDataPackageA.TYPES)for(let level=1;level<=3;level++){const p
  }
  for(const [a,b] of [[0,1],[0,2],[1,2]])assert.strictEqual([...sets[a]].filter(x=>sets[b].has(x)).length,0,'dice probability cross-level overlap must be zero');
 }
-console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:6,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps, matrixAudit:matrixSemantics.map(({level,count,rules})=>({level,count,rules})), matrixCrossLevelOverlap:matrixOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
+console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:7,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps, matrixAudit:matrixSemantics.map(({level,count,rules})=>({level,count,rules})), matrixCrossLevelOverlap:matrixOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
