@@ -1,6 +1,6 @@
 {
-  "version": "0.4.79",
+  "version": "0.4.80",
   "build": "2026-12-31",
   "minimumDataSchema": 1,
-  "notes": "v0.4.79: misconception-specific feedback for curriculum mathematics distractors."
+  "notes": "v0.4.80: misconception-specific feedback for advanced probability, divisibility, graph and logic generators."
 }
