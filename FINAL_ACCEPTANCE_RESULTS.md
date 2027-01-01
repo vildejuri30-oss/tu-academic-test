@@ -1,0 +1,93 @@
+# Wave 2 — item 10: final generator acceptance table
+
+**Branch:** `wave2/generator-module-api`  
+**Evidence run:** [GitHub Actions #53166807565](https://github.com/vildejuri30-oss/tu-academic-test/actions/runs/53166807565)  
+**Evidence commit:** `47f7c4a8cd020b831cabb824ed0da6889959e90c`  
+**Version under test:** v0.4.104 (same generator semantics as v0.4.105; v0.4.105 only caches static difficulty rankings).
+
+## Aggregate results
+
+| Metric | Result |
+|---|---:|
+| Active generator families | 36 |
+| Families passing final sample audit | 36 / 36 |
+| Families failing | 0 |
+| Total semantic capacity | 672,004 |
+| Minimum family capacity | 4,500 |
+| Maximum family capacity | 95,040 |
+| Sample per family | 200 |
+| Unique sample tasks | 7,200 / 7,200 |
+| Correct-answer positions per family | A=50, B=50, C=50, D=50 |
+| Candidate option/key defects | 0 |
+| Generated option/key defects | 0 |
+
+## Per-family results
+
+All rows below are from the machine-generated `FINAL_ACCEPTANCE_TABLE` in CI logs. Every family issued 200 tasks; the 200 semantic signatures were unique; all 4 options were distinct; the answer key matched the recorded correct position.
+
+| Provider | Family | Semantic capacity | Unique sample | A/B/C/D | Defects | Result |
+|---|---|---:|---:|---:|---:|---|
+| M03 | `sequence` | 15,008 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `rotation` | 4,608 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `reflection` | 4,608 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `reverse-transformation` | 56,064 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `counting` | 5,898 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `odd-one-out` | 4,896 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `composite-counting` | 11,748 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `cube-net` | 47,520 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `cube-net-validity` | 95,040 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `matrix` | 7,394 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `analogy` | 25,344 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `feature-sequence` | 5,760 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `paper-fold` | 16,000 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `symmetry` | 6,300 | 200/200 | 50/50/50/50 | 0 | PASS |
+| M03 | `underdetermined` | 89,208 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `percent` | 4,800 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `reverse-percent` | 17,600 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `percent-change` | 4,800 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `sequential-percent` | 5,280 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `ratio` | 13,500 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `scale` | 4,500 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `motion` | 5,437 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `average-speed` | 4,680 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `work` | 33,165 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `mixture` | 68,040 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `numeric-sequence` | 6,020 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Math | `numeric-odd` | 19,800 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Advanced | `divisibility` | 6,636 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Advanced | `probability` | 13,480 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Advanced | `dice-probability` | 7,843 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Advanced | `grid-area` | 4,688 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Advanced | `data-graph` | 32,725 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Advanced | `graph-assertion` | 4,838 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Advanced | `logic-statements` | 4,520 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Advanced | `matching` | 9,240 | 200/200 | 50/50/50/50 | 0 | PASS |
+| Advanced | `order` | 5,016 | 200/200 | 50/50/50/50 | 0 | PASS |
+
+## Exhaustion simulation
+
+The same successful CI run executed `exhaustion-audit.js`:
+- 36 / 36 families have at least 4,500 unique semantic candidates.
+- Per family: 4,500 unique tasks can be selected over 30 × 150 slots without reuse.
+- Mixed pool capacity: 672,004.
+- Mixed stream: 4,500 / 4,500 unique tasks.
+- `PARAMETER_SPACE_EXHAUSTED`: 0.
+- Per-family failures: 0.
+
+**Method note:** exhaustion audit enumerates and canonicalizes each finite candidate pool, then simulates unique index selection. It is a finite-space exhaustion simulation, not 4,500 calls to the browser UI. The final acceptance audit separately invokes each provider's `generate()` 200 times per family.
+
+## Other required checks in the same CI run
+
+- `generator-module-tests.js`: PASS
+- `mixed-mode-tests.js`: PASS
+- `diagnostic-d0-tests.js`: PASS
+- `error-bank-tests.js`: PASS
+- `final-acceptance-audit.js`: PASS
+- `exhaustion-audit.js`: PASS
+
+## Scope and limitations
+
+- This report is evidence for generator contracts, finite semantic capacity, 200-task samples and finite-pool exhaustion simulation.
+- It does not certify psychometric validity, official exam equivalence, external main-system import acceptance, iPhone Safari behavior or a production deployment.
+- No merge to `main` and no deployment were performed.
+- The storage key and schema remain unchanged.
