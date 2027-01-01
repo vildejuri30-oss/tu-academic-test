@@ -145,8 +145,20 @@ function candidates(type,level=1){
     if(cutType==='double-triangle'&&cw*2>w&&ch*2>h)continue;
     const total=w*h,cut=cutType==='rect'?cw*ch:cutType==='triangle'?cw*ch/2:cw*ch,ans=total-cut;
     if(!Number.isInteger(ans))continue;
-    const prompt=level===1?'Eemalda ristkülikukujuline valge osa ja leia sinise piirkonna pindala.':level===2?'Valge osa on täisnurkne kolmnurk. Arvuta sinise piirkonna pindala.':'Kujundist on eemaldatud kaks täisnurkset kolmnurka. Leia allesjäänud sinise piirkonna pindala.';
-    push({w,h,cw,ch,cutType,phr},prompt+'<div class="shape-row">'+svgGrid(w,h,cw,ch,cutType)+'</div>',ans,[total,cut,total-2*cut],'L1: lahuta ristküliku pindala. L2: kolmnurga pindala on alus × kõrgus / 2. L3: liida kahe eraldi täisnurkse kolmnurga pindalad (igaüks alus × kõrgus / 2) ja lahuta nende summa algsest ristkülikust.');
+    const prompts=level===1?[
+     'Eemalda ruudustikust valge ristkülik ja arvuta siniseks jääva osa pindala.',
+     'Leia sinise piirkonna pindala, kui valge ristkülikukujuline osa eemaldatakse.',
+     'Arvuta kogu ristküliku pindala ja lahuta sellest valge ristküliku pindala.'
+    ]:level===2?[
+     'Valge väljalõige on täisnurkne kolmnurk. Leia sinise piirkonna pindala.',
+     'Arvuta sinine pindala, lahutades ristkülikust ühe kolmnurkse väljalõike.',
+     'Leia allesjäänud pindala, kui ristküliku nurgast eemaldatakse näidatud täisnurkne kolmnurk.'
+    ]:[
+     'Ristkülikust eemaldatakse kaks täisnurkset kolmnurka. Leia sinise piirkonna pindala.',
+     'Arvuta siniseks jääv pindala, lahutades kogu ristkülikust mõlema kolmnurga pindalad.',
+     'Leia allesjäänud pindala pärast kahe vastasnurkse kolmnurkse osa eemaldamist.'
+    ];
+    push({w,h,cw,ch,cutType,phr},prompts[phr]+'<div class="shape-row">'+svgGrid(w,h,cw,ch,cutType)+'</div>',ans,[total,cut,total-2*cut],'L1: lahuta ristküliku pindala. L2: kolmnurga pindala on alus × kõrgus / 2. L3: liida kahe eraldi täisnurkse kolmnurga pindalad (igaüks alus × kõrgus / 2) ja lahuta nende summa algsest ristkülikust.');
    }
   }else if(type==='data-graph'){
   const labels=['I','II','III','IV'];
