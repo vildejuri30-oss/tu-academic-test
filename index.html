@@ -115,7 +115,8 @@ window.TUVersionReady=(async()=>{
   return data.version;
  }catch(error){
   set('appVersion','Версия недоступна');set('versionLabel','Недоступна');set('footerVersion','Недоступна');
-  return null;
+  await window.__TU_INIT_RECOVERY__?.recover();
+  throw error;
  }
 })();
 </script>
