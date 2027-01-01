@@ -21,7 +21,7 @@ assert.equal(blocks.math.length,19);
 assert.equal(blocks.figures.length,15);
 const schedulerSource=index.match(/function mixedBlockSequence\(count\)\{[\s\S]*?\n\}/);
 assert.ok(schedulerSource,'mixed block scheduler must exist');
-const mixedBlockSequence=new Function('return ('+schedulerSource[0]+')')();
+const mixedBlockSequence=new Function('MIXED_WEIGHTS','return ('+schedulerSource[0]+')')({data:2,math:3,figures:2});
 for(const n of [5,7,10,14,21,40]){
  for(let trial=0;trial<100;trial++){
   const out=mixedBlockSequence(n),used={data:out.filter(x=>x==='data').length,math:out.filter(x=>x==='math').length,figures:out.filter(x=>x==='figures').length};
