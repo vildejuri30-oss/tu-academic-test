@@ -11,7 +11,7 @@ const frac=(n,d=1)=>{const g=gcd(n,d)||1;n/=g;d/=g;return d===1?String(n):n+'/'+
 const fmt=n=>Number.isInteger(n)?String(n):String(Number(n.toFixed(2)));
 const Q={
  percent:['Kui suur on {p}% arvust {n}?','Leia {p}% suurusest {n}.','Arvuta {n} põhjal {p} protsenti.'],
- reverse:['{p}% arvust on {v}. Leia algarv.','Milline arv on tervik, kui {p}% sellest võrdub {v}-ga?','Leia arv, mille {p}% on {v}.'],
+ reverse:['{p}% arvust on {v}. Leia algväärtus.','Milline arv on tervik, kui {p}% sellest võrdub {v}-ga?','Leia arv, mille {p}% on {v}.'],
  change:['Hind oli {n} eurot ja muutus {p}%. Leia uus hind.','Arv muutus {p}%. Milline on uus väärtus, kui algväärtus oli {n}?','Leia väärtus pärast {p}% muutust, kui algväärtus on {n}.'],
  sequential:['Hinda {n} eurot suurendatakse {p}% ja seejärel vähendatakse {q}%. Leia lõpphind.','Algväärtusele {n} rakendatakse järjest muutusi +{p}% ja −{q}%. Mis on tulemus?','Algväärtust {n} muudetakse järjest +{p}% ja −{q}%. Leia lõppväärtus.'],
  ratio:['Jaga {n} suurune summa suhtes {a}:{b}. Kui suur on esimene osa?','Summa {n} jagatakse osadeks suhtes {a}:{b}. Leia esimene osa.','Leia esimene osa, kui kogus {n} jaotatakse suhtes {a}:{b}.'],
