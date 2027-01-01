@@ -1683,3 +1683,12 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Added a WeakMap cache keyed by the exact candidate-pool array. Each pool's difficulty ranking is now calculated once and reused for selection and returned rank/score.
 - This is a semantics-preserving performance change; candidate ordering, difficulty scores and selected-task ordering are unchanged.
 - Final acceptance rerun required.
+
+## Wave 2 — item 10: final acceptance results
+- Successful CI run: #53166807565, commit `47f7c4a8cd020b831cabb824ed0da6889959e90c`, version v0.4.104.
+- 36/36 families passed; aggregate semantic capacity 672,004; minimum family capacity 4,500; maximum 95,040.
+- Each family: 200/200 unique sampled tasks, 0 candidate defects, 0 generated option/key defects; correct answer positions A/B/C/D = 50/50/50/50.
+- Exhaustion simulation: 36/36 families support 4,500 unique tasks (30 × 150); mixed pool 672,004; mixed unique stream 4,500/4,500; zero PARAMETER_SPACE_EXHAUSTED.
+- Full per-family table and method limitations: `FINAL_ACCEPTANCE_RESULTS.md`.
+- Note: the exhaustion audit is based on canonical finite-pool enumeration and unique index simulation; provider `generate()` is separately sampled 200 times per family. It is not 4,500 browser/UI calls.
+- v0.4.105 only caches difficulty rankings; the v0.4.105 CI rerun is tracked separately before declaring the optimized head fully green.
