@@ -1392,3 +1392,19 @@ Numeric-sequence families retain a task-linked fallback and are not claimed as m
 Validation: 37,866 generated curriculum candidates across 36 type/level pools; all pools non-empty; complete within-pool duplicates 0; four-option distinctness failures 0; incorrect-option feedback empty/undefined/NaN failures 0. Curriculum generator, inline scripts, Service Worker syntax and version JSON validated. Version v0.4.79. Learner storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
 
 This is deterministic mapping from distractor values to likely calculation errors, not a confirmed diagnosis of a learner's mental process. No expert review, psychometric calibration, CI pass or real iPhone Safari acceptance is claimed.
+
+
+## v0.4.80 — advanced reasoning feedback
+
+Added `TUAdvancedGenerator.explainDistractor(item, selected)` and integrated it into the generated-answer feedback dispatcher. Advanced-family explanations now identify the relevant reasoning step for:
+- Probability: favorable outcomes, dependent draws without replacement, complementary events and combinations.
+- Dice probability: strict threshold boundaries, ordered-pair sample spaces for two dice, complementary events over repeated independent rolls.
+- Divisibility: divisibility tests, GCD/LCM distinction and simultaneous remainder constraints.
+- Data graphs: reading axis scale, comparing two series' changes, estimating a category's share of the total.
+- Graph assertions: maximum value, largest absolute consecutive change and pair-sum comparison.
+- Logic statements: transitivity, set exclusion, existential inference and negation of universal/existential claims.
+- Matching and ordering: checking all clues and retaining only a unique consistent arrangement.
+
+Validation: 91,080 generated candidates across 27 advanced pools; empty pools 0; complete within-pool duplicates 0; four-option distinctness failures 0; empty/undefined/NaN feedback failures 0. Advanced generator, inline app scripts, Service Worker syntax and version JSON validated. Version v0.4.80; storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
+
+Feedback is a deterministic interpretation of distractor choice, not a confirmed diagnosis of a learner's thought process. No expert review, psychometric calibration, CI pass or real iPhone Safari acceptance is claimed.
