@@ -50,7 +50,7 @@ const svg=(kind,rotation=0,mirror=false,flip=false,reflectAngle=null)=>{
 const card=(kind,rot=0,mir=false,flip=false)=>'<span class="shape-card">'+svg(kind,rot,mir,flip)+'</span>';
 const reflectionQuestionSvg=(kind,rotation,axisAngle)=>{const r=axisAngle*Math.PI/180,dx=62*Math.cos(r),dy=62*Math.sin(r);return svg(kind,rotation).replace('</svg>','<line x1="'+(50-dx)+'" y1="'+(50-dy)+'" x2="'+(50+dx)+'" y2="'+(50+dy)+'" stroke="#d33" stroke-width="2.5" stroke-dasharray="5 3"/></svg>');};
 const scaleSvg=(markup,scale)=>markup.replace(/<g transform="([^"]*)"/,(match,transform)=>'<g transform="translate(50 50) scale('+scale+') translate(-50 -50) '+transform+'"');
-const featureSvg=(kind,rotation=0,fill=0,scale=1,inner=0)=>{let s=svg(kind,rotation).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][fill%4])+'"');s=scaleSvg(s,scale);if(inner===1)s=s.replace('</g></svg>','<circle cx="50" cy="50" r="6" fill="#d33"/></g></svg>');if(inner===2)s=s.replace('</g></svg>','<path d="M35 50 H65" stroke="#d33" stroke-width="4"/></g></svg>');return s;};
+const featureSvg=(kind,rotation=0,fill=0,scale=1,inner=0)=>{let s=svg(kind,rotation).replace('fill="#eaf3ff"','fill="'+(['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][fill%4])+'"');s=scaleSvg(s,scale);const marks=['','<circle cx="50" cy="50" r="6" fill="#d33"/>','<path d="M35 50 H65" stroke="#d33" stroke-width="4"/>','<circle cx="30" cy="30" r="5" fill="#d33"/>','<circle cx="70" cy="30" r="5" fill="#d33"/>','<circle cx="70" cy="70" r="5" fill="#d33"/>','<circle cx="30" cy="70" r="5" fill="#d33"/>','<path d="M30 30 L70 70" stroke="#d33" stroke-width="4"/>','<path d="M30 70 L70 30" stroke="#d33" stroke-width="4"/>','<path d="M50 25 V75" stroke="#d33" stroke-width="4"/>','<path d="M25 50 H75" stroke="#d33" stroke-width="4"/>','<rect x="42" y="42" width="16" height="16" fill="#d33"/>'];return s.replace('</g></svg>',(marks[inner%marks.length]||'')+'</g></svg>');};
 const polygonSides={tri:3,square:4,diamond:4,pent:5,hex:6,hept:7,oct:8};
 const canonical=o=>JSON.stringify(o);
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0');};
@@ -360,13 +360,15 @@ function candidates(type,level){
      out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0,1,inner)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Iga samm pöörab kujundit '+(step*90)+'° päripäeva. Viimane nähtud nurk on '+((start+3*step)%4*90)+'°; järgmine on ('+((start+3*step)%4*90)+'° + '+(step*90)+'°) mod 360° = '+((start+4*step)%4*90)+'°. Sisemine märk jääb samaks.'});
     }
    }else if(level===2){
-    const seq=[0,1,2,3].map(i=>(start+i*step)%4),answer='fill:'+((start+4*step)%4);
-    const distract=['fill:0','fill:1','fill:2','fill:3'].filter(x=>x!==answer);
-    out.push({type,level,params:{type,level,feature:'fill',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(v=>'<span class="shape-card">'+featureSvg(kind,0,v)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Täidise indeks suureneb igal sammul '+step+' võrra moodulis 4. Viimane indeks on '+((start+3*step)%4)+'; järgmine ('+((start+3*step)%4)+' + '+step+') mod 4 = '+((start+4*step)%4)+'.'});
+    for(let inner=0;inner<12;inner++){
+     const seq=[0,1,2,3].map(i=>(start+i*step)%4),fillNext=(start+4*step)%4,innerNext=inner,answer='fill:'+fillNext+':'+innerNext;
+     const distract=['fill:'+((fillNext+1)%4)+':'+innerNext,'fill:'+((fillNext+2)%4)+':'+innerNext,'fill:'+((fillNext+3)%4)+':'+innerNext];
+     out.push({type,level,params:{type,level,feature:'fill-and-marker',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(v=>'<span class="shape-card">'+featureSvg(kind,0,v,1,inner)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Täidise indeks suureneb igal sammul '+step+' võrra moodulis 4. Järgmine täidis on ('+((start+3*step)%4)+' + '+step+') mod 4 = '+fillNext+'. Sisemine märk püsib indeksil '+innerNext+'.'});
+    }
    }else{
     for(let inner=0;inner<12;inner++){
-     const seq=[0,1,2,3].map(i=>'<span class="shape-card">'+featureSvg(kind,(start+i*step*90)%360,(start+i*step)%3,1,(inner+i)%3)+'</span>').join('');
-     const answer=((start+4*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+4)%3);
+     const seq=[0,1,2,3].map(i=>'<span class="shape-card">'+featureSvg(kind,(start+i*step*90)%360,(start+i*step)%4,1,(inner+i)%12)+'</span>').join('');
+     const answer=((start+4*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+4)%12);
      const [angleNext,fillNext,innerNext]=answer.split(':').map(Number);const wrong=[((angleNext+90)%360)+':'+fillNext+':'+innerNext,angleNext+':'+((fillNext+1)%4)+':'+innerNext,angleNext+':'+fillNext+':'+((innerNext+1)%3)];
      out.push({type,level,params:{type,level,feature:'combined',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq+'<b>?</b></div>',answer,choices:wrong,explanation:'Arvuta tunnused eraldi: pöördenurk ('+start+' + 4×'+step+') mod 4 × 90° = '+angleNext+'°; täidis ('+start+' + 4×'+step+') mod 3 = '+fillNext+'; sisemine märk ('+inner+' + 4) mod 3 = '+innerNext+'. Koondvastus: '+answer+'.'});
     }
