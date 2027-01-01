@@ -1644,3 +1644,14 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Four-option contract: 0 failures; within-level semantic duplicates: 0; exact cross-level semantic overlap: 0 / 0 / 0.
 - Directed difference uses fixed operand order (A \\ B); it is distinct from symmetric difference.
 - Storage key and schema unchanged (`tu-academic-test-data-v1`, `minimumDataSchema: 1`). Branch-only change; CI pending.
+
+## Wave 2 — item 8: Sõnaveeb terminology review (v0.4.100)
+- Added `TERMINOLOGY_AUDIT.md` with term sources, exact corrections and scope limitations.
+- Corrected reverse percentage wording: `algarv` (prime number) → `algväärtus` (initial value) in generated questions and glossary.
+- Corrected matrix question case: `maatriksi` → `maatriksit` after `täiendama`.
+- Rewrote matrix rule labels and explanations in Estonian: union OR, symmetric difference XOR, intersection AND, directed set difference A \\ B.
+- Replaced vague percentage-base and equal-outcome glossary phrases with precise Estonian wording.
+- Added automated regression assertions for reverse-percent terminology, matrix feedback language and matrix question grammar.
+- Consulted Sõnaveeb Mathematics and Data Analysis & Statistics term bases for `algväärtus`, `maatriks`, `peegeldus`, `sümmeetriatelg`, `aritmeetiline keskmine`, `mediaan`, chart terms, `vastandsündmus` and `tõenäosus`.
+- Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged.
+- CI is required before accepting this item; no deployment or merge performed.
