@@ -1536,3 +1536,24 @@ Focused verification across all `data-graph` levels:
 Full 105-pool regression: 146,954 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0; exact cross-level overlap across all families 0.
 
 Version v0.4.88. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. This is a targeted SVG rendering correction, not a full visual/accessibility or psychometric validation. No CI pass or iPhone Safari acceptance claimed.
+
+
+## v0.4.89 — grid-area geometry and graph-assertion audit
+
+### grid-area
+Found a geometric validity defect in L3: two removed right triangles placed at opposite corners could overlap when both cutout dimensions exceeded half the corresponding rectangle dimensions. The old formula subtracted the sum of both triangle areas, while the SVG rendered their overlapping union only once. This made the keyed area too small for 240 generated candidates.
+
+Added a non-overlap constraint: the two cutouts may not overlap in both dimensions. Recomputed all L3 keys against the visible geometry.
+
+Candidate counts after correction: 1,820 / 1,288 / 1,580. Independent area mismatches 0; overlapping cutouts 0; four-option distinctness failures 0; exact rendered cross-level overlap 0/0/0.
+
+### graph-assertion
+Independently recomputed all answer claims:
+- L1 maximum-period statement: 5,040 candidates, 0 key mismatches.
+- L2 largest absolute consecutive change: 4,434 candidates, 0 key mismatches.
+- L3 comparison of pair sums: 5,040 candidates, 0 key mismatches.
+- Option distinctness failures 0; within-pool complete duplicates 0; feedback errors 0; cross-level overlap 0/0/0.
+
+Full 105-pool regression: 146,714 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0; exact cross-level overlap across all families 0.
+
+Version v0.4.89. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. This corrects the discovered geometric inconsistency; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
