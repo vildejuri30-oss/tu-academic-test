@@ -27,7 +27,7 @@
  };
  const difficultyFeatures=item=>{
   const p=item.params||{},nums=[];
-  const excluded=/(?:level|ask|phr|phase|index|variant|seed|start|orientation|angle|axis|rotation|fill|inner|shapeIndex|orientationStep)/i;
+  const excluded=/(?:level|ask|phr|phase|index|variant|seed|shapeIndex|orientationStep)/i;
   const walk=(v,k='')=>{if(typeof v==='number'&&Number.isFinite(v)&&!excluded.test(k))nums.push(Math.abs(v));else if(Array.isArray(v))v.forEach(x=>walk(x,k));else if(v&&typeof v==='object')Object.entries(v).forEach(([key,value])=>walk(value,key));};
   walk(p);
   const magnitude=nums.length?nums.reduce((s,n)=>s+Math.log1p(n),0)/nums.length:0;
