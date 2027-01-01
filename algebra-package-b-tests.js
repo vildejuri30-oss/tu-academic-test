@@ -9,9 +9,9 @@ for(const type of ALG.TYPES){
  const levels=[];
  for(let level=1;level<=3;level++){
   const pool=ALG.candidates(type,level),keys=new Set(pool.map(semantic));
-  assert.equal(pool.length,1500,type+' L'+level+' should contain 1,500 wording variants');
-  assert.equal(keys.size,500,type+' L'+level+' should contain 500 unique semantic tasks');
-  assert.equal(ALG.capacity(type,level).unique,500);
+  assert.equal(pool.length,4500,type+' L'+level+' should contain 4,500 wording variants');
+  assert.equal(keys.size,1500,type+' L'+level+' should contain 1,500 unique semantic tasks');
+  assert.equal(ALG.capacity(type,level).unique,1500);
   for(const item of pool){
    assert.equal(item.choices.length,3);
    assert.equal(new Set([item.answer,...item.choices]).size,4);
@@ -29,7 +29,7 @@ for(const type of ALG.TYPES){
    if(type==='linear-inequalities'&&level===2)assert.equal(item.answer,'x ≥ '+p.k);
    if(type==='linear-inequalities'&&level===3)assert.equal(item.answer,Number(((p.lo-p.b)/p.scale).toFixed(3))+' < x ≤ '+p.hi);
   }
-  assert.equal(keys.size,500,type+' semantic uniqueness after wording normalization L'+level);
+  assert.equal(keys.size,1500,type+' semantic uniqueness after wording normalization L'+level);
   levels.push(keys);
   for(let i=0;i<30;i++){
    const item=ALG.generate({}, {type,level,random:()=>((i%4)+0.25)/4});
@@ -42,6 +42,6 @@ for(const type of ALG.TYPES){
   const overlap=[...levels[a]].filter(k=>levels[b].has(k)).length;
   assert.equal(overlap,0,type+' cross-level semantic overlap L'+(a+1)+'/L'+(b+1));
  }
- rows.push({type,levelCapacities:[1,2,3].map(l=>ALG.capacity(type,l).unique),total:4500,crossLevelOverlap:0});
+ rows.push({type,levelCapacities:[1,2,3].map(l=>ALG.capacity(type,l).unique),total:13500,crossLevelOverlap:0});
 }
-console.log(JSON.stringify({families:ALG.TYPES.length,semanticTasksPerLevel:500,wordingVariants:3,rows,result:'PASS'},null,2));
+console.log(JSON.stringify({families:ALG.TYPES.length,semanticTasksPerLevel:1500,wordingVariants:3,rows,result:'PASS'},null,2));
