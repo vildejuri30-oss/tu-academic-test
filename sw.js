@@ -1,6 +1,6 @@
-const VERSION='0.4.94';
+const VERSION='0.4.95';
 const CACHE_NAME='tu-academic-test-shell-'+VERSION;
-const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./version.json','./generator.js','./curriculum-generator.js','./advanced-generator.js'];
+const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./version.json','./generator.js','./curriculum-generator.js','./advanced-generator.js','./diagnostic-d0.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE_NAME);await cache.addAll(FILES);})()));
 // Updates wait for explicit user action in the app's update control.
 self.addEventListener('message',event=>{if(event.data&&event.data.type==='SKIP_WAITING')self.skipWaiting();});
