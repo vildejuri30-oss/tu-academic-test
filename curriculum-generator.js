@@ -46,7 +46,7 @@ const make=(type,level,params,question,answer,wrong,explanation)=>{
   }
   return [];
  };
- for(const candidate of derived().map(String)){if(out.length>=3)break;if(candidate!==a&&!out.includes(candidate))out.push(candidate);}
+ for(const candidate of derived().map(String)){if(out.length>=3)break;if(Number.isFinite(Number(candidate))&&candidate!==a&&!out.includes(candidate))out.push(candidate);}
  // Other families retain the legacy fallback until their own error-model audit.
  if(!['percent','percent-change','sequential-percent','ratio','average-speed','mixture','motion'].includes(type)){
   let step=1;while(out.length<3&&step<20){const v=numericValue(a),candidate=Number.isFinite(v)?fmt(Math.max(0,v+(step%2?1:-1)*Math.ceil(step/2))):'Variant '+step;if(candidate!==a&&!out.includes(candidate))out.push(candidate);step++;}
