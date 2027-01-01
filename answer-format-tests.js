@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const F=require('./answer-format.js');
+assert.strictEqual(globalThis.TUAnswerFormat,F,'browser global API must be exposed for the PWA');
 const providers=[require('./generator.js'),require('./curriculum-generator.js'),require('./advanced-generator.js'),require('./data-package-a-generator.js'),require('./algebra-package-b-generator.js'),require('./data-package-b-generator.js'),require('./data-package-c-generator.js'),require('./algebra-package-c-generator.js'),require('./spatial-package-generator.js')];
 function precision(s){const m=String(s).match(/[.,](\d+)$/);return m?m[1].length:0;}
 function audit(values,label){const v=values.map(String),scalar=/^[+-]?\d+(?:[.,]\d+)?(?:\s*(?:%|[a-zA-Z²³]+))?$/,coord=/^\(\s*[+-]?\d+(?:[.,]\d+)?\s*;\s*[+-]?\d+(?:[.,]\d+)?\s*\)$/;if(v.every(x=>scalar.test(x)))assert.equal(new Set(v.map(precision)).size,1,label+' scalar precision');if(v.every(x=>coord.test(x))){const p=v.map(x=>[...x.matchAll(/[+-]?\d+(?:[.,]\d+)?/g)].map(precision));assert.ok(p.every(x=>x[0]===p[0][0]&&x[1]===p[0][1]),label+' coordinate precision');}}
