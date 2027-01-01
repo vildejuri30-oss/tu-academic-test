@@ -85,9 +85,36 @@ for(const provider of [M03Generator,TUCurriculumGenerator,TUAdvancedGenerator]){
   }catch(error){failures.push({type,level,error:String(error)});}
  }
 }
+const matrixLevels=[1,2,3].map(level=>M03Generator.candidates('matrix',level));
+const matrixRuleSets=matrixLevels.map(pool=>new Set(pool.map(item=>item.params.rule)));
+assert.deepStrictEqual([...matrixRuleSets[0]].sort(),['fill','remove','rotation','union'].sort(),'L1 matrix must retain foundational rules');
+assert(matrixRuleSets[1].has('intersection')&&!matrixRuleSets[1].has('subtract'),'L2 adds intersection but not directed difference');
+assert(matrixRuleSets[2].has('intersection')&&matrixRuleSets[2].has('subtract'),'L3 adds directed difference');
+const matrixApply=(rule,a,b)=>rule==='union'?(a|b):rule==='remove'?(a^b):rule==='intersection'?(a&b):rule==='subtract'?(a&(~b&15)):(a+b)%4;
+const matrixSemantics=matrixLevels.map((pool,idx)=>{
+ const level=idx+1,keys=new Set();let invalid=0;const rules={};
+ for(const item of pool){
+  const p=item.params,rule=p.rule,component=['union','remove','intersection','subtract'].includes(rule);
+  rules[rule]=(rules[rule]||0)+1;
+  const ac=matrixApply(rule,p.a0,p.c0),bd=matrixApply(rule,p.b0,p.d0);
+  const expected=matrixApply(rule,ac,bd);
+  const values=[String(item.answer),...item.choices.map(String)];
+  if(String(expected)!==String(item.answer)||item.choices.length!==3||new Set(values).size!==4||!item.ruleChoices.includes(rule))invalid++;
+  if(component&&item.choices.some(x=>Number(x)<0||Number(x)>15))invalid++;
+  if(!component&&item.choices.some(x=>Number(x)<0||Number(x)>3))invalid++;
+  const semantic=JSON.stringify([rule,p.kind,p.a0,p.b0,p.c0,p.d0,String(item.answer),item.choices.map(String).sort()]);
+  keys.add(semantic);
+ }
+ assert.strictEqual(invalid,0,'matrix L'+level+' independent answer and option contract');
+ assert.strictEqual(keys.size,pool.length,'matrix L'+level+' must not contain duplicate semantic items');
+ return {level,count:pool.length,rules,keys};
+});
+const matrixOverlaps=[[0,1],[0,2],[1,2]].map(([i,j])=>[...matrixSemantics[i].keys].filter(key=>matrixSemantics[j].keys.has(key)).length);
+assert.deepStrictEqual(matrixOverlaps,[0,0,0],'matrix levels must have zero exact semantic overlap');
+assert(matrixSemantics.every(x=>x.count>0));
 const executableSource=moduleSource.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm,'');
 const forbidden=/\b(?:localStorage|document|window|generatorJournal|curriculumGeneratorJournal|advancedGeneratorJournal)\b/;
 const hasForbidden=forbidden.test(executableSource);
 assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journal dependency');
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
-console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
+console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps, matrixAudit:matrixSemantics.map(({level,count,rules})=>({level,count,rules})), matrixCrossLevelOverlap:matrixOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
