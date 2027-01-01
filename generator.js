@@ -130,7 +130,7 @@ const symmetryPolygon=(axisCount,variant,level)=>{
  const svgText='<svg viewBox="0 0 100 100" role="img" aria-label="liitkujund"><g fill="#eaf3ff" stroke="#1264d8" stroke-width="2.4" stroke-linejoin="round">'+paths+'</g></svg>';
  return {axes,svg:svgText,polygons,rotation:0};
 };
-const CANDIDATE_CACHE=new Map(),POOL_CACHE=new Map(),TASK_HASH_CACHE=new WeakMap();
+const CANDIDATE_CACHE=new Map(),POOL_CACHE=new Map(),TASK_HASH_CACHE=new WeakMap(),DIFFICULTY_CACHE=new WeakMap();
 function candidates(type,level){
  const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[];
@@ -599,7 +599,7 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  if(type&&data.generatorConceptErrors&&data.generatorConceptErrors[type]&&data.generatorConceptErrors[type].pending&&data.generatorConceptErrors[type].pending.length){const target=data.generatorConceptErrors[type].pending[0].expectedRule;const focused=pool.filter(x=>(x.rule||x.params.rule||x.params.transform)===target);if(focused.length)pool=focused;}
  const hashes=x=>{let h=TASK_HASH_CACHE.get(x);if(!h){h={paramHash:hash(canonical(x.params)),semanticHash:hash(canonical({question:x.question,answer:String(x.answer),choices:x.choices.map(String).sort()}))};TASK_HASH_CACHE.set(x,h);}return h;};
  const available=shuffle(pool.filter(x=>{const h=hashes(x);return !used.has(h.paramHash)&&!used.has(h.semanticHash);}));
- const difficultyOrder=difficultyRanks(pool);const rankByItem=new Map(difficultyOrder.map((row,index)=>[row.item,index]));available.sort((a,b)=>rankByItem.get(a)-rankByItem.get(b));
+ let difficultyOrder=DIFFICULTY_CACHE.get(pool);if(!difficultyOrder){difficultyOrder=difficultyRanks(pool);DIFFICULTY_CACHE.set(pool,difficultyOrder);}const rankByItem=new Map(difficultyOrder.map((row,index)=>[row.item,index]));available.sort((a,b)=>rankByItem.get(a)-rankByItem.get(b));
  if(!available.length)throw new Error('PARAMETER_SPACE_EXHAUSTED');
  const raw=available[0],item=makeItem(raw),{paramHash,semanticHash}=hashes(raw),h=semanticHash;
  const state=data.generatorPositionState||(data.generatorPositionState={bag:[],counts:[0,0,0,0]});
@@ -611,8 +611,8 @@ function generate(data,{type=null,level=1,mixed=false}={}){
  const options=[...others];options.splice(pos,0,correct);state.counts[pos]=(state.counts[pos]||0)+1;
  const id='m03-'+h+'-'+(journal.length+1),issuedAt=new Date().toISOString();
  journal.push({hash:h,paramHash,semanticHash,type:raw.type,level:raw.level,params:raw.params,id,issuedAt});
- const difficulty=difficultyRanks(pool).findIndex(row=>row.item===raw);
- return {...item,id,hash:h,semanticHash,paramHash,correctPosition:pos,options,issuedAt,difficulty:{score:difficultyRanks(pool)[difficulty]?.score??50,rank:difficulty+1,total:pool.length}};
+ const difficulty=difficultyOrder.findIndex(row=>row.item===raw);
+ return {...item,id,hash:h,semanticHash,paramHash,correctPosition:pos,options,issuedAt,difficulty:{score:difficultyOrder[difficulty]?.score??50,rank:difficulty+1,total:pool.length}};
 }
 function capacity(type,level){const list=candidates(type,level);return {type,level,raw:list.length,unique:new Set(list.map(x=>hash(canonical(x.params)))).size};}
 const providerApi={TYPES,LEVELS,generate,make,hash,svg,capacity,candidates,makeItem,explainDistractor,difficultyFeatures,difficultyRanks};
