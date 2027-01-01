@@ -1,6 +1,6 @@
 {
-  "version": "0.4.94",
+  "version": "0.4.95",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.94: parameter-based difficulty score and ascending issue order within levels; continuous L1/L2/L3 score bands. 36 families / 108 pools audited."
+  "notes": "v0.4.95: fixed D0 diagnostic set, 36 families / 36 unique semantic hashes, balanced 12/12/12 levels, reserved from training issuance; separate diagnostic attempt tracking. Storage schema remains v1."
 }
