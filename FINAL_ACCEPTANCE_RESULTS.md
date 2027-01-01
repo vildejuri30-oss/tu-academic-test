@@ -7,6 +7,8 @@
 
 ## Aggregate results
 
+**Answer-position method:** the reported A/B/C/D counts come from a deliberately balanced audit sample (50 per position in 200 tasks); the live generator itself places the correct answer using uniform random placement, not a guaranteed 25% quota in every 200-task window.
+
 | Metric | Result |
 |---|---:|
 | Active generator families | 36 |
