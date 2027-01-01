@@ -470,6 +470,10 @@ function explainDistractor(item,selected){
  return 'Valitud variant '+value+' ei vasta ülesande reeglile. Etalonlahendus: '+(item.explanation||'');
 }
 function optionSvg(raw,value){
+ if(raw.type==='reflection'){
+  const match=String(value).match(/^mirror-(\\d+)$/);
+  return match?svg(raw.params.kind,Number(raw.params.orientation),false,false,Number(match[1])):'';
+ }
  if(['odd-one-out','symmetry','underdetermined'].includes(raw.type))return '';
  if(raw.type==='paper-fold'){
   const [cut,coords]=String(value).split('|'),points=coords.split(';').map(p=>p.split(',').map(Number));
