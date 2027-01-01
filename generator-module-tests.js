@@ -7,7 +7,7 @@ const TUCurriculumGenerator=require('./curriculum-generator.js');
 const TUAdvancedGenerator=require('./advanced-generator.js');
 const TUGeneratorModule=require('./generator-module.js');
 const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator});
-const expected=14+12+9;
+const expected=15+12+9;
 assert.strictEqual(api.types.length,expected);
 assert.strictEqual(TUGeneratorModule.hash({b:2,a:1}),TUGeneratorModule.hash({a:1,b:2}),'canonical hash must ignore object key order');
 const wordingProvider={TYPES:['wording-probe'],candidates:()=>[
@@ -18,6 +18,23 @@ const wordingA=TUGeneratorModule.create({probe:wordingProvider},{random:()=>0}).
 const wordingB=TUGeneratorModule.create({probe:wordingProvider},{random:()=>0.99}).generate('wording-probe',1);
 assert.notStrictEqual(wordingA.hashes.parameter,wordingB.hashes.parameter,'parameter hash retains wording selector');
 assert.strictEqual(wordingA.hashes.semantic,wordingB.hashes.semantic,'semantic hash ignores wording-only selector');
+const transformLevels=[1,2,3].map(level=>M03Generator.candidates('reverse-transformation',level));
+const transformAudit=transformLevels.map((pool,index)=>{
+ const level=index+1;let invalid=0;const semantics=new Set();
+ for(const item of pool){
+  const p=item.params;let angle=p.initial;
+  for(const op of p.chain)angle=op.kind==='rotate'?(angle+op.value)%360:(2*op.value-angle+720)%360;
+  const opts=[String(item.answer),...item.choices.map(String)];
+  if(p.chain.length!==level||angle!==p.final||String(p.initial)!==String(item.answer)||new Set(opts).size!==4)invalid++;
+  semantics.add(JSON.stringify([item.question,item.answer,item.choices.map(String).sort()]));
+ }
+ return {level,count:pool.length,unique:semantics.size,invalid};
+});
+const transformSemantics=transformLevels.map(pool=>new Set(pool.map(item=>JSON.stringify([item.question,item.answer,item.choices.map(String).sort()]))));
+const transformOverlaps=[0,1,2].flatMap(i=>[i+1,2].filter(j=>j>i).map(j=>[...transformSemantics[i]].filter(k=>transformSemantics[j].has(k)).length));
+assert.deepStrictEqual(transformAudit.map(x=>x.invalid),[0,0,0]);
+assert.deepStrictEqual(transformAudit.map(x=>x.count),[768,6144,49152]);
+assert.deepStrictEqual(transformOverlaps,[0,0,0]);
 let generated=0,failures=[];
 for(const provider of [M03Generator,TUCurriculumGenerator,TUAdvancedGenerator]){
  for(const type of provider.TYPES)for(let level=1;level<=3;level++){
@@ -42,4 +59,4 @@ const forbidden=/\b(?:localStorage|document|window|generatorJournal|curriculumGe
 const hasForbidden=forbidden.test(executableSource);
 assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journal dependency');
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
-console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',storageKey:'unchanged by this module',result:'PASS'},null,2));
+console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
