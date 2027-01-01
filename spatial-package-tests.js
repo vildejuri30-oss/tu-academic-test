@@ -12,7 +12,7 @@ for(const type of S.TYPES){
  for(let li=0;li<3;li++){
   const level=li+1,pool=levels[li];assert.equal(pool.length,1500,type+' capacity L'+level);assert.equal(sets[li].size,1500,type+' unique L'+level);
   for(const q of pool){
-   const p=q.params;assert.equal(q.choices.length,3);assert.equal(new Set([q.answer,...q.choices]).size,4);assert.match(q.visual,/^<svg/);assert.match(q.question,/[?؟]/);
+   const p=q.params;assert.equal(q.choices.length,3);assert.equal(new Set([q.answer,...q.choices]).size,4);assert.match(q.visual,/^<svg/);assert.match(q.question,/[?؟.]$/);
    if(type==='views'){
     const front=Array.from({length:p.cols},(_,c)=>Math.max(...p.heights.map(row=>row[c]))),side=p.heights.map(row=>Math.max(...row)),top=p.heights.map(row=>row.map(x=>x?1:0));
     const expected=p.view==='front'?front.join('-'):p.view==='side'?side.join('-'):top.map(r=>r.join('')).join('/');
