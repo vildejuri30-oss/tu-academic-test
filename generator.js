@@ -331,7 +331,7 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksi?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
   }
  } else if(type==='analogy'){
-  const shapes=['l','asym'];
+  const shapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
   const transformSets=level===1
    ?[['rotate-90'],['mirror-v'],['mirror-h'],['fill-dark']]
    :level===2
@@ -351,10 +351,10 @@ function candidates(type,level){
    out.push({type,level,params:{type,level,transform:answer,kind,target,sourceAngle,targetAngle,ask},question:['Rakenda kujundile C sama teisenduste kombinatsioon nagu A → B.','Leia kujundi C tulemus, kui A → B näitab teisendusreeglit.','Milline kujutis näitab kujundi C tulemuse sama teisenduste kombinatsiooni rakendamisel?'][ask]+'<div class="shape-row"><div>A'+card(kind,sourceAngle)+'</div><span>→</span><div>B'+render(kind,ops,sourceAngle)+'</div><span class="arrow-sep">|</span><div>C'+card(target,targetAngle)+'</div><span>→</span><div>?</div></div>',answer,choices,explanation:'A → B teisendusjada on: '+label(ops)+'. Rakenda sama järjekorras kujundile C (algorientatsioon '+targetAngle+'°). Vali tulemus, kus kõik '+ops.length+' teisendus'+(ops.length===1?' on rakendatud':'ed on rakendatud')+'.'});
   }
  } else if(type==='feature-sequence'){
-  const shapes=level===2?['tri','square','diamond','pent','hex','arrow']:['l','asym']; // Rotation-bearing levels require asymmetric silhouettes.
+  const shapes=level===2?['tri','square','diamond','pent','hex','arrow']:['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11']; // Rotation-bearing levels require asymmetric silhouettes.
   for(const kind of shapes)for(let start=0;start<4;start++)for(let step=1;step<=3;step++)for(let ask=0;ask<3;ask++){
    if(level===1){
-    for(let inner=0;inner<3;inner++){
+    for(let inner=0;inner<12;inner++){
      const seq=[0,1,2,3].map(i=>(start+i*step*90)%360),answer=String((start+4*step)%4*90);
      const distract=['0','90','180','270'].filter(x=>x!==answer);
      out.push({type,level,params:{type,level,feature:'rotation',kind,start,step,inner,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(a=>'<span class="shape-card">'+featureSvg(kind,a,0,1,inner)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Iga samm pöörab kujundit '+(step*90)+'° päripäeva. Viimane nähtud nurk on '+((start+3*step)%4*90)+'°; järgmine on ('+((start+3*step)%4*90)+'° + '+(step*90)+'°) mod 360° = '+((start+4*step)%4*90)+'°. Sisemine märk jääb samaks.'});
@@ -364,7 +364,7 @@ function candidates(type,level){
     const distract=['fill:0','fill:1','fill:2','fill:3'].filter(x=>x!==answer);
     out.push({type,level,params:{type,level,feature:'fill',kind,start,step,ask},question:ASK[type][ask]+'<div class="shape-row">'+seq.map(v=>'<span class="shape-card">'+featureSvg(kind,0,v)+'</span>').join('')+'<b>?</b></div>',answer,choices:distract,explanation:'Täidise indeks suureneb igal sammul '+step+' võrra moodulis 4. Viimane indeks on '+((start+3*step)%4)+'; järgmine ('+((start+3*step)%4)+' + '+step+') mod 4 = '+((start+4*step)%4)+'.'});
    }else{
-    for(let inner=0;inner<3;inner++){
+    for(let inner=0;inner<12;inner++){
      const seq=[0,1,2,3].map(i=>'<span class="shape-card">'+featureSvg(kind,(start+i*step*90)%360,(start+i*step)%3,1,(inner+i)%3)+'</span>').join('');
      const answer=((start+4*step)%4*90)+':'+((start+4*step)%3)+':'+((inner+4)%3);
      const [angleNext,fillNext,innerNext]=answer.split(':').map(Number);const wrong=[((angleNext+90)%360)+':'+fillNext+':'+innerNext,angleNext+':'+((fillNext+1)%4)+':'+innerNext,angleNext+':'+fillNext+':'+((innerNext+1)%3)];
