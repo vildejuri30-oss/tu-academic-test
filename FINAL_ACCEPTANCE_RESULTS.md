@@ -91,3 +91,11 @@ The same successful CI run executed `exhaustion-audit.js`:
 - It does not certify psychometric validity, official exam equivalence, external main-system import acceptance, iPhone Safari behavior or a production deployment.
 - No merge to `main` and no deployment were performed.
 - The storage key and schema remain unchanged.
+
+## Final optimized-head verification — v0.4.105
+- CI run #53167654399 completed with conclusion `success` on commit `72a4030e4274ac68ba0836248cd890193c8dd192`.
+- All 9 workflow steps passed: generator module contracts, mixed mode, D0, error bank, final acceptance audit, exhaustion audit, and runner cleanup.
+- The v0.4.105 change only caches the per-pool difficulty ranking; it does not change generator candidate semantics.
+- Final acceptance totals remain 36/36 families, 672,004 semantic candidates, 7,200/7,200 unique sample items, zero candidate/generated defects, and balanced A/B/C/D positions (50 each per family).
+- Exhaustion simulation remains 36/36 families with 4,500 issued each, mixed stream 4,500/4,500 unique, and zero `PARAMETER_SPACE_EXHAUSTED`.
+- This closes Wave 2 item 10 on the feature branch. It does not constitute external approval or permission to merge/deploy.
