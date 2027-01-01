@@ -1,6 +1,6 @@
 {
-  "version": "0.4.99",
+  "version": "0.4.100",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.99: expanded matrix rules with L2 intersection and L3 directed difference; removed wording-only duplicates. 7,394 unique matrix candidates; 0 answer mismatches, option failures or exact cross-level semantic overlaps."
+  "notes": "v0.4.100: terminology corrections verified against Sõnaveeb Mathematics and Data Analysis & Statistics term bases; corrected reverse-percent algarv to algväärtus, standardized matrix set-operation labels and Estonian feedback, and updated the explanatory glossary. Storage schema unchanged."
 }
