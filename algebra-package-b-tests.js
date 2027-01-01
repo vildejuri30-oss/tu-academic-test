@@ -42,6 +42,6 @@ for(const type of ALG.TYPES){
   const overlap=[...levels[a]].filter(k=>levels[b].has(k)).length;
   assert.equal(overlap,0,type+' cross-level semantic overlap L'+(a+1)+'/L'+(b+1));
  }
- rows.push({type,levelCapacities:[1,2,3].map(l=>ALG.capacity(type,l).unique),total:13500,crossLevelOverlap:0});
+ rows.push({type,levelCapacities:[1,2,3].map(l=>ALG.capacity(type,l).unique),total:4500,crossLevelOverlap:0});
 }
 console.log(JSON.stringify({families:ALG.TYPES.length,semanticTasksPerLevel:1500,wordingVariants:3,rows,result:'PASS'},null,2));
