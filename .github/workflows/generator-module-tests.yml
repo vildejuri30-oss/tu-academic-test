@@ -12,6 +12,9 @@ on:
       - "advanced-generator.js"
       - "index.html"
       - "mixed-mode-tests.js"
+      - "diagnostic-d0.js"
+      - "diagnostic-d0.json"
+      - "diagnostic-d0-tests.js"
       - ".github/workflows/generator-module-tests.yml"
   pull_request:
     paths:
@@ -31,4 +34,5 @@ jobs:
           node-version: 22
       - run: node generator-module-tests.js
       - run: node mixed-mode-tests.js
+      - run: node diagnostic-d0-tests.js
       - run: node exhaustion-audit.js
