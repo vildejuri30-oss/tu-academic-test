@@ -4,7 +4,7 @@
  */
 (() => {
 'use strict';
-const TYPES=['sequence','rotation','reflection','counting','odd-one-out','composite-counting','cube-net','cube-net-validity','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'];
+const TYPES=['sequence','rotation','reflection','reverse-transformation','counting','odd-one-out','composite-counting','cube-net','cube-net-validity','matrix','analogy','feature-sequence','paper-fold','symmetry','underdetermined'];
 const LEVELS=[1,2,3], LETTERS=['A','B','C','D'];
 const rand=n=>Math.floor(Math.random()*n);
 const pick=a=>a[rand(a.length)];
@@ -133,7 +133,29 @@ function candidates(type,level){
  const cacheKey=type+':'+level;if(CANDIDATE_CACHE.has(cacheKey))return CANDIDATE_CACHE.get(cacheKey);
  const out=[];
  const asks=ASK[type];
- if(type==='sequence'){
+ if(type==='reverse-transformation'){
+  const shapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
+  const ops=[
+   {kind:'rotate',value:45,label:'pööra 45° päripäeva'},
+   {kind:'rotate',value:90,label:'pööra 90° päripäeva'},
+   {kind:'rotate',value:135,label:'pööra 135° päripäeva'},
+   {kind:'rotate',value:180,label:'pööra 180° päripäeva'},
+   {kind:'mirror',value:0,label:'peegelda horisontaaltelje suhtes'},
+   {kind:'mirror',value:45,label:'peegelda 45° diagonaaltelje suhtes'},
+   {kind:'mirror',value:90,label:'peegelda vertikaaltelje suhtes'},
+   {kind:'mirror',value:135,label:'peegelda 135° diagonaaltelje suhtes'}
+  ];
+  const depth=level,operationSets=[];
+  const build=(prefix)=>{if(prefix.length===depth){operationSets.push(prefix);return;}for(let oi=0;oi<ops.length;oi++)build(prefix.concat(oi));};
+  build([]);
+  const apply=(angle,op)=>op.kind==='rotate'?(angle+op.value)%360:(2*op.value-angle+720)%360;
+  for(let si=0;si<shapes.length;si++)for(let start=0;start<8;start++)for(let ci=0;ci<operationSets.length;ci++){
+   const chain=operationSets[ci].map(i=>ops[i]),initial=start*45,final=chain.reduce((a,op)=>apply(a,op),initial);
+   const answer=String(initial),wrong=[45,90,135].map(delta=>String((initial+delta)%360));
+   const chainText=chain.map((op,i)=>(i+1)+'. '+op.label).join('; ');
+   out.push({type,level,params:{type,level,kind:shapes[si],initial,final,chain:chain.map(op=>({kind:op.kind,value:op.value})),chainCode:operationSets[ci]},question:'Antud kujund läbis järgmised teisendused: '+chainText+'. Lõppasend on '+final+'°. Leia algasend enne kõiki teisendusi.<div class="shape-row">'+card(shapes[si],final)+'<span class="arrow-sep">←</span><span class="shape-card question-mark">?</span></div>',answer,choices:wrong,explanation:'Lahenda ahel tagurpidi. Lõppasend '+final+'°. Pööra iga pööramine vastassuunas ja peegeldus on iseenda pöördteisendus. Tagurpidi arvutus taastab algasendi '+initial+'°.'});
+  }
+ } else if(type==='sequence'){
   const sets=level===1?[
    ['tri','square'],['diamond','pent'],['hex','tri'],['square','pent'],['hept','diamond'],['oct','hex']
   ]:level===2?[
