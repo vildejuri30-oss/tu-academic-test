@@ -54,8 +54,8 @@ The module is intentionally stateless. The parameter hash includes all parameter
 
 ## Compatibility and current boundaries
 
-- Existing candidate families remain the source of truth: 14 M03 + 12 mathematics + 9 advanced = 35 families.
-- Storage schema and key are untouched.
+- Existing candidate families remain the source of truth: 15 M03 + 12 mathematics + 9 advanced = 36 families.
+- The M03 provider now includes `reverse-transformation`: inverse chains of 1, 2 and 3 operations (rotation and reflection), with 768 / 6,144 / 49,152 candidates and zero exact rendered semantic overlap across levels.\n- Storage schema and key are untouched.
 - Existing in-app generators are not yet replaced by this adapter in point 1; this point establishes and tests the migration API independently.
 - Candidate providers are currently legacy browser scripts. The adapter does not depend on their UI or storage behavior; it consumes only `TYPES`, `candidates` and optional pure `makeItem`.
 
