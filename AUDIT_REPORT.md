@@ -1700,3 +1700,14 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Exhaustion: 36/36 families passed 4,500 unique tasks; mixed 4,500/4,500 unique; zero `PARAMETER_SPACE_EXHAUSTED`.
 - Detailed report: `FINAL_ACCEPTANCE_RESULTS.md`, updated on v0.4.105 verification.
 - Wave 2 item 10 is complete on the feature branch. External acceptance / migration decision remains outside this CI result.
+
+
+## Wave 3 — Data package A (v0.4.107)
+- Added four SVG-backed parametric data-literacy families: `truncated-axis`, `dual-axis`, `percent-point`, `scale-claim`.
+- Integrated all four into the active selector, direct family training, mixed mode, portable generator API, service-worker cache and regression workflow. Active family count: 40 (15 M03 + 12 math + 9 advanced + 4 data package A).
+- Level parameter domains are separated; exact rendered task signatures have zero cross-level overlap for all four new families. Each family has 1,500 candidates at each level, 4,500 total. The data-family audit verifies SVG evidence matches the stored parameters and answer, four unique answer choices, integer sample counts, no duplicate tasks, and 200 unique generated items per family.
+- Data-package tests: PASS. Generator-module, mixed-mode, D0, error-bank, final acceptance and exhaustion tests: PASS on workflow run #53180195381 (head `892f9b1a21de83858e4e161528e9d36d9913795b`).
+- Final acceptance: 40/40 families passed; 200/200 unique sampled tasks per family; zero candidate and generated-option defects; correct answer-position spread within the configured limit.
+- Exhaustion simulation: 40/40 families support 4,500 unique tasks (30 × 150); mixed capacity 690,004; mixed unique stream 4,500/4,500; no `PARAMETER_SPACE_EXHAUSTED`.
+- The new data package remains excluded from the fixed D0 diagnostic. No change to `tu-academic-test-data-v1` or `minimumDataSchema: 1`.
+- These are structural, semantic-capacity and contract checks; they do not establish psychometric calibration, external exam equivalence, or a validated difficulty scale. No iPhone Safari manual acceptance is claimed.
