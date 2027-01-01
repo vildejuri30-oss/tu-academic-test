@@ -9,21 +9,22 @@ const ALG=require('./algebra-package-b-generator.js');
 const DATA_B=require('./data-package-b-generator.js');
 const DATA_C=require('./data-package-c-generator.js');
 const ALG_C=require('./algebra-package-c-generator.js');
+const SPACE=require('./spatial-package-generator.js');
 const index=fs.readFileSync('index.html','utf8');
 const blocks={
  data:['data-graph','graph-assertion',...DATA.TYPES,...DATA_B.TYPES,...DATA_C.TYPES],
  math:[...CUR.TYPES,...ALG.TYPES,...ALG_C.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
- figures:[...M03.TYPES]
+ figures:[...M03.TYPES,...SPACE.TYPES]
 };
-const all=[...M03.TYPES,...CUR.TYPES,...ADV.TYPES,...DATA.TYPES,...DATA_B.TYPES,...DATA_C.TYPES,...ALG.TYPES,...ALG_C.TYPES];
-assert.equal(all.length,56,'expected 52 active generator families');
+const all=[...M03.TYPES,...CUR.TYPES,...ADV.TYPES,...DATA.TYPES,...DATA_B.TYPES,...DATA_C.TYPES,...ALG.TYPES,...ALG_C.TYPES,...SPACE.TYPES];
+assert.equal(all.length,61,'expected 52 active generator families');
 const assigned=Object.values(blocks).flat();
-assert.equal(assigned.length,56,'each family must appear exactly once');
-assert.equal(new Set(assigned).size,56,'block assignment must not overlap');
+assert.equal(assigned.length,61,'each family must appear exactly once');
+assert.equal(new Set(assigned).size,61,'block assignment must not overlap');
 assert.deepEqual([...assigned].sort(),[...all].sort(),'every active family must be assigned');
 assert.equal(blocks.data.length,14);
 assert.equal(blocks.math.length,27);
-assert.equal(blocks.figures.length,15);
+assert.equal(blocks.figures.length,20);
 const schedulerSource=index.match(/function mixedBlockSequence\(count\)\{[\s\S]*?\n\}/);
 assert.ok(schedulerSource,'mixed block scheduler must exist');
 const mixedBlockSequence=new Function('MIXED_WEIGHTS','return ('+schedulerSource[0]+')')({data:2,math:3,figures:2});
