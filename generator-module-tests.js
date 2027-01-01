@@ -10,9 +10,10 @@ const TUAlgebraPackageB=require('./algebra-package-b-generator.js');
 const TUDataPackageB=require('./data-package-b-generator.js');
 const TUDataPackageC=require('./data-package-c-generator.js');
 const TUMathPackageC=require('./algebra-package-c-generator.js');
+const TUSpatialPackage=require('./spatial-package-generator.js');
 const TUGeneratorModule=require('./generator-module.js');
-const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator,data:TUDataPackageA,dataB:TUDataPackageB,dataC:TUDataPackageC,algebra:TUAlgebraPackageB,algebraC:TUMathPackageC});
-const expected=15+12+9+4+4+4+4+4;
+const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator,data:TUDataPackageA,dataB:TUDataPackageB,dataC:TUDataPackageC,algebra:TUAlgebraPackageB,algebraC:TUMathPackageC,spatial:TUSpatialPackage});
+const expected=15+12+9+4+4+4+4+4+5;
 assert.strictEqual(api.types.length,expected);
 assert.strictEqual(TUGeneratorModule.hash({b:2,a:1}),TUGeneratorModule.hash({a:1,b:2}),'canonical hash must ignore object key order');
 const wordingProvider={TYPES:['wording-probe'],candidates:()=>[
