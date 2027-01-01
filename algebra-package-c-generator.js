@@ -18,7 +18,7 @@ function candidates(type,level){
    if(level===1){kind='factor-roots';answer=roots.join('; ');wrong=[[roots[0]+1,roots[1]+1].join('; '),[roots[0],roots[1]+1].join('; '),[roots[0]-1,roots[1]-1].join('; ')];question='Leia võrrandi '+a+'x² '+(b<0?'− '+Math.abs(b):'+ '+b)+'x '+(c<0?'− '+Math.abs(c):'+ '+c)+' = 0 juured.';explanation='Vieta seoste järgi juurte summa on '+(-b/a)+' ja korrutis '+(c/a)+'. Lahendid on '+answer+'.';}
    else if(level===2){kind='discriminant';answer=String(D);wrong=[D+4,D-4,Math.abs(b)+Math.abs(c)].map(String);question='Leia võrrandi '+a+'x² '+(b<0?'− '+Math.abs(b):'+ '+b)+'x '+(c<0?'− '+Math.abs(c):'+ '+c)+' = 0 diskriminant.';explanation='D = b² − 4ac = '+b+'² − 4·'+a+'·'+c+' = '+D+'.';}
    else {kind='coefficients-from-roots';answer=a+'x² '+(b<0?'− '+Math.abs(b):'+ '+b)+'x '+(c<0?'− '+Math.abs(c):'+ '+c)+' = 0';wrong=[a+'x² '+(-b<0?'− '+Math.abs(-b):'+ '+(-b))+'x + '+c+' = 0',a+'x² '+(b<0?'+ ':'− ')+Math.abs(b)+'x '+(c<0?'− ':'+ ')+Math.abs(c)+' = 0',(a+1)+'x² '+(b<0?'− ':'+ ')+Math.abs(b)+'x '+(c<0?'− ':'+ ')+Math.abs(c)+' = 0'];question='Milline ruutvõrrand on juurtega '+roots[0]+' ja '+roots[1]+'?';explanation='Vieta järgi x₁+x₂ = '+(r1+r2)+' ja x₁x₂ = '+(r1*r2)+'. Võrrand on '+answer+'.';}
-   push(make(type,level,p,question,answer,wrong,explanation));if(out.length>=1500)break outer;
+   push(make(type,level,p,question,answer,wrong,explanation));if(out.length>=2400)break outer;
   }
  }else if(type==='powers-roots'){
   outer:for(let base=2;base<=30;base++)for(let exponent=2;exponent<=8;exponent++)for(let factor=2;factor<=15;factor++){
