@@ -210,11 +210,14 @@ function candidates(type,level=1){
   for(let ai=0;ai<perms.length;ai++){
    const assignment=perms[ai],facts=[];for(let i=0;i<people.length;i++)for(let j=0;j<cities.length;j++)facts.push({person:people[i],city:cities[j],is:assignment[i]===cities[j]});
    for(let target=0;target<cities.length;target++)for(let phr=0;phr<3;phr++){
-    const targetCity=cities[target],answer=people[assignment.indexOf(targetCity)],available=facts.filter(f=>!(f.is&&f.city===targetCity));
+    const targetCity=cities[target],answer=people[assignment.indexOf(targetCity)],available=facts.filter(f=>!(f.is&&f.city===targetCity)),levelFacts=level===1?available.filter(f=>f.is):available;
     const valid=(sol,f)=>f.is?sol[people.indexOf(f.person)]===f.city:sol[people.indexOf(f.person)]!==f.city;
-    const found=minimumConsistentClues(perms,available,sols=>sols.length===1,valid);if(!found)continue;
+    const found=minimumConsistentClues(perms,levelFacts,sols=>sols.length===1,valid);if(!found)continue;
     let clues=[...found.clues];
-    if(level===3){const negatives=available.filter(f=>!f.is&&!clues.includes(f));while(clues.filter(f=>!f.is).length<2&&negatives.length)clues.push(negatives.shift());for(let i=clues.length-1;i>=0;i--){const trial=clues.filter((_,j)=>j!==i);if(trial.filter(f=>!f.is).length<2)continue;if(perms.filter(p=>trial.every(f=>valid(p,f))).length===1)clues=trial;}}
+    const minimumNegatives=level===1?0:level===2?2:3;
+    const negatives=available.filter(f=>!f.is&&!clues.includes(f));
+    while(clues.filter(f=>!f.is).length<minimumNegatives&&negatives.length)clues.push(negatives.shift());
+    for(let i=clues.length-1;i>=0;i--){const trial=clues.filter((_,j)=>j!==i);if(trial.filter(f=>!f.is).length<minimumNegatives)continue;if(perms.filter(p=>trial.every(f=>valid(p,f))).length===1)clues=trial;}
     const solutionCount=perms.filter(p=>clues.every(f=>valid(p,f))).length;if(solutionCount!==1)continue;
     const clueText=clues.map(f=>f.person+(f.is?' elab ':' ei ela ')+f.city+'.');
     const question=['Kõik inimesed elavad eri linnades. Vihjed: '+clueText.join(' ')+' Kes elab linnas '+targetCity+'?','Iga inimene elab eri linnas. Antud vihjete põhjal: '+clueText.join(' ')+' Leia, kes elab linnas '+targetCity+'.','Loe tingimusi: '+clueText.join(' ')+' Millise inimese elukoht on '+targetCity+'?'][phr];
