@@ -1,6 +1,7 @@
 # Generator evidence — acceptance point 1
 
 **Branch:** `feature/attempt-review-statistics`  
+**Generator revision:** `v0.4.92` (branch work; not merged or published)  
 **Scope:** active generators only; 35 families across M03, mathematics and advanced reasoning. Language generator excluded from the active pool.  
 **Reproducible harness:** [`generator-evidence-tests.html`](./generator-evidence-tests.html)  
 **Method:** full enumeration through each generator's `candidates(type, level)`; semantic capacity excludes phrase-only parameters. The harness independently inspects rendered SVG geometry for reflection and symmetry. It does not read or write learner storage.
@@ -13,7 +14,7 @@ Raw candidates include wording variants. Semantic capacity is counted after remo
 |---|---|---:|---:|---:|---:|---:|
 | M03 | sequence | 192 / 48 | 288 / 72 | 288 / 72 | 192 | 0 |
 | M03 | rotation | 64 / 16 | 128 / 32 | 256 / 64 | 112 | 0 |
-| M03 | reflection | 40 / 40 | 160 / 160 | 240 / 240 | **440** | 0 |
+| M03 | reflection | 384 / 384 | 768 / 768 | 1,152 / 1,152 | **2,304** | 0 |
 | M03 | counting | 588 / 119 | 882 / 294 | 432 / 432 | 845 | 0 |
 | M03 | odd-one-out | 1,152 / 72 | 1,536 / 96 | 96 / 24 | 192 | 0 |
 | M03 | composite-counting | 90 / 12 | 102 / 13 | 138 / 16 | 41 | 0 |
@@ -23,7 +24,7 @@ Raw candidates include wording variants. Semantic capacity is counted after remo
 | M03 | analogy | 384 / 128 | 384 / 128 | 384 / 128 | 352 | **32** |
 | M03 | feature-sequence | 216 / 72 | 216 / 72 | 216 / 72 | 216 | 0 |
 | M03 | paper-fold | 90 / 30 | 96 / 32 | 288 / 96 | 158 | 0 |
-| M03 | symmetry | 36 / 9 | 36 / 9 | 36 / 9 | 27 | 0 |
+| M03 | symmetry | 36 / 9 | 36 / 9 | 36 / 9 | **27** | 0 |
 | M03 | underdetermined | 68 / 24 | 64 / 24 | 360 / 128 | 176 | 0 |
 | Math | percent | 60 / 20 | 90 / 30 | 108 / 36 | 86 | 0 |
 | Math | reverse-percent | 120 / 40 | 360 / 120 | 600 / 200 | 360 | 0 |
@@ -52,9 +53,9 @@ Raw candidates include wording variants. Semantic capacity is counted after remo
 | Measure | Result |
 |---|---:|
 | Active families | 35 |
-| Raw candidates enumerated | 146,714 |
-| Unique semantic tasks across all levels | **74,667** |
-| M03 semantic tasks | 9,377 |
+| Raw candidates enumerated | 148,578 |
+| Unique semantic tasks across all levels | **76,531** |
+| M03 semantic tasks | **11,241** |
 | Mathematics semantic tasks | 10,068 |
 | Advanced semantic tasks | 55,222 |
 | Cross-level duplicate tasks detected | 32 (M03 `analogy`) |
@@ -63,18 +64,20 @@ The 32 M03 `analogy` cross-level duplicates are recorded as an evidence finding.
 
 ## 2. Exhaustive reflection verification
 
+Current design: 12 asymmetric base silhouettes × 8 reflection-axis orientations × 4/8/12 source orientations by level. The 3 prompt variants are excluded from semantic capacity. Correct-answer and distractor options are rendered as actual transformed SVG figures, not text tokens.
+
 The harness enumerates every candidate returned by `M03Generator.candidates('reflection', level)` at all three levels and checks the rendered source SVG and the actual correct-option SVG.
 
 | Measure | Result |
 |---|---:|
-| Complete reflection candidate space | 440 |
-| Candidates checked | 440 |
+| Complete reflection candidate space | **2,304** |
+| Candidates checked | **2,304** |
 | Axis-line orientation/position defects | 0 |
 | Correct option not equal to mathematical reflection | 0 |
 | Visually colliding four-option sets | 0 |
 | Total reflection defects | **0** |
 
-For each task, the source SVG vertices are transformed using the browser's parsed SVG transform matrix. The expected reflected points are independently calculated using the reflection matrix about the stated axis; the point set is compared with the correct option's rendered SVG. The displayed axis line is also checked for its angle and centre.
+For each task, the source SVG vertices are transformed using the browser's parsed SVG transform matrix. The expected reflected points are independently calculated using the reflection matrix about the stated axis; the point set is compared with the correct option's rendered SVG. The displayed axis line is also checked for its angle and centre. All four rendered answer figures are compared for geometric uniqueness.
 
 ## 3. Exhaustive symmetry verification
 
@@ -102,5 +105,5 @@ The test harness is standalone and does not access `localStorage`, learner attem
 ## 5. Scope and limitations
 
 - This report establishes enumerated parameter capacity and the stated SVG transformation/axis-count checks. It is not psychometric calibration, expert acceptance or a real-user pilot.
-- The reflection capacity is 440 semantic tasks. This is below the separate target of at least 1,000 in point 2; no capacity expansion was attempted here.
+- Reflection capacity after expansion is **2,304 semantic tasks**, exceeding the target of 1,000. Symmetry remains **27 semantic compositions** after geometry canonicalization; the separate expansion target is 300. Both remain subject to outside acceptance.
 - The harness was syntax-checked and its algorithms were independently run against the branch generator data in the current work session. A browser execution by an external reviewer is still required for outside acceptance.
