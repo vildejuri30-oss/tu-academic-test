@@ -12,7 +12,6 @@ for(const type of ALG.TYPES){
   assert.equal(pool.length,1500,type+' L'+level+' should contain 1,500 wording variants');
   assert.equal(keys.size,500,type+' L'+level+' should contain 500 unique semantic tasks');
   assert.equal(ALG.capacity(type,level).unique,500);
-  const local=new Set();
   for(const item of pool){
    assert.equal(item.choices.length,3);
    assert.equal(new Set([item.answer,...item.choices]).size,4);
@@ -29,9 +28,8 @@ for(const type of ALG.TYPES){
    if(type==='linear-inequalities'&&level===1)assert.equal(item.answer,'x < '+p.k);
    if(type==='linear-inequalities'&&level===2)assert.equal(item.answer,'x ≥ '+p.k);
    if(type==='linear-inequalities'&&level===3)assert.equal(item.answer,Number(((p.lo-p.b)/p.scale).toFixed(3))+' < x ≤ '+p.hi);
-   const sig=JSON.stringify([p.kind,Object.fromEntries(Object.entries(p).filter(([k])=>k!=='phr'))]);
-   assert(!local.has(sig),type+' duplicate semantic parameters L'+level);local.add(sig);
   }
+  assert.equal(keys.size,500,type+' semantic uniqueness after wording normalization L'+level);
   levels.push(keys);
   for(let i=0;i<30;i++){
    const item=ALG.generate({}, {type,level,random:()=>((i%4)+0.25)/4});
