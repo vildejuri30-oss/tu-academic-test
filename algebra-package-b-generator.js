@@ -45,8 +45,32 @@ const semanticParams=(type,p)=>{const x={...p};delete x.phr;return x;};
 function capacity(type,level){const p=candidates(type,level),s=new Set(p.map(x=>JSON.stringify(semanticParams(type,x.params))));return {type,level,total:p.length,unique:s.size,semanticTasks:s.size};}
 function difficultyFeatures(item){const k=item.params.kind;return {operations:k==='nested-fractions'||k==='both-sides'||k==='power-of-power-quotient'||k==='compound-interval'?3:k==='recover-whole'||k==='two-step'||k==='product-powers'||k==='scaled-inclusive'?2:1};}
 function difficultyRanks(pool){return pool.map((item,index)=>({index,score:difficultyFeatures(item).operations})).sort((a,b)=>a.score-b.score);}
+function explainDistractor(item,selected){
+ const p=item.params||{},v=String(selected),note=(kind,detail)=>'Tõenäoline viga ('+kind+'): '+detail+' Õige vastus: '+item.answer+'.';
+ if(item.type==='fraction-operations'){
+  if(p.kind==='fraction-of-whole')return note('murru osa','Korruta tervik lugejaga ja jaga nimetajaga: '+p.whole+' × '+p.a+' ÷ '+p.b+'.');
+  if(p.kind==='recover-whole')return note('osa ja terviku pööramine','Kui '+p.a+'/'+p.b+' tervikust annab '+p.part+', siis tervik = '+p.part+' × '+p.b+' ÷ '+p.a+'.');
+  return note('järjestikused murrud','Arvuta esmalt sisemine osa '+p.c+'/'+p.d+' arvust '+p.whole+', seejärel võta sellest '+p.a+'/'+p.b+'.');
+ }
+ if(item.type==='linear-equations'){
+  if(p.kind==='one-step')return note('pöördtehe','Vii liidetav teisele poole lahutades: x = '+p.b+' − '+p.a+'.');
+  if(p.kind==='two-step')return note('tehete järjekord','Lahuta esmalt '+p.b+' mõlemalt poolelt, seejärel jaga kordajaga '+p.a+'.');
+  return note('muutuja mõlemal pool','Ava sulud, vii x-liikmed ühele poole ja arvud teisele poole. Ära liida kordajaid märki kontrollimata.');
+ }
+ if(item.type==='power-laws'){
+  if(p.kind==='square-plus')return note('ruut ja tehete järjekord','Arvuta esmalt '+p.a+' × '+p.a+', seejärel liida '+p.b+'.');
+  if(p.kind==='product-powers')return note('astmete korrutamine','Sama aluse astmete korrutamisel liida astendajad: '+p.m+' + '+p.n+'.');
+  return note('astme astendamine ja jagamine','Arvuta esmalt astendajate korrutis '+p.m+' × '+p.n+', seejärel lahuta jagatava astendaja '+p.k+'.');
+ }
+ if(item.type==='linear-inequalities'){
+  if(p.kind==='shifted-strict')return note('range võrratus','Lahuta '+p.a+' mõlemalt poolelt. Märk jääb samaks, sest jagad ega korruta negatiivse arvuga.');
+  if(p.kind==='scaled-inclusive')return note('kordaja ja piir','Lahuta '+p.b+' ning jaga positiivse kordajaga '+p.a+'. Säilita ≥ märk.');
+  return note('kahepoolne võrratus','Tee mõlemale poolele sama pöördtehe ja jaga positiivse arvuga '+p.scale+'. Alumine piir jääb range, ülemine piir kaasav.');
+ }
+ return note('arvutus','Kontrolli tehtemärke ja võrrandi teisendamise järjekorda.');
+}
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
 function generate(data,{type,level=1,random=Math.random}={}){const L=level===0?1+Math.floor(random()*3):level,p=candidates(type,L);if(!p.length)throw Error('EMPTY_ALGEBRA_POOL:'+type+':'+L);const raw=p[Math.floor(random()*p.length)],opts=[raw.answer,...raw.choices],pos=Math.floor(random()*4),other=opts.filter(x=>x!==raw.answer);other.splice(pos,0,raw.answer);const semanticHash=hash(JSON.stringify([type,semanticParams(type,raw.params),raw.answer]));return {...raw,id:'alg-'+semanticHash,hash:semanticHash,semanticHash,correctPosition:pos,options:other.map(value=>({value,label:value})),skill:type,difficulty:{score:difficultyFeatures(raw).operations,rank:1,total:p.length}};}
-const api={TYPES,candidates,capacity,generate,hash,semanticParams,difficultyFeatures,difficultyRanks};
+const api={TYPES,candidates,capacity,generate,hash,semanticParams,difficultyFeatures,difficultyRanks,explainDistractor};
 if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.TUAlgebraPackageB=api;
 })(typeof globalThis!=='undefined'?globalThis:null);
