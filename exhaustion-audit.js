@@ -6,7 +6,8 @@ const Data=require('./data-package-a-generator.js');
 const Algebra=require('./algebra-package-b-generator.js');
 const DataB=require('./data-package-b-generator.js');
 const DataC=require('./data-package-c-generator.js');
-const providers=[M03,MathGen,Advanced,Data,Algebra,DataB,DataC];
+const AlgebraC=require('./algebra-package-c-generator.js');
+const providers=[M03,MathGen,Advanced,Data,Algebra,DataB,DataC,AlgebraC];
 const target=150*30; // 4,500 semantic tasks per family and in mixed mode.
 const families=new Map();
 for(const provider of providers)for(const type of provider.TYPES){
