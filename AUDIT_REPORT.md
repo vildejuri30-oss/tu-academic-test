@@ -1761,3 +1761,14 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Integrated four families into the data block, mixed mode, portable provider API, final acceptance and exhaustion audit. Active target is now 52 families.
 - CI and the 52-family final acceptance/exhaustion audit are pending.
 - Storage key `tu-academic-test-data-v1` and schema v1 unchanged.
+
+
+## Wave 3 — v0.4.112 algebra package C (validation pending)
+
+- Added four algebra families: `quadratic-equation`, `powers-roots`, `compound-interest`, and `age-system`.
+- Existing `linear-equations` and `fraction-operations` remain in algebra package B; no existing accepted family was rewritten.
+- Each new family targets 1,500 semantic tasks at each of three levels (4,500 per family).
+- Tests independently recalculate quadratic roots/discriminants, power/root identities, simple vs compound interest and age-system solutions.
+- Integrated into the portable generator API, official mathematics block, mixed mode, final acceptance and exhaustion audit.
+- Active target: 56 families. CI and full 56-family audits pending.
+- Storage key `tu-academic-test-data-v1` and schema v1 unchanged.
