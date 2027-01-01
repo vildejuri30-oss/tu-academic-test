@@ -116,14 +116,14 @@ function candidates(type,level=1){
     push({kind:'one-die-greater-than',sides,threshold,phr},question,answer,[frac(threshold,sides),frac(1,sides),frac(sides-threshold-1,sides)],'Tulemused suuremad kui '+threshold+' on '+(sides-threshold)+'; kõiki võimalikke tulemusi on '+sides+'. Jaga soodsate tulemuste arv kõigi tulemustega.');
    }
   }else if(level===2){
-   for(let sides=4;sides<=30;sides+=2)for(let target=2;target<=2*sides;target++)for(let phr=0;phr<3;phr++){
+   for(let sides=4;sides<=100;sides+=2)for(let target=2;target<=2*sides;target++)for(let phr=0;phr<3;phr++){
     let count=0;for(let a=1;a<=sides;a++)for(let b=1;b<=sides;b++)if(a+b===target)count++;
     const answer=frac(count,sides*sides);
     const question=['Visatakse korraga kahte õiglast '+sides+'-tahulist täringut. Leia tõenäosus, et silmade summa on '+target+'.','Kahe '+sides+'-tahulise täringu viskel peab summa olema '+target+'. Kui suur on tõenäosus?','Leia kahe sõltumatu '+sides+'-tahulise täringu korral sündmuse summa = '+target+' tõenäosus.'][phr];
     push({kind:'two-dice-exact-sum',sides,target,phr},question,answer,[frac(Math.max(0,count-1),sides*sides),frac(Math.min(sides*sides,count+1),sides*sides),frac(1,sides)],'Loenda järjestatud paarid (a,b), mille korral a+b='+target+'. Võimalikke järjestatud paare on '+sides+'²='+sides*sides+'.');
    }
   }else{
-   for(let sides=4;sides<=80;sides+=2)for(let rolls=2;rolls<=4;rolls++)for(let phr=0;phr<3;phr++){
+   for(let sides=4;sides<=200;sides+=2)for(let rolls=2;rolls<=4;rolls++)for(let phr=0;phr<3;phr++){
     const answer=frac(sides**rolls-(sides-1)**rolls,sides**rolls);
     const question=['Õiglast '+sides+'-tahulist täringut visatakse '+rolls+' korda. Leia tõenäosus saada vähemalt üks kord suurim tulemus ('+sides+').','Täringut, mille tahud on 1 kuni '+sides+', visatakse '+rolls+' korda. Kui suur on tõenäosus, et vähemalt ühel viskel tuleb '+sides+'?','Leia vähemalt ühe '+sides+' saamise tõenäosus '+rolls+' sõltumatu viske korral '+sides+'-tahulise täringuga.'][phr];
     push({kind:'repeated-die-at-least-one-max',sides,rolls,phr},question,answer,[frac((sides-1)**rolls,sides**rolls),frac(rolls,sides),frac(1,sides**rolls)],'Kasuta vastandsündmust: vähemalt üks suurim tulemus = 1 − mitte ühtegi suurimat tulemust. Ühe viske tõenäosus vältida tulemust '+sides+' on ('+(sides-1)+'/'+sides+'); sõltumatute visete korral astenda see '+rolls+'-ga.');
