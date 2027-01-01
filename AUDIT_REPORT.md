@@ -1504,3 +1504,17 @@ Candidate counts: 288 / 288 / 1,800. Exact rendered cross-level overlap: 0/0/0. 
 Full 105-pool regression: 146954 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Remaining exact cross-level overlap: `underdetermined` (2/0/0). This family remains open.
 
 Version v0.4.86. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
+
+
+## v0.4.87 — underdetermined cross-level overlap closure
+
+Reviewed `underdetermined` and retained mixed answer logic within every level:
+- L1: insufficient evidence, one-step inferable evidence, and contradictory two-step evidence; candidate angle vocabulary 90° / 180°.
+- L2: same three evidence states with a distinct angle vocabulary 60° / 120° and non-overlapping initial orientations.
+- L3: insufficient, inferable, contradictory, and consistent two-step evidence; expanded angle vocabulary 45° / 135° / 225° / 315°.
+
+L2 initial orientations were adjusted to remove two exact rendered duplicates with L1. Candidate counts: 68 / 64 / 360. Exact rendered cross-level overlap: 0/0/0. Every level contains both "Ei" and "Jah" answers. Key consistency errors 0; four-option distinctness failures 0; within-pool complete duplicates 0; feedback errors 0.
+
+Full 105-pool regression: 146,954 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0; exact cross-level overlaps across all 35 families 0.
+
+Version v0.4.87. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. This closes the measured exact rendered overlap found in this regression, not a general psychometric validation. No psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
