@@ -122,3 +122,12 @@ The same successful CI run executed `exhaustion-audit.js`:
 - Exhaustion: 44/44 families support 4,500 unique tasks; mixed capacity 708,004; mixed stream 4,500/4,500 unique; no exhaustion.
 - CI workflow run #53186270730 passed all checks on head 77dbd080eb70f3e8428cc8718f124b7d5046afe9.
 - Storage key and schema unchanged. No psychometric calibration or manual iPhone Safari acceptance is claimed.
+
+
+## v0.4.109 — dice probability construct update
+
+- CI workflow #53188858694 passed all checks on code head 265581f09720a22498224c43d966cdc43081992f.
+- 44/44 active families passed final acceptance and exhaustion.
+- Mixed capacity: 707,815; mixed unique issue simulation: 4,500/4,500.
+- The dice-probability L3 update passed exhaustive independent answer recomputation and zero cross-level semantic-overlap tests.
+- Metadata/cache version subsequently advanced to v0.4.109; validate the resulting metadata head with its own CI run.
