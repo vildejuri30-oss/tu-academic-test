@@ -51,8 +51,9 @@ function candidates(type,level){
  const pool=[...unique.values()].slice(0,1500);
  CACHE.set(key,pool);return pool;
 }
-function difficultyFeatures(item){const p=item.params||{};return {magnitude:Math.log1p(Math.abs(Number(p.a)||0)+Math.abs(Number(p.b)||0)+Math.abs(Number(p.c)||0)),proximity:0.5,steps:1+(Number(p.level)||1),raw:0.35*Math.log1p(Math.abs(Number(p.a)||0)+Math.abs(Number(p.b)||0)+Math.abs(Number(p.c)||0))+0.3*(Number(p.level)||1)};}
-function difficultyRanks(pool){const sorted=pool.map((item,index)=>({item,index,score:difficultyFeatures(item).raw})).sort((a,b)=>a.score-b.score);return sorted.map((x,i)=>({...x,score:pool.length<2?50:Math.round(i*100/(pool.length-1))}));}
+function difficultyFeatures(item){const p=item.params||{},nums=[p.a,p.b,p.c,p.base,p.after,p.leftValue,p.rightValue,p.sampleSize,p.count,p.otherCount].map(Number).filter(Number.isFinite).map(Math.abs);const magnitude=nums.length?nums.reduce((s,n)=>s+Math.log1p(n),0)/nums.length:0;const parse=v=>{const m=String(v??'').replace(',','.').match(/-?\\d+(?:\\.\\d+)?/);return m?Number(m[0]):NaN;};const answer=parse(item.answer),distractors=(item.choices||[]).map(parse).filter(Number.isFinite);const gaps=distractors.filter(v=>Number.isFinite(answer)&&v!==answer).map(v=>Math.abs(v-answer)/(1+Math.abs(answer)));const proximity=gaps.length?1/(1+Math.min(...gaps)):0.5;const steps=item.type==='scale-claim'?(p.missing?3:2):item.type==='truncated-axis'||item.type==='dual-axis'||item.type==='percent-point'?2:1;return {magnitude,proximity,steps,raw:0.35*magnitude+0.35*proximity+0.30*steps};}
+const RANK_CACHE=new WeakMap();
+function difficultyRanks(pool){if(RANK_CACHE.has(pool))return RANK_CACHE.get(pool);const sorted=pool.map((item,index)=>({item,index,raw:difficultyFeatures(item).raw})).sort((a,b)=>a.raw-b.raw);const ranked=sorted.map((x,i)=>({...x,rank:i+1,score:pool.length<2?50:Math.round(i*100/(pool.length-1))}));RANK_CACHE.set(pool,ranked);return ranked;}
 function makeItem(raw){return {question:raw.question,answer:raw.answer,options:[raw.answer,...raw.choices].map(value=>({value,label:value}))};}
 function hash(value){let h=2166136261;const s=typeof value==='string'?value:JSON.stringify(value);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
 function generate(data,{type,level=1}={}){
@@ -66,7 +67,7 @@ function generate(data,{type,level=1}={}){
  const opts=[raw.answer,...raw.choices],pos=Math.floor(Math.random()*4),other=opts.filter(x=>x!==raw.answer);other.splice(pos,0,raw.answer);
  journal.push({type,level:actualLevel,semanticHash,parameterHash});
  const row=ranked.find(x=>x.item===raw);
- return {...raw,id:'w3-'+semanticHash+'-'+journal.length,hash:parameterHash,paramHash:parameterHash,semanticHash,correctPosition:pos,options:other.map(value=>({value,label:value})),skill:type,difficulty:{score:row?.score??50,rank:(row?.index??0)+1,total:pool.length}};
+ return {...raw,id:'w3-'+semanticHash+'-'+journal.length,hash:parameterHash,paramHash:parameterHash,semanticHash,correctPosition:pos,options:other.map(value=>({value,label:value})),skill:type,difficulty:{score:row?.score??50,rank:row?.rank??1,total:pool.length}};
 }
 const api={TYPES,LEVELS,candidates,generate,hash,makeItem,difficultyFeatures,difficultyRanks,capacity:(type,level)=>({type,level,raw:candidates(type,level).length,unique:new Set(candidates(type,level).map(x=>hash([type,x.params,x.answer,x.choices.slice().sort()]))).size})};
 if(typeof module==='object'&&module.exports)module.exports=api;
