@@ -37,7 +37,7 @@ function candidates(type,level){
    if(after>99)continue;
    const answer=change+' protsendipunkti',wrong=[fmt(relative,1)+'%',change+'%',after+' protsendipunkti'];
    if(new Set([answer,...wrong]).size!==4)continue;
-   const visual=svgWrap(line(90,190,550,190)+rect(170,190-start*1.35,100,start*1.35,'#6b9bd2')+rect(370,190-after*1.35,100,after*1.35,'#e28b52')+text(220,190-start*1.35-8,start+'%')+text(420,190-after*1.35-8,after+'%')+text(220,215,'Algne osakaal')+text(420,215,'Uus osakaal')+text(320,30,'Osakaalu muutus',15)+text(320,245,'Skaala: 0–100%',11),'Osakaal muutus '+start+' protsendilt '+after+' protsendile');
+   const visual=svgWrap(line(90,190,550,190)+rect(170,190-start*1.35,100,start*1.35,'#6b9bd2')+rect(370,190-after*1.35,100,after*1.35,'#e28b52')+text(220,190-start*1.35-8,start+'%')+text(420,190-after*1.35-8,after+'%')+text(220,215,'Algne: '+startCount+' / '+sampleSize)+text(420,215,'Uus: '+endCount+' / '+sampleSize)+text(320,30,'Osakaalu muutus',15)+text(320,245,'Valimi suurus: '+sampleSize,11)+text(320,245,'Skaala: 0–100%',11),'Osakaal muutus '+start+' protsendilt '+after+' protsendile');
    out.push(make(type,level,{...p,startShare:start,changePoints:change,endShare:after,sampleSize,startCount,endCount,relativePercent:relative},'Osakaal muutus '+start+'%-lt '+after+'%-le. Mitu protsendipunkti osakaal suurenes?',answer,wrong,'Protsendipunktide arv on kahe osakaalu vahe: '+after+' − '+start+' = '+change+'. Suhteline protsentuaalne kasv oleks '+fmt(relative,1)+'%, mis on teine mõõt.',visual));
   } else if(type==='scale-claim'){
    const count=a*3+b*2,otherCount=c*4,total=count+otherCount+10,missing=c%3===0,moreThanHalf=count*2>total;
