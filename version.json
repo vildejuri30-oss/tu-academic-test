@@ -1,6 +1,6 @@
 {
-  "version": "0.4.109",
+  "version": "0.4.110",
   "build": "2027-01-01",
   "minimumDataSchema": 1,
-  "notes": "v0.4.109: dice-probability L3 now tests a two-event intersection over ordered pairs from two fair dice; independent exhaustive checks verify keys and zero cross-level semantic overlap. 44-family acceptance and exhaustion audit passed on the preceding code head; metadata/cache version updated, storage schema unchanged."
+  "notes": "v0.4.110: Wave 3 data package B adds histogram, box-plot, scatter-correlation and stacked-composition. Each family has 1,500 semantic tasks per level (4,500 total), SVG/data consistency tests, misconception distractors, difficulty ranking, mixed-mode and provider integration. Storage schema unchanged."
 }
