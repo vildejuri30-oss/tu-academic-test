@@ -2,7 +2,6 @@
   "version": "D0-1.0",
   "fixed": true,
   "trainingExcluded": true,
-  "createdFrom": "reserved generator candidates",
   "taskCount": 36,
   "blocks": {
     "data": 2,
@@ -14,6 +13,80 @@
     "2": 12,
     "3": 12
   },
+  "reservedHashes": [
+    "e2164f9a",
+    "31f2be14",
+    "ccb85b8f",
+    "911f6253",
+    "26c2cd06",
+    "638137c3",
+    "c663c62b",
+    "e123b055",
+    "d82a9228",
+    "dc5395b3",
+    "88648432",
+    "101a79b6",
+    "6eea1564",
+    "db35b830",
+    "cd9769b6",
+    "b23b2895",
+    "dd342c99",
+    "235307aa",
+    "002d73d6",
+    "5959c9f6",
+    "085a0951",
+    "8346ff99",
+    "dffb34fd",
+    "c9c04154",
+    "b32c5af7",
+    "e4efa5bc",
+    "1dda0617",
+    "9aa9ff4a",
+    "f55497db",
+    "6877b22f",
+    "27ca3257",
+    "60933c1a",
+    "42cf8415",
+    "79f6fd55",
+    "5e912bdf",
+    "4acc96a5",
+    "4494ae98",
+    "ac422dbc",
+    "4128056b",
+    "2548ae76",
+    "90099929",
+    "311a3d02",
+    "1fa2a97b",
+    "c1e3b046",
+    "90aa7567",
+    "4792a8cb",
+    "e78e2074",
+    "31d2698f",
+    "4a3d8c3a",
+    "f8755afe",
+    "03174813",
+    "f69c0032",
+    "dd592a58",
+    "240e5dc1",
+    "dcaa9015",
+    "46952f8c",
+    "800d5596",
+    "487ced0b",
+    "8e4359b1",
+    "f1dc038d",
+    "1f2dda4e",
+    "c5b7480f",
+    "1ca36e94",
+    "9aafdec9",
+    "ddb14cdd",
+    "c7ce3ee7",
+    "b0633145",
+    "2299ca21",
+    "c6d137b3",
+    "61e9f1c2",
+    "28f7367d",
+    "b1fcbb15"
+  ],
   "tasks": [
     {
       "id": "D0-sequence",
@@ -53,8 +126,8 @@
         "ask": 0,
         "displayLength": 4
       },
-      "semanticHash": "72f06144",
-      "paramHash": "1c348060"
+      "semanticHash": "e2164f9a",
+      "paramHash": "31f2be14"
     },
     {
       "id": "D0-rotation",
@@ -91,8 +164,8 @@
         "angle": 202.5,
         "ask": 1
       },
-      "semanticHash": "258157b3",
-      "paramHash": "e27d11b7"
+      "semanticHash": "ccb85b8f",
+      "paramHash": "911f6253"
     },
     {
       "id": "D0-reflection",
@@ -131,8 +204,8 @@
         "shapeIndex": 5,
         "orientationStep": 30
       },
-      "semanticHash": "2e66b286",
-      "paramHash": "ae864519"
+      "semanticHash": "26c2cd06",
+      "paramHash": "638137c3"
     },
     {
       "id": "D0-reverse-transformation",
@@ -177,8 +250,8 @@
           2
         ]
       },
-      "semanticHash": "722f841f",
-      "paramHash": "655762e7"
+      "semanticHash": "c663c62b",
+      "paramHash": "e123b055"
     },
     {
       "id": "D0-counting",
@@ -221,8 +294,8 @@
         ],
         "askType": 0
       },
-      "semanticHash": "d90aa3aa",
-      "paramHash": "ab464191"
+      "semanticHash": "d82a9228",
+      "paramHash": "dc5395b3"
     },
     {
       "id": "D0-odd-one-out",
@@ -266,8 +339,8 @@
           "pent"
         ]
       },
-      "semanticHash": "0dfaba08",
-      "paramHash": "c8471980"
+      "semanticHash": "88648432",
+      "paramHash": "101a79b6"
     },
     {
       "id": "D0-composite-counting",
@@ -305,8 +378,8 @@
         "rot": 180,
         "phr": 2
       },
-      "semanticHash": "9ef4f780",
-      "paramHash": "26ac3bf6"
+      "semanticHash": "6eea1564",
+      "paramHash": "db35b830"
     },
     {
       "id": "D0-cube-net",
@@ -377,8 +450,8 @@
         ],
         "branchCount": 1
       },
-      "semanticHash": "35b64d48",
-      "paramHash": "48d99e77"
+      "semanticHash": "cd9769b6",
+      "paramHash": "b23b2895"
     },
     {
       "id": "D0-cube-net-validity",
@@ -453,8 +526,8 @@
         ],
         "branchCount": 2
       },
-      "semanticHash": "f3866665",
-      "paramHash": "ae1a7d66"
+      "semanticHash": "dd342c99",
+      "paramHash": "235307aa"
     },
     {
       "id": "D0-matrix",
@@ -494,8 +567,8 @@
         "d0": 3,
         "ask": 0
       },
-      "semanticHash": "7a11df0c",
-      "paramHash": "16b33d8a"
+      "semanticHash": "002d73d6",
+      "paramHash": "5959c9f6"
     },
     {
       "id": "D0-analogy",
@@ -534,8 +607,8 @@
         "targetAngle": 0,
         "ask": 1
       },
-      "semanticHash": "d25cd0d9",
-      "paramHash": "97adcad9"
+      "semanticHash": "085a0951",
+      "paramHash": "8346ff99"
     },
     {
       "id": "D0-feature-sequence",
@@ -574,8 +647,8 @@
         "inner": 9,
         "ask": 2
       },
-      "semanticHash": "072c9eed",
-      "paramHash": "3949fe2e"
+      "semanticHash": "dffb34fd",
+      "paramHash": "c9c04154"
     },
     {
       "id": "D0-paper-fold",
@@ -618,8 +691,8 @@
         "ask": 0,
         "markCount": 1
       },
-      "semanticHash": "136ed8f1",
-      "paramHash": "35153fd4"
+      "semanticHash": "b32c5af7",
+      "paramHash": "e4efa5bc"
     },
     {
       "id": "D0-symmetry",
@@ -659,8 +732,8 @@
           0
         ]
       },
-      "semanticHash": "e80e9773",
-      "paramHash": "98afc4a0"
+      "semanticHash": "1dda0617",
+      "paramHash": "9aa9ff4a"
     },
     {
       "id": "D0-underdetermined",
@@ -715,8 +788,8 @@
           180
         ]
       },
-      "semanticHash": "62aa7da3",
-      "paramHash": "194d0097"
+      "semanticHash": "f55497db",
+      "paramHash": "6877b22f"
     },
     {
       "id": "D0-percent",
@@ -1124,8 +1197,8 @@
           93
         ]
       },
-      "semanticHash": "914d02f0",
-      "paramHash": "3a5bb38f"
+      "semanticHash": "03174813",
+      "paramHash": "f69c0032"
     },
     {
       "id": "D0-numeric-odd",
