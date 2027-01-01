@@ -315,7 +315,7 @@ function candidates(type,level){
    {rule:'rotation',values:[0,1,2,3]},
    {rule:'fill',values:[0,1,2,3]}
   ];
-  for(const spec of opSets)for(const kind of ((spec.rule==='rotation')?(level===1?['l']:level===2?['asym']:['arrow']):(componentRules.includes(spec.rule)?['components']:(level===1?['tri','square']:level===2?['pent','hex']:['arrow','diamond']))))for(const a0 of spec.values)for(const b0 of spec.values)for(const c0 of spec.values)for(const d0 of spec.values)for(let ask=0;ask<3;ask++){
+  for(const spec of opSets)for(const kind of ((spec.rule==='rotation')?(level===1?['l']:level===2?['asym']:['arrow']):(componentRules.includes(spec.rule)?['components']:(level===1?['tri','square']:level===2?['pent','hex']:['arrow','diamond']))))for(const a0 of spec.values)for(const b0 of spec.values)for(const c0 of spec.values)for(const d0 of spec.values)for(let ask=0;ask<1;ask++){
    const rule=spec.rule, ab=apply(rule,a0,b0), cd=apply(rule,c0,d0), ac=apply(rule,a0,c0), bd=apply(rule,b0,d0), answer=apply(rule,ac,bd);
    if(componentRules.includes(rule)){
     const pairs=[[a0,b0],[c0,d0],[a0,c0],[b0,d0]];
