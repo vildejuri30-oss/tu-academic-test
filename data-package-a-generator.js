@@ -56,15 +56,15 @@ const RANK_CACHE=new WeakMap();
 function difficultyRanks(pool){if(RANK_CACHE.has(pool))return RANK_CACHE.get(pool);const sorted=pool.map((item,index)=>({item,index,raw:difficultyFeatures(item).raw})).sort((a,b)=>a.raw-b.raw);const ranked=sorted.map((x,i)=>({...x,rank:i+1,score:pool.length<2?50:Math.round(i*100/(pool.length-1))}));RANK_CACHE.set(pool,ranked);return ranked;}
 function makeItem(raw){return {question:raw.question,answer:raw.answer,options:[raw.answer,...raw.choices].map(value=>({value,label:value}))};}
 function hash(value){let h=2166136261;const s=typeof value==='string'?value:JSON.stringify(value);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
-function generate(data,{type,level=1}={}){
- const actualLevel=level===0?1+Math.floor(Math.random()*3):level,pool=candidates(type,actualLevel);
+function generate(data,{type,level=1,random=Math.random}={}){
+ const actualLevel=level===0?1+Math.floor(random()*3):level,pool=candidates(type,actualLevel);
  if(!pool.length)throw new Error('EMPTY_PARAMETER_SPACE:'+type+':'+actualLevel);
  const journal=data.wave3DataJournal||(data.wave3DataJournal=[]),used=new Set(journal.filter(x=>x.type===type&&x.level===actualLevel).map(x=>x.semanticHash));
  const semantic=item=>hash([type,item.params,String(item.answer),item.choices.slice().sort()]);
  const available=pool.filter(item=>!used.has(semantic(item)));if(!available.length)throw new Error('PARAMETER_SPACE_EXHAUSTED:'+type);
  const ranked=difficultyRanks(pool),rank=new Map(ranked.map((x,i)=>[x.item,i]));available.sort((a,b)=>rank.get(a)-rank.get(b));
  const raw=available[0],semanticHash=semantic(raw),parameterHash=hash([type,raw.params]);
- const opts=[raw.answer,...raw.choices],pos=Math.floor(Math.random()*4),other=opts.filter(x=>x!==raw.answer);other.splice(pos,0,raw.answer);
+ const opts=[raw.answer,...raw.choices],pos=Math.floor(random()*4),other=opts.filter(x=>x!==raw.answer);other.splice(pos,0,raw.answer);
  journal.push({type,level:actualLevel,semanticHash,parameterHash});
  const row=ranked.find(x=>x.item===raw);
  return {...raw,id:'w3-'+semanticHash+'-'+journal.length,hash:parameterHash,paramHash:parameterHash,semanticHash,correctPosition:pos,options:other.map(value=>({value,label:value})),skill:type,difficulty:{score:row?.score??50,rank:row?.rank??1,total:pool.length}};
