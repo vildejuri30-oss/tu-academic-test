@@ -64,3 +64,18 @@ The module is intentionally stateless. The parameter hash includes all parameter
 Run `node generator-module-tests.js` from the repository root. The test suite verifies all 35 families at all three levels (105 calls), JSON serialization, exactly four unique options, correct-answer inclusion, required output fields, hash stability and absence of browser/storage globals in the module source.
 
 Expected output: 105 successful generation cases, 0 contract failures, 0 storage/UI dependency matches.
+
+
+## Within-level difficulty score (Wave 2 / Point 3)
+
+Every provider now attaches a `difficulty` object to issued tasks:
+`{ score, rank, total }`.
+
+The score is deterministic and derived from task parameters:
+- **35% parameter magnitude:** mean `log(1 + |parameter value|)` for relevant numeric parameters; metadata such as level, wording selector and loop indexes is excluded.
+- **35% distractor proximity:** normalized distance from the correct numeric answer to its nearest numeric distractor; closer distractors increase difficulty.
+- **30% rule depth:** explicit steps, transformation-chain length, pattern period/length and number of components, where present.
+
+For each family and level, raw feature values are min-max ranked to a 0–100 within-level percentile. That percentile is mapped into a continuous level band: L1 = 0–33, L2 = 33–67, L3 = 67–100. The issue selector sorts all unused candidates by this score before choosing one. Thus a learner progresses from lower to higher difficulty within a level, and the level bands meet without a reset or gap.
+
+The score is a transparent heuristic for adaptive ordering, not a psychometrically calibrated measure of item difficulty.
