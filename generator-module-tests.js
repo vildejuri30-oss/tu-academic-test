@@ -18,6 +18,19 @@ const wordingA=TUGeneratorModule.create({probe:wordingProvider},{random:()=>0}).
 const wordingB=TUGeneratorModule.create({probe:wordingProvider},{random:()=>0.99}).generate('wording-probe',1);
 assert.notStrictEqual(wordingA.hashes.parameter,wordingB.hashes.parameter,'parameter hash retains wording selector');
 assert.strictEqual(wordingA.hashes.semantic,wordingB.hashes.semantic,'semantic hash ignores wording-only selector');
+const difficultyProbe=[
+ {params:{n:2,steps:1},answer:2,choices:[1,3,4]},
+ {params:{n:50,steps:2},answer:50,choices:[49,51,60]},
+ {params:{n:900,steps:3},answer:900,choices:[899,901,950]}
+];
+const rankedProbe=TUGeneratorModule.rankCandidates(difficultyProbe);
+assert.deepStrictEqual(rankedProbe.map(x=>x.score),[0,50,100],'difficulty score must increase with magnitude, close distractors and steps');
+const orderedProbeProvider={TYPES:['ordered-probe'],candidates:()=>difficultyProbe.map((x,i)=>({...x,type:'ordered-probe',level:1,question:'Q'+i,explanation:'x'}))};
+const orderedApi=TUGeneratorModule.create({probe:orderedProbeProvider},{random:()=>0});
+const ordered=[0,1,2].map(sequenceIndex=>orderedApi.generate('ordered-probe',1,{sequenceIndex}));
+assert.deepStrictEqual(ordered.map(x=>x.difficulty.score),[0,50,100],'sequenceIndex must issue easiest to hardest');
+assert.deepStrictEqual(ordered.map(x=>x.difficulty.rank),[1,2,3],'difficulty rank must be one-based');
+
 const transformLevels=[1,2,3].map(level=>M03Generator.candidates('reverse-transformation',level));
 const transformAudit=transformLevels.map((pool,index)=>{
  const level=index+1;let invalid=0;const semantics=new Set();
@@ -60,4 +73,4 @@ const forbidden=/\b(?:localStorage|document|window|generatorJournal|curriculumGe
 const hasForbidden=forbidden.test(executableSource);
 assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journal dependency');
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
-console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
+console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:3,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
