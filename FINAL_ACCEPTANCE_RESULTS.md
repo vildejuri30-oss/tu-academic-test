@@ -149,3 +149,12 @@ The same successful CI run executed `exhaustion-audit.js`:
 - Added independent arithmetic and visual-parameter tests, four-option checks, and cross-level overlap checks.
 - Integrated into mixed data block, provider API, final acceptance and exhaustion scripts.
 - Active target: 52 families. Awaiting CI and exhaustive audits.
+
+
+## v0.4.112 — Wave 3 algebra package C (pending validation)
+
+- Four new algebra families: quadratic-equation, powers-roots, compound-interest, age-system.
+- Existing linear-equations and fraction-operations continue to cover the corresponding items in the approved algebra scope.
+- Each new family targets 4,500 semantic tasks across three levels.
+- Integrated into mathematics mixed mode, provider API, final acceptance and exhaustion scripts.
+- Active target: 56 families. CI validation pending.
