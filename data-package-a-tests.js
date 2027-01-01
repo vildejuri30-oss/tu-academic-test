@@ -16,7 +16,7 @@ for(const type of types){
    assert.ok(item.question.includes('<svg'),type+' must render SVG evidence');
    if(type==='truncated-axis'){
     assert.ok(item.question.includes('>'+item.params.base+'<')&&item.question.includes('>'+item.params.after+'<'));
-    assert.equal(Number(item.answer),Number((100*item.params.delta/item.params.base).toFixed(1)));
+    assert.equal(Number(item.answer.replace(',','.')),Number((100*item.params.delta/item.params.base).toFixed(1)));
    }
    if(type==='dual-axis'){
     assert.ok(item.question.includes('>'+item.params.rightValue+'<'));
