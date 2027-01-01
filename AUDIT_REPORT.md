@@ -1448,3 +1448,17 @@ Pool counts: 120 / 360 / 600. Exact rendered cross-level overlap: 0/0/0. Indepen
 Full 105-pool regression after the change: 144966 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Exact cross-level overlap remains in 5 other families: underdetermined (2/0/0), percent-change (252/252/576), sequential-percent (162/162/480), work (168/168/270), matching (288/0/0). These are not claimed fixed in this pass.
 
 Version v0.4.82. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
+
+
+## v0.4.83 — percent-change construct progression
+
+Rebuilt `percent-change` into three distinct mathematical demands:
+- L1: calculate the absolute size of a percentage change (change amount only).
+- L2: calculate the resulting value after one increase or decrease.
+- L3: recover the percentage rate from the original and changed values (relative change).
+
+Candidate counts: 470 / 480 / 420. Exact rendered cross-level overlap: 0/0/0. Independent formula verification: 0 mismatches (0.0051 rounding tolerance); four-option distinctness failures 0; within-pool complete duplicates 0; feedback errors 0; negative distractors 0. L3 distractors use rate-scale quantities, not unrelated absolute-value distractors.
+
+Full 105-pool regression: 144,896 candidates; empty pools 0; within-pool complete duplicates 0; four-option distinctness failures 0; feedback errors 0. Remaining exact cross-level overlap families: underdetermined (2/0/0), sequential-percent (162/162/480), work (168/168/270), matching (288/0/0). These remain open and are not claimed fixed.
+
+Version v0.4.83. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 1` unchanged. Structural progression only; no psychometric calibration, expert review, CI pass or iPhone Safari acceptance claimed.
