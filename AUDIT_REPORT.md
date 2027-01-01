@@ -1615,3 +1615,14 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 - Added `mixed-mode-tests.js`; CI runs the block-allocation and uniform-card contract tests. Tested batch lengths: 5, 7, 10, 14, 21, 40; 100 randomized schedules per length. Each block's count stays within 1 item of its target share.
 - Source: Tartu University official test description and official sample answer key (4/6/4): https://ut.ee/et/akadeemiline-test and https://ut.ee/sites/default/files/2023-02/Akadeemilise%20testi%20n%C3%A4idis%C3%BClesanded_vastused.pdf
 - Status: implementation and CI verification pending final green run; no publication or main-branch change.
+
+## Wave 2 — item 6: fixed D0 diagnostic set (v0.4.96)
+- Added `diagnostic-d0.json` and browser module `diagnostic-d0.js`.
+- Fixed set size: 36 tasks, one per each of the 36 active generator families.
+- Block coverage: data/diagrams 2; mathematics and logic 19; spatial/figures 15. Level balance: L1 12, L2 12, L3 12.
+- D0 semantic hashes: 36/36 unique. Each task carries family, block, level, prompt, four unique answer options, correct answer, explanation, parameters and semantic/parameter hashes.
+- All D0 semantic and parameter hashes are reserved in `diagnosticReservedHashes`; all three generator modules exclude them from training issuance. Diagnostic attempts are stored separately in `diagnosticAttempts`, tagged by session, block, family and semantic hash, and do not enter ordinary training attempts/error queues.
+- D0 mode uses the existing answer card, disables matrix/analogy prediction-gate scoring for this diagnostic session, and reports total and per-block results at completion.
+- Added `diagnostic-d0-tests.js`; CI checks all 36 families, 4-option contract, unique D0 hashes and that normal generation does not issue reserved hashes.
+- Storage key remains `tu-academic-test-data-v1`; `minimumDataSchema` remains 1.
+- Acceptance status: pending CI run after final commit; no claim of external review or published-site validation.
