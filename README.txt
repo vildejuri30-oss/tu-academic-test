@@ -1,4 +1,12 @@
 TÜ Academic Test — current branch status (2027-01-01)
+Application version: v0.4.110 (CI validation pending)
+Active scope: 48 generator families: 15 visual/spatial, 12 mathematics, 9 advanced probability/data/logic, 8 Wave 3 data-literacy, and 4 Wave 3 algebra families.
+Wave 3 data package B adds histogram, box-plot, scatter-correlation and stacked-composition; each targets 1,500 semantic tasks per level (4,500 total), with SVG/data consistency checks and mixed-mode integration.
+No merge to main or production publication. Storage key tu-academic-test-data-v1 and schema v1 unchanged. Manual iPhone Safari acceptance and psychometric calibration are not claimed.
+
+---
+
+TÜ Academic Test — current branch status (2027-01-01)
 Application version: v0.4.109 (metadata/cache version; final CI for this metadata head is running)
 Active scope: 44 generator families across five modules/providers:
 - 15 visual/spatial families
