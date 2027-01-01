@@ -6,6 +6,7 @@ on:
     paths:
       - "generator-module.js"
       - "generator-module-tests.js"
+      - "exhaustion-audit.js"
       - "generator.js"
       - "curriculum-generator.js"
       - "advanced-generator.js"
@@ -27,3 +28,4 @@ jobs:
         with:
           node-version: 22
       - run: node generator-module-tests.js
+      - run: node exhaustion-audit.js
