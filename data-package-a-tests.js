@@ -51,5 +51,6 @@ for(const type of types){
  assert.equal(issued.size,200);
  rows.push({type,capacity:total,perLevel:[1,2,3].map(l=>DATA.candidates(type,l).length),answers:[...answers],issuedUnique:issued.size,defects:invalid});
 }
+for(const type of types){const levelSets=[1,2,3].map(level=>new Set(DATA.candidates(type,level).map(item=>JSON.stringify([item.question,String(item.answer),item.choices.slice().sort()]))));for(const [a,b] of [[0,1],[0,2],[1,2]]){const overlap=[...levelSets[a]].filter(key=>levelSets[b].has(key)).length;assert.equal(overlap,0,type+' exact rendered cross-level overlap L'+(a+1)+'/L'+(b+1));}}
 assert.ok(DATA.candidates('scale-claim',1).some(x=>x.answer==='Andmeid ei piisa'));
 console.log(JSON.stringify({families:rows.length,totalCapacity:rows.reduce((s,x)=>s+x.capacity,0),rows,svgDataIntegrity:'PASS',optionContracts:'PASS'},null,2));
