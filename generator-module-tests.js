@@ -10,6 +10,14 @@ const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,
 const expected=14+12+9;
 assert.strictEqual(api.types.length,expected);
 assert.strictEqual(TUGeneratorModule.hash({b:2,a:1}),TUGeneratorModule.hash({a:1,b:2}),'canonical hash must ignore object key order');
+const wordingProvider={TYPES:['wording-probe'],candidates:()=>[
+ {type:'wording-probe',level:1,params:{n:12,phr:0},question:'First wording',answer:'12',choices:['10','11','13'],explanation:'x'},
+ {type:'wording-probe',level:1,params:{n:12,phr:1},question:'Second wording',answer:'12',choices:['10','11','13'],explanation:'x'}
+]};
+const wordingA=TUGeneratorModule.create({probe:wordingProvider},{random:()=>0}).generate('wording-probe',1);
+const wordingB=TUGeneratorModule.create({probe:wordingProvider},{random:()=>0.99}).generate('wording-probe',1);
+assert.notStrictEqual(wordingA.hashes.parameter,wordingB.hashes.parameter,'parameter hash retains wording selector');
+assert.strictEqual(wordingA.hashes.semantic,wordingB.hashes.semantic,'semantic hash ignores wording-only selector');
 let generated=0,failures=[];
 for(const provider of [M03Generator,TUCurriculumGenerator,TUAdvancedGenerator]){
  for(const type of provider.TYPES)for(let level=1;level<=3;level++){
