@@ -111,3 +111,14 @@ The same successful CI run executed `exhaustion-audit.js`:
 - Exact rendered cross-level semantic overlap: 0 for each of the four new families.
 - Exhaustion: 40/40 families support 4,500 unique tasks; mixed capacity 690,004; mixed 4,500/4,500 unique; no exhaustion.
 - CI workflow run #53180195381 passed all steps, including final acceptance and exhaustion audit. Head at that verification: 892f9b1a21de83858e4e161528e9d36d9913795b. Version metadata subsequently advanced to v0.4.107 for the final feature head; a CI run for that metadata-only revision is separate.
+
+
+## Wave 3 — v0.4.108 algebra package B
+
+- 44/44 active generator families passed final acceptance.
+- Four new algebra families: fraction-operations, linear-equations, power-laws, linear-inequalities.
+- Each new family: 4,500 semantic tasks (1,500 per level); all three levels have zero exact semantic overlap.
+- Independent formula checks, answer-option uniqueness, answer-position output and family-specific misconception feedback passed.
+- Exhaustion: 44/44 families support 4,500 unique tasks; mixed capacity 708,004; mixed stream 4,500/4,500 unique; no exhaustion.
+- CI workflow run #53186270730 passed all checks on head 77dbd080eb70f3e8428cc8718f124b7d5046afe9.
+- Storage key and schema unchanged. No psychometric calibration or manual iPhone Safari acceptance is claimed.
