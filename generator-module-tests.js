@@ -6,9 +6,10 @@ const M03Generator=require('./generator.js');
 const TUCurriculumGenerator=require('./curriculum-generator.js');
 const TUAdvancedGenerator=require('./advanced-generator.js');
 const TUDataPackageA=require('./data-package-a-generator.js');
+const TUAlgebraPackageB=require('./algebra-package-b-generator.js');
 const TUGeneratorModule=require('./generator-module.js');
-const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator,data:TUDataPackageA});
-const expected=15+12+9+4;
+const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator,data:TUDataPackageA,algebra:TUAlgebraPackageB});
+const expected=15+12+9+4+4;
 assert.strictEqual(api.types.length,expected);
 assert.strictEqual(TUGeneratorModule.hash({b:2,a:1}),TUGeneratorModule.hash({a:1,b:2}),'canonical hash must ignore object key order');
 const wordingProvider={TYPES:['wording-probe'],candidates:()=>[
@@ -129,4 +130,4 @@ assert.strictEqual(hasForbidden,false,'portable module contains UI/storage/journ
 assert.strictEqual(failures.length,0,JSON.stringify(failures));
 
 for(const type of TUDataPackageA.TYPES)for(let level=1;level<=3;level++){const pool=TUDataPackageA.candidates(type,level);assert(pool.length>=1500,type+' level '+level+' must have at least 1,500 candidates');const keys=new Set(pool.map(x=>JSON.stringify([x.type,x.params,x.answer,x.choices.slice().sort()])));assert.strictEqual(keys.size,pool.length,type+' level '+level+' semantic candidates must be unique');for(const item of pool){assert.strictEqual(item.choices.length,3);assert.strictEqual(new Set([item.answer,...item.choices]).size,4);assert.ok(item.question.includes('<svg'));}}
-console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:4,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps, matrixAudit:matrixSemantics.map(({level,count,rules})=>({level,count,rules})), matrixCrossLevelOverlap:matrixOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
+console.log(JSON.stringify({families:api.types.length,levels:3,cases:generated,contractFailures:failures.length,forbiddenDependencyMatches:hasForbidden?1:0,commonJsProviders:5,hashCanonicalization:'PASS',wordingIndependentSemanticHash:'PASS',difficultyOrdering:'PASS',inverseTransformAudit:transformAudit, crossLevelSemanticOverlap:transformOverlaps, matrixAudit:matrixSemantics.map(({level,count,rules})=>({level,count,rules})), matrixCrossLevelOverlap:matrixOverlaps,storageKey:'unchanged by this module',result:'PASS'},null,2));
