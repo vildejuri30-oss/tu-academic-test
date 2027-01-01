@@ -19,7 +19,7 @@ assert.deepEqual([...assigned].sort(),[...all].sort(),'every active family must 
 assert.equal(blocks.data.length,2);
 assert.equal(blocks.math.length,19);
 assert.equal(blocks.figures.length,15);
-const schedulerSource=index.match(/function mixedBlockSequence\(count\)\{[\\s\\S]*?\\n\}/);
+const schedulerSource=index.match(/function mixedBlockSequence\(count\)\{[\s\S]*?\n\}/);
 assert.ok(schedulerSource,'mixed block scheduler must exist');
 const mixedBlockSequence=new Function('return ('+schedulerSource[0]+')')();
 for(const n of [5,7,10,14,21,40]){
