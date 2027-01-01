@@ -1787,7 +1787,7 @@ Version v0.4.91. Storage key `tu-academic-test-data-v1` and `minimumDataSchema: 
 
 | Control | Implementation | Permanent verification |
 |---|---|---|
-| **Global answer-format contract** | Implemented for all active families, direct mode, mixed mode, and error-review retries; one numeric precision per four-option task; exact fractions preserved. | `answer-format-tests.js` and `mixed-mode-tests.js` PASS on current code; full 61-family acceptance/exhaustion audit still running. |
+| **Global answer-format contract** | Implemented for all active families, direct mode, mixed mode, and error-review retries; one numeric precision per four-option task; exact fractions preserved. | `answer-format-tests.js` and `mixed-mode-tests.js` PASS; the 61-family acceptance and exhaustion audit subsequently completed PASS in CI run #53207280543. |
 
 ## Wave 3 — Point 6 final acceptance snapshot (v0.4.114)
 
