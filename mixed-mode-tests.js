@@ -13,17 +13,17 @@ const SPACE=require('./spatial-package-generator.js');
 const index=fs.readFileSync('index.html','utf8');
 const serviceWorker=fs.readFileSync('sw.js','utf8');
 const blocks={
- data:['data-graph','graph-assertion',...DATA.TYPES,...DATA_B.TYPES,...DATA_C.TYPES],
+ data:['data-graph','ligikaudu','graph-assertion',...DATA.TYPES,...DATA_B.TYPES,...DATA_C.TYPES],
  math:[...CUR.TYPES,...ALG.TYPES,...ALG_C.TYPES,'divisibility','probability','dice-probability','grid-area','logic-statements','matching','order'],
  figures:[...M03.TYPES,...SPACE.TYPES]
 };
 const all=[...M03.TYPES,...CUR.TYPES,...ADV.TYPES,...DATA.TYPES,...DATA_B.TYPES,...DATA_C.TYPES,...ALG.TYPES,...ALG_C.TYPES,...SPACE.TYPES];
-assert.equal(all.length,61,'expected 52 active generator families');
+assert.equal(all.length,62,'expected 52 active generator families');
 const assigned=Object.values(blocks).flat();
-assert.equal(assigned.length,61,'each family must appear exactly once');
+assert.equal(assigned.length,62,'each family must appear exactly once');
 assert.equal(new Set(assigned).size,61,'block assignment must not overlap');
 assert.deepEqual([...assigned].sort(),[...all].sort(),'every active family must be assigned');
-assert.equal(blocks.data.length,14);
+assert.equal(blocks.data.length,15);
 assert.equal(blocks.math.length,27);
 assert.equal(blocks.figures.length,20);
 const schedulerSource=index.match(/function mixedBlockSequence\(count\)\{[\s\S]*?\n\}/);
@@ -45,4 +45,4 @@ assert.match(serviceWorker,/answer-format\.js/,'offline cache must include the s
 assert.match(index,/TUAnswerFormat\.formatTask\(item\)/,'all direct and mixed items must pass through the shared answer formatter');
 assert.match(index,/const format=item=>TUAnswerFormat\.formatTask\(item\)/,'retry and error-review items must also use the shared formatter');
 assert.match(index,/function mixedBlockSequence\(count\)/);
-console.log(JSON.stringify({families:56,blocks:{data:14,math:27,figures:15},weights:'2:3:2',testedLengths:[7,14,21,40],uniformAnswerCard:true,overlap:0},null,2));
+console.log(JSON.stringify({families:62,blocks:{data:15,math:27,figures:20},weights:'2:3:2',testedLengths:[7,14,21,40],uniformAnswerCard:true,overlap:0},null,2));
