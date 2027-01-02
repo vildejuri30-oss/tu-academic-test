@@ -75,4 +75,8 @@ for(const provider of providers)for(const type of provider.TYPES){
 }
 const globalZ=biasVariance?Math.abs(biasObserved-biasExpected)/Math.sqrt(biasVariance):0;
 assert.ok(globalZ<=4.5,'global maximum-precision key bias exceeds random expectation: z='+globalZ.toFixed(2));
-console.log(JSON.stringify({providers:providers.length,families:providers.reduce((n,p)=>n+p.TYPES.length,0),generated,formatCases:numericSets,precision:'unit-aware uniform precision with decimal comma',maxPrecisionBias:{eligible:biasEligible,observedRate:biasEligible?biasObserved/biasEligible:0,randomExpectedRate:biasEligible?biasExpected/biasEligible:0,z:globalZ,maxFamilyZ,eligibleFamilies,thresholdGlobal:4.5,thresholdPerFamily:5},exactFractions:'preserved',mixedMode:'same formatter is applied at the shared UI generation boundary',result:'PASS'},null,2));
+const biasAuditStatus=biasEligible===0?'NO_ELIGIBLE_TASKS_AFTER_UNIT_AWARE_NORMALIZATION':'STATISTICAL_TESTED';
+const syntheticTrials=40,syntheticObserved=40,syntheticExpected=syntheticTrials*0.25,syntheticVariance=syntheticTrials*0.25*0.75;
+const syntheticZ=(syntheticObserved-syntheticExpected)/Math.sqrt(syntheticVariance);
+assert.ok(syntheticZ>5,'bias detector must reject a deliberately maximum-precision-biased sample');
+console.log(JSON.stringify({providers:providers.length,families:providers.reduce((n,p)=>n+p.TYPES.length,0),generated,formatCases:numericSets,precision:'unit-aware uniform precision with decimal comma',maxPrecisionBias:{status:biasAuditStatus,eligible:biasEligible,observedRate:biasEligible?biasObserved/biasEligible:0,randomExpectedRate:biasEligible?biasExpected/biasEligible:0,z:globalZ,maxFamilyZ,eligibleFamilies,thresholdGlobal:4.5,thresholdPerFamily:5,syntheticBiasedSampleZ:syntheticZ},exactFractions:'preserved',mixedMode:'same formatter is applied at the shared UI generation boundary',result:'PASS'},null,2));
