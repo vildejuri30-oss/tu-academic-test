@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const inline=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m,i)=>({index:i,code:m[1]})).filter(x=>x.code.trim());
+for(const item of inline)new vm.Script(item.code,{filename:'index.html:inline-script-'+item.index});
+const files=['generator.js','curriculum-generator.js','advanced-generator.js','data-package-a-generator.js','algebra-package-b-generator.js','algebra-package-c-generator.js','data-package-b-generator.js','data-package-c-generator.js','spatial-package-generator.js','answer-format.js','error-bank.js','diagnostic-d0.js','sw.js'];
+for(const file of files)new vm.Script(fs.readFileSync(file,'utf8'),{filename:file});
+const metadata=JSON.parse(fs.readFileSync('version.json','utf8'));
+assert.match(metadata.version,/^\d+\.\d+\.\d+$/);
+assert.equal(metadata.minimumDataSchema,1);
+console.log(JSON.stringify({inlineScripts:inline.length,externalScripts:files.length,version:metadata.version,minimumDataSchema:metadata.minimumDataSchema,result:'PASS'},null,2));

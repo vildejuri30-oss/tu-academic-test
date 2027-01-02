@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1264d8"><meta name="description" content="TÜ Academic Test — персональная система подготовки">
 <link rel="manifest" href="./manifest.webmanifest"><script src="./generator.js" defer></script><script src="./curriculum-generator.js" defer></script><script src="./advanced-generator.js" defer></script><script src="./data-package-a-generator.js" defer></script><script src="./algebra-package-b-generator.js" defer></script><script src="./algebra-package-c-generator.js" defer></script><script src="./data-package-b-generator.js" defer></script><script src="./data-package-c-generator.js" defer></script><script src="./spatial-package-generator.js" defer></script><script src="./answer-format.js" defer></script><link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>TÜ Academic Test v0.4.114</title>
+<title>TÜ Academic Test</title>
 <style>
 :root{--blue:#1264d8;--blue2:#eaf3ff;--ink:#17243a;--muted:#66758b;--line:#dce6f2;--bg:#f4f8fd;--white:#fff;--green:#16834a;--greenbg:#eaf8f0;--shadow:0 8px 26px rgba(27,65,112,.07)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}button{font:inherit;cursor:pointer}
@@ -44,7 +44,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}
 .matrix-grid{display:grid;grid-template-columns:repeat(3,62px);gap:5px;margin:12px 0}.matrix-grid .shape-card{width:62px;height:62px}.shape-card{width:62px;height:62px;border:1px solid var(--line);border-radius:12px;background:#f8fbff;display:grid;place-items:center;flex:0 0 auto}.shape-card svg{width:100%;height:100%}.shape-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:15px 0}.question-mark{font-size:30px;font-weight:800;color:var(--blue)}.arrow-sep{font-size:24px;color:var(--muted)}.answer-option{min-height:72px;display:flex;align-items:center;gap:10px;justify-content:flex-start}.answer-option svg{width:45px;height:45px}.answer-option.chosen{outline:3px solid var(--blue);background:var(--blue2)}
 </style></head>
 <body>
-<header><div class="brand"><div class="logo">TÜ</div><div>TÜ Academic Test <span class="muted">v0.4.114</span></div></div><div class="version" id="netState">Проверка…</div></header>
+<header><div class="brand"><div class="logo">TÜ</div><div>TÜ Academic Test <span class="muted" id="appVersion">Загрузка версии…</span></div></div><div class="version" id="netState">Проверка…</div></header>
 <div class="app">
 <div class="update" id="updateNotice"><div><b>Доступно обновление</b><p>Новая версия готова. Учебные данные сохраняются отдельно.</p></div><button class="btn" id="applyUpdate">Обновить</button></div>
 <main>
@@ -78,11 +78,50 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}
 <div class="notice">Сгенерированные задачи проходят проверку структуры и уникальности вариантов до показа. В историю записываются только подтверждённые ответы. Незавершённые тренировки не считаются результатом.</div></section>
 <section class="view" id="review"><div class="eyebrow">Закрепление</div><h1>Работа над ошибками</h1><p>Здесь собраны неверные ответы и ошибки Prediction Gate из сохранённой истории. Старые попытки остаются доступными после обновления.</p><div class="stats"><div class="stat"><b id="reviewErrorCount">0</b><small>ошибок в истории</small></div><div class="stat"><b id="reviewPendingCount">0</b><small>в активной очереди</small></div><div class="stat"><b id="reviewConceptCount">0</b><small>ошибок правила</small></div></div><button class="btn secondary" id="exportErrorBank" type="button">Экспортировать активные ошибки (JSON)</button><div id="reviewContent" class="review-list"></div></section>
 <section class="view" id="stats"><div class="eyebrow">Аналитика</div><h1>Результаты и статистика</h1><p>Показатели рассчитываются по реальным подтверждённым попыткам текущих 44 академических семейств.</p><div class="stats"><div class="stat"><b id="statTotal">0</b><small>ответов</small></div><div class="stat"><b id="statAccuracy">—</b><small>точность</small></div><div class="stat"><b id="statWrong">0</b><small>неверных ответов</small></div><div class="stat"><b id="statConcept">0</b><small>ошибок правила</small></div></div><div id="statsArchive" class="notice" style="display:none"></div><div class="card" style="margin-top:15px"><h2>Результаты по семействам</h2><div id="statsByFamily"></div></div><div class="card" style="margin-top:15px"><h2>Последние попытки</h2><div id="statsRecent"></div></div><div class="card" style="margin-top:15px"><h2>Резервная копия</h2><p>Экспортируй локальные данные приложения перед крупным обновлением или переносом на другое устройство.</p><div class="actions"><button class="btn" id="exportData">Экспортировать данные</button><label class="btn secondary" for="importFile">Импортировать копию</label><input id="importFile" type="file" accept="application/json" hidden></div><p id="backupStatus" style="font-size:12px;margin-top:10px"></p></div></section>
-<section class="view" id="settings"><div class="eyebrow">Система</div><h1>Версия и обновления</h1><div class="card"><div class="row"><span>Установленная версия</span><b id="versionLabel">0.4.114</b></div><div class="row"><span>Проверка обновлений</span><b>Только вручную</b></div><div class="row"><span>Режим работы</span><b id="modeLabel">Онлайн</b></div><div class="actions"><button class="btn" id="checkUpdate">Проверить и обновить</button><button class="btn secondary" id="exportSettings">Скачать резервную копию</button></div><p id="updateStatus" style="font-size:13px;margin-top:12px"></p></div></section>
-</main><footer>TÜ Academic Test v1.0 · PWA foundation v0.4.114</footer></div>
+<section class="view" id="settings"><div class="eyebrow">Система</div><h1>Версия и обновления</h1><div class="card"><div class="row"><span>Установленная версия</span><b id="versionLabel">Загрузка…</b></div><div class="row"><span>Проверка обновлений</span><b>Только вручную</b></div><div class="row"><span>Режим работы</span><b id="modeLabel">Онлайн</b></div><div class="actions"><button class="btn" id="checkUpdate">Проверить и обновить</button><button class="btn secondary" id="exportSettings">Скачать резервную копию</button></div><p id="updateStatus" style="font-size:13px;margin-top:12px"></p></div></section>
+</main><footer>TÜ Academic Test v1.0 · PWA foundation <span id="footerVersion">Загрузка версии…</span></footer></div>
 <nav><button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Главная</button><button data-page="program" onclick="show('program')"><span>▦</span>Модули</button><button data-page="tests" onclick="show('tests')"><span>☑</span>Тесты</button><button data-page="stats" onclick="show('stats')"><span>▥</span>Статистика</button><button data-page="settings" onclick="show('settings')"><span>⚙</span>Система</button></nav>
 <script>
-const APP_VERSION='0.4.114', DATA_KEY='tu-academic-test-data-v1';
+(function(){
+ const flag='tu-academic-init-recovery-used';
+ let recovering=false;
+ function complete(){try{sessionStorage.removeItem(flag);}catch{}window.__TU_APP_INIT_DONE__=true;}
+ async function recover(){
+  if(recovering||window.__TU_APP_INIT_DONE__)return;
+  try{if(sessionStorage.getItem(flag)==='1')return;sessionStorage.setItem(flag,'1');}catch{}
+  recovering=true;
+  try{
+   if('caches'in window){
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(k=>k.startsWith('tu-academic-test-shell-')).map(k=>caches.delete(k)));
+   }
+  }catch{}
+  const url=new URL(location.href);url.searchParams.set('__tu_recover',String(Date.now()));location.replace(url.toString());
+ }
+ window.__TU_APP_INIT_DONE__=false;
+ window.__TU_INIT_RECOVERY__={complete,recover};
+ setTimeout(()=>{if(!window.__TU_APP_INIT_DONE__)recover();},20000);
+})();
+</script>
+<script>
+window.TUVersionReady=(async()=>{
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+ try{
+  const response=await fetch('./version.json',{cache:'no-store'});
+  if(!response.ok)throw new Error('version.json HTTP '+response.status);
+  const data=await response.json();
+  if(!data||typeof data.version!=='string'||!/^\d+\.\d+\.\d+$/.test(data.version))throw new Error('Invalid version.json');
+  set('appVersion','v'+data.version);set('versionLabel',data.version);set('footerVersion','v'+data.version);
+  return data.version;
+ }catch(error){
+  set('appVersion','Версия недоступна');set('versionLabel','Недоступна');set('footerVersion','Недоступна');
+  await window.__TU_INIT_RECOVERY__?.recover();
+  throw error;
+ }
+})();
+</script>
+<script>
+const DATA_KEY='tu-academic-test-data-v1';
 function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='review')renderReview();if(id==='stats')renderStats();renderHomeSummary();scrollTo({top:0,behavior:'smooth'});}
 function getData(){try{return JSON.parse(localStorage.getItem(DATA_KEY))||{schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}catch{return {schema:1,attempts:[],lessonProgress:{},errorMastery:{},checkpoints:{}}}}
 function activeGeneratorTypeSet(){return new Set([...M03Generator.TYPES,...TUCurriculumGenerator.TYPES,...TUAdvancedGenerator.TYPES]);}
@@ -239,7 +278,11 @@ document.getElementById('genNext').onclick=()=>{if(genIndex+1<genItems.length){g
 const net=()=>{const online=navigator.onLine;document.getElementById('netState').textContent=online?'На связи':'Офлайн';document.getElementById('modeLabel').textContent=online?'Онлайн':'Офлайн'};addEventListener('online',net);addEventListener('offline',net);net();
 let updateRegistration=null, updateInProgress=false, reloadAfterUpdate=false;
 const updateButton=document.getElementById('checkUpdate');
+const applyUpdateButton=document.getElementById('applyUpdate');
+const updateNotice=document.getElementById('updateNotice');
 const updateStatus=document.getElementById('updateStatus');
+function showUpdateNotice(){if(updateNotice)updateNotice.classList.add('show');}
+function hideUpdateNotice(){if(updateNotice)updateNotice.classList.remove('show');}
 function setUpdateStatus(message){updateStatus.textContent=message;}
 function waitForInstall(worker){
   return new Promise((resolve,reject)=>{
@@ -267,9 +310,43 @@ async function activateAndReload(worker){
   location.reload();
 }
 if('serviceWorker' in navigator && location.protocol!=='file:'){
-  navigator.serviceWorker.register('./sw.js').then(reg=>{updateRegistration=reg;}).catch(()=>{
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+    updateRegistration=reg;
+    if(reg.waiting && navigator.serviceWorker.controller)showUpdateNotice();
+    reg.addEventListener('updatefound',()=>{
+      const installing=reg.installing;
+      if(!installing)return;
+      installing.addEventListener('statechange',()=>{
+        if(installing.state==='installed' && navigator.serviceWorker.controller)showUpdateNotice();
+      });
+    });
+  }).catch(()=>{
     setUpdateStatus('Не удалось подключить Service Worker. Проверь HTTPS и доступность sw.js.');
   });
+  applyUpdateButton.onclick=async()=>{
+    if(updateInProgress)return;
+    try{
+      const reg=updateRegistration||await navigator.serviceWorker.getRegistration();
+      updateRegistration=reg||updateRegistration;
+      if(reg&&reg.waiting&&navigator.serviceWorker.controller){await activateAndReload(reg.waiting);return;}
+      updateButton.click();
+    }catch(error){setUpdateStatus('Ошибка обновления: '+(error&&error.message?error.message:'повтори попытку.'));}
+  };
+  navigator.serviceWorker.addEventListener('controllerchange',hideUpdateNotice);
+  applyUpdateButton.onclick=async()=>{
+    if(updateInProgress)return;
+    try{
+      const reg=updateRegistration || await navigator.serviceWorker.getRegistration();
+      updateRegistration=reg||updateRegistration;
+      if(reg && reg.waiting && navigator.serviceWorker.controller){
+        await activateAndReload(reg.waiting);
+        return;
+      }
+      updateButton.click();
+    }catch(error){
+      setUpdateStatus('Ошибка обновления: '+(error&&error.message?error.message:'повтори попытку.'));
+    }
+  };
   updateButton.onclick=async()=>{
     if(updateInProgress)return;
     if(!navigator.onLine){setUpdateStatus('Для обновления необходимо подключение к интернету.');return;}
@@ -279,6 +356,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
       updateRegistration=reg;
       // A waiting worker means a newer build has already been downloaded.
       if(reg.waiting && navigator.serviceWorker.controller){
+        showUpdateNotice();
         await activateAndReload(reg.waiting);
         return;
       }
@@ -286,6 +364,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
       const found=new Promise(resolve=>{
         const onFound=()=>{
           foundWorker=reg.installing;
+          if(foundWorker)foundWorker.addEventListener('statechange',()=>{if(foundWorker.state==='installed'&&navigator.serviceWorker.controller){showUpdateNotice();}});
           resolve(foundWorker);
         };
         reg.addEventListener('updatefound',onFound,{once:true});
@@ -295,6 +374,7 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
       // Some browsers expose the installing worker immediately; others fire updatefound asynchronously.
       foundWorker=foundWorker || reg.installing || await found;
       if(reg.waiting && navigator.serviceWorker.controller){
+        showUpdateNotice();
         await activateAndReload(reg.waiting);
         return;
       }
@@ -322,5 +402,5 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
   setUpdateStatus('Для обновления открой приложение через HTTPS или localhost.');
   updateButton.disabled=true;
 }
-addEventListener('DOMContentLoaded',()=>{renderHomeSummary();});
+addEventListener('DOMContentLoaded',async()=>{try{await window.TUVersionReady;renderHomeSummary();window.__TU_INIT_RECOVERY__?.complete();}catch(error){console.error('Application initialization failed',error);}});
 </script></body></html>

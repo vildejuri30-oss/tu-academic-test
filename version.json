@@ -1,6 +1,6 @@
 {
-  "version": "0.4.114",
-  "build": "2027-01-01",
+  "version": "0.4.115",
+  "build": "2027-01-02",
   "minimumDataSchema": 1,
-  "notes": "v0.4.114: Wave 3 spatial package adds five visual reasoning families; cube-rolling uses a numbered cross-shaped cube net. Shared answer-format contract applies uniform per-question numeric precision to all four options in every family and mixed mode; exact fractions are preserved. CI checks the format across all active providers. Validation pending."
+  "notes": "v0.4.115: percent-point answer options use consistent one-decimal decimal-comma formatting; unit-aware answer formatter; CI checks maximum-precision answer-key bias and id-bearing button handler coverage. Update banner activation is wired to the shared service-worker activation flow. App and service-worker versions are sourced from version.json; one-shot cache-reset recovery handles failed initialization. Storage key and minimum data schema unchanged. CI additionally syntax-checks all inline scripts, active JavaScript modules, and service worker."
 }

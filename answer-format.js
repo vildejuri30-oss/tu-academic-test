@@ -7,21 +7,24 @@ const fraction=/^[+-]?\d+\s*\/\s*[+-]?\d+$/;
 function decimals(token){const m=String(token).match(/[.,](\d+)$/);return m?m[1].length:0;}
 function fixed(token,precision){const n=Number(String(token).replace(',','.'));if(!Number.isFinite(n))return String(token);return n.toFixed(precision);}
 function formatSet(values){
- const strings=values.map(v=>String(v));
- if(strings.every(v=>scalar.test(v))){
-  const parsed=strings.map(v=>v.match(scalar));
-  const units=parsed.map(m=>m[2]||'');
-  if(new Set(units).size!==1)return strings;
-  const precision=Math.min(8,Math.max(...parsed.map(m=>decimals(m[1]))));
-  return parsed.map(m=>fixed(m[1],precision)+(m[2]||''));
+ const strings=values.map(v=>String(v)),out=strings.slice(),groups=new Map();
+ strings.forEach((value,index)=>{
+  const match=value.match(scalar);if(!match)return;
+  const unit=(match[2]||'').trim().toLowerCase();
+  if(!groups.has(unit))groups.set(unit,[]);
+  groups.get(unit).push({index,number:match[1],suffix:match[2]||''});
+ });
+ for(const group of groups.values()){
+  if(group.length<2)continue;
+  const precision=Math.min(8,Math.max(...group.map(x=>decimals(x.number))));
+  for(const item of group)out[item.index]=fixed(item.number,precision).replace('.',',')+item.suffix;
  }
  if(strings.every(v=>coordinate.test(v))){
   const parsed=strings.map(v=>v.match(coordinate));
   const precision=Math.min(8,Math.max(...parsed.flatMap(m=>[decimals(m[1]),decimals(m[2])])));
-  return parsed.map(m=>'('+fixed(m[1],precision)+'; '+fixed(m[2],precision)+')');
+  return parsed.map(m=>'('+fixed(m[1],precision).replace('.',',')+'; '+fixed(m[2],precision).replace('.',',')+')');
  }
- // Exact fractions, symbolic answers and labels remain exact; no lossy decimal conversion.
- return strings;
+ return out;
 }
 function formatTask(task){
  if(!task||!Array.isArray(task.options)||task.options.length!==4)return task;
