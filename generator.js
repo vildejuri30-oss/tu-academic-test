@@ -344,7 +344,7 @@ function candidates(type,level){
    const cells=matrixVals.map((v,idx)=>idx===8?'<div class="matrix-cell question-mark">?</div>':cellHtml(rule,v,kind)).join('');
    const ruleLabel=labels[rule];
    const explain=rule==='union'?'Ühendamine (OR): puuduvasse lahtrisse kuuluvad mõlema lähteruudu osad. '+ac+' OR '+bd+' = '+answer+'.':rule==='remove'?'Sümmeetriline vahe (XOR): alles jäävad osad, mis esinevad täpselt ühes lähteruudus. '+ac+' XOR '+bd+' = '+answer+'.':rule==='intersection'?'Ühisosa (AND): alles jäävad ainult mõlemas lähteruudus esinevad osad. '+ac+' AND '+bd+' = '+answer+'.':rule==='subtract'?'Hulkade vahe A \\ B: esimesest hulgast eemaldatakse teises hulgas esinevad osad. '+ac+' \\ '+bd+' = '+answer+'.':'Täidise indeksite reegel: ('+ac+' + '+bd+') moodul 4 = '+answer+'. Vastav täidis on indeksiga '+answer+'.';
-   out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksit?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
+   out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules.filter(x=>x!=='dual-axis'),question:['Milline kujund täiendab maatriksit?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
   }
   // Dual-rule 3×3 matrices: horizontal rows encode rotation; vertical columns encode fill.
   const dualShapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
@@ -355,7 +355,7 @@ function candidates(type,level){
    const allRot=[0,45,90,135,180,225,270,315],wrongRot=allRot.filter(x=>x!==rotation).slice(0,2),wrongFill=[0,1,2,3].find(x=>x!==fill);
    const answer=rotation+'|'+fill,choices=[wrongRot[0]+'|'+fill,wrongRot[1]+'|'+fill,rotation+'|'+wrongFill];
    const question='Täida 3×3 maatriks kahe reegli järgi. Ridades pöördub kujund vasakult paremale '+rotationStep+'°. Veergudes muutub täidis ülevalt alla sammuga '+fillStep+'.<div class="matrix-grid">'+cells+'</div>';
-   out.push({type,level,params:{type,level,rule:'dual-axis',kind,baseRotation,baseFill,rotationStep,fillStep,expectedRotation:rotation,expectedFill:fill},rule:'dual-axis',ruleChoices:rules,question,answer,choices,explanation:'Kontrolli mõlemat sõltumatut seaduspära. Reas peab pöördenurk olema '+rotation+'°; veerus peab täidise indeks olema '+fill+'. Õige lahter ühendab mõlemad tulemused.'});
+   out.push({type,level,params:{type,level,rule:'dual-axis',kind,baseRotation,baseFill,rotationStep,fillStep,expectedRotation:rotation,expectedFill:fill},rule:'dual-axis',ruleChoices:['dual-axis'],question,answer,choices,explanation:'Kontrolli mõlemat sõltumatut seaduspära. Reas peab pöördenurk olema '+rotation+'°; veerus peab täidise indeks olema '+fill+'. Õige lahter ühendab mõlemad tulemused.'});
   }
  } else if(type==='analogy'){
   const shapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
