@@ -302,7 +302,8 @@ function candidates(type,level){
     return '<svg viewBox="0 0 100 100" role="img" aria-label="Koondkujund"><g fill="#9cc5ff" stroke="#1264d8" stroke-width="3">'+body+'</g></svg>';
    }
    const angles=[0,90,180,270],fills=['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'];
-   if(rule==='dual-axis'){const [angle,fill]=String(value).split('|').map(Number);return svg(kind,angle).replace('fill="#eaf3ff"','fill="'+fills[fill%4]+'"');}\n   if(rule==='rotation')return svg(kind,angles[v%4]);
+   if(rule==='dual-axis'){const [angle,fill]=String(value).split('|').map(Number);return svg(kind,angle).replace('fill="#eaf3ff"','fill="'+fills[fill%4]+'"');}
+   if(rule==='rotation')return svg(kind,angles[v%4]);
    return svg(kind).replace('fill="#eaf3ff"','fill="'+fills[v%4]+'"');
   };
   const cellHtml=(rule,v,kind)=>'<div class="matrix-cell shape-card">'+drawCell(rule,v,kind)+'</div>';
@@ -349,7 +350,7 @@ function candidates(type,level){
   const dualShapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
   for(const kind of dualShapes)for(const baseRotation of [0,45,90,135])for(const baseFill of [0,1,2,3])for(const rotationStep of [45,90,135,180])for(const fillStep of [1,2,3]){
    const rotation=(baseRotation+2*rotationStep)%360,fill=(baseFill+2*fillStep)%4;
-   const cell=(r,col)=>{const angle=(baseRotation+col*rotationStep)%360,f=(baseFill+r*fillStep)%4;return '<div class="matrix-cell shape-card">'+svg(kind,angle).replace('fill="#eaf3ff"','fill="'+['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][f]+'")+'</div>';};
+   const cell=(r,col)=>{const angle=(baseRotation+col*rotationStep)%360,f=(baseFill+r*fillStep)%4;return '<div class="matrix-cell shape-card">'+svg(kind,angle).replace('fill="#eaf3ff"','fill="'+['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][f]+'"')+'</div>';};
    const cells=Array.from({length:3},(_,r)=>Array.from({length:3},(_,col)=>r===2&&col===2?'<div class="matrix-cell question-mark">?</div>':cell(r,col)).join('')).join('');
    const allRot=[0,45,90,135,180,225,270,315],wrongRot=allRot.filter(x=>x!==rotation).slice(0,2),wrongFill=[0,1,2,3].find(x=>x!==fill);
    const answer=rotation+'|'+fill,choices=[wrongRot[0]+'|'+fill,wrongRot[1]+'|'+fill,rotation+'|'+wrongFill];
