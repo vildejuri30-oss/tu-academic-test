@@ -179,6 +179,22 @@ function candidates(type,level=1){
     push({kind:'approximate-share',vals,idx,scale:1000,chart:'pie'},'Sektordiagramm näitab nelja perioodi väärtusi skaalal ×1000. Ligikaudu mitu protsenti moodustab periood '+labels[idx]+' kogusummast?'+'<div class="shape-row">'+svgDataChart([{name:'Osakaal',values:vals}],labels,{kind:'pie'})+'</div>',answer,wrong,'Jaga valitud sektori väärtus kõigi sektorite summaga ja korruta sajaga. Ümarda lähima viie protsendipunktini.');
    }
   }
+ }else if(type==='ligikaudu'){
+  const labels=['A','B','C','D'];
+  const offset=(level-1)*100,chart=level===2?'line':'bar',max=offset+100;
+  const buckets=Array.from({length:10},(_,i)=>offset+i*10);
+  const interval=b=>[b,b+9];
+  const formatInterval=b=>b+'–'+(b+9);
+  let made=0;
+  outer: for(let a=offset+10;a<offset+100;a++)for(let b=offset+10;b<offset+100;b++)for(let cc=offset+10;cc<offset+100;cc++)for(let d=offset+10;d<offset+100;d++){
+   const vals=[a,b,cc,d],idx=(a*3+b*5+cc*7+d*11)%4,truth=vals[idx],key=Math.floor(truth/10)*10,others=buckets.filter(x=>x!==key).sort((x,y)=>Math.abs(x-key)-Math.abs(y-key)).slice(0,3);
+   if(others.length!==3||others.some(x=>truth>=x&&truth<=x+9))continue;
+   const wrong=others.map(formatInterval),correct=formatInterval(key),phr=(a+b+cc+d)%3;
+   const prompts=['Hinda graafiku põhjal ligikaudset väärtust. Millises vahemikus asub perioodi '+labels[idx]+' tegelik väärtus?','Loe väärtus graafikult ligikaudselt. Vali ainus vahemik, kuhu perioodi '+labels[idx]+' väärtus kuulub.','Graafik ei nõua täpset arvutust. Milline intervall sisaldab perioodi '+labels[idx]+' tegelikku väärtust?'];
+   push({kind:'interval-read',vals,idx,trueValue:truth,keyInterval:interval(key),distractorIntervals:others.map(interval),chart,axisMax:max,phr},prompts[phr]+'<div class="shape-row">'+svgDataChart([{name:'Näitajad',values:vals}],labels,{kind:chart,max})+'</div>',correct,wrong,'Loe tulba või joone kõrgus telje skaalalt. Täpne väärtus on '+truth+'; see kuulub vahemikku '+correct+'. Ligikaudne lugemine tähendab vahemiku valimist, mitte väärtuse väljamõtlemist.');
+   made++;if(made>=1500)break outer;
+  }
+  if(made<1500)throw Error('INSUFFICIENT_LIGIKAUUDU_CAPACITY:'+level+':'+made);
  }else if(type==='graph-assertion'){
   const labels=['A','B','C','D'];
   const chart=level===1?'bar':'line';
@@ -444,6 +460,10 @@ function explainDistractor(item,selected){
   if(p.kind==='two-series-change-difference'){const dx=p.x[i+1]-p.x[i],dy=p.y[i+1]-p.y[i];return note('muutuste võrdlemine','Arvuta mõlema joone muutus ('+dx+' ja '+dy+'), seejärel leia nende vahe ja korruta 100-ga.');}
   if(p.kind==='approximate-share'){const total=p.vals.reduce((a,b)=>a+b,0);return note('osa tervikust','Jaga perioodi '+labels[i]+' väärtus '+p.vals[i]+' summaga '+total+' ja korruta sajaga; ümarda lähima viie protsendipunktini.');}
  }
+ if(item.type==='ligikaudu'){
+  const interval=p.keyInterval||[],truth=Number(p.trueValue);
+  return note('ligikaudne graafikulugemine','Tegelik väärtus '+truth+' peab jääma võtmevahemikku '+interval[0]+'–'+interval[1]+'. Kontrolli telje skaalat ja ära vali naabervahemikku.');
+ }
  if(item.type==='graph-assertion'){
   const a=p.vals||[],names=['A','B','C','D'];
   if(p.construct==='maximum-period')return note('suurima väärtuse leidmine','Võrdle väärtusi '+a.join(', ')+'. Suurim on perioodil '+names[a.indexOf(Math.max(...a))]+'.');
@@ -458,7 +478,7 @@ function explainDistractor(item,selected){
  return 'Valitud vastus ei sobi. '+(item.explanation||'Kontrolli arvutust või loogilist seost.');
 }
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return(h>>>0).toString(16).padStart(8,'0');}
-const TYPES=['divisibility','probability','dice-probability','grid-area','data-graph','graph-assertion','logic-statements','matching','order'];
+const TYPES=['divisibility','probability','dice-probability','grid-area','data-graph','ligikaudu','graph-assertion','logic-statements','matching','order'];
 const providerApi={TYPES,candidates,generate,hash,explainDistractor,difficultyFeatures,difficultyRanks};
 if(typeof module==='object'&&module.exports)module.exports=providerApi;
 if(typeof globalThis!=='undefined')globalThis.TUAdvancedGenerator=providerApi;
