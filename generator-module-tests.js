@@ -140,8 +140,9 @@ let ligikauduCount=0;
 for(const pool of ligikauduLevels)for(const item of pool){
  const p=item.params,truth=Number(p.trueValue),key=p.keyInterval;
  assert(truth>=key[0]&&truth<=key[1],'true value must lie in the key interval');
- const intervals=[key,...p.distractorIntervals];
- assert.equal(intervals.filter(([lo,hi])=>truth>=lo&&truth<=hi).length,1,'true value must belong only to the key interval');
+ const intervals=[item.answer,...item.choices].map(value=>String(value).split('–').map(Number));
+ assert.equal(item.answer,key[0]+'–'+key[1],'the keyed answer must render the designated interval');
+ assert.equal(intervals.length,4);assert.equal(intervals.filter(([lo,hi])=>truth>=lo&&truth<=hi).length,1,'true value must belong only to the key interval among all four answer options');
  assert.equal(item.choices.length,3);ligikauduCount++;
 }
 assert(ligikauduCount>=4500,'ligikaudu total semantic capacity target');
