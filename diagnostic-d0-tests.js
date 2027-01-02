@@ -3,13 +3,13 @@ const assert=require('node:assert/strict');
 const D0=require('./diagnostic-d0.js');
 const M=require('./generator.js'),C=require('./curriculum-generator.js'),A=require('./advanced-generator.js');
 const all=[...M.TYPES,...C.TYPES,...A.TYPES];
-assert.equal(D0.taskCount,36);
-assert.equal(D0.tasks.length,36);
-assert.equal(new Set(D0.tasks.map(x=>x.family)).size,36);
+assert.equal(D0.taskCount,37);
+assert.equal(D0.tasks.length,37);
+assert.equal(new Set(D0.tasks.map(x=>x.family)).size,37);
 assert.deepEqual([...D0.tasks.map(x=>x.family)].sort(),[...all].sort());
 assert.equal(new Set(D0.tasks.map(x=>x.semanticHash)).size,36);
-assert.deepEqual(D0.blocks,{data:2,math:19,figures:15});
-assert.deepEqual(D0.levelCounts,{1:12,2:12,3:12});
+assert.deepEqual(D0.blocks,{data:3,math:19,figures:15});
+assert.deepEqual(D0.levelCounts,{1:13,2:12,3:12});
 for(const q of D0.tasks){
  assert.equal(q.options.length,4,q.id+' options');
  assert.equal(new Set(q.options.map(x=>String(x.value))).size,4,q.id+' unique options');
@@ -43,4 +43,4 @@ for(const q of D0.tasks){
  const g=byProvider[q.provider],item=g.generate(data,{type:q.family,level:q.level});
  assert.ok(!reserved.has(item.hash),q.id+' leaked into training generation');
 }
-console.log(JSON.stringify({d0Tasks:36,families:36,blocks:D0.blocks,levels:D0.levelCounts,uniqueD0Hashes:36,reservedHashes:reserved.size,trainingLeaks:0,optionContractFailures:0,result:'PASS'},null,2));
+console.log(JSON.stringify({d0Tasks:37,families:37,blocks:D0.blocks,levels:D0.levelCounts,uniqueD0Hashes:37,reservedHashes:reserved.size,trainingLeaks:0,optionContractFailures:0,result:'PASS'},null,2));
