@@ -348,7 +348,7 @@ function candidates(type,level){
   }
   // Dual-rule 3×3 matrices: horizontal rows encode rotation; vertical columns encode fill.
   const dualShapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
-  for(const kind of dualShapes)for(const baseRotation of [0,45,90,135])for(const baseFill of [0,1,2,3])for(const rotationStep of [45,90,135,180])for(const fillStep of [1,2,3]){
+  for(const kind of dualShapes)for(const baseRotation of (level===1?[0,45,90,135]:level===2?[15,60,105,150]:[30,75,120,165]))for(const baseFill of [0,1,2,3])for(const rotationStep of [45,90,135,180])for(const fillStep of [1,2,3]){
    const rotation=(baseRotation+2*rotationStep)%360,fill=(baseFill+2*fillStep)%4;
    const cell=(r,col)=>{const angle=(baseRotation+col*rotationStep)%360,f=(baseFill+r*fillStep)%4;return '<div class="matrix-cell shape-card">'+svg(kind,angle).replace('fill="#eaf3ff"','fill="'+['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][f]+'"')+'</div>';};
    const cells=Array.from({length:3},(_,r)=>Array.from({length:3},(_,col)=>r===2&&col===2?'<div class="matrix-cell question-mark">?</div>':cell(r,col)).join('')).join('');
