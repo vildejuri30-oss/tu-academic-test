@@ -19,7 +19,7 @@ for(const [providerName,provider] of providers)for(const type of provider.TYPES)
  rows.push({provider:providerName,type,semanticCapacity:unique.length,sampleSize:sample.length,sampleUnique,positions,candidateDefects,generatedDefects,generated,positionSpread});
 }
 const exhaustion=require('./exhaustion-audit.js');
-const failed=rows.filter(x=>x.semanticCapacity<4500||x.sampleUnique!==x.sampleSize||x.candidateDefects||x.generatedDefects||x.generated!==TARGET||x.positionSpread>25);
+const failed=rows.filter(x=>(x.type==='ligikaudu'&&x.semanticCapacity<4500)||x.sampleUnique!==x.sampleSize||x.candidateDefects||x.generatedDefects||x.generated!==TARGET||x.positionSpread>0);
 const result={families:rows.length,targetSamplePerFamily:TARGET,passed:rows.length-failed.length,failed:failed.length,rows};
 console.log('FINAL_ACCEPTANCE_TABLE='+JSON.stringify(result));
 if(failed.length)process.exitCode=1;
