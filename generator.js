@@ -518,6 +518,7 @@ function explainDistractor(item,selected){
   return 'Ristkülik ei pea olema üks ühikrakk. Vali kaks vertikaalset ja kaks horisontaalset piirjoont; nende valikute korrutis annab '+answer+'.';
  }
  if(item.type==='matrix'){
+  if(p.rule==='dual-axis'){const [angle,fill]=v.split('|').map(Number);return 'Maatriksi reas peab pöördenurk olema '+p.expectedRotation+'°, veerus täidise indeks '+p.expectedFill+'. Valitud variant '+(angle===p.expectedRotation?'täidab rea reegli':'rikub rea reegli')+' ja '+(fill===p.expectedFill?'täidab veeru reegli':'rikub veeru reegli')+'. Iga vastusevariant rikub täpselt üht kahest reeglist.';}
   const rule=p.rule,apply=(r,a,b)=>r==='union'?(a|b):r==='remove'?(a^b):(a+b)%4;
   const left=apply(rule,Number(p.a0),Number(p.c0)),right=apply(rule,Number(p.b0),Number(p.d0));
   return 'Valitud '+value+' ei vasta maatriksi reegli rakendamisele. Reegel '+rule+': vahetulemid on '+left+' ja '+right+'; puuduv lahter arvutatakse väärtuseks '+answer+'.';
@@ -550,6 +551,7 @@ function optionSvg(raw,value){
  if(raw.type==='cube-net-validity'){const [a,b,c]=String(value).split('/');return '<svg viewBox="0 0 100 90" role="img" aria-label="kuubi tahud"><polygon points="50,5 88,26 50,47 12,26" fill="#dbeaff" stroke="#1264d8" stroke-width="2"/><polygon points="12,26 50,47 50,85 12,64" fill="#a9ccf5" stroke="#1264d8" stroke-width="2"/><polygon points="50,47 88,26 88,64 50,85" fill="#78a9e8" stroke="#1264d8" stroke-width="2"/><g font-size="12" font-weight="700" fill="#17243a" text-anchor="middle"><text x="50" y="29">'+a+'</text><text x="31" y="61">'+b+'</text><text x="69" y="61">'+c+'</text></g></svg>';}
  if(raw.type==='matrix'){
   const rule=raw.rule||raw.params.rule, v=Number(value), kind=raw.params.kind;
+  if(rule==='dual-axis'){const [angle,fill]=String(value).split('|').map(Number);return svg(kind,angle).replace('fill="#eaf3ff"','fill="'+['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][fill%4]+'"');}
   if(rule==='union'||rule==='remove'){
    const parts=[['circle',22,22],['rect',68,22],['tri',22,68],['diamond',68,68]];
    const body=parts.map(([shape,x,y],i)=>{if(!(v&(1<<i)))return '';if(shape==='circle')return '<circle cx="'+x+'" cy="'+y+'" r="13"/>';if(shape==='rect')return '<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24"/>';if(shape==='tri')return '<polygon points="'+x+','+(y-15)+' '+(x+14)+','+(y+12)+' '+(x-14)+','+(y+12)+'"/>';return '<polygon points="'+x+','+(y-15)+' '+(x+15)+','+y+' '+x+','+(y+15)+' '+(x-15)+','+y+'"/>';}).join('');
