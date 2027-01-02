@@ -403,4 +403,39 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
   updateButton.disabled=true;
 }
 addEventListener('DOMContentLoaded',async()=>{try{await window.TUVersionReady;renderHomeSummary();window.__TU_INIT_RECOVERY__?.complete();}catch(error){console.error('Application initialization failed',error);}});
+</script>
+<script>
+(()=> {
+ const button=document.getElementById('checkUpdate');
+ const status=document.getElementById('updateStatus');
+ if(!button || button.dataset.recoveryHandler==='1')return;
+ button.dataset.recoveryHandler='1';
+ button.addEventListener('click',async()=>{
+   if(button.dataset.recoveryBusy==='1')return;
+   button.dataset.recoveryBusy='1';button.disabled=true;
+   const old=button.textContent;button.textContent='Проверяем…';
+   const say=message=>{if(status)status.textContent=message;};
+   try{
+     if(!('serviceWorker' in navigator))throw new Error('Браузер не поддерживает Service Worker');
+     if(!navigator.onLine)throw new Error('Нет подключения к интернету');
+     const reg=await navigator.serviceWorker.getRegistration()||await navigator.serviceWorker.register('./sw.js');
+     await reg.update();
+     const worker=reg.waiting;
+     if(worker && navigator.serviceWorker.controller){
+       say('Обновление готово. Перезапускаем приложение…');
+       const changed=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',resolve,{once:true}));
+       worker.postMessage({type:'SKIP_WAITING'});
+       await Promise.race([changed,new Promise(resolve=>setTimeout(resolve,8000))]);
+       location.reload();
+       return;
+     }
+     if(reg.installing){
+       say('Обновление загружается. Подожди немного и нажми ещё раз.');
+     }else{
+       say('Установлена последняя версия. Обновлений нет.');
+     }
+   }catch(error){say('Не удалось проверить обновления: '+error.message);}
+   finally{button.dataset.recoveryBusy='0';button.disabled=false;button.textContent=old;}
+ },true);
+})();
 </script></body></html>
