@@ -302,7 +302,7 @@ function candidates(type,level){
     return '<svg viewBox="0 0 100 100" role="img" aria-label="Koondkujund"><g fill="#9cc5ff" stroke="#1264d8" stroke-width="3">'+body+'</g></svg>';
    }
    const angles=[0,90,180,270],fills=['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'];
-   if(rule==='dual-axis'){const [angle,fill]=String(value).split('|').map(Number);return svg(kind,angle).replace('fill="#eaf3ff"','fill="'+fills[fill%4]+'"');}
+   if(rule==='dual-axis'){const [angle,fill]=String(v).split('|').map(Number);return svg(kind,angle).replace('fill="#eaf3ff"','fill="'+fills[fill%4]+'"');}
    if(rule==='rotation')return svg(kind,angles[v%4]);
    return svg(kind).replace('fill="#eaf3ff"','fill="'+fills[v%4]+'"');
   };
