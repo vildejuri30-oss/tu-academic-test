@@ -291,7 +291,7 @@ function candidates(type,level){
    for(const triple of invalid)for(let ask=0;ask<3;ask++){const answer=triple.join('/'),wrong=valid.slice(0,3).map(t=>t.join('/'));out.push({type,level,params:{type,level,net,labels,invalid:triple,ask,cells,branchCount:branchCount(cells)},question:asks[ask]+'<div class="shape-row">'+cubeNetSvg(cells,labels,null)+'</div><p class="muted">Iga vastusevariant näitab kolme kõrvuti nähtavat tahku.</p>',answer,choices:wrong,explanation:'Kombinatsioon '+triple.join('/')+' sisaldab vastastahkude paari '+opposites.find(pair=>pair.every(v=>triple.includes(v))).join(' ↔ ')+'. Kuubi kolmel nähtaval tahul ei saa vastastahud korraga esineda, seega see variant võimatu.'});}
   }}
  } else if(type==='matrix'){
-  const rules=['union','remove','intersection','subtract','rotation','fill'];
+  const rules=['union','remove','intersection','subtract','rotation','fill','dual-axis'];
   const labels={union:'Ühendamine (OR)',remove:'Sümmeetriline vahe (XOR)',intersection:'Ühisosa (AND)',subtract:'Hulkade vahe A \\ B',rotation:'Pööramine',fill:'Täidise muutmine'};
   const componentRules=['union','remove','intersection','subtract'];
   const apply=(rule,a,b)=>rule==='union'?(a|b):rule==='remove'?(a^b):rule==='intersection'?(a&b):rule==='subtract'?(a&(~b&15)):(a+b)%4;
@@ -302,6 +302,7 @@ function candidates(type,level){
     return '<svg viewBox="0 0 100 100" role="img" aria-label="Koondkujund"><g fill="#9cc5ff" stroke="#1264d8" stroke-width="3">'+body+'</g></svg>';
    }
    const angles=[0,90,180,270],fills=['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'];
+   if(rule==='dual-axis'){const [angle,fill]=String(v).split('|').map(Number);return svg(kind,angle).replace('fill="#eaf3ff"','fill="'+fills[fill%4]+'"');}
    if(rule==='rotation')return svg(kind,angles[v%4]);
    return svg(kind).replace('fill="#eaf3ff"','fill="'+fills[v%4]+'"');
   };
@@ -343,7 +344,18 @@ function candidates(type,level){
    const cells=matrixVals.map((v,idx)=>idx===8?'<div class="matrix-cell question-mark">?</div>':cellHtml(rule,v,kind)).join('');
    const ruleLabel=labels[rule];
    const explain=rule==='union'?'Ühendamine (OR): puuduvasse lahtrisse kuuluvad mõlema lähteruudu osad. '+ac+' OR '+bd+' = '+answer+'.':rule==='remove'?'Sümmeetriline vahe (XOR): alles jäävad osad, mis esinevad täpselt ühes lähteruudus. '+ac+' XOR '+bd+' = '+answer+'.':rule==='intersection'?'Ühisosa (AND): alles jäävad ainult mõlemas lähteruudus esinevad osad. '+ac+' AND '+bd+' = '+answer+'.':rule==='subtract'?'Hulkade vahe A \\ B: esimesest hulgast eemaldatakse teises hulgas esinevad osad. '+ac+' \\ '+bd+' = '+answer+'.':'Täidise indeksite reegel: ('+ac+' + '+bd+') moodul 4 = '+answer+'. Vastav täidis on indeksiga '+answer+'.';
-   out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules,question:['Milline kujund täiendab maatriksit?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
+   out.push({type,level,params:{type,level,rule,kind,a0,b0,c0,d0,ask},rule,ruleChoices:rules.filter(x=>x!=='dual-axis'),question:['Milline kujund täiendab maatriksit?','Leia maatriksi puuduv lahter.','Milline joonis järgib sama reeglit ridades ja veergudes?'][ask]+'<div class="matrix-grid">'+cells+'</div>',answer:String(answer),choices,explanation:explain});
+  }
+  // Dual-rule 3×3 matrices: horizontal rows encode rotation; vertical columns encode fill.
+  const dualShapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
+  for(const kind of dualShapes)for(const baseRotation of (level===1?[0,45,90,135]:level===2?[15,60,105,150]:[30,75,120,165]))for(const baseFill of [0,1,2,3])for(const rotationStep of [45,90,135,180])for(const fillStep of [1,2,3]){
+   const rotation=(baseRotation+2*rotationStep)%360,fill=(baseFill+2*fillStep)%4;
+   const cell=(r,col)=>{const angle=(baseRotation+col*rotationStep)%360,f=(baseFill+r*fillStep)%4;return '<div class="matrix-cell shape-card">'+svg(kind,angle).replace('fill="#eaf3ff"','fill="'+['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][f]+'"')+'</div>';};
+   const cells=Array.from({length:3},(_,r)=>Array.from({length:3},(_,col)=>r===2&&col===2?'<div class="matrix-cell question-mark">?</div>':cell(r,col)).join('')).join('');
+   const allRot=[0,45,90,135,180,225,270,315],wrongRot=allRot.filter(x=>x!==rotation).slice(0,2),wrongFill=[0,1,2,3].find(x=>x!==fill);
+   const answer=rotation+'|'+fill,choices=[wrongRot[0]+'|'+fill,wrongRot[1]+'|'+fill,rotation+'|'+wrongFill];
+   const question='Täida 3×3 maatriks kahe reegli järgi. Ridades pöördub kujund vasakult paremale '+rotationStep+'°. Veergudes muutub täidis ülevalt alla sammuga '+fillStep+'.<div class="matrix-grid">'+cells+'</div>';
+   out.push({type,level,params:{type,level,rule:'dual-axis',kind,baseRotation,baseFill,rotationStep,fillStep,expectedRotation:rotation,expectedFill:fill},rule:'dual-axis',ruleChoices:['dual-axis'],question,answer,choices,explanation:'Kontrolli mõlemat sõltumatut seaduspära. Reas peab pöördenurk olema '+rotation+'°; veerus peab täidise indeks olema '+fill+'. Õige lahter ühendab mõlemad tulemused.'});
   }
  } else if(type==='analogy'){
   const shapes=['l','asym','asym2','asym3','asym4','asym5','asym6','asym7','asym8','asym9','asym10','asym11'];
@@ -506,6 +518,7 @@ function explainDistractor(item,selected){
   return 'Ristkülik ei pea olema üks ühikrakk. Vali kaks vertikaalset ja kaks horisontaalset piirjoont; nende valikute korrutis annab '+answer+'.';
  }
  if(item.type==='matrix'){
+  if(p.rule==='dual-axis'){const [angle,fill]=v.split('|').map(Number);return 'Maatriksi reas peab pöördenurk olema '+p.expectedRotation+'°, veerus täidise indeks '+p.expectedFill+'. Valitud variant '+(angle===p.expectedRotation?'täidab rea reegli':'rikub rea reegli')+' ja '+(fill===p.expectedFill?'täidab veeru reegli':'rikub veeru reegli')+'. Iga vastusevariant rikub täpselt üht kahest reeglist.';}
   const rule=p.rule,apply=(r,a,b)=>r==='union'?(a|b):r==='remove'?(a^b):(a+b)%4;
   const left=apply(rule,Number(p.a0),Number(p.c0)),right=apply(rule,Number(p.b0),Number(p.d0));
   return 'Valitud '+value+' ei vasta maatriksi reegli rakendamisele. Reegel '+rule+': vahetulemid on '+left+' ja '+right+'; puuduv lahter arvutatakse väärtuseks '+answer+'.';
@@ -538,6 +551,7 @@ function optionSvg(raw,value){
  if(raw.type==='cube-net-validity'){const [a,b,c]=String(value).split('/');return '<svg viewBox="0 0 100 90" role="img" aria-label="kuubi tahud"><polygon points="50,5 88,26 50,47 12,26" fill="#dbeaff" stroke="#1264d8" stroke-width="2"/><polygon points="12,26 50,47 50,85 12,64" fill="#a9ccf5" stroke="#1264d8" stroke-width="2"/><polygon points="50,47 88,26 88,64 50,85" fill="#78a9e8" stroke="#1264d8" stroke-width="2"/><g font-size="12" font-weight="700" fill="#17243a" text-anchor="middle"><text x="50" y="29">'+a+'</text><text x="31" y="61">'+b+'</text><text x="69" y="61">'+c+'</text></g></svg>';}
  if(raw.type==='matrix'){
   const rule=raw.rule||raw.params.rule, v=Number(value), kind=raw.params.kind;
+  if(rule==='dual-axis'){const [angle,fill]=String(value).split('|').map(Number);return svg(kind,angle).replace('fill="#eaf3ff"','fill="'+['#eaf3ff','#9cc5ff','#1264d8','#f0b45a'][fill%4]+'"');}
   if(rule==='union'||rule==='remove'){
    const parts=[['circle',22,22],['rect',68,22],['tri',22,68],['diamond',68,68]];
    const body=parts.map(([shape,x,y],i)=>{if(!(v&(1<<i)))return '';if(shape==='circle')return '<circle cx="'+x+'" cy="'+y+'" r="13"/>';if(shape==='rect')return '<rect x="'+(x-12)+'" y="'+(y-12)+'" width="24" height="24"/>';if(shape==='tri')return '<polygon points="'+x+','+(y-15)+' '+(x+14)+','+(y+12)+' '+(x-14)+','+(y+12)+'"/>';return '<polygon points="'+x+','+(y-15)+' '+(x+15)+','+y+' '+x+','+(y+15)+' '+(x-15)+','+y+'"/>';}).join('');

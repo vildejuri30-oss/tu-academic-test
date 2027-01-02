@@ -13,7 +13,7 @@ const TUMathPackageC=require('./algebra-package-c-generator.js');
 const TUSpatialPackage=require('./spatial-package-generator.js');
 const TUGeneratorModule=require('./generator-module.js');
 const api=TUGeneratorModule.create({m03:M03Generator,math:TUCurriculumGenerator,advanced:TUAdvancedGenerator,data:TUDataPackageA,dataB:TUDataPackageB,dataC:TUDataPackageC,algebra:TUAlgebraPackageB,algebraC:TUMathPackageC,spatial:TUSpatialPackage});
-const expected=15+12+9+4+4+4+4+4+5;
+const expected=15+12+10+4+4+4+4+4+5;
 assert.strictEqual(api.types.length,expected);
 assert.strictEqual(TUGeneratorModule.hash({b:2,a:1}),TUGeneratorModule.hash({a:1,b:2}),'canonical hash must ignore object key order');
 const wordingProvider={TYPES:['wording-probe'],candidates:()=>[
@@ -93,7 +93,7 @@ for(const provider of [M03Generator,TUCurriculumGenerator,TUAdvancedGenerator,TU
 }
 const matrixLevels=[1,2,3].map(level=>M03Generator.candidates('matrix',level));
 const matrixRuleSets=matrixLevels.map(pool=>new Set(pool.map(item=>item.params.rule)));
-assert.deepStrictEqual([...matrixRuleSets[0]].sort(),['fill','remove','rotation','union'].sort(),'L1 matrix must retain foundational rules');
+assert.deepStrictEqual([...matrixRuleSets[0]].sort(),['dual-axis','fill','remove','rotation','union'].sort(),'L1 matrix must retain foundational rules');
 assert(matrixRuleSets[1].has('intersection')&&!matrixRuleSets[1].has('subtract'),'L2 adds intersection but not directed difference');
 assert(matrixRuleSets[2].has('intersection')&&matrixRuleSets[2].has('subtract'),'L3 adds directed difference');
 const matrixApply=(rule,a,b)=>rule==='union'?(a|b):rule==='remove'?(a^b):rule==='intersection'?(a&b):rule==='subtract'?(a&(~b&15)):(a+b)%4;
@@ -102,12 +102,18 @@ const matrixSemantics=matrixLevels.map((pool,idx)=>{
  for(const item of pool){
   const p=item.params,rule=p.rule,component=['union','remove','intersection','subtract'].includes(rule);
   rules[rule]=(rules[rule]||0)+1;
+  if(rule==='dual-axis'){
+   const [correctRotation,correctFill]=String(item.answer).split('|').map(Number);
+   const valid=item.choices.every(choice=>{const [r,f]=String(choice).split('|').map(Number);return (r===correctRotation)!==(f===correctFill);});
+   if(correctRotation!==p.expectedRotation||correctFill!==p.expectedFill||!valid||!item.ruleChoices.includes('dual-axis')||item.choices.length!==3||new Set([item.answer,...item.choices]).size!==4)invalid++;
+   const key=JSON.stringify([p.kind,p.baseRotation,p.baseFill,p.rotationStep,p.fillStep,item.answer,item.choices.slice().sort()]);keys.add(key);continue;
+  }
   const ac=matrixApply(rule,p.a0,p.c0),bd=matrixApply(rule,p.b0,p.d0);
   const expected=matrixApply(rule,ac,bd);
   const values=[String(item.answer),...item.choices.map(String)];
   if(String(expected)!==String(item.answer)||item.choices.length!==3||new Set(values).size!==4||!item.ruleChoices.includes(rule))invalid++;
   if(component&&item.choices.some(x=>Number(x)<0||Number(x)>15))invalid++;
-  if(!component&&item.choices.some(x=>Number(x)<0||Number(x)>3))invalid++;
+  if(!component&&rule!=='dual-axis'&&item.choices.some(x=>Number(x)<0||Number(x)>3))invalid++;
   const semantic=JSON.stringify([rule,p.kind,p.a0,p.b0,p.c0,p.d0,String(item.answer),item.choices.map(String).sort()]);
   keys.add(semantic);
  }
@@ -118,6 +124,29 @@ const matrixSemantics=matrixLevels.map((pool,idx)=>{
 const matrixOverlaps=[[0,1],[0,2],[1,2]].map(([i,j])=>[...matrixSemantics[i].keys].filter(key=>matrixSemantics[j].keys.has(key)).length);
 assert.deepStrictEqual(matrixOverlaps,[0,0,0],'matrix levels must have zero exact semantic overlap');
 assert(matrixSemantics.every(x=>x.count>0));
+const dualMatrix=[1,2,3].flatMap(level=>M03Generator.candidates('matrix',level).filter(x=>x.params.rule==='dual-axis'));
+assert.equal(dualMatrix.length,6912,'dual-rule matrix expansion must add 2,304 unique tasks at each of three levels');
+const matrixBefore=matrixLevels.map(pool=>pool.length-2304),matrixAfter=matrixLevels.map(pool=>pool.length);
+assert(matrixAfter.every((n,i)=>n>=matrixBefore[i]),'matrix capacity must not decrease at any level');
+console.log('WAVE4_MATRIX_CAPACITY='+JSON.stringify({beforeByLevel:matrixBefore,afterByLevel:matrixAfter,addedByLevel:[2304,2304,2304],beforeTotal:matrixBefore.reduce((a,b)=>a+b,0),afterTotal:matrixAfter.reduce((a,b)=>a+b,0)}));
+for(const item of dualMatrix){
+ const p=item.params,[ar,af]=item.answer.split('|').map(Number);
+ assert.equal(ar,p.expectedRotation);assert.equal(af,p.expectedFill);
+ for(const choice of item.choices){const [r,f]=choice.split('|').map(Number);assert.notEqual(r===ar,f===af,'every matrix distractor must violate exactly one of the row/column rules');}
+}
+const ligikauduLevels=[1,2,3].map(level=>TUAdvancedGenerator.candidates('ligikaudu',level));
+assert(ligikauduLevels.every(pool=>pool.length>=1500),'ligikaudu must provide at least 1,500 candidates per level');
+let ligikauduCount=0;
+for(const pool of ligikauduLevels)for(const item of pool){
+ const p=item.params,truth=Number(p.trueValue),key=p.keyInterval;
+ assert(truth>=key[0]&&truth<=key[1],'true value must lie in the key interval');
+ const intervals=[item.answer,...item.choices].map(value=>String(value).split('–').map(Number));
+ assert.equal(item.answer,key[0]+'–'+key[1],'the keyed answer must render the designated interval');
+ assert.equal(intervals.length,4);assert.equal(intervals.filter(([lo,hi])=>truth>=lo&&truth<=hi).length,1,'true value must belong only to the key interval among all four answer options');
+ assert.equal(item.choices.length,3);ligikauduCount++;
+}
+assert(ligikauduCount>=4500,'ligikaudu total semantic capacity target');
+
 // Terminology regression checks: Sõnaveeb-backed mathematics and statistics terms.
 const reversePercentPool=TUCurriculumGenerator.candidates('reverse-percent',1);
 assert(reversePercentPool.length>0,'reverse-percent terminology pool must exist');

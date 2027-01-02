@@ -1,6 +1,6 @@
 {
-  "version": "0.4.116",
+  "version": "0.4.117",
   "build": "2027-01-02",
   "minimumDataSchema": 1,
-  "notes": "v0.4.116: isolated fallback click handler for the manual update button; update checking remains responsive if the main application initialization script throws before binding its handler."
+  "notes": "v0.4.117: Wave 4 adds ligikaudu approximate graph reading with a CI-enforced unique key-interval invariant and strengthens 3×3 matrices with independent row and column rules. Validation pending."
 }
