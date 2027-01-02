@@ -105,7 +105,7 @@ const matrixSemantics=matrixLevels.map((pool,idx)=>{
   if(rule==='dual-axis'){
    const [correctRotation,correctFill]=String(item.answer).split('|').map(Number);
    const valid=item.choices.every(choice=>{const [r,f]=String(choice).split('|').map(Number);return (r===correctRotation)!==(f===correctFill);});
-   if(correctRotation!==p.expectedRotation||correctFill!==p.expectedFill||!valid||item.choices.length!==3||new Set([item.answer,...item.choices]).size!==4)invalid++;
+   if(correctRotation!==p.expectedRotation||correctFill!==p.expectedFill||!valid||!item.ruleChoices.includes('dual-axis')||item.choices.length!==3||new Set([item.answer,...item.choices]).size!==4)invalid++;
    const key=JSON.stringify([p.kind,p.baseRotation,p.baseFill,p.rotationStep,p.fillStep,item.answer,item.choices.slice().sort()]);keys.add(key);continue;
   }
   const ac=matrixApply(rule,p.a0,p.c0),bd=matrixApply(rule,p.b0,p.d0);
