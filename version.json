@@ -2,5 +2,5 @@
   "version": "0.4.115",
   "build": "2027-01-02",
   "minimumDataSchema": 1,
-  "notes": "v0.4.115: percent-point answer options use consistent one-decimal decimal-comma formatting; unit-aware answer formatter; CI checks maximum-precision answer-key bias and id-bearing button handler coverage. Update banner activation is wired to the shared service-worker activation flow. App and service-worker versions are sourced from version.json; one-shot cache-reset recovery handles failed initialization. Storage key and minimum data schema unchanged."
+  "notes": "v0.4.115: percent-point answer options use consistent one-decimal decimal-comma formatting; unit-aware answer formatter; CI checks maximum-precision answer-key bias and id-bearing button handler coverage. Update banner activation is wired to the shared service-worker activation flow. App and service-worker versions are sourced from version.json; one-shot cache-reset recovery handles failed initialization. Storage key and minimum data schema unchanged. CI additionally syntax-checks all inline scripts, active JavaScript modules, and service worker."
 }
