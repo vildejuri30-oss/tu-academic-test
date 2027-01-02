@@ -1,15 +1,15 @@
 {
-  "version": "D0-1.0",
+  "version": "D0-1.1",
   "fixed": true,
   "trainingExcluded": true,
-  "taskCount": 36,
+  "taskCount": 37,
   "blocks": {
-    "data": 2,
+    "data": 3,
     "math": 19,
     "figures": 15
   },
   "levelCounts": {
-    "1": 12,
+    "1": 13,
     "2": 12,
     "3": 12
   },
@@ -85,7 +85,9 @@
     "c6d137b3",
     "61e9f1c2",
     "28f7367d",
-    "b1fcbb15"
+    "b1fcbb15",
+    "d5f37293",
+    "fc72a259"
   ],
   "tasks": [
     {
@@ -1739,6 +1741,70 @@
       "paramHash": "b1fcbb15",
       "type": "order",
       "hash": "28f7367d"
+    },
+    {
+      "id": "D0-ligikaudu",
+      "provider": "advanced",
+      "block": "data",
+      "family": "ligikaudu",
+      "level": 1,
+      "question": "Loe väärtus graafikult ligikaudselt. Vali ainus vahemik, kuhu perioodi A väärtus kuulub.<div class=\"shape-row\"><svg viewBox=\"0 0 320 195\" role=\"img\" aria-label=\"andmegraafik\"><path d=\"M38 10 V150 H305\" stroke=\"#66758b\" fill=\"none\"/><path d=\"M38 145 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"149\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">0</text><path d=\"M38 115 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"119\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">25</text><path d=\"M38 85 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"89\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">50</text><path d=\"M38 55 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"59\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">75</text><path d=\"M38 25 H300\" stroke=\"#d7e0eb\"/><text x=\"30\" y=\"29\" text-anchor=\"end\" font-size=\"9\" fill=\"#66758b\">100</text><rect x=\"48\" y=\"133\" width=\"15\" height=\"12\" fill=\"#1264d8\"/><rect x=\"110\" y=\"133\" width=\"15\" height=\"12\" fill=\"#1264d8\"/><rect x=\"172\" y=\"133\" width=\"15\" height=\"12\" fill=\"#1264d8\"/><rect x=\"234\" y=\"133\" width=\"15\" height=\"12\" fill=\"#1264d8\"/><text x=\"58\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">A</text><text x=\"128\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">B</text><text x=\"198\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">C</text><text x=\"268\" y=\"166\" text-anchor=\"middle\" font-size=\"10\">D</text><rect x=\"42\" y=\"178\" width=\"9\" height=\"9\" fill=\"#1264d8\"/><text x=\"55\" y=\"186\" font-size=\"9\">Näitajad</text></svg></div>",
+      "options": [
+        {
+          "value": "10–19",
+          "label": "10–19"
+        },
+        {
+          "value": "0–9",
+          "label": "0–9"
+        },
+        {
+          "value": "20–29",
+          "label": "20–29"
+        },
+        {
+          "value": "30–39",
+          "label": "30–39"
+        }
+      ],
+      "answer": "10–19",
+      "explanation": "Loe tulba või joone kõrgus telje skaalalt. Täpne väärtus on 10; see kuulub vahemikku 10–19. Ligikaudne lugemine tähendab vahemiku valimist, mitte väärtuse väljamõtlemist.",
+      "params": {
+        "kind": "interval-read",
+        "vals": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "idx": 0,
+        "trueValue": 10,
+        "keyInterval": [
+          10,
+          19
+        ],
+        "distractorIntervals": [
+          [
+            0,
+            9
+          ],
+          [
+            20,
+            29
+          ],
+          [
+            30,
+            39
+          ]
+        ],
+        "chart": "bar",
+        "axisMax": 100,
+        "phr": 1
+      },
+      "semanticHash": "d5f37293",
+      "paramHash": "fc72a259",
+      "type": "ligikaudu",
+      "hash": "d5f37293"
     }
   ]
 }
