@@ -125,7 +125,10 @@ const matrixOverlaps=[[0,1],[0,2],[1,2]].map(([i,j])=>[...matrixSemantics[i].key
 assert.deepStrictEqual(matrixOverlaps,[0,0,0],'matrix levels must have zero exact semantic overlap');
 assert(matrixSemantics.every(x=>x.count>0));
 const dualMatrix=[1,2,3].flatMap(level=>M03Generator.candidates('matrix',level).filter(x=>x.params.rule==='dual-axis'));
-assert(dualMatrix.length>=4500,'dual-rule matrix expansion must retain a substantial new pool');
+assert.equal(dualMatrix.length,6912,'dual-rule matrix expansion must add 2,304 unique tasks at each of three levels');
+const matrixBefore=matrixLevels.map(pool=>pool.length-2304),matrixAfter=matrixLevels.map(pool=>pool.length);
+assert(matrixAfter.every((n,i)=>n>=matrixBefore[i]),'matrix capacity must not decrease at any level');
+console.log('WAVE4_MATRIX_CAPACITY='+JSON.stringify({beforeByLevel:matrixBefore,afterByLevel:matrixAfter,addedByLevel:[2304,2304,2304],beforeTotal:matrixBefore.reduce((a,b)=>a+b,0),afterTotal:matrixAfter.reduce((a,b)=>a+b,0)}));
 for(const item of dualMatrix){
  const p=item.params,[ar,af]=item.answer.split('|').map(Number);
  assert.equal(ar,p.expectedRotation);assert.equal(af,p.expectedFill);
