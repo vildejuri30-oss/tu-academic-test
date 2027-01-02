@@ -7,7 +7,7 @@ assert.equal(D0.taskCount,37);
 assert.equal(D0.tasks.length,37);
 assert.equal(new Set(D0.tasks.map(x=>x.family)).size,37);
 assert.deepEqual([...D0.tasks.map(x=>x.family)].sort(),[...all].sort());
-assert.equal(new Set(D0.tasks.map(x=>x.semanticHash)).size,36);
+assert.equal(new Set(D0.tasks.map(x=>x.semanticHash)).size,37);
 assert.deepEqual(D0.blocks,{data:3,math:19,figures:15});
 assert.deepEqual(D0.levelCounts,{1:13,2:12,3:12});
 for(const q of D0.tasks){
